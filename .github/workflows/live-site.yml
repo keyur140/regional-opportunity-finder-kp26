@@ -1,7 +1,7 @@
 # Regional Opportunity Finder: builds the live page from the newest sealed issue (docs/LIVE_PROTOCOL.md).
 # Author: KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent). ORCID 0009-0008-5261-043X.
 #
-# Runs when an issue or the page template changes. Uses the newest counted issue (live/issues/);
+# Runs when an issue or the page template changes, and after the 3-month routine seals a new issue. Uses the newest counted issue (live/issues/);
 # if there is none yet it uses the newest practice issue (live/practice/) and the page says PRACTICE.
 # The page is pushed to the gh-pages branch. GitHub Pages serves it once the repository is public
 # and Pages is set to "Deploy from a branch: gh-pages".
@@ -12,6 +12,7 @@ on:
     branches: [main]
     paths: ["live/**", "tools/build_site.py", "tools/site_template.html", ".github/workflows/live-site.yml"]
   workflow_dispatch:
+  workflow_call:
 
 concurrency:
   group: live-site
@@ -27,6 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: main
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:

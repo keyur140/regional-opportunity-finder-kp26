@@ -1,0 +1,107 @@
+# Regional Opportunity Finder (Study 1) — KP26 Research Lab
+# Author: KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent)
+# ORCID: https://orcid.org/0009-0008-5261-043X
+# Affiliations: (1) MSc Artificial Intelligence student, Department of Computer Science,
+#               Brunel University London, UK; (2) KP26 Research Lab, London, UK
+# Note: Conducted independently; not an official Brunel University London project.
+# License: AGPL-3.0-only, or commercial licence (see COMMERCIAL.md). Docs and outputs: CC BY 4.0.
+"""Downloads the public data for a real run. Used by the 3-month workflow; can be run by hand.
+
+    python tools/fetch_data.py            # CEPII BACI (newest HS92 version) and SHRUG (Economic Census of India)
+
+Writes data/raw/baci/ (yearly CSV files from --from-year on, plus the two code files), data/raw/shrug/ and
+data/raw/india_shrug_employment.csv, and data/raw/FETCHED.json with the SHA-256 of every downloaded archive.
+The BACI zip (about 2.4 GB) is deleted after unpacking. No personal data is sent.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import hashlib
+import json
+import re
+import subprocess
+import sys
+import urllib.request
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+RAW = ROOT / "data" / "raw"
+BACI_PAGE = "https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37"
+UA = {"User-Agent": "regional-opportunity-finder data fetch"}
+
+
+def _sha(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def _download(url: str, dest: Path) -> None:
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r, open(dest, "wb") as f:
+                while True:
+                    b = r.read(1 << 20)
+                    if not b:
+                        break
+                    f.write(b)
+            return
+        except Exception as e:
+            print(f"download failed ({e}); try {attempt + 1} of 4")
+    raise SystemExit(f"could not download {url}")
+
+
+def fetch_baci(from_year: int) -> dict:
+    page = urllib.request.urlopen(urllib.request.Request(BACI_PAGE, headers=UA), timeout=60).read().decode("utf-8", "replace")
+    urls = sorted(set(re.findall(r'https://[^"\s]*BACI_HS92_V\d{6}[a-z]?\.zip', page)))
+    if not urls:
+        raise SystemExit("no BACI_HS92 zip link found on the CEPII page")
+    url = urls[-1]
+    out = RAW / "baci"
+    out.mkdir(parents=True, exist_ok=True)
+    z = RAW / url.rsplit("/", 1)[1]
+    print("downloading", url)
+    _download(url, z)
+    info = {"url": url, "sha256": _sha(z), "bytes": z.stat().st_size}
+    kept = []
+    with zipfile.ZipFile(z) as zf:
+        for n in zf.namelist():
+            base = n.rsplit("/", 1)[-1]
+            m = re.match(r"BACI_HS92_Y(\d{4})_V", base)
+            if (m and int(m.group(1)) >= from_year) or base.startswith(("country_codes_V", "product_codes_HS92_V")):
+                (out / base).write_bytes(zf.read(n))
+                kept.append(base)
+    z.unlink()
+    info["files_kept"] = len(kept)
+    print(f"BACI: kept {len(kept)} files")
+    return info
+
+
+def fetch_shrug() -> dict:
+    subprocess.run([sys.executable, "-m", "rof.data.shrug", "download"], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "-m", "rof.data.shrug"], cwd=ROOT, check=True)
+    files = sorted(p for p in (RAW / "shrug").rglob("*") if p.is_file())
+    return {"source": "Harvard Dataverse doi:10.7910/DVN/DPESAK", "files": {p.name: _sha(p) for p in files},
+            "india_shrug_employment.csv": _sha(RAW / "india_shrug_employment.csv")}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--from-year", type=int, default=2000)
+    ap.add_argument("--no-india", action="store_true")
+    a = ap.parse_args()
+    RAW.mkdir(parents=True, exist_ok=True)
+    rec = {"fetched_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "baci": fetch_baci(a.from_year)}
+    if not a.no_india:
+        rec["shrug"] = fetch_shrug()
+    (RAW / "FETCHED.json").write_text(json.dumps(rec, indent=2) + "\n", encoding="utf-8")
+    print("data ready:", RAW)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
