@@ -15,7 +15,7 @@
 | Registration link and DOI | to be added on the day of registration |
 | Code fingerprint, config fingerprint, release zip SHA-256 | to be added from the real files on the day of registration (`python tools/make_release.py`) |
 | Git commit registered | to be added |
-| Files deposited on OSF | none yet (needs the author's OSF project id and the `OSF_TOKEN` secret) |
+| Files deposited on OSF | 14 December 2026: 40 files in the private OSF registration draft (draft id `6b200bab6186ea90afe52b78`, draft node `mdsh6`), folder `regional-opportunity-finder-v0.5.0-fbd0605` (commit `fbd0605890ba22bd8b3dcd5d6305345b41cc609b`); OSF's SHA-256 matched the local file for every one. Package zip `regional-opportunity-finder-v0.5.0-fbd0605.zip` SHA-256 `3bdea70633e4ba1df8de8c3ed47e956b4fd70443ee7f20914f262807facf0528`; deposit list `DEPOSIT_SHA256SUMS.txt` SHA-256 `b972299532ab4af763a459ca42310982abba80c42ef490fa67399f39f132804a`; plan `OSF_preregistration.md` (v0.5) SHA-256 `a3cead0ef2e3f2190c753d35d4428f31a1d629f582213197ffe38a7fa5ac6aa9`; `config_confirmatory.yaml` SHA-256 `001b69259768fde478e027acd31610b9616ebb5699283f30023863d29dcec960`; `safety_policy.yaml` SHA-256 `6d16b891020441bbd6808223efc2825c162c968661a1f6e487a5315865f8a92d`; ILOSTAT and DGCI&S download list `DATA_DOWNLOADS_SHA256.txt` SHA-256 `37a335929bde8ea95a43638dda1b608439926b9a54594a07bde585de66aef908`. The draft is private until registration. |
 
 ## What is sealed until registration
 
