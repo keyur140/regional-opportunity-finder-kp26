@@ -20,26 +20,30 @@
 | Data year, India | 2005 (Economic Census through SHRUG; the 2013 census was removed in that run to keep the registered test sealed) |
 | Smallest Indian unit | taluka (sub-district). The source has no village-level industry table. |
 | Live page online | no. GitHub Pages needs a public repository. |
-| 3-month check workflow | written; the check script was run by hand on 2026-12-14 and read both sources. The workflow itself has not run on GitHub yet. |
-| Page build workflow (`live-site`) | ran once on GitHub on 2026-12-14 (commit ca028a5) and built the page into the gh-pages branch |
-| Automatic real-data run on GitHub | not built. The real run is started by hand (about 27 minutes on the exploratory data). |
+| 3-month routine (`live-quarterly`) | tested once in full on GitHub on 2026-12-14 (run 49266166431, test mode, not published): downloaded BACI V202601 and SHRUG, ran the exploratory configuration in about 30 minutes, 2,712 run files re-checked by SHA-256, 43 of 43 known-answer checks passed, test issue sealed and world report written. The whole job took about 46 minutes. |
+| Not yet tested | the scheduled start (first date: 5 January 2027), the "publish" step that commits a new issue, and a counted issue (needs registration) |
+| Page build workflow (`live-site`) | ran on GitHub on 2026-12-14 and built the page into the gh-pages branch |
 
 ## The calendar
 
 | When | What | Who |
 |---|---|---|
-| 5 January, April, July, October, 06:00 UTC | `live-quarterly` workflow runs `tools/check_sources.py` | automatic |
-| A source has a newer version than `live/sources.json` | the workflow opens a GitHub issue "New data: make world report" | automatic |
-| Nothing changed | nothing is published | - |
-| After new data | the steps under "Making an issue" | author |
-| An issue is pushed | `live-site` workflow rebuilds the live page (gh-pages branch) | automatic |
+| 5 January, April, July, October, 06:00 UTC (retry on the 15th) | `live-quarterly` workflow runs `tools/check_sources.py` | automatic |
+| Nothing changed | nothing is run and nothing is published | - |
+| A source has a newer version than `live/sources.json` | the same workflow downloads the data (`tools/fetch_data.py`), runs the code, checks every fingerprint of the run, stops if a known-answer check failed, seals the issue, writes the world report, commits it and rebuilds the live page | automatic |
+| Any step fails | nothing is published; GitHub emails the author; the files of the failed attempt are not committed | automatic |
+
+Which configuration runs: before registration there is no file `live/REGISTERED.json`, so the run uses `config_exploratory.yaml` (registered test years stay sealed) and the issue is a practice issue. After registration that file names the registered configuration and issues are counted.
+
+A test without publishing: Actions, `live-quarterly`, "Run workflow", tick "force", leave "publish" off. The issue is then named `<quarter>-test-<number>`, is not committed, and can be downloaded from the run page for 90 days.
 
 How often the sources change: BACI is updated about once a year. The Economic Census has no round after 2013 in SHRUG.
 So about one new country issue per year is expected, and India lists stay the same until a new census table is published.
 
-## Making an issue
+## Making an issue by hand (the same steps the workflow runs)
 
 ```
+python tools/fetch_data.py                                               # download BACI and SHRUG
 python -m rof run --config config.yaml                                   # the real run (registered configuration)
 python tools/make_issue.py --run-dir outputs/runs/<run id> --issue 2027-Q1   # add --practice before registration
 python tools/make_world_report.py --issue-dir live/issues/2027-Q1
