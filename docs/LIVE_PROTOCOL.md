@@ -21,6 +21,7 @@
 | Smallest Indian unit | taluka (sub-district). The source has no village-level industry table. |
 | Live page online | no. GitHub Pages needs a public repository. |
 | 3-month check workflow | written; the check script was run by hand on 2026-12-14 and read both sources. The workflow itself has not run on GitHub yet. |
+| Page build workflow (`live-site`) | ran once on GitHub on 2026-12-14 (commit ca028a5) and built the page into the gh-pages branch |
 | Automatic real-data run on GitHub | not built. The real run is started by hand (about 27 minutes on the exploratory data). |
 
 ## The calendar
