@@ -8,6 +8,8 @@ This document is not part of the preregistration. The preregistration describes 
 
 > **In easy words:** today this project is a tested tool and a fair test plan. It has early, limited signs on real data. It has **not** yet shown that the AI method works. This page says exactly what is proven, what is not, and what would change that.
 
+![The project in eight numbers.](img/key_numbers.png)
+
 ## 1. What exists today (checked facts)
 
 | Fact | Value | Where to check |
@@ -27,6 +29,10 @@ This document is not part of the preregistration. The preregistration describes 
 - It is a ranking score. It does **not** mean 73% of suggestions succeed. In the same run, about 14 in 100 of the top-10 suggestions came true within five years (precision at 10 = 0.144), against about 3 in 100 for random picks.
 - New strengths are rare, so even a good method is wrong about most single suggestions. The lists are a first screen.
 - These are early years. Results on the sealed years may be weaker or stronger.
+
+![AUC by year, countries.](img/countries_auc_by_year.png)
+
+![Top-10 hits by year, countries.](img/countries_topk_by_year.png)
 
 ## 3. Who it is for, and the evidence today
 

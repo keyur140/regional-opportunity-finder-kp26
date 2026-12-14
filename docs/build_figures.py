@@ -118,7 +118,85 @@ def checks():
     plt.close(fig)
 
 
+def topk_by_year():
+    d = pd.read_csv(SRC / "leaderboard_by_year.csv")
+    fig, axes = plt.subplots(1, 2, figsize=(9.5, 4.6), sharex=True)
+    for ax, (metric, title) in zip(axes, [("p_at_10", "Share of top-10 suggestions that came true"), ("ap", "Average precision")]):
+        r = d[d.method == "R_random"].sort_values("cutoff")
+        ax.plot(r.cutoff, r[metric], color="#9a9a9a", linewidth=1.5, linestyle=(0, (4, 3)), label="Random guessing")
+        for m, (col, label) in SERIES.items():
+            x = d[(d.method == m) & d[metric].notna()].sort_values("cutoff")
+            ax.plot(x.cutoff, x[metric], color=col, linewidth=2, marker="o", markersize=6, markeredgecolor="white",
+                    markeredgewidth=1.2, label=label)
+        ax.set_title(title, fontsize=11.5, loc="left", color=INK)
+        ax.set_ylim(0, d[metric].max() * 1.25)
+        ax.set_xticks(sorted(d.cutoff.unique()))
+        ax.tick_params(axis="x", labelsize=9)
+        _frame(ax)
+    h, lab = axes[0].get_legend_handles_labels()
+    fig.legend(h, lab, loc="lower center", ncol=3, frameon=False, fontsize=9.5)
+    fig.suptitle("Countries: how often the top suggestions came true", x=0.06, ha="left", fontsize=14, weight="bold")
+    fig.text(0.06, 0.895, NOTE, color=MUTED, fontsize=9.5)
+    fig.tight_layout(rect=(0.03, 0.12, 1, 0.9))
+    fig.savefig(OUT / "countries_topk_by_year.png", facecolor="white")
+    plt.close(fig)
+
+
+def key_numbers():
+    c = pd.read_csv(SRC / "comparisons.csv").set_index("metric")
+    k = pd.read_csv(SRC / "known_answer_checks_summary.csv")
+    d = pd.read_csv(SRC / "leaderboard_by_year.csv")
+    tiles = [
+        (f"{c.loc['auc'].mean_b:.3f}", "AUC, machine learning (B)", "countries, 2007 to 2009", "#f47230"),
+        (f"{c.loc['auc'].mean_a:.3f}", "AUC, classic formula (A)", "same countries and years", "#257de0"),
+        (f"+{c.loc['auc'].mean_diff:.3f}", "B minus A", f"95% range {c.loc['auc'].ci_low:.3f} to {c.loc['auc'].ci_high:.3f}", "#00b894"),
+        (f"{int(c.loc['auc'].n_places)}", "countries compared", "CEPII BACI trade data", "#6a4ce2"),
+        (f"{int(k.passed.sum())} of {int(k.checks.sum())}", "known-answer checks passed", "before any result was read", "#008a17"),
+        (f"{d.cutoff.nunique()}", "'today' years tested", f"{d.cutoff.min()} to {d.cutoff.max()}, early years only", "#f2a600"),
+        ("0", "sealed test years looked at", "2012, 2015; India 2005 to 2013", "#ee7fac"),
+        ("not run", "AI method (C) on real data", "runs after registration", "#9a9a9a"),
+    ]
+    fig, axes = plt.subplots(2, 4, figsize=(11.5, 4.6))
+    for ax, (big, label, small, col) in zip(axes.ravel(), tiles):
+        ax.set_axis_off()
+        ax.add_patch(plt.Rectangle((0, 0), 1, 1, transform=ax.transAxes, facecolor="#f6f7f9", edgecolor=GRID, linewidth=1))
+        ax.add_patch(plt.Rectangle((0, 0), 0.035, 1, transform=ax.transAxes, facecolor=col, edgecolor="none"))
+        ax.text(0.1, 0.62, big, transform=ax.transAxes, fontsize=20, weight="bold", color=INK, va="center")
+        ax.text(0.1, 0.33, label, transform=ax.transAxes, fontsize=8.6, color=INK, va="center")
+        ax.text(0.1, 0.15, small, transform=ax.transAxes, fontsize=7.6, color=MUTED, va="center")
+    fig.suptitle("The project in eight numbers", x=0.03, ha="left", fontsize=14, weight="bold")
+    fig.text(0.03, 0.9, NOTE, color=MUTED, fontsize=9.5)
+    fig.subplots_adjust(left=0.03, right=0.98, top=0.84, bottom=0.03, wspace=0.06, hspace=0.08)
+    fig.savefig(OUT / "key_numbers.png", facecolor="white")
+    plt.close(fig)
+
+
+def history_test():
+    fig, ax = plt.subplots(figsize=(9.5, 3.6))
+    ax.set_xlim(1999, 2025.5)
+    ax.set_ylim(0, 4.2)
+    ax.set_axis_off()
+    rows = [(2007, "exploratory (done)", "#257de0"), (2012, "sealed until registration", "#9a9a9a"), (2015, "sealed: main registered test", "#9a9a9a")]
+    for i, (t, note, col) in enumerate(rows):
+        y = 3.2 - i * 1.15
+        ax.add_patch(plt.Rectangle((2000, y), t - 2000, 0.5, facecolor="#cfe2f9" if col != "#9a9a9a" else "#e3e3e3", edgecolor="white"))
+        ax.add_patch(plt.Rectangle((t, y), 5, 0.5, facecolor="#fbd9c8" if col != "#9a9a9a" else "#efefef", edgecolor="white", hatch="//" if col == "#9a9a9a" else None))
+        ax.plot([t, t], [y - 0.08, y + 0.58], color=INK, linewidth=1.6)
+        ax.text(2000.3, y + 0.25, "data the method may see", fontsize=9, va="center", color=INK)
+        ax.text(t + 0.3, y + 0.25, "checked 5 years later", fontsize=9, va="center", color=INK)
+        ax.text(t, y + 0.68, f"'today' = {t}", fontsize=9.5, ha="center", color=INK, weight="bold")
+        ax.text(t + 5.4, y + 0.25, note, fontsize=9, va="center", color=MUTED)
+    for yr in range(2000, 2025, 4):
+        ax.text(yr, 0.28, str(yr), fontsize=9, ha="center", color=MUTED)
+    ax.plot([2000, 2024], [0.55, 0.55], color=GRID, linewidth=1)
+    fig.suptitle("The history test: pretend a past year is today, then check what really happened", x=0.03, ha="left", fontsize=14, weight="bold")
+    fig.text(0.03, 0.88, "The method never sees data after its 'today' year. Three of the tested years are shown.", color=MUTED, fontsize=9.5)
+    fig.tight_layout(rect=(0, 0, 1, 0.88))
+    fig.savefig(OUT / "history_test.png", facecolor="white")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    auc_by_year(), pooled(), checks()
+    auc_by_year(), pooled(), checks(), topk_by_year(), key_numbers(), history_test()
     print("Figures written to", OUT)

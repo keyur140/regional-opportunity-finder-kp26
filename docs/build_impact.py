@@ -13,7 +13,7 @@ from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import mm
-from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.platypus import Image, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -36,6 +36,14 @@ def p(t, st=B):
 
 def bl(items):
     return [Paragraph(i, BL, bulletText="•") for i in items]
+
+
+def img(name, width_mm=170):
+    """A picture from docs/img, scaled to the page width (pictures are drawn by docs/build_figures.py)."""
+    from reportlab.lib.utils import ImageReader
+    path = ROOT / "docs" / "img" / name
+    w, h = ImageReader(str(path)).getSize()
+    return Image(str(path), width=width_mm * mm, height=width_mm * mm * h / w)
 
 
 def tbl(rows, widths):
@@ -69,7 +77,10 @@ s = [p("Finding Business Opportunities for Countries and States", T),
        "model, and our AI assistant. The main year (2015) and all tests are written down on OSF before we run anything, so "
        "nobody can say we picked the best result afterwards."),
 
+     img("history_test.png"),
+
      p("3. Where the project stands: checked facts", H1),
+     img("key_numbers.png"),
      tbl([["Fact", "Value"],
           ["Working software", "6 methods, rolling history test, reports, web app; 25 automatic tests pass"],
           ["Known-answer checks on real data", "43 of 43 passed"],
@@ -86,6 +97,8 @@ s = [p("Finding Business Opportunities for Countries and States", T),
        "right one higher about 73 times in 100. Guessing gives 50. It is a ranking score, not a success rate."),
      p("<b>What it will not do:</b> promise that a business will succeed, replace local knowledge or politics, or hide weak "
        "results. If the AI method does not beat the baselines, that is reported in full."),
+
+     img("countries_auc_by_year.png"), img("countries_topk_by_year.png"), img("known_answer_checks.png"),
 
      p("4. Authorship", H1),
      *bl(["Sole author: " + AUTHOR_NAME + ". Every file carries the author's name and ORCID.",
@@ -121,6 +134,9 @@ s = [p("Finding Business Opportunities for Countries and States", T),
        "real test stay unseen. India's data come from the government's Economic Census (1990 to 2013) for every state, "
        "district and taluka. The checks caught two weak checks of our own and one bug, all fixed before registration. "
        "After the fixes, all 43 checks passed. The numbers are in section 3. They are exploratory, not the final result."),
+     p("8. The web app (demo data)", H1),
+     p("Screenshots of the demo run. The data is made up; the yellow banner says so.", S),
+     img("app_overview.png"), Spacer(1, 4), img("app_opportunities.png"),
      Spacer(1, 4),
      p("<b>How to cite (draft):</b> PATEL, KEYUR SHAILESHKUMAR (2026). Finding Business Opportunities for Countries and States "
        "with Checked-Number AI: a preregistered history test. Independent research, " + LAB_NAME + ". ORCID: " + AUTHOR_ORCID, S)]

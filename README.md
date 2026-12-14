@@ -56,6 +56,8 @@ timeline
 
 Every country, state and village asks the same question: *what new business or industry can we grow here?* This tool reads free public data, finds what each place is already good at, and ranks the new products and industries it is most likely to succeed in next. For each one it writes a plain-language plan: why it fits, how big the world market is, the first steps, and how reliable the suggestion is. **The AI never invents numbers.** Exact code computes every number, a number checker rejects any AI sentence that contains a number not found in the data, and every fact carries a SHA-256 fingerprint.
 
+![The project in eight numbers. Exploratory.](docs/img/key_numbers.png)
+
 ## First signs (exploratory, early years only)
 
 > **Not the registered result.** Before registration, the study was run once on early years only, to prove the pipeline and the checks work on real data. The registered test years are still sealed. Tables: [`results/exploratory_countries/`](results/exploratory_countries/).
@@ -65,6 +67,10 @@ For countries, in the 'today' years 2007 to 2009, machine learning (method B) sc
 ![Countries: AUC of each method for each 'today' year, 2002 to 2009. Exploratory.](docs/img/countries_auc_by_year.png)
 
 ![Countries: method B against method A on three scores, with 95% ranges. Exploratory.](docs/img/countries_pooled_comparison.png)
+
+![Countries: share of top-10 suggestions that came true, and average precision, by year. Exploratory.](docs/img/countries_topk_by_year.png)
+
+![How the history test works: the method sees data only up to its today year.](docs/img/history_test.png)
 
 Every scorer must first pass tests where the right answer is already known. All 43 passed.
 
@@ -187,6 +193,20 @@ A method that fails is still reported, marked "uninformative", and never quietly
 
 Choose exports or industries, then world, continent, country or Indian state. Tabs:
 **Overview** (world map, rankings) · **Opportunities** (charts, table with warnings, held-back list, download) · **Written report** · **Ask anything** (chat; every number checked, facts shown) · **Benchmark** (history test leaderboard and tests) · **Trust & fingerprints** (re-check every SHA-256 with one click).
+
+## The web app in pictures
+
+All screenshots show the demo run (made-up data, yellow DEMO banner). They are taken by `tools/make_screenshots.py`.
+
+![Web app, Overview tab: world map coloured by economic complexity. Demo data.](docs/img/app_overview.png)
+
+![Web app, Opportunities tab: ranked table with chance, relatedness, growth, complexity and safety warning. Demo data.](docs/img/app_opportunities.png)
+
+![Web app, Written report tab. Demo data.](docs/img/app_report.png)
+
+![Web app, Benchmark tab: scores of every method by year. Demo data.](docs/img/app_benchmark.png)
+
+![Web app, Trust and fingerprints tab. Demo data.](docs/img/app_trust.png)
 
 ## The benchmark
 

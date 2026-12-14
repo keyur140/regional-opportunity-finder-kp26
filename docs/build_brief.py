@@ -53,6 +53,14 @@ def bl(items):
     return [Paragraph(i, BL, bulletText="•") for i in items]
 
 
+def img(name, width_mm=170):
+    """A picture from docs/img, scaled to the page width (pictures are drawn by docs/build_figures.py)."""
+    from reportlab.lib.utils import ImageReader
+    path = ROOT / "docs" / "img" / name
+    w, h = ImageReader(str(path)).getSize()
+    return Image(str(path), width=width_mm * mm, height=width_mm * mm * h / w)
+
+
 def tbl(rows, widths, head=True):
     t = Table([[p(str(c), S) for c in r] for r in rows], colWidths=widths, repeatRows=1 if head else 0)
     st = [("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#b0b8c4")), ("VALIGN", (0, 0), (-1, -1), "TOP"),
@@ -248,7 +256,7 @@ s += [p("8. The software", H1),
       PageBreak()]
 
 # ---------------- 9 impact ----------------
-s += [p("9. Impact: facts only", H1),
+s += [p("9. Impact: facts only", H1), img("key_numbers.png"),
       tbl([["Fact", "Value"],
            ["Working software", "6 methods, rolling history test, reports, web app; 25 automatic tests pass"],
            ["Known-answer checks on real data", "43 of 43 passed"],
@@ -264,6 +272,8 @@ s += [p("9. Impact: facts only", H1),
         "gives 50. It is a ranking score, not a success rate. Numbers come from the exploratory run files."),
       p("<b>What it will not do:</b> promise success, replace local knowledge or politics, or hide weak results. If the AI "
         "method does not beat the baselines, that is reported in full."),
+      img("countries_auc_by_year.png"), img("countries_pooled_comparison.png"),
+      p("The web app, Opportunities tab (demo data):", S), img("app_opportunities.png"),
       p("9.1 Authorship", H2),
       *bl(["Sole author; every file carries the author's name and ORCID.",
            "The author designed the study and made every key decision. An AI assistant helped write code and drafts.",

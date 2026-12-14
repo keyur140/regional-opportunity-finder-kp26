@@ -7,6 +7,8 @@ Licence of this document: CC BY 4.0. The binding text is the preregistration (`p
 
 > **In easy words:** pretend a past year is "today". Each method ranks the things a place does not yet do well. Five years later we check which ones the place really became strong in. A method is better when the real winners sit higher in its ranking.
 
+![How the history test works.](img/history_test.png)
+
 ## 1. The task
 
 | Item | Exact definition |
@@ -113,6 +115,14 @@ G1 metric code, G2 number checker, G3 planted signal, G4 shuffled answers, G5 fl
 | ap | 222 | 0.0731 | 0.1057 | +0.0326 | 0.0259 to 0.0393 | 6.1e-19 |
 | auc | 222 | 0.6714 | 0.7286 | +0.0572 | 0.0463 to 0.0684 | 6.0e-19 |
 | p_at_10 | 223 | 0.0952 | 0.1438 | +0.0486 | 0.0344 to 0.0626 | 7.2e-10 |
+
+![AUC by year.](img/countries_auc_by_year.png)
+
+![Top-10 hits and average precision by year.](img/countries_topk_by_year.png)
+
+![B against A on three scores.](img/countries_pooled_comparison.png)
+
+![Known-answer checks.](img/known_answer_checks.png)
 
 Known-answer checks in that run: 43 of 43 passed (G6 not run, because method C was not run).
 

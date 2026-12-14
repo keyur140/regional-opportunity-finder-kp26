@@ -10,4 +10,8 @@
 | Language-model method (C) | not run yet |
 | Registered test years | sealed |
 
+![Key numbers](https://raw.githubusercontent.com/keyur140/regional-opportunity-finder-kp26/main/docs/img/key_numbers.png)
+
+![AUC by year](https://raw.githubusercontent.com/keyur140/regional-opportunity-finder-kp26/main/docs/img/countries_auc_by_year.png)
+
 Tables: `results/exploratory_countries/`. Year-by-year scores: `docs/BENCHMARK.md`, section 7.
