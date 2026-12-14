@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import json
+import threading
 import os
 import time
 
@@ -22,6 +23,8 @@ class LLMUnavailable(RuntimeError):
 
 
 class LLMClient:
+    _log_lock = threading.Lock()  # several models may write the call log at the same time
+
     def __init__(self, cfg: dict, log_path: str | None = None):
         self.provider = cfg.get("provider", "none")
         self.model = cfg.get("model", "qwen2.5:7b-instruct")
@@ -100,5 +103,5 @@ class LLMClient:
         rec = {"provider": self.provider, "model": self.model, "temperature": self.temperature, "seed": self.seed,
                "prompt_sha256": sha256_text(system + "\n" + user), "response_sha256": sha256_text(text),
                "seconds": round(secs, 3), "system": system, "user": user, "response": text}
-        with open(self.log_path, "a") as f:
+        with LLMClient._log_lock, open(self.log_path, "a") as f:
             f.write(json.dumps(rec) + "\n")

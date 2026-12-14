@@ -9,6 +9,8 @@
 from __future__ import annotations
 
 import argparse
+import os
+import json
 import datetime as _dt
 import logging
 import shutil
@@ -116,8 +118,15 @@ def run(config_path: str, out_root: str = "outputs/runs") -> Path:
     manifest.add_table("prepared_data", df, kind="inputs")
     models = cfg["llm"].get("models") or [cfg["llm"].get("model")]
     clients = {}
+    # Execution settings (not study settings; the registered configuration file is unchanged): ROF_LLM_BASE_URLS
+    # gives each model its own Ollama server (for example one per GPU), ROF_LLM_PARALLEL_MODELS=1 runs the models
+    # at the same time. Each server answers one request at a time, so every answer is the same as in a serial run.
+    url_map = json.loads(os.environ.get("ROF_LLM_BASE_URLS", "{}") or "{}")
+    if url_map or os.environ.get("ROF_LLM_PARALLEL_MODELS"):
+        manifest.data["llm_execution"] = {"base_urls": url_map, "parallel_models": os.environ.get("ROF_LLM_PARALLEL_MODELS") == "1"}
     for m in models:
-        c = LLMClient({**cfg["llm"], "model": m}, log_path=str(run_dir / "logs" / "llm_calls.jsonl"))
+        c = LLMClient({**cfg["llm"], "model": m, "base_url": url_map.get(m, cfg["llm"].get("base_url"))},
+                      log_path=str(run_dir / "logs" / "llm_calls.jsonl"))
         if not c.enabled:
             manifest.warn("No LLM configured (llm.provider: none); method C and AI-written text are skipped.")
             break

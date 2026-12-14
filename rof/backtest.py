@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import logging
 from pathlib import Path
@@ -120,7 +121,7 @@ def run_group(name: str, g: GroupData, cfg: dict, clients: dict, out_dir: Path, 
             scores["B2_forest"] = SklearnModel("rf", seed).fit(tr).score(tab)
         use_llm = bool(clients) and c in llm_cutoffs
         base = scores["B_ml"] if ml.fitted else scores["A_density"]
-        for model, client in (clients.items() if use_llm else []):
+        def _run_model(model, client):
             llm_scores = np.full(len(tab), np.nan)
             audit_path = out_dir / f"llm_rerank_audit_{name}_{c_name(model)}.jsonl"
             for j, (pid, idx) in enumerate(tab.groupby("place_id").indices.items()):
@@ -133,7 +134,19 @@ def run_group(name: str, g: GroupData, cfg: dict, clients: dict, out_dir: Path, 
                 llm_scores[idx] = new
                 with open(audit_path, "a") as f:
                     f.write(json.dumps({"group": name, "cutoff": c, "model": model, "place_hidden_index": j, **audit}, default=str) + "\n")
-            scores[c_name(model)] = llm_scores
+            return llm_scores
+
+        todo = list(clients.items()) if use_llm else []
+        if todo and os.environ.get("ROF_LLM_PARALLEL_MODELS") == "1" and len(todo) > 1:
+            # each model has its own server and its own audit file; the results do not depend on the order
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(len(todo)) as ex:
+                futs = {model: ex.submit(_run_model, model, client) for model, client in todo}
+            for model, _ in todo:
+                scores[c_name(model)] = futs[model].result()
+        else:
+            for model, client in todo:
+                scores[c_name(model)] = _run_model(model, client)
         for pid, idx in tab.groupby("place_id").indices.items():
             y = tab["label"].to_numpy()[idx]
             for mth, s in scores.items():
