@@ -63,10 +63,50 @@ class LLMClient:
                 pass
         return info
 
+    # Resume cache (execution setting, not a study setting): with ROF_LLM_CACHE=<file.jsonl> every answer is also
+    # appended to that file, and a later run with the same file reuses an answer for exactly the same model,
+    # settings and prompt instead of asking again. Used to continue a long run that a time limit stopped. The
+    # answer is the one the model gave; every reuse is marked "cached": true in logs/llm_calls.jsonl.
+    _cache: dict | None = None
+
+    def _cache_key(self, system: str, user: str, json_mode: bool) -> str:
+        return sha256_text(json.dumps([self.provider, self.model, self.temperature, self.seed, bool(json_mode), system, user]))
+
+    @classmethod
+    def _load_cache(cls) -> dict:
+        if cls._cache is None:
+            cls._cache = {}
+            p = os.environ.get("ROF_LLM_CACHE")
+            if p and os.path.exists(p):
+                with open(p) as f:
+                    for line in f:
+                        try:
+                            r = json.loads(line)
+                            cls._cache[r["key"]] = r["text"]
+                        except Exception:
+                            continue
+        return cls._cache
+
     def chat(self, system: str, user: str, json_mode: bool = False) -> str:
         if not self.enabled:
             raise LLMUnavailable("No language model configured (llm.provider = none)")
         t0 = time.time()
+        cpath = os.environ.get("ROF_LLM_CACHE")
+        if cpath:
+            key = self._cache_key(system, user, json_mode)
+            cache = self._load_cache()
+            if key in cache:
+                self._log(system, user, cache[key], 0.0, cached=True)
+                return cache[key]
+        text = self._ask(system, user, json_mode)
+        if cpath:
+            with LLMClient._log_lock, open(cpath, "a") as f:
+                f.write(json.dumps({"key": key, "model": self.model, "text": text}) + "\n")
+            self._load_cache()[key] = text
+        self._log(system, user, text, time.time() - t0)
+        return text
+
+    def _ask(self, system: str, user: str, json_mode: bool) -> str:
         if self.provider == "ollama":
             body = {"model": self.model, "stream": False,
                     "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
@@ -94,14 +134,13 @@ class LLMClient:
             except Exception as e:
                 raise LLMUnavailable(str(e))
             text = r.json()["choices"][0]["message"]["content"]
-        self._log(system, user, text, time.time() - t0)
         return text
 
-    def _log(self, system, user, text, secs):
+    def _log(self, system, user, text, secs, cached: bool = False):
         if not self.log_path:
             return
         rec = {"provider": self.provider, "model": self.model, "temperature": self.temperature, "seed": self.seed,
                "prompt_sha256": sha256_text(system + "\n" + user), "response_sha256": sha256_text(text),
-               "seconds": round(secs, 3), "system": system, "user": user, "response": text}
+               "seconds": round(secs, 3), "cached": cached, "system": system, "user": user, "response": text}
         with LLMClient._log_lock, open(self.log_path, "a") as f:
             f.write(json.dumps(rec) + "\n")
