@@ -1,0 +1,17 @@
+# Licence for documents, figures and data outputs
+
+Copyright (C) 2026 KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) (ORCID https://orcid.org/0009-0008-5261-043X).
+Conducted independently; not an official Brunel University London project.
+
+All documents (README, preregistration, project brief, impact PDF, data card, reports), figures and data
+outputs produced by this software are licensed under the **Creative Commons Attribution 4.0 International
+licence (CC BY 4.0)**: https://creativecommons.org/licenses/by/4.0/
+
+You may share and adapt them for any purpose, as long as you give appropriate credit (see "How to cite" in
+the README), link to the licence and say if you made changes.
+
+**Exception:** tables and reports built from SHRUG (Indian Economic Census) data carry CC BY-NC-SA 4.0,
+because the source data does. They are not in this repository; they are kept with the OSF project.
+
+Source data keep their own licences (CEPII BACI, SHRUG); see `docs/DATA_SOURCES.md` and `NOTICE.md`.
+The code has its own licence: see `LICENSE` and `COMMERCIAL.md`.

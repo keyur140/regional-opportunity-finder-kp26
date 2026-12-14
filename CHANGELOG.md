@@ -1,0 +1,24 @@
+# Changelog
+
+**Author:** KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID 0009-0008-5261-043X
+
+## 0.4.1 (2026-12-14)
+- First version on GitHub. Second affiliation is now "KP26 Research Lab, London, UK".
+- README with banner, badges, flow diagram, timeline and three result figures drawn from the saved tables (`docs/build_figures.py`).
+- New files: `AUTHORS.yaml`, `CHANGELOG.md`, `LICENSE-DOCS.md`, `RESPONSIBLE_USE.md`, `OSF_REGISTRATION.md`, `.zenodo.json`, a tests workflow.
+- Country-level exploratory result tables in `results/exploratory_countries/`. India tables are not in this repository (source data is non-commercial).
+- No change to study logic: the demo results are byte-for-byte the same as 0.3.0.
+
+## 0.4.0 (2026-12-11)
+- KP26 Research Lab branding. Code licence AGPL-3.0-only, or a commercial licence (`COMMERCIAL.md`). Versions 0.1.0 to 0.3.0 stay MIT.
+- `REPRODUCE.md`, `NOTICE.md`, `SHA256SUMS.txt`, and `tools/make_release.py` to refresh them; tests that fail if they are stale.
+- `CITATION.cff` now passes the official validator.
+
+## 0.3.0 (2026-11-02)
+- Known-answer checks (G1 to G5) for every scorer, exploratory run mode, census mode and SHRUG loader for India.
+
+## 0.2.0 (2026-10-29)
+- Three-level safety policy, safe self-tuning of method B, run history, AI-assistance disclosure.
+
+## 0.1.0 (2026-10-28)
+- First complete version: data pipeline, six methods, rolling history test, reports, web app with chat, preregistration draft.

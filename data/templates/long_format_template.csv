@@ -1,0 +1,5 @@
+outcome,place_level,place_id,place_name,parent_id,continent,activity_id,activity_name,year,value
+exports,state,IN-GJ,Gujarat,IND,Asia,HS2710,Petroleum oils (not crude),2015,12345678.0
+exports,state,IN-MH,Maharashtra,IND,Asia,HS7113,Jewellery,2015,9876543.0
+employment,state,IN-TN,Tamil Nadu,IND,Asia,NIC13,Manufacture of textiles,2015,154321
+employment,country,GBR,United Kingdom,Europe,Europe,ISIC_C,Manufacturing,2015,2650000

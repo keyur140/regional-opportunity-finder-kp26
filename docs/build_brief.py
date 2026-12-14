@@ -1,0 +1,334 @@
+# Regional Opportunity Finder (Study 1) — KP26 Research Lab
+# Author: KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent)
+# ORCID: https://orcid.org/0009-0008-5261-043X
+# Affiliations: (1) MSc Artificial Intelligence student, Department of Computer Science,
+#               Brunel University London, UK; (2) KP26 Research Lab, London, UK
+# Note: Conducted independently; not an official Brunel University London project.
+# License: AGPL-3.0-only, or commercial licence (see COMMERCIAL.md). Docs and outputs: CC BY 4.0.
+"""Builds the main project brief PDF from a finished run:  python docs/build_brief.py [run_dir]"""
+import glob
+import json
+import sys
+from pathlib import Path
+
+import pandas as pd
+from reportlab.lib import colors
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+from reportlab.lib.units import mm
+from reportlab.platypus import (Image, KeepTogether, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table,
+                                TableStyle)
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from rof import __version__  # noqa: E402
+from rof.authorship import AI_ASSISTANCE, AUTHOR_AFFILIATIONS, AUTHOR_NAME, AUTHOR_NOTE, AUTHOR_ORCID, AUTHOR_WITH_LAB, LAB_NAME, LAB_NOTE, how_to_cite  # noqa: E402
+from rof.reports import label  # noqa: E402
+
+run_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(sorted(glob.glob(str(ROOT / "outputs/runs/2*")))[-1])
+out = ROOT / "docs" / "Project_Brief.pdf"
+man = json.loads((run_dir / "manifest.json").read_text())
+res = pd.read_csv(run_dir / "backtest/results_per_place.csv")
+cmp_ = pd.read_csv(run_dir / "backtest/comparisons.csv")
+synthetic = man["config"]["data"]["source"] == "synthetic"
+primary = int(man["config"]["backtest"]["primary_cutoff"])
+
+ss = getSampleStyleSheet()
+NAVY = colors.HexColor("#1f3a5f")
+T = ParagraphStyle("t", parent=ss["Title"], fontSize=22, leading=27, textColor=NAVY)
+H1 = ParagraphStyle("h1", parent=ss["Heading1"], fontSize=15, leading=19, textColor=NAVY, spaceBefore=8, spaceAfter=5)
+H2 = ParagraphStyle("h2", parent=ss["Heading2"], fontSize=12, leading=15, textColor=NAVY, spaceBefore=6, spaceAfter=3)
+B = ParagraphStyle("b", parent=ss["BodyText"], fontSize=10, leading=14, spaceAfter=5)
+S = ParagraphStyle("s", parent=B, fontSize=8.5, leading=11)
+BL = ParagraphStyle("bl", parent=B, leftIndent=12, bulletIndent=2)
+BOX = ParagraphStyle("box", parent=B, backColor=colors.HexColor("#fff3cd"), borderColor=colors.HexColor("#e0b100"),
+                     borderWidth=0.6, borderPadding=5, spaceBefore=4, spaceAfter=8)
+
+
+def p(t, st=B):
+    return Paragraph(t, st)
+
+
+def bl(items):
+    return [Paragraph(i, BL, bulletText="•") for i in items]
+
+
+def tbl(rows, widths, head=True):
+    t = Table([[p(str(c), S) for c in r] for r in rows], colWidths=widths, repeatRows=1 if head else 0)
+    st = [("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#b0b8c4")), ("VALIGN", (0, 0), (-1, -1), "TOP"),
+          ("TOPPADDING", (0, 0), (-1, -1), 3), ("BOTTOMPADDING", (0, 0), (-1, -1), 3)]
+    if head:
+        st.append(("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#e8eef6")))
+    t.setStyle(TableStyle(st))
+    return t
+
+
+def footer(canvas, doc):
+    canvas.saveState()
+    canvas.setFont("Helvetica", 7.5)
+    canvas.setFillColor(colors.grey)
+    canvas.drawString(20 * mm, 10 * mm, f"{LAB_NAME} · {AUTHOR_NAME} · {AUTHOR_ORCID} · CC BY 4.0")
+    canvas.drawRightString(190 * mm, 10 * mm, f"Project brief v{__version__} · page {doc.page}")
+    canvas.restoreState()
+
+
+s = []
+# ---------------- cover ----------------
+s += [Spacer(1, 30 * mm), p("Regional Opportunity Finder", T),
+      p("Checked-number AI for finding the new products and industries that countries and Indian states can grow next", H2),
+      Spacer(1, 6 * mm), p("<b>Main project brief</b>: everything about the idea, the method, the software, the "
+                           "first results, the impact and the next steps, in plain language.", B), Spacer(1, 10 * mm),
+      p(f"<b>{LAB_NAME}</b>"), p(f"<b>Author:</b> {AUTHOR_WITH_LAB}"), p(f"<b>ORCID:</b> {AUTHOR_ORCID}"),
+      p("<b>Affiliations:</b> " + "; ".join(f"{i + 1}) {a}" for i, a in enumerate(AUTHOR_AFFILIATIONS))),
+      p(f"<i>{AUTHOR_NOTE}</i>"), p(f"<i>{LAB_NOTE}</i>"), p(f"<b>Use of AI assistance:</b> {AI_ASSISTANCE}", S), Spacer(1, 6 * mm),
+      p(f"Software version {__version__} · Brief written 29 October 2026 · Results from run <font name='Courier'>{man['run_id']}</font>", S),
+      p(f"Run manifest config SHA-256: <font name='Courier'>{man['config_sha256']}</font>", S),
+      p(f"Code SHA-256: <font name='Courier'>{man['code_sha256']['combined']}</font>", S),
+      p("Licence: text CC BY 4.0; code AGPL-3.0-only or a commercial licence (COMMERCIAL.md). Versions 0.1.0 to 0.3.0 remain MIT.", S), PageBreak()]
+
+# ---------------- 1 summary ----------------
+s += [p("1. The project on one page", H1),
+      p("<b>The question.</b> Every country, state and village asks: <i>what new business or industry can we grow here?</i> "
+        "Today the answer comes from expensive consultants or from one classic economics formula called relatedness."),
+      p("<b>The tool.</b> It reads free public data on what every place exports and employs, finds what each place is "
+        "already good at, ranks the new products and industries it is most likely to succeed in next, and writes a plan "
+        "for each: why it fits, the market size and growth, first steps, and how reliable the suggestion has been in the past. "
+        "A web app lets anyone pick a place, see maps and charts, read the report, and ask questions in their own words."),
+      p("<b>The rule that makes it trustworthy.</b> The AI never invents numbers. Exact code computes every number; a "
+        "number checker rejects any AI sentence with a number that is not in the data; every fact carries a SHA-256 "
+        "fingerprint; every AI prompt and answer is logged."),
+      p("<b>The proof.</b> A history test: for every year from 2002 to the latest data, pretend it is 'today', predict, and "
+        "check against what really happened. Six methods compete on the same data. The main test year (2015) and all "
+        "statistics are preregistered on OSF before any real data is touched."),
+      p("<b>Status today.</b> The full software is built and tested (17 automatic tests pass, including a full run with a stand-in AI, the safety policy, safe self-tuning and the run history). It has run end to end on "
+        "synthetic demo data. Next: register on OSF, download the real data, run, write the paper."),
+      p("<b>Safety.</b> Weapons and explosives are never recommended (but logged, so nothing is secretly hidden); risky "
+        "or controlled goods are shown at their true rank with a warning; the science itself is never changed."),
+      p("<b>What is new.</b> To our knowledge no published study combines: an AI limited to checked numbers; a rolling "
+        "2002 to latest-year history test against relatedness and strong machine learning; countries and Indian states "
+        "together; hidden names so the AI cannot 'remember' history; and full fingerprinting with preregistration. "
+        "A deeper prior-art search is planned before submission."), PageBreak()]
+
+# ---------------- 2 background ----------------
+s += [p("2. What already exists and the gap", H1),
+      tbl([["Area", "What exists", "What is missing"],
+           ["Economic complexity", "Product space and relatedness (Hidalgo et al. 2007), ECI/PCI (Hausmann & Hidalgo 2009), Harvard Growth Lab Atlas",
+            "Indices and maps, not checked written plans; rarely tested year by year"],
+           ["Machine learning for diversification", "Tacchella et al. 2021 and later work show ML beats the relatedness formula",
+            "Not combined with language models; mostly country level only"],
+           ["AI for finance and numbers", "Benchmarks show language models make number mistakes on financial tables (FAITH, XFinBench, TableBench)",
+            "Shows the problem; no fix tested for regional planning"],
+           ["Commercial AI business tools", "Many closed products", "No public proof that numbers are right"]],
+          [38 * mm, 70 * mm, 62 * mm]),
+      Spacer(1, 4),
+      p("<b>The gap we fill:</b> an open, checked, preregistered test of whether a language model that may only use computed "
+        "facts adds anything over the best existing methods, plus a usable tool for countries and Indian states."),
+      p("2.1 Research questions and hypotheses", H2),
+      *bl(["<b>H1</b>: gradient boosting (B) beats the classic relatedness formula (A) in AUC at 2015.",
+           "<b>H2</b>: the AI with checked numbers (C) beats gradient boosting (B), tested separately for each of the two models.",
+           "<b>H3</b>: C beats A.",
+           "Two-sided tests, Holm correction, alpha 0.05; a hypothesis is supported only if the corrected p is below 0.05 and the difference is positive.",
+           "Secondary: average precision and top-10 hit rate; all cutoff years pooled; leaderboard per year."]), PageBreak()]
+
+# ---------------- 3 data & method ----------------
+s += [p("3. Data", H1),
+      tbl([["Group", "Source (free)", "Places", "Activities", "Years"],
+           ["exports_country", "CEPII BACI HS92 world trade", "about 200 countries", "about 1,200 HS4 products", "2000 to latest (about 2024)"],
+           ["employment_state / _district / _taluka", "India's Economic Census (MoSPI) via SHRUG v2 (Development Data Lab); licence CC BY-NC-SA 4.0", "35 states, about 630 districts, about 5,900 talukas (2011 borders)", "90 industry groups (SHRIC), jobs", "census 1990, 1998, 2005, 2013"],
+           ["exports_state", "DGCI&S / NIRYAT state and district exports", "Indian states", "commodities", "2018-19 onwards only (today's opportunities)"]],
+          [32 * mm, 52 * mm, 28 * mm, 32 * mm, 26 * mm]),
+      p("All sources are public and free; no personal data and no human participants. Every input file is fingerprinted.", S),
+      p("4. Method in plain words", H1),
+      tbl([["Term", "Plain meaning", "Exact definition"],
+           ["RCA (strength)", "Is this place unusually good at this activity?", "(place share of the activity) / (world share of the activity); 1 or more = strong; averaged over 3 years"],
+           ["Candidate", "Something the place does not do well yet", "average RCA below 0.5 at the cutoff year"],
+           ["Success", "It became strong", "average RCA of 1 or more at the end of the 5-year window"],
+           ["Proximity", "How often two activities go together", "places strong in both / max(places strong in each)"],
+           ["Relatedness density", "How close the activity is to what the place already does well", "weighted share of related activities the place is strong in (0 to 1)"],
+           ["ECI / PCI", "How complex a place / an activity is", "second eigenvector method, standardised"]],
+          [30 * mm, 60 * mm, 80 * mm]),
+      p("4.1 The six methods in the benchmark", H2),
+      tbl([["Code", "Method", "Role"],
+           ["R", "Random order", "Floor: everything must beat it"],
+           ["A", "Relatedness density (classic formula)", "Confirmatory"],
+           ["B1", "Logistic regression", "Reference"],
+           ["B2", "Random forest", "Reference"],
+           ["B", "Gradient boosting on 10 features; at each 'today' year it picks the best of four settings using past years only (safe self-tuning)", "Confirmatory"],
+           ["C", "Language model re-ranks the top 25 of B using only computed facts, names hidden, random order. Run separately with two free models from different makers: Qwen2.5 7B and Llama 3.1 8B", "Confirmatory (each model)"]],
+          [14 * mm, 110 * mm, 46 * mm]),
+      p("4.2 Guards against cheating and mistakes", H2),
+      *bl(["<b>No look-ahead:</b> models are trained only on past years whose outcome was already known; enforced by code and by a test.",
+           "<b>Hidden names:</b> in the history test the language model sees codes, not names, so it cannot use what it remembers about real history.",
+           "<b>Number checker:</b> any AI text with a number not in the facts is rejected, retried once, then replaced by a template built from the facts.",
+           "<b>Fallbacks are logged:</b> if the model fails, method B's order is used and the failure is written to the audit file.",
+           "<b>Deterministic:</b> fixed seeds, temperature 0, pinned package versions, Dockerfile.",
+           "<b>Known-answer checks (lesson from the author's earlier study, Patel 2026):</b> before any result is read, each method "
+           "must find a planted pattern, fall to chance on shuffled outcomes, not give flat scores, and (for the AI) pick an "
+           "obvious best answer in made-up tasks. A method that fails is reported as uninformative, never quietly replaced."]), PageBreak()]
+
+# ---------------- 5 stats & trust ----------------
+s += [p("5. History test and statistics", H1),
+      p("For each cutoff year t from 2002 to the latest year with a known outcome: features use only years up to t; the "
+        "outcome uses years t+4 to t+5 (shorter for the most recent years). For every place we compute AUC (0.5 = guessing, "
+        "1 = perfect), average precision, and the share of its top 10 that came true. Methods are compared place by place: "
+        "mean difference, 95% bootstrap interval (10,000 resamples), Wilcoxon signed-rank p-value, Holm correction."),
+      p("6. Trust and reproducibility (everything saved)", H1),
+      tbl([["What", "Where", "Why it matters"],
+           ["Run manifest", "manifest.json", "Author, config + SHA-256, code SHA-256, inputs/outputs with SHA-256, package versions, stages, warnings"],
+           ["Checksums", "SHA256SUMS.txt", "Proves no file changed after the run; 'python -m rof verify' re-checks"],
+           ["Fact fingerprints", "forecast/opportunities.csv (fact_sha256)", "Each suggestion's numbers can be traced and verified"],
+           ["AI log", "logs/llm_calls.jsonl", "Every prompt and answer with fingerprints"],
+           ["AI audit", "backtest/llm_rerank_audit_*.jsonl, reports/plan_audit.csv", "Shows when the AI was used, when it failed, what the checker rejected"],
+           ["Automatic tests", "tests/", "RCA, proximity, density, ECI sign, hashing, number checker, no leakage, determinism, AI paths"],
+           ["Reader guides", "READ_ME_FIRST.html, DATA_DICTIONARY.md", "Results at a glance with test verdicts; every column of every table explained"],
+           ["Run history", "outputs/run_history.jsonl, COMPARISON_WITH_PREVIOUS_RUN.md", "Every run logged and compared with the last: what changed, how scores moved, what to look at"],
+           ["Safety logs", "forecast/safety_exclusions_log.csv, forecast/safety_warnings_log.csv, safety_policy_used.yaml", "Shows every item held back or warned about, and the exact policy used"],
+           ["Known-answer checks", "checks/known_answer_checks.md", "Proves each method can find a known answer and falls to chance when there is none"],
+           ["Preregistration", "prereg/OSF_preregistration.md", "Methods fixed before seeing real results"]],
+          [32 * mm, 58 * mm, 80 * mm]), PageBreak()]
+
+# ---------------- 7 demo results ----------------
+s += [p("7. First results", H1),
+      p("<b>Exploratory run on real data (2 November 2026, before registration).</b> Only early 'today' years were tested "
+        "(countries 2002 to 2009; India census 1990 and 1998), so the years of the registered tests stay unseen. All 43 "
+        "known-answer checks passed (the first version of the run showed two weak checks and a comparison bug, fixed and "
+        "disclosed). Countries (230): machine learning beat the classic formula by +0.057 AUC (0.73 against 0.67) and its "
+        "top 10 came true about 4 to 5 times more often than chance. India (35 states, 631 districts, 5,907 talukas): the "
+        "classic formula and machine learning were about equal, both far above chance (talukas: AUC 0.70, top-10 hit rate "
+        "22% against 8% by chance). These are exploratory signs, not the study's results. Run "
+        "20261102T171906Z_real_7bd75ae9, 2,712 files verified.", BOX),
+      p("7.1 Demo run (synthetic data, software test)", H2)]
+if synthetic:
+    s.append(p("<b>DEMO DATA.</b> These numbers come from synthetic data made by the software to test itself. They show "
+               "that the whole pipeline works and that the methods behave sensibly. They say <b>nothing</b> about real "
+               "places, and method C was not run because no language model is connected in the build environment.", BOX))
+prim = res[res["cutoff"] == primary].groupby(["group", "method"])[["auc", "ap", "p_at_10"]].mean().reset_index()
+rows = [["Group", "Method", "AUC", "Avg precision", "Top-10 hit rate"]]
+for _, r in prim.iterrows():
+    rows.append([r["group"], label(r["method"]), f"{r['auc']:.3f}", f"{r['ap']:.3f}", f"{r['p_at_10']:.3f}"])
+s += [p(f"Average over places, main year {primary}:"), tbl(rows, [36 * mm, 50 * mm, 24 * mm, 30 * mm, 30 * mm])]
+c = cmp_[(cmp_["analysis"] == "primary") & (cmp_["metric"] == "auc")]
+if len(c):
+    rows = [["Group", "Comparison", "Places", "AUC difference (95% CI)", "p (Holm)"]]
+    for _, r in c.iterrows():
+        rows.append([r["group"], f"{r['method_b']} minus {r['method_a']}", int(r["n_places"]),
+                     f"{r['mean_diff']:+.3f} ({r['ci_low']:+.3f} to {r['ci_high']:+.3f})", f"{r['p_holm']:.4f}"])
+    s += [Spacer(1, 4), p("Preregistered paired tests (AUC):"), tbl(rows, [36 * mm, 44 * mm, 18 * mm, 46 * mm, 26 * mm])]
+s.append(p("<b>AI path check (build test of v0.1.0, 28 Oct 2026).</b> Method C and the AI-written plans were run end to end with a "
+           "stand-in server that imitates a model (tests/mock_ollama.py; it is not a language model, so its scores are not "
+           "results). 809 AI calls were logged with fingerprints; 485 of 486 AI-written plans passed the number checker and "
+           "the one that failed was replaced by the checked template; all 366 file fingerprints verified. After you chose two "
+           "models, a second test ran both C methods (Qwen2.5 7B and Llama 3.1 8B slots) through the whole pipeline. Real method C "
+           "results need a real model (for example qwen2.5:7b-instruct through Ollama) on your computer. Version 0.2.0 passes the same "
+           "full-pipeline test with the stand-in AI, now also checking the safety policy and its logs."))
+fig = run_dir / "reports/figures/history_exports_country.png"
+if fig.exists():
+    s += [Spacer(1, 4), KeepTogether([p("Score by 'today' year, exports of countries (demo):", S), Image(str(fig), width=170 * mm, height=61 * mm)])]
+s.append(PageBreak())
+
+# ---------------- 8 software ----------------
+s += [p("8. The software", H1),
+      tbl([["Step", "What happens", "Code"],
+           ["1 Data", "Load BACI and state/employment CSVs into one checked table; fingerprint inputs", "rof/data/, rof/schema.py"],
+           ["2 Maths", "RCA, proximity, density, ECI/PCI for every year", "rof/complexity.py, rof/features.py"],
+           ["3 Methods", "Six methods score every candidate", "rof/methods/"],
+           ["4 History test", "Every cutoff year, every method, every place", "rof/backtest.py"],
+           ["5 Statistics", "Bootstrap, Wilcoxon, Holm", "rof/stats.py"],
+           ["6 Forecast", "Top 10 opportunities per place from the latest data, with fingerprints; safety policy applied (level 1 held back and logged, level 2 warned)", "rof/opportunities.py, rof/safety.py"],
+           ["7 Reports", "World, continent, country and Indian state reports with plans and charts", "rof/reports.py"],
+           ["8 Web app", "Overview map, opportunities, report, Ask anything chat, benchmark, fingerprints", "app/streamlit_app.py"],
+           ["9 Manifest", "Manifest, checksums, logs", "rof/hashing.py, rof/verify.py"]],
+          [26 * mm, 92 * mm, 52 * mm]),
+      p("8.1 How to run it", H2),
+      *bl(["Install Python 3.11 or newer. Unzip the project.",
+           "Mac/Linux: <font name='Courier'>bash run_demo.sh</font> then <font name='Courier'>bash run_app.sh</font>. Windows: double-click run_demo.bat then run_app.bat.",
+           "Free local AI: install Ollama, run <font name='Courier'>ollama pull qwen2.5:7b-instruct</font>, set <font name='Courier'>llm.provider: ollama</font> in config.yaml.",
+           "Or any API: set provider openai_compatible, base_url, model, and your key in the environment variable ROF_API_KEY.",
+           "Real study: register the preregistration on OSF, add data as in docs/DATA_SOURCES.md, set data.source: real, run."]),
+      PageBreak()]
+
+# ---------------- 9 impact ----------------
+s += [p("9. Impact, in easy language", H1),
+      tbl([["Who", "What they get", "Realistic impact"],
+           ["Researchers", "An open benchmark with fixed years, scoring and six methods to beat", "High if results are strong"],
+           ["Indian states and districts", "Ranked growth options with plans and traceable numbers", "Medium: a first screen for planners"],
+           ["Countries and policy teams", "The same at country level, with checked plans", "Medium: adds what current tools lack"],
+           ["Small towns and villages", "A free starting point where consultants are unaffordable", "Large later; local data is thin today"],
+           ["Other AI builders", "A design where AI must show where every number came from", "Medium to high"]],
+          [40 * mm, 80 * mm, 50 * mm]),
+      p("<b>What it will not do:</b> promise success, replace local knowledge or politics, or hide bad results. If the AI "
+        "does not beat the classic method, we publish that; a clear 'no' is still useful science."),
+      p("9.1 Your recognition, honestly", H2),
+      *bl(["You are the sole and first author; every file carries your name and ORCID.",
+           "Respect in research comes from proof. A preregistered, fully reproducible study that anyone can rerun is stronger than most published work.",
+           "'Genius' is not a fair promise. If the method beats strong baselines on real history, it is a real, citable contribution, especially for an independent MSc researcher.",
+           "Path: OSF registration, then a preprint (arXiv or SSRN), then a journal or workshop in economic complexity, regional studies or AI for social good. Acceptance is never guaranteed."]),
+      p("10. Limits and ethics", H1),
+      *bl(["RCA measures relative strength, not size or wages. Trade data record where goods leave from, not always where they are made.",
+           "State data cover fewer years and definitions can change.",
+           "Past patterns can break (pandemics, wars, policy shocks).",
+           "The tool is a first screen for people, not an automatic decision maker. It must not be used to plan harm to people."])]
+
+# ---------------- 10.1 safety ----------------
+xl = run_dir / "forecast/safety_exclusions_log.csv"
+xn = pd.read_csv(xl) if xl.exists() else pd.DataFrame(columns=["would_be_in_top_n"])
+opp = pd.read_csv(run_dir / "forecast/opportunities.csv")
+n_warn = int((opp.get("safety_level", pd.Series(dtype=int)) == 2).sum())
+s += [p("10.1 Safety and harm policy", H2),
+      p("<b>One rule:</b> hold back only what a public growth tool must never promote, show everything else at its true rank "
+        "with a warning when it carries risk, and never hide anything from the science."),
+      tbl([["Level", "What it covers", "What the user sees"],
+           ["1. Not recommended", "Arms and ammunition (HS 93), armoured fighting vehicles (HS 8710), explosives and detonators (HS 3601 to 3603)",
+            "Never shown as an opportunity; logged with its score and the rank it would have had"],
+           ["2. Shown with a warning", "Radioactive materials, hazardous chemicals, tobacco, pollution-heavy activities, goods with child or forced labour risk (provisional lists)",
+            "Shown at its true rank with a warning label and its source"],
+           ["3. Shown normally", "Everything else", "Shown at its true rank"]],
+          [34 * mm, 80 * mm, 56 * mm]),
+      *bl(["The history test and every preregistered statistic use all products and industries; the policy only changes what is shown.",
+           "The warning is added by code after the AI text is checked, so the AI cannot drop it.",
+           "No personal data; no technical information about making any weapon, pathogen or toxin.",
+           f"In this {'demo ' if synthetic else ''}run: {len(xn)} level 1 candidates held back across all places "
+           f"({int(xn['would_be_in_top_n'].astype(bool).sum()) if len(xn) else 0} would have been in a top 10); "
+           f"{n_warn} shown opportunities carry a warning." + (" Demo runs use made-up demo codes to test these paths." if synthetic else "")]),
+      PageBreak()]
+
+# ---------------- 11 decisions & roadmap ----------------
+s += [p("11. Decisions made by the author", H1),
+      tbl([["Decision", "Choice"],
+           ["Scope of Study 1", "Regions and governments (small business assistant = Study 2)"],
+           ["Places", "Countries plus Indian states"],
+           ["What counts as an opportunity", "Both: new strong export products and new local industries by jobs"],
+           ["Years", "All years, 2000 to 2026 (rolling test to the latest available data; 2015 preregistered as main year)"],
+           ["Output", "Ranked list plus a short checked plan for each place"],
+           ["Licence", "Code AGPL-3.0-only or commercial licence (v0.1.0 to v0.3.0 remain MIT); CC BY 4.0 for documents and data"],
+           ["Web app", "Visual, with an Ask anything chat box"],
+           ["AI models for method C", "Two free models from different makers: Qwen2.5 7B and Llama 3.1 8B"],
+           ["Getting more accurate", "Safe self-tuning on past years only, plus a run history; never tuned on the test results"],
+           ["Safety policy", "Weapons and explosives never recommended but logged; risky goods shown at true rank with a warning; scores never changed"],
+           ["Known-answer checks", "Adopted from the author's earlier preregistered study: every method must pass a known-answer test; failures reported, never replaced"],
+           ["Before registration", "One exploratory run on real data, early years only, disclosed in the preregistration"],
+           ["India data", "Economic Census via SHRUG: states, districts and talukas"]],
+          [55 * mm, 115 * mm]),
+      p("12. Next steps", H1),
+      tbl([["Step", "What", "Who"],
+           ["1", "Confirm the [CONFIRM] items in the preregistration (India primary year 2005 to 2013, safety level 2 lists and sources)", "Author"],
+           ["2", "Register on OSF (timestamp = proof of priority), with the exploratory run's fingerprints", "Author"],
+           ["3", "Install Ollama with the two models; run the confirmatory study (config.yaml)", "Author, with the software"],
+           ["4", "Deeper prior-art search; write the paper and the deviations table", "Author"],
+           ["5", "Preprint, then journal submission", "Author"],
+           ["6", "Study 2: checked-number assistant for small businesses", "Author"]],
+          [12 * mm, 120 * mm, 38 * mm]),
+      p("13. How to cite", H1), p(how_to_cite(__version__)), p(f"<b>Use of AI assistance:</b> {AI_ASSISTANCE}", S),
+      p("References", H2),
+      *bl(["Balassa, B. (1965). Trade liberalisation and revealed comparative advantage. The Manchester School.",
+           "Hidalgo, C. A., Klinger, B., Barabási, A.-L., & Hausmann, R. (2007). The product space conditions the development of nations. Science.",
+           "Hidalgo, C. A., & Hausmann, R. (2009). The building blocks of economic complexity. PNAS.",
+           "Tacchella, A., Zaccaria, A., Miccheli, M., & Pietronero, L. (2021). Relatedness in the era of machine learning. arXiv:2103.06017.",
+           "Gaulier, G., & Zignago, S. (2010). BACI: International trade database at the product-level. CEPII.",
+           "Asher, S., Lunt, T., Matsuura, R., & Novosad, P. (2021). Development research at high geographic resolution: the SHRUG open data platform. World Bank Economic Review, 35(4).",
+           "Patel, K. S. (2026). Structured, score-like input conditioning for full-ensemble AI music generation: a preregistered computational study. Preprint v1; preregistration doi:10.17605/OSF.IO/AMBGF.",
+           "Gao, L. et al. (2022). Program of Thoughts prompting. arXiv:2211.12588. FAITH (arXiv:2508.05201); XFinBench (arXiv:2508.15861)."])]
+
+SimpleDocTemplate(str(out), pagesize=A4, leftMargin=20 * mm, rightMargin=20 * mm, topMargin=18 * mm, bottomMargin=18 * mm,
+                  title="Regional Opportunity Finder: main project brief", author=AUTHOR_NAME).build(s, onFirstPage=footer, onLaterPages=footer)
+print(out)

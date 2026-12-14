@@ -1,0 +1,95 @@
+# Regional Opportunity Finder (Study 1) — KP26 Research Lab
+# Author: KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent)
+# ORCID: https://orcid.org/0009-0008-5261-043X
+# Affiliations: (1) MSc Artificial Intelligence student, Department of Computer Science,
+#               Brunel University London, UK; (2) KP26 Research Lab, London, UK
+# Note: Conducted independently; not an official Brunel University London project.
+# License: AGPL-3.0-only, or commercial licence (see COMMERCIAL.md). Docs and outputs: CC BY 4.0.
+# Every setting of the study lives here. The run manifest stores a copy and its SHA-256.
+
+seed: 20261028
+
+run_type: confirmatory       # confirmatory = the registered study; exploratory = a check before registration that
+                             # tests only early years (see 'exploratory' below), so registered test years stay unseen
+exploratory:
+  last_cutoff: 2009          # yearly data: last 'today' year tested (outcomes end by 2014, before the 2012 and 2015 test windows)
+  census_last_year: 2005     # census data (India): later census rounds are removed, so 2005 -> 2013 stays sealed
+
+data:
+  source: synthetic          # synthetic = demo data to test the software; real = downloaded public data
+  years: [2000, 2026]        # use every year available in this range
+  baci_folder: data/raw/baci # CEPII BACI HS92 CSV files (see docs/DATA_SOURCES.md)
+  baci_hs_digits: 4
+  extra_csv:                 # any files in the long format (see data/templates/)
+    - data/raw/india_state_exports.csv
+    - data/raw/india_state_employment.csv
+    - data/raw/country_employment.csv
+  min_places_per_group: 10
+
+features:
+  smooth_years: 3            # RCA averaged over 3 years to reduce noise
+  candidate_max_rca: 0.5     # a place is a 'candidate' for an activity if its RCA is below 0.5 today
+  success_min_rca: 1.0       # 'became strong' = average RCA of 1.0 or more at the end of the horizon
+
+backtest:
+  horizon: 5                 # years ahead; recent cutoffs use the years that exist (1 to 4)
+  first_cutoff: 2002
+  primary_cutoff: 2015       # preregistered main test year
+  llm_cutoffs: [2015]        # years where method C (language model) is run; add more if you have time
+  llm_top_k: 25
+  llm_max_places: 100000
+  extra_baselines: true
+  ml_max_train_rows: 400000
+  n_bootstrap: 10000
+  precision_k: 10
+  metrics: [auc, ap, p_at_10]
+
+ml_params:
+  max_iter: 300
+  learning_rate: 0.05
+  max_leaf_nodes: 31
+  l2_regularization: 1.0
+
+ml_tuning:                   # safe self-tuning of gradient boosting (method B)
+  enabled: true              # at each 'today' year, try these settings on PAST years only (newest past year held out),
+                             # keep the best, then refit. The tested years are never used, so there is no leakage.
+                             # Every choice is written to the manifest (stage backtest_cutoff -> ml_tuning).
+  grid:
+    - {}                                         # the default settings above
+    - {learning_rate: 0.05, max_leaf_nodes: 15}
+    - {learning_rate: 0.1, max_leaf_nodes: 31}
+    - {learning_rate: 0.03, max_leaf_nodes: 63, max_iter: 500}
+
+llm:
+  provider: none             # none | ollama (free, local) | openai_compatible (any API you add)
+  models:                    # method C runs once per model (preregistered: two models from different makers)
+    - qwen2.5:7b-instruct
+    - llama3.1:8b
+  base_url: http://localhost:11434
+  api_key_env: ROF_API_KEY   # for openai_compatible: put your key in this environment variable
+  temperature: 0
+  seed: 20261028
+  timeout_s: 300
+  use_for_forecast: true
+
+checks:                      # known-answer checks (validity gates), run in every run before results are read
+  enabled: true              # see rof/checks.py and checks/known_answer_checks.md in each run folder
+  planted_oracle_auc: 0.85   # G3: strength of the invented signal: the best possible mean AUC is set to about this
+  planted_min_share: 0.8     # G3: a method must get this share of the way from chance (0.5) to the best possible AUC
+  shuffle_tolerance: 0.03    # G4: with real outcomes shuffled, mean AUC must be within 0.5 +/- max(this, 3 x standard error)
+  flat_max_share: 0.5        # G5: at most this share of places may get the same score for every candidate
+  llm_probes: 20             # G6: made-up tasks with one obviously best code
+  llm_probe_size: 10         #     candidates per task (chance of a lucky pick = 1/10)
+  llm_min_top1: 0.8          #     the AI must pick the best code in at least 80% of tasks
+  llm_max_copy: 0.5          #     and must not just repeat the order it was shown in more than 50% of tasks
+
+safety:
+  enabled: true                       # three-level safety policy (see docs/SAFETY.md)
+  policy_file: safety/safety_policy.yaml  # fingerprinted in the manifest and copied into each run folder
+                                      # It never changes scores or the history test; it only decides what is
+                                      # shown as a recommendation (level 1 held back and logged, level 2 warned).
+
+report:
+  top_n: 10
+  llm_plans_top: 3           # AI writes (and the checker verifies) plans for the top 3; the rest use the template
+  max_place_reports: 100000

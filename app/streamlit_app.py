@@ -1,0 +1,229 @@
+# Regional Opportunity Finder (Study 1) — KP26 Research Lab
+# Author: KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent)
+# ORCID: https://orcid.org/0009-0008-5261-043X
+# Affiliations: (1) MSc Artificial Intelligence student, Department of Computer Science,
+#               Brunel University London, UK; (2) KP26 Research Lab, London, UK
+# Note: Conducted independently; not an official Brunel University London project.
+# License: AGPL-3.0-only, or commercial licence (see COMMERCIAL.md). Docs and outputs: CC BY 4.0.
+"""Web app: choose a place, see opportunities, maps and charts, read the report, and ask anything.
+
+Start with:  streamlit run app/streamlit_app.py
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import pandas as pd
+import plotly.express as px
+import streamlit as st
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from rof.authorship import AI_ASSISTANCE, AUTHOR_NOTE, AUTHOR_ORCID, AUTHOR_WITH_LAB, LAB_EMAIL, LAB_NAME, LAB_NOTE  # noqa: E402
+from rof.chat import answer, build_facts, find_places  # noqa: E402
+from rof.llm_client import LLMClient  # noqa: E402
+from rof.reports import LABELS, color, label, slug  # noqa: E402
+from rof.verify import verify_run  # noqa: E402
+
+st.set_page_config(page_title="Regional Opportunity Finder", page_icon="🌍", layout="wide")
+RUNS = ROOT / "outputs" / "runs"
+
+
+@st.cache_data
+def load_run(run_dir: str):
+    d = Path(run_dir)
+    return (pd.read_csv(d / "forecast/opportunities.csv"), pd.read_csv(d / "forecast/strengths.csv"),
+            pd.read_csv(d / "backtest/results_per_place.csv"), pd.read_csv(d / "backtest/comparisons.csv"),
+            json.loads((d / "manifest.json").read_text()))
+
+
+runs = sorted([p.name for p in RUNS.glob("*") if (p / "manifest.json").exists()], reverse=True) if RUNS.exists() else []
+if not runs:
+    st.error("No finished runs yet. In a terminal run:  python -m rof run")
+    st.stop()
+
+with st.sidebar:
+    st.title("🌍 Opportunity Finder")
+    run_id = st.selectbox("Run", runs, index=0)
+    opps, strengths, results, comps, manifest = load_run(str(RUNS / run_id))
+    cfg = manifest["config"]
+    synthetic = cfg["data"]["source"] == "synthetic"
+    groups = sorted(opps["group"].unique())
+    outcome = st.radio("What to look at", sorted({g.split("_")[0] for g in groups}, reverse=True),
+                       format_func=lambda x: {"exports": "Export products", "employment": "Industries (jobs)"}[x])
+    levels = sorted({g.split("_")[1] for g in groups if g.startswith(outcome)})
+    level_choice = st.radio("Level", ["World"] + [{"country": "Continent / Country", "state": "Indian state"}[lv] for lv in levels])
+    group = f"{outcome}_{'state' if level_choice == 'Indian state' else 'country'}"
+    g_opps = opps[opps["group"] == group]
+    place = None
+    continent = None
+    if level_choice == "Continent / Country":
+        continent = st.selectbox("Continent", ["All"] + sorted(g_opps["continent"].unique()))
+        pool = g_opps if continent == "All" else g_opps[g_opps["continent"] == continent]
+        names = pool.drop_duplicates("place_id").sort_values("place_name")
+        pick = st.selectbox("Country", ["(whole continent)"] + names["place_name"].tolist())
+        if pick != "(whole continent)":
+            place = names[names["place_name"] == pick]["place_id"].iloc[0]
+    elif level_choice == "Indian state":
+        names = g_opps.drop_duplicates("place_id").sort_values("place_name")
+        pick = st.selectbox("State", ["(all states)"] + names["place_name"].tolist())
+        if pick != "(all states)":
+            place = names[names["place_name"] == pick]["place_id"].iloc[0]
+    st.divider()
+    st.caption("AI model for the Ask tab")
+    llm_cfg = dict(cfg["llm"])
+    llm_cfg["provider"] = st.selectbox("Provider", ["none", "ollama", "openai_compatible"],
+                                       index=["none", "ollama", "openai_compatible"].index(llm_cfg.get("provider", "none")))
+    llm_cfg["model"] = st.text_input("Model", (llm_cfg.get("models") or [llm_cfg.get("model", "qwen2.5:7b-instruct")])[0])
+    llm_cfg["base_url"] = st.text_input("Address", llm_cfg.get("base_url", "http://localhost:11434"))
+    st.divider()
+    st.caption(f"**About** · {LAB_NAME}  \n{AUTHOR_WITH_LAB}  \n{AUTHOR_ORCID}  \n{AUTHOR_NOTE}  \n{LAB_NOTE}  \n"
+               f"Lab contact: {LAB_EMAIL}  \nUse of AI assistance: {AI_ASSISTANCE}  \n"
+               "Licence: code AGPL-3.0-only or commercial licence (COMMERCIAL.md); outputs CC BY 4.0.")
+
+if synthetic:
+    st.warning("DEMO DATA: this run uses synthetic (made-up) data to test the software. It says nothing about real places.")
+
+title = {None: level_choice}.get(place, None) or g_opps[g_opps["place_id"] == place]["place_name"].iloc[0]
+st.header(f"{title} · {'Export products' if outcome == 'exports' else 'Industries (jobs)'}")
+
+tabs = st.tabs(["Overview", "Opportunities", "Written report", "Ask anything", "Benchmark (history test)", "Trust & fingerprints"])
+
+g_str = strengths[strengths["group"] == group]
+prof = g_str.groupby("place_id").agg(eci=("eci", "first"), diversity=("diversity", "first"), total=("total_value", "first")).reset_index()
+first = g_opps[g_opps["rank"] == 1][["place_id", "place_name", "continent", "activity_name", "ml_prob"]]
+prof = prof.merge(first, on="place_id", how="left")
+
+with tabs[0]:
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Places", prof["place_id"].nunique())
+    c2.metric("Data up to", int(g_opps["data_year"].max()))
+    c3.metric("Main test year", cfg["backtest"]["primary_cutoff"])
+    if group.endswith("country"):
+        view = prof if not continent or continent == "All" else prof[prof["continent"] == continent]
+        fig = px.choropleth(view, locations="place_id", color="eci", hover_name="place_name",
+                            hover_data={"activity_name": True, "diversity": True},
+                            color_continuous_scale="Blues", labels={"eci": "Economic complexity", "activity_name": "Top opportunity"})
+        fig.update_layout(margin=dict(l=0, r=0, t=0, b=0), height=430)
+        st.plotly_chart(fig, use_container_width=True)
+    else:
+        fig = px.bar(prof.sort_values("eci"), x="eci", y="place_name", orientation="h", hover_data=["activity_name"],
+                     labels={"eci": "Economic complexity", "place_name": ""}, height=650)
+        st.plotly_chart(fig, use_container_width=True)
+    st.subheader("Most common top opportunities")
+    common = g_opps[g_opps["rank"] <= 3].groupby("activity_name").size().sort_values(ascending=False).head(15).reset_index(name="places")
+    st.plotly_chart(px.bar(common, x="places", y="activity_name", orientation="h", labels={"activity_name": ""}), use_container_width=True)
+
+with tabs[1]:
+    sub = g_opps if place is None else g_opps[g_opps["place_id"] == place]
+    if continent and continent != "All" and place is None:
+        sub = sub[sub["continent"] == continent]
+    sub = sub.copy()
+    if "safety_level" not in sub:
+        sub["safety_level"], sub["safety_warning"] = 3, ""
+    sub["warning"] = sub.apply(lambda r: f"⚠ {r['safety_warning']}" if r["safety_level"] == 2 else "", axis=1)
+    show = sub[["place_name", "rank", "activity_name", "warning", "ml_prob", "density", "growth_pct_per_year", "pci", "related_strengths", "fact_sha256"]].copy()
+    show["ml_prob"] = (show["ml_prob"] * 100).round(1)
+    show = show.rename(columns={"place_name": "place", "activity_name": "opportunity", "ml_prob": "chance %", "density": "relatedness",
+                                "growth_pct_per_year": "world growth %/yr", "pci": "complexity", "related_strengths": "builds on",
+                                "fact_sha256": "fingerprint"})
+    if place is not None:
+        st.plotly_chart(px.bar(show.sort_values("rank", ascending=False), x="chance %", y="opportunity", orientation="h",
+                               hover_data=["relatedness", "world growth %/yr"], labels={"opportunity": ""}), use_container_width=True)
+        st.plotly_chart(px.scatter(show, x="relatedness", y="complexity", size=show["chance %"].fillna(1).clip(lower=1), text="rank",
+                                   hover_name="opportunity", title="Fit (relatedness) vs. complexity"), use_container_width=True)
+    st.dataframe(show, use_container_width=True, hide_index=True)
+    st.download_button("Download this table (CSV)", show.to_csv(index=False), file_name=f"opportunities_{group}.csv")
+    xlog = RUNS / run_id / "forecast/safety_exclusions_log.csv"
+    if xlog.exists():
+        x = pd.read_csv(xlog)
+        x = x[(x["group"] == group) & x["would_be_in_top_n"]]
+        if place is not None:
+            x = x[x["place_id"] == place]
+        with st.expander(f"Held back by the safety policy (level 1, never recommended): {len(x)} in the top lists here"):
+            st.caption("Weapons and explosives are never shown as opportunities. They are listed here with the rank they "
+                       "would have had, so nothing is hidden. Scores and the history test are not changed by the policy.")
+            st.dataframe(x[["place_id", "activity_id", "safety_label", "rank_if_shown", "safety_rule"]], hide_index=True,
+                         use_container_width=True)
+
+with tabs[2]:
+    rdir = RUNS / run_id / "reports"
+    if place is not None:
+        folder = "india_states" if group.endswith("state") else "countries"
+        rp = rdir / folder / f"{slug(place)}.md"
+    elif level_choice == "Indian state":
+        rp = rdir / "india_states" / "_india_overview.md"
+    elif continent and continent != "All":
+        rp = rdir / "continents" / f"{slug(continent)}.md"
+    else:
+        rp = rdir / "world.md"
+    if rp.exists():
+        text = rp.read_text()
+        st.download_button("Download report (HTML)", rp.with_suffix(".html").read_bytes(), file_name=rp.with_suffix(".html").name)
+        for part in text.split("!["):
+            if "](" in part and part.split("](")[1].split(")")[0].endswith(".png"):
+                alt, rest = part.split("](", 1)
+                img, after = rest.split(")", 1)
+                st.image(str((rp.parent / img).resolve()))
+                st.markdown(after, unsafe_allow_html=True)
+            else:
+                st.markdown(part, unsafe_allow_html=True)
+    else:
+        st.info("No report for this selection.")
+
+with tabs[3]:
+    st.caption("Ask in your own words. Answers use only the computed results, and every number is checked. "
+               "Example: 'What should Gujarat build next and why?'")
+    client = LLMClient(llm_cfg)
+    if "chat" not in st.session_state:
+        st.session_state.chat = []
+    for m in st.session_state.chat:
+        with st.chat_message(m["role"]):
+            st.markdown(m["content"])
+    q = st.chat_input("Ask anything about opportunities, places, or how reliable the results are")
+    if q:
+        st.session_state.chat.append({"role": "user", "content": q})
+        with st.chat_message("user"):
+            st.markdown(q)
+        pids = find_places(q, opps) or ([place] if place else [])
+        facts = build_facts(q, opps, strengths, results, int(cfg["backtest"]["primary_cutoff"]), pids)
+        with st.chat_message("assistant"):
+            with st.spinner("Thinking with checked facts..."):
+                out = answer(client if client.enabled else None, q, facts, st.session_state.chat)
+            st.markdown(out["text"])
+            badge = {"llm_checked": "✅ All numbers checked against the data",
+                     "llm_unverified": f"⚠️ Some numbers could not be verified: {out['check']['unmatched']}",
+                     "facts_only": "ℹ️ No AI model connected: showing checked facts", "error": "❌ Model error"}[out["mode"]]
+            st.caption(badge)
+            with st.expander("Facts used"):
+                st.json(facts)
+        st.session_state.chat.append({"role": "assistant", "content": out["text"]})
+
+with tabs[4]:
+    r = results[results["group"] == group]
+    metric = st.selectbox("Score", ["auc", "p_at_10", "ap"], format_func=lambda m: {"auc": "AUC (0.5 = guessing)", "p_at_10": "Top-10 hit rate", "ap": "Average precision"}[m])
+    lb = r.groupby(["cutoff", "method"])[metric].mean().reset_index()
+    cmap = {label(m): color(m) for m in lb["method"].unique()}
+    lb["method"] = lb["method"].map(label)
+    st.plotly_chart(px.line(lb, x="cutoff", y=metric, color="method", markers=True, color_discrete_map=cmap,
+                            category_orders={"method": [LABELS[k] for k in LABELS] + sorted(m for m in lb["method"].unique() if m.startswith("C:"))},
+                            labels={"cutoff": "'Today' year in the history test"}), use_container_width=True)
+    prim = r[r["cutoff"] == cfg["backtest"]["primary_cutoff"]].groupby("method")[["auc", "ap", "p_at_10"]].mean().round(3).reset_index()
+    prim["method"] = prim["method"].map(label)
+    st.subheader(f"Leaderboard, main year {cfg['backtest']['primary_cutoff']}")
+    st.dataframe(prim.sort_values("auc", ascending=False), hide_index=True, use_container_width=True)
+    st.subheader("Preregistered paired tests")
+    st.dataframe(comps[comps["group"] == group].round(4), hide_index=True, use_container_width=True)
+
+with tabs[5]:
+    st.write(f"Run **{run_id}** · config SHA-256 `{manifest['config_sha256']}` · code SHA-256 `{manifest['code_sha256']['combined']}`")
+    if st.button("Re-check every file's SHA-256 now"):
+        ok = verify_run(RUNS / run_id)
+        st.success("All files match their fingerprints.") if ok else st.error("Some files changed after the run.")
+    for w in manifest.get("warnings", []):
+        st.warning(w)
+    st.json({k: manifest[k] for k in ["inputs", "outputs", "environment"]}, expanded=False)

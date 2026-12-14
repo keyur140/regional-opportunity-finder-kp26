@@ -1,0 +1,249 @@
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:257DE0,50:00B894,100:F2A600&height=150&section=header&text=Regional%20Opportunity%20Finder&fontColor=ffffff&fontSize=40&desc=Checked-number%20AI%20for%20finding%20what%20a%20place%20can%20grow%20next&descSize=15&descAlignY=72" alt="Regional Opportunity Finder" width="100%"/>
+</p>
+
+# Regional Opportunity Finder
+
+**A KP26 Research Lab project**
+
+**Checked-number AI for finding the new products and industries that countries and Indian states can grow next.**
+
+**Author:** KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent)
+**ORCID:** https://orcid.org/0009-0008-5261-043X
+**Affiliations:** 1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; 2) KP26 Research Lab, London, UK
+*Conducted independently; not an official Brunel University London project.*
+*KP26 Research Lab is the author's personal research name. It is not a registered company.*
+**Lab contact:** kp26.research.lab@gmail.com
+
+**Use of AI assistance:** An AI assistant (Claude, by Anthropic) was used to help draft text, write and test code, and prepare documents. The research idea, the study design and every key decision were made by the author, who reviewed all outputs and takes full responsibility for the work.
+
+Licence: code AGPL-3.0-only, or a paid commercial licence (see `COMMERCIAL.md`); documents and data outputs CC BY 4.0 (see `LICENSE`). Version 0.4.1.
+
+![Version](https://img.shields.io/badge/version-0.4.1-2a78d6)
+![Python](https://img.shields.io/badge/python-3.11%2B-2a78d6)
+![Code licence](https://img.shields.io/badge/code-AGPL--3.0%20%2B%20commercial-0ca30c)
+![Earlier versions](https://img.shields.io/badge/v0.1%20to%20v0.3-MIT-0ca30c)
+![Docs licence](https://img.shields.io/badge/docs-CC%20BY%204.0-0ca30c)
+![Preregistration](https://img.shields.io/badge/OSF%20preregistration-draft%2C%20not%20registered%20yet-eb6834)
+![Status](https://img.shields.io/badge/results-exploratory%20early%20years%20only-eb6834)
+[![tests](https://github.com/keyur140/regional-opportunity-finder-kp26/actions/workflows/tests.yml/badge.svg)](https://github.com/keyur140/regional-opportunity-finder-kp26/actions/workflows/tests.yml)
+![Known-answer checks](https://img.shields.io/badge/known--answer%20checks-43%20of%2043-0ca30c)
+![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5261--043X-a6ce39)
+
+```mermaid
+flowchart LR
+    A["Free public data<br/>world trade,<br/>Indian census"] --> B["Exact engine<br/>strengths, relatedness,<br/>complexity"]
+    B --> C["6 methods<br/>classic formula,<br/>machine learning, checked AI"]
+    C --> D["History test<br/>pretend a past year is today,<br/>check 5 years later"]
+    D --> E["Known-answer checks<br/>and number checker"]
+    E --> F["Ranked opportunities<br/>plain-language plans,<br/>safety warnings"]
+    F --> G["Sealed<br/>SHA-256 on every file,<br/>OSF"]
+```
+
+```mermaid
+timeline
+    title Study timeline
+    Oct 2026 : Software built (v0.1, v0.2) : Safety policy
+    Nov 2026 : Known-answer checks (v0.3) : Exploratory run on early years only
+    Dec 2026 : KP26 Research Lab, AGPL (v0.4) : GitHub
+    Next : OSF registration : Sealed test years 2012 and 2015, India 2005 to 2013, run once
+```
+
+---
+
+## What it does, in one paragraph
+
+Every country, state and village asks the same question: *what new business or industry can we grow here?* This tool reads free public data, finds what each place is already good at, and ranks the new products and industries it is most likely to succeed in next. For each one it writes a plain-language plan: why it fits, how big the world market is, the first steps, and how reliable the suggestion is. **The AI never invents numbers.** Exact code computes every number, a number checker rejects any AI sentence that contains a number not found in the data, and every fact carries a SHA-256 fingerprint.
+
+## First signs (exploratory, early years only)
+
+> **Not the registered result.** Before registration, the study was run once on early years only, to prove the pipeline and the checks work on real data. The registered test years are still sealed. Tables: [`results/exploratory_countries/`](results/exploratory_countries/).
+
+For countries, in the 'today' years 2007 to 2009, machine learning (method B) scored a mean AUC of 0.729 against 0.671 for the classic relatedness formula (method A), over the same 222 countries. Both were far above guessing (0.5). The AI method (C) has not been run yet.
+
+![Countries: AUC of each method for each 'today' year, 2002 to 2009. Exploratory.](docs/img/countries_auc_by_year.png)
+
+![Countries: method B against method A on three scores, with 95% ranges. Exploratory.](docs/img/countries_pooled_comparison.png)
+
+Every scorer must first pass tests where the right answer is already known. All 43 passed.
+
+![Known-answer checks: 43 of 43 passed.](docs/img/known_answer_checks.png)
+
+## Impact, in easy language
+
+| Who | What they get | Realistic impact |
+|---|---|---|
+| Researchers | An open benchmark: fixed test years, fixed scoring, six methods to beat, and a leaderboard any new method can join | High if results are strong; anyone can rerun it for free |
+| Indian states and districts | Ranked growth options with plans and traceable numbers | Medium: a first screen for planning offices, not a final decision |
+| Countries and policy teams | The same at country level, with plain-language plans and number checks | Medium: adds what current tools lack |
+| Small towns and villages | A free starting point where no consultant is affordable | Large later; local data is thin today |
+| Other AI builders | A design where AI must show where every number came from | Medium to high: works for any AI that gives advice with numbers |
+
+**What it will not do:** promise success, replace local knowledge or politics, or hide bad results. If the AI does not beat the classic method, we report that.
+
+**What is new:** (1) an AI restricted to checked numbers, tested against the classic relatedness formula and strong machine learning models; (2) a rolling history test over every year from 2002 to the latest data, for countries **and** Indian states; (3) names hidden during the test so the AI cannot "remember" what really happened; (4) every number fingerprinted, every AI prompt logged, the whole study preregistered on OSF. To our knowledge no published study combines these; a full prior-art check is part of the paper.
+
+A longer easy-language version is in `docs/impact-easy-language.pdf`.
+
+## Safety and harm
+
+**One rule: hold back only what a public growth tool must never promote, show everything else at its true rank with a warning when it carries risk, and never hide anything from the science.**
+
+| Level | What it covers | What you see |
+|---|---|---|
+| 1. Not recommended | Weapons and ammunition (HS 93), armoured fighting vehicles (HS 8710), explosives and detonators (HS 3601 to 3603) | Never shown as an opportunity. Written to `forecast/safety_exclusions_log.csv` with the rank it would have had, so nothing is secretly hidden |
+| 2. Shown with a warning | Legal but risky or controlled: radioactive materials, hazardous chemicals, tobacco, pollution-heavy activities, sectors with child or forced labour risk | Shown at its true rank with a warning, its source and the rule id |
+| 3. Shown normally | Everything else | Shown at its true rank |
+
+- The history test and every preregistered statistic use **all** products and industries. The policy only changes what is shown as a recommendation, never a score.
+- The policy lives in `safety/safety_policy.yaml`. It is fingerprinted in every manifest and copied into every run folder.
+- The warning is added by code, not by the AI, so the AI cannot drop it. The chat must repeat it and refuses to help with weapons or harm.
+- The project uses no personal data and contains no technical information about making any weapon, pathogen or toxin.
+- **The tool must not be used to plan harm to people.**
+- The level 2 lists are **provisional**: the author confirms them and their sources before the OSF registration (see `docs/SAFETY.md`).
+
+## Quick start (about 5 minutes)
+
+You need Python 3.11 or newer.
+
+**Mac or Linux:** open a terminal in this folder and run `bash run_demo.sh`, then `bash run_app.sh`.
+**Windows:** double-click `run_demo.bat`, then `run_app.bat`.
+
+Or by hand:
+
+```bash
+python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python -m pytest -q tests                              # 25 checks (maths, leakage, AI paths, safety, self-tuning, run history, known-answer checks, authorship, release metadata, full run)
+python -m rof run                                      # full study on DEMO data
+python -m rof verify                                   # re-check every SHA-256
+streamlit run app/streamlit_app.py                     # opens the web app in your browser
+```
+
+The demo uses **synthetic (made-up) data** so you can test everything without downloads. Every demo report and the app show a yellow DEMO banner.
+
+## Running the real study
+
+1. **Register the preregistration on OSF first** (`prereg/OSF_preregistration.md`). Fix the items marked [CONFIRM].
+2. Download the data (free) as described in `docs/DATA_SOURCES.md` and put it in `data/raw/`.
+3. In `config.yaml` set `data.source: real`.
+4. Turn on the free local AI: install [Ollama](https://ollama.com), run `ollama pull qwen2.5:7b-instruct` and `ollama pull llama3.1:8b` (the two preregistered models), and set `llm.provider: ollama`. To use an API instead, set `llm.provider: openai_compatible`, `llm.base_url` and `llm.model`, and put your key in the environment variable `ROF_API_KEY`.
+5. Run `python -m rof run`. Real data takes hours (mostly the language model). Everything is saved.
+
+## Reproduce or verify
+
+Everything needed to check or rebuild the results is inside this package: see **`REPRODUCE.md`** (exact commands, fixed seeds, open-weight model names and digests) and check every file with `sha256sum -c SHA256SUMS.txt`.
+
+## What every run saves
+
+`outputs/runs/<run id>/` — **open `READ_ME_FIRST.html` first**: results at a glance, verdicts on the preregistered tests, safety counts, where every file is, and the words used.
+
+| Path | Contents |
+|---|---|
+| `READ_ME_FIRST.html` / `.md` | Five-minute guide to the run: question, results at a glance, test verdicts, safety, file map, glossary |
+| `DATA_DICTIONARY.md` / `.csv` | Every column of every table explained |
+| `COMPARISON_WITH_PREVIOUS_RUN.md` | What changed since the last run (code, settings, data, policy), how each score moved, and things worth looking at |
+| `manifest.json` | Author, config and its SHA-256, code SHA-256, inputs and outputs with SHA-256, Python and package versions, every stage, warnings |
+| `SHA256SUMS.txt` | Fingerprint of every file in the run |
+| `config_used.yaml` | Exact settings used |
+| `logs/run.log`, `logs/llm_calls.jsonl` | Full log; every AI prompt and answer with fingerprints |
+| `data/` | Prepared data per group |
+| `backtest/` | Per-place scores for every method and year, leaderboard, paired tests, AI re-rank audit |
+| `forecast/` | Opportunities (with `fact_sha256`, true rank and safety level) and current strengths for every place; `safety_exclusions_log.csv` and `safety_warnings_log.csv` |
+| `safety_policy_used.yaml` | Exact copy of the safety policy used |
+| `reports/` | Written reports (Markdown and HTML): world and study results, each continent, each country, each Indian state, figures, plan audit |
+
+Across runs: `outputs/run_history.jsonl` and `outputs/run_history.csv` keep one line per run (fingerprints and key results), so you can see the project get better over time.
+
+## Known-answer checks: a clean run is not proof
+
+A scorer can run without any error and still measure nothing. In the author's earlier preregistered study (Patel 2026, doi:10.17605/OSF.IO/AMBGF), a widely used scoring model gave near-identical scores to every input and raised no error. So every run here first tests every scorer on cases where the right answer is known (`rof/checks.py`, results in `checks/known_answer_checks.md`):
+
+| check | what must happen |
+|---|---|
+| G1 metric code | hand-worked cases give exactly the right AUC and precision |
+| G2 number checker | true numbers pass, invented numbers are caught |
+| G3 planted signal | with invented outcomes from a known rule, methods A and B find it (AUC ≥ 0.70) |
+| G4 shuffled answers | with shuffled outcomes, every method falls to chance (AUC ≈ 0.5); otherwise something leaks |
+| G5 flat scores | no method gives the same score to everything |
+| G6 AI known answer | the language model finds an obviously best option in made-up tasks (≥ 80%, chance 10%) and does not just copy its input |
+
+A method that fails is still reported, marked "uninformative", and never quietly replaced.
+
+## Exploratory run before registration
+
+`python -m rof run --config config_exploratory.yaml` runs the whole study on real data but tests only early years (countries: 'today' years 2002 to 2009; India census: 1990 and 1998, with the 2013 census removed). The outcome years of the registered tests stay unseen. Every report carries an EXPLORATORY banner. See prereg section 2.2.
+
+## How the project gets more accurate, safely
+
+- **Learning from more data:** at every 'today' year the machine learning retrains on all earlier years, so it learns more as history grows.
+- **Safe self-tuning:** at every 'today' year, method B tries four settings on **past years only** (the newest past year is held out to judge them), keeps the best, and refits. The years being tested are never seen, so the scores stay honest. Every choice is in the manifest. Turn off with `ml_tuning.enabled: false`.
+- **Run history:** every run is logged and compared with the previous one, with rule-based suggestions of what to look at.
+- **What it never does:** change itself based on the test results. That would let it learn the answers it is graded on and break the preregistration. You decide every other change; after OSF registration each one goes in the deviations table.
+
+## The web app
+
+Choose exports or industries, then world, continent, country or Indian state. Tabs:
+**Overview** (world map, rankings) · **Opportunities** (charts, table with warnings, held-back list, download) · **Written report** · **Ask anything** (chat; every number checked, facts shown) · **Benchmark** (history test leaderboard and tests) · **Trust & fingerprints** (re-check every SHA-256 with one click).
+
+## The benchmark
+
+| Code | Method |
+|---|---|
+| R | Random order (floor) |
+| A | Classic relatedness density (Hidalgo et al. 2007) |
+| B1 | Logistic regression |
+| B2 | Random forest |
+| B | Gradient boosting |
+| C | Language model re-ranking with checked numbers and hidden names, run separately with Qwen2.5 7B and Llama 3.1 8B |
+
+Primary metric: AUC per place at the 2015 cutoff, with 5-year horizon; also average precision and top-10 hit rate, for every cutoff year. To add your own method, return one score per candidate row (see `rof/methods/baselines.py`).
+
+## Project layout
+
+```
+rof/            the engine (data, maths, methods, history test, statistics, reports, chat, hashing)
+app/            web app (Streamlit)
+tests/          automatic checks
+prereg/         OSF preregistration draft (methods only)
+safety/         safety policy (three levels; fingerprinted in every run)
+docs/           data sources, data card, safety policy guide, impact PDF
+data/templates/ CSV template for Indian state and employment data
+config.yaml     every setting of the study
+LICENSE         AGPL-3.0-only (code) and CC BY 4.0 (documents and outputs)
+NOTICE.md       copyright, licences, third-party data and models
+REPRODUCE.md    exact steps, seeds, models and fingerprints to check every result
+SHA256SUMS.txt  SHA-256 of every file in this package
+tools/          make_release.py: refreshes the files above for each version
+results/        country-level exploratory result tables (figures are drawn from these)
+AUTHORS.yaml, CHANGELOG.md, LICENSE-DOCS.md, RESPONSIBLE_USE.md, OSF_REGISTRATION.md
+COMMERCIAL.md   the paid licence option
+```
+
+## Licence
+
+- **Code, version 0.4.0 and later:** GNU AGPL-3.0-only. Free for research, teaching and open-source use. If you run a changed version as an online service, you must share your changed source code with its users.
+- **Paid option:** a commercial licence for closed products or paid services, from the author. See `COMMERCIAL.md`.
+- **Documents, reports, figures and data outputs:** CC BY 4.0. Tables built from SHRUG (India) data: CC BY-NC-SA 4.0.
+- **Earlier versions stay MIT forever.** These exact files were released under MIT and nothing here changes that:
+
+| Version | File | SHA-256 |
+|---|---|---|
+| 0.1.0 | regional-opportunity-finder-v0.1.0.zip | bb0a998ef9169b43153b36a0e3fdc3d8d187146aa1710712f43629eedbc20d77 |
+| 0.2.0 | regional-opportunity-finder-v0.2.0.zip | 6e05862d9659361c734d9f67c358c5d4eadcfa1acce1ff2b40e796c578e42a40 |
+| 0.3.0 | regional-opportunity-finder-v0.3.0.zip | 8f908e792a0b55691dfa2956f76fcbc51fd17d2b207c39e8b17d951f71ad4060 |
+
+(Hashes computed on 3 December 2026 from the released files. v0.3.0 matches `fingerprints/FINGERPRINTS_2026-11-08.md`.)
+
+## How to cite
+
+PATEL, KEYUR SHAILESHKUMAR (2026). *Regional Opportunity Finder: checked-number AI for finding new industries in countries and Indian states* (Version 0.4.1) [Software]. KP26 Research Lab. ORCID: https://orcid.org/0009-0008-5261-043X
+
+Affiliations: (1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; (2) KP26 Research Lab, London, UK.
+Conducted independently; not an official Brunel University London project.
+
+Machine-readable citation: `CITATION.cff`.
+
+## Key references
+
+Hidalgo, Klinger, Barabási & Hausmann (2007), *Science*; Hausmann & Hidalgo (2009), *PNAS*; Tacchella et al. (2021), arXiv:2103.06017; Gaulier & Zignago (2010), BACI, CEPII; Asher, Lunt, Matsuura & Novosad (2021), SHRUG, *World Bank Economic Review*; Patel (2026), preregistered study of AI music generation and the known-answer check, doi:10.17605/OSF.IO/AMBGF.

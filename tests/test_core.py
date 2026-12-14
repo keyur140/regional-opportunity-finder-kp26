@@ -1,0 +1,433 @@
+# Regional Opportunity Finder (Study 1) — KP26 Research Lab
+# Author: KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent)
+# ORCID: https://orcid.org/0009-0008-5261-043X
+# Affiliations: (1) MSc Artificial Intelligence student, Department of Computer Science,
+#               Brunel University London, UK; (2) KP26 Research Lab, London, UK
+# Note: Conducted independently; not an official Brunel University London project.
+# License: AGPL-3.0-only, or commercial licence (see COMMERCIAL.md). Docs and outputs: CC BY 4.0.
+"""Automatic checks of the maths against hand-computed answers, the leakage guard, hashing and the number checker."""
+import numpy as np
+import pandas as pd
+import pytest
+
+from rof.backtest import GroupData
+from rof.complexity import density, eci_pci, proximity, rca
+from rof.data.synthetic import generate
+from rof.hashing import sha256_df, sha256_text
+from rof.numcheck import check_numbers
+from rof.schema import validate
+from rof.stats import holm, place_metrics
+
+CFG = {"smooth_years": 3, "candidate_max_rca": 0.5, "success_min_rca": 1.0}
+
+
+def test_rca_hand_example():
+    X = np.array([[10.0, 0.0], [5.0, 5.0]])
+    # total 20; place0 share of a0 = 1, world share of a0 = 15/20 -> RCA = 1/0.75
+    R = rca(X)
+    assert R[0, 0] == pytest.approx(4 / 3)
+    assert R[0, 1] == 0
+    assert R[1, 1] == pytest.approx((5 / 10) / (5 / 20))
+
+
+def test_proximity_hand_example():
+    M = np.array([[1, 1, 0], [1, 0, 0], [1, 1, 1]], dtype=bool)
+    phi = proximity(M)
+    # a0 ubiquity 3, a1 ubiquity 2, both in 2 places -> 2/max(3,2)
+    assert phi[0, 1] == pytest.approx(2 / 3)
+    assert phi[1, 2] == pytest.approx(1 / 2)
+    assert np.allclose(phi, phi.T) and np.all(np.diag(phi) == 0)
+
+
+def test_density_range():
+    rng = np.random.default_rng(0)
+    M = rng.random((20, 30)) < 0.3
+    d = density(M, proximity(M))
+    assert d.min() >= 0 and d.max() <= 1 + 1e-12
+
+
+def test_eci_sign_follows_diversity():
+    rng = np.random.default_rng(1)
+    M = rng.random((30, 40)) < np.linspace(0.1, 0.8, 30)[:, None]
+    eci, _ = eci_pci(M)
+    ok = ~np.isnan(eci)
+    assert np.corrcoef(eci[ok], M.sum(1)[ok])[0, 1] > 0
+
+
+def test_df_hash_ignores_row_order():
+    df = pd.DataFrame({"a": [1, 2, 3], "b": ["x", "y", "z"]})
+    assert sha256_df(df) == sha256_df(df.iloc[::-1])
+    assert sha256_text("abc") == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+
+
+def test_number_checker():
+    facts = [{"value": 37.5}, {"value": 1_250_000_000}, {"value": 0.62}]
+    assert check_numbers("Chance is 37.5% and the market is USD 1.25 billion; relatedness 0.62.", facts)["passed"]
+    bad = check_numbers("Chance is 88.4% this year.", facts)
+    assert not bad["passed"] and "88.4%" in bad["unmatched"]
+
+
+def test_no_leakage_in_training():
+    df = validate(generate(seed=1, years=(2000, 2016), n_products=30, n_industries=10, n_capabilities=12))
+    g = GroupData(df[(df.outcome == "exports") & (df.place_level == "country")], CFG)
+    tr = g.train_set(2012, 5, 10**9, 0)
+    assert len(tr) > 0
+    assert (tr["cutoff"] + tr["horizon"] <= 2012).all()
+
+
+def test_features_do_not_use_future():
+    df = validate(generate(seed=2, years=(2000, 2014), n_products=30, n_industries=10, n_capabilities=12))
+    sub = df[(df.outcome == "exports") & (df.place_level == "country")]
+    g1 = GroupData(sub, CFG)
+    g2 = GroupData(sub[sub.year <= 2008], CFG)
+    t1 = g1.table(2008, 5).drop(columns=["label", "horizon"]).reset_index(drop=True)
+    t2 = g2.table(2008, 5).drop(columns=["label", "horizon"]).reset_index(drop=True)
+    pd.testing.assert_frame_equal(t1, t2)
+
+
+def test_metrics_and_holm():
+    y = np.array([1, 0, 1, 0, 0])
+    m = place_metrics(y, np.array([0.9, 0.1, 0.8, 0.2, 0.3]), k=2)
+    assert m["auc"] == 1.0 and m["p_at_2"] == 1.0
+    assert holm([0.01, 0.04, 0.03]) == pytest.approx([0.03, 0.06, 0.06])
+
+
+def test_synthetic_is_deterministic():
+    a = generate(seed=5, years=(2000, 2003), n_products=10, n_industries=5, n_capabilities=8)
+    b = generate(seed=5, years=(2000, 2003), n_products=10, n_industries=5, n_capabilities=8)
+    assert sha256_df(a) == sha256_df(b)
+
+
+class FakeLLM:
+    """Stands in for a real model so the AI code paths are tested without a server."""
+    enabled = True
+
+    def __init__(self, reply):
+        self.reply = reply
+        self.calls = 0
+
+    def chat(self, system, user, json_mode=False):
+        self.calls += 1
+        return self.reply(user) if callable(self.reply) else self.reply
+
+
+def test_llm_rerank_valid_and_fallback():
+    from rof.methods.llm_rank import rerank_place
+    rows = pd.DataFrame({c: np.linspace(0, 1, 6) for c in ["density", "rca_now", "rca_trend", "pci", "activity_growth", "ubiquity"]})
+    base = np.array([0.1, 0.9, 0.5, 0.3, 0.7, 0.2])
+    import json as _j
+    # model reverses whatever codes it is shown
+    def rev(user):
+        codes = [c for c in _j.loads(user.split("Candidates:\n")[1].split("\nRank")[0])]
+        return _j.dumps({"ranking": [c["code"] for c in codes][::-1]})
+    new, audit = rerank_place(FakeLLM(rev), rows, base, k=3, seed=0, place_context={})
+    assert audit["status"] == "ok"
+    top3 = set(np.argsort(-base)[:3])
+    assert set(np.argsort(-new)[:3]) == top3          # only the top-k are reordered
+    assert np.all(new[list(top3)] > 1) and np.all(new[[0, 5, 3]] <= 1)
+    new2, audit2 = rerank_place(FakeLLM("not json"), rows, base, k=3, seed=0, place_context={})
+    assert audit2["status"].startswith("fallback")
+    assert list(np.argsort(-new2)[:3]) == list(np.argsort(-base)[:3])
+
+
+def test_llm_plan_rejects_invented_numbers():
+    from rof.opportunities import llm_plan
+    row = pd.Series({"place_name": "X", "activity_name": "Y", "related_strengths": "Z", "ml_prob": 0.375,
+                     "density": 0.62, "rca_now": 0.1, "pci": 1.2, "value_now": 1000.0, "world_size": 2.5e9,
+                     "growth_pct_per_year": 4.2, "rank": 1, "data_year": 2024})
+    good = FakeLLM("A 37.5% chance; relatedness 0.62; market USD 2.5 billion growing 4.2% a year.")
+    text, audit = llm_plan(good, row, "exports", "TEMPLATE")
+    assert audit["status"] == "llm_checked" and text != "TEMPLATE"
+    bad = FakeLLM("This will create 50,000 jobs and 99.9% success.")
+    text, audit = llm_plan(bad, row, "exports", "TEMPLATE")
+    assert text == "TEMPLATE" and bad.calls == 2
+
+
+def test_full_pipeline_small(tmp_path):
+    """Runs the whole study on tiny synthetic data, with a fake AI, and checks every fingerprint."""
+    import shutil
+    import threading
+    from http.server import HTTPServer
+    from pathlib import Path
+
+    import yaml
+
+    from rof.pipeline import ROOT, run
+    from rof.verify import verify_run
+    from tests.mock_ollama import H as MockHandler
+
+    srv = HTTPServer(("127.0.0.1", 0), MockHandler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    cfg = yaml.safe_load((ROOT / "config.yaml").read_text())
+    cfg["data"]["years"] = [2000, 2012]
+    cfg["data"]["synthetic_sizes"] = {"n_products": 25, "n_industries": 12, "n_capabilities": 10}
+    cfg["backtest"].update({"primary_cutoff": 2006, "llm_cutoffs": [2006], "n_bootstrap": 200, "extra_baselines": True})
+    cfg["llm"].update({"provider": "ollama", "base_url": f"http://127.0.0.1:{srv.server_port}"})
+    cfgp = tmp_path / "cfg.yaml"
+    cfgp.write_text(yaml.safe_dump(cfg))
+    out = "outputs/_test_runs"
+    try:
+        rd = run(str(cfgp), out)
+        assert verify_run(rd)
+        res = pd.read_csv(rd / "backtest/results_per_place.csv")
+        assert {"C_qwen2.5-7b-instruct", "C_llama3.1-8b", "B_ml", "A_density"} <= set(res["method"])
+        assert (rd / "reports/world.html").exists() and any((rd / "reports/india_states").glob("*.html"))
+        assert "KEYUR SHAILESHKUMAR PATEL" in (rd / "reports/world.md").read_text()
+        assert "Use of AI assistance" in (rd / "reports/world.md").read_text()
+        assert "ai_assistance" in (rd / "manifest.json").read_text()
+        opps = pd.read_csv(rd / "forecast/opportunities.csv")
+        assert not opps["activity_id"].isin(["P007", "I005"]).any()           # demo level 1 never shown
+        assert (rd / "forecast/safety_exclusions_log.csv").exists() and (rd / "forecast/safety_warnings_log.csv").exists()
+        assert (rd / "safety_policy_used.yaml").exists()
+        assert "Safety policy and transparency" in (rd / "reports/world.md").read_text()
+        # reader guides: every column of every table is explained
+        assert (rd / "READ_ME_FIRST.html").exists() and (rd / "DATA_DICTIONARY.md").exists()
+        dd = pd.read_csv(rd / "DATA_DICTIONARY.csv")
+        assert (dd["meaning"] != "(not yet described)").all(), dd[dd["meaning"] == "(not yet described)"]
+        # run history: a second identical run shows zero change
+        rd2 = run(str(cfgp), out)
+        assert verify_run(rd2)
+        hist = (ROOT / out / "run_history.jsonl").read_text().strip().splitlines()
+        assert len(hist) == 2
+        comp = (rd2 / "COMPARISON_WITH_PREVIOUS_RUN.md").read_text()
+        assert "+0.0000" in comp or "-0.0000" in comp or "0.0000 |" in comp
+        assert all(x not in comp for x in ["+0.0001", "-0.0001"])
+    finally:
+        srv.shutdown()
+        shutil.rmtree(ROOT / out, ignore_errors=True)
+
+
+# ---------- safety policy ----------
+
+def test_safety_policy_levels():
+    from rof.pipeline import ROOT
+    from rof.safety import SafetyPolicy
+    pol = SafetyPolicy.load(ROOT / "safety/safety_policy.yaml")
+    assert pol.match("HS9301")["safety_level"] == 1          # arms
+    assert pol.match("HS3602")["safety_level"] == 1          # explosives
+    assert pol.match("HS2844")["safety_level"] == 2          # radioactive: shown with a warning
+    assert pol.match("HS2844")["safety_warning"]
+    assert pol.match("HS0101")["safety_level"] == 3          # ordinary product
+    assert pol.match("P007")["safety_level"] == 3            # demo rules only apply to synthetic data
+    demo = SafetyPolicy.load(ROOT / "safety/safety_policy.yaml", synthetic=True)
+    assert demo.match("P007")["safety_level"] == 1 and demo.match("P010")["safety_level"] == 2
+
+
+def test_safety_place_specific_rule():
+    from rof.safety import SafetyPolicy
+    pol = SafetyPolicy({"level2": [{"id": "X", "codes": ["HS1801"], "warning": "w", "places": ["AAA"]}]})
+    assert pol.match("HS1801", "AAA")["safety_level"] == 2
+    assert pol.match("HS1801", "BBB")["safety_level"] == 3
+
+
+def test_safety_never_changes_scores_only_what_is_shown():
+    """Level 1 is held back and logged with its true rank; level 2 keeps its true score; nothing else moves."""
+    import yaml
+
+    from rof.backtest import GroupData
+    from rof.data.synthetic import generate
+    from rof.hashing import Manifest
+    from rof.opportunities import forecast_group
+    from rof.pipeline import ROOT
+    from rof.safety import SafetyPolicy
+
+    cfg = yaml.safe_load((ROOT / "config.yaml").read_text())
+    df = generate(seed=1, years=(2000, 2010), n_products=25, n_industries=12, n_capabilities=10)
+    gdf = df[(df["outcome"] == "exports") & (df["place_level"] == "country")]
+    g = GroupData(gdf, cfg["features"])
+    m = Manifest("t", cfg, ROOT / "rof")
+    pol = SafetyPolicy({"level1": [{"id": "T1", "codes": ["P000", "P001", "P002"]}],
+                        "level2": [{"id": "T2", "codes": ["P003", "P004"], "warning": "w"}]})
+    top0, _, x0 = forecast_group("exports_country", g, cfg, None, m, SafetyPolicy.empty())
+    top1, _, x1 = forecast_group("exports_country", g, cfg, None, m, pol)
+    assert len(x0) == 0 and len(x1) > 0
+    assert not top1["activity_id"].isin(["P000", "P001", "P002"]).any()      # level 1 never shown
+    assert set(x1["activity_id"]) <= {"P000", "P001", "P002"}                 # ...but always logged
+    for pid, sub in top1.groupby("place_id"):                                # ranks shown stay 1..N
+        assert list(sub.sort_values("rank")["rank"]) == list(range(1, len(sub) + 1))
+    # scores are identical with and without the policy
+    a = top0.set_index(["place_id", "activity_id"])["final_score"]
+    b = top1.set_index(["place_id", "activity_id"])["final_score"]
+    common = a.index.intersection(b.index)
+    assert len(common) and np.allclose(a[common], b[common])
+    # the true rank (rank_all) of every shown item matches the run without the policy
+    r0 = top0.set_index(["place_id", "activity_id"])["rank_all"]
+    r1 = top1.set_index(["place_id", "activity_id"])["rank_all"]
+    assert (r0[common] == r1[common]).all()
+    w = top1[top1["activity_id"].isin(["P003", "P004"])]
+    assert (w["safety_level"] == 2).all() and (w["safety_warning"] == "w").all()
+
+
+def test_self_tuning_uses_only_past_years():
+    """Tuning picks settings using the newest PAST cutoff as validation; tested years are never seen."""
+    import yaml
+
+    from rof.backtest import GroupData, ml_settings
+    from rof.pipeline import ROOT
+
+    cfg = yaml.safe_load((ROOT / "config.yaml").read_text())
+    df = generate(seed=3, years=(2000, 2014), n_products=30, n_industries=10, n_capabilities=10)
+    g = GroupData(df[(df["outcome"] == "exports") & (df["place_level"] == "country")], cfg["features"])
+    cutoff = 2012
+    tr = g.train_set(cutoff, 3, 400_000, 1)
+    assert (tr["cutoff"] + tr["horizon"] <= cutoff).all()
+    params, audit = ml_settings(cfg, tr, 1)
+    assert audit["tuned"] and audit["validation_cutoff"] == tr["cutoff"].max() < cutoff
+    assert len(audit["scores"]) == len(cfg["ml_tuning"]["grid"])
+    cfg["ml_tuning"]["enabled"] = False
+    p2, a2 = ml_settings(cfg, tr, 1)
+    assert not a2["tuned"] and p2 == cfg["ml_params"]
+
+
+# ---------- known-answer checks (validity gates) ----------
+def test_known_answer_static_checks_pass():
+    from rof.checks import static_checks
+    rows = static_checks()
+    assert rows and all(r["passed"] for r in rows)
+
+
+def test_known_answer_data_checks_on_synthetic():
+    """Planted signals are found and shuffled answers fall to chance on the study's own (demo) data."""
+    import yaml
+
+    from rof.checks import data_checks
+    from rof.pipeline import ROOT
+
+    cfg = yaml.safe_load((ROOT / "config.yaml").read_text())
+    cfg["backtest"]["primary_cutoff"] = 2008
+    df = generate(seed=4, years=(2000, 2014), n_products=40, n_industries=10, n_capabilities=12)
+    g = GroupData(df[(df["outcome"] == "exports") & (df["place_level"] == "country")], cfg["features"])
+    rows = data_checks("exports_country", g, cfg, 7)
+    gates = {(r["gate"], r["method"]): r for r in rows}
+    assert gates[("G3 planted signal", "A_density")]["passed"]
+    assert gates[("G3 planted signal", "B_ml")]["passed"]
+    assert gates[("G4 shuffled answers", "A_density")]["passed"]
+    assert gates[("G4 shuffled answers", "B_ml")]["passed"]
+
+
+def test_known_answer_catches_flat_and_lazy_scorers():
+    """A scorer that gives everything the same score, or an AI that echoes its input, must FAIL."""
+    import json as _j
+
+    from rof.checks import flat_checks, gate_status, llm_checks, status_for
+
+    cfg = {"checks": {}, "backtest": {}}
+    preds = pd.DataFrame({"place_id": np.repeat(["a", "b", "c"], 5), "score_A_density": np.tile(np.linspace(0, 1, 5), 3),
+                          "score_X_flat": 0.3})
+    rows = flat_checks("g", preds, cfg, 3)
+    res = {r["method"]: r["passed"] for r in rows}
+    assert res["A_density"] and not res["X_flat"]
+
+    def echo(user):
+        rows_ = _j.loads(user.split("Candidates:\n")[1].split("\nRank")[0])
+        return _j.dumps({"ranking": [r["code"] for r in rows_]})
+
+    def reader(user):
+        rows_ = _j.loads(user.split("Candidates:\n")[1].split("\nRank")[0])
+        rows_.sort(key=lambda r: -r["density"])
+        return _j.dumps({"ranking": [r["code"] for r in rows_]})
+
+    bad = llm_checks({"echo": FakeLLM(echo)}, cfg, 1, lambda m: "C_" + m)
+    good = llm_checks({"reader": FakeLLM(reader)}, cfg, 1, lambda m: "C_" + m)
+    assert not all(r["passed"] for r in bad) and all(r["passed"] for r in good)
+    st = gate_status(pd.DataFrame(rows + bad))
+    assert status_for(st, "g", "C_echo").startswith("uninformative") and status_for(st, "g", "A_density") == "passed"
+    assert status_for(st, "g", "X_flat").startswith("uninformative")
+
+
+# ---------- census data (India Economic Census years with gaps) ----------
+def test_census_mode_uses_next_census_and_past_only():
+    df = generate(seed=6, years=(1990, 2013), n_products=20, n_industries=12, n_capabilities=10)
+    df = df[(df["outcome"] == "employment") & (df["place_level"] == "state") & df["year"].isin([1990, 1998, 2005, 2013])]
+    g = GroupData(df, CFG)
+    assert g.census and g.cutoffs({"first_cutoff": 2002}) == [1990, 1998, 2005]
+    t = g.table(1998, 5)
+    assert (t["horizon"] == 7).all() and t["label"].notna().all()   # outcome = next census (2005)
+    tr = g.train_set(2005, 5, 10**6, 0)
+    assert set(tr["cutoff"]) == {1990, 1998} and (tr["cutoff"] + tr["horizon"] <= 2005).all()
+    assert g.table(2013, 5)["label"].isna().all()                    # latest census: no outcome yet
+
+
+def test_exploratory_limits_keep_registered_years_sealed():
+    from rof.pipeline import exploratory_limits
+
+    class M:
+        def __init__(self):
+            self.data, self.w = {}, []
+
+        def warn(self, x):
+            self.w.append(x)
+
+    yearly = generate(seed=2, years=(2000, 2020), n_products=8, n_industries=4, n_capabilities=6)
+    yearly = yearly[yearly["outcome"] == "exports"]
+    census = yearly[yearly["year"].isin([2000, 2005, 2013])].assign(place_level="taluka")
+    cfg = {"backtest": {"llm_cutoffs": [2015]}, "exploratory": {"last_cutoff": 2009, "census_last_year": 2005}}
+    m = M()
+    out = exploratory_limits(cfg, pd.concat([yearly, census]), m)
+    assert cfg["backtest"]["last_cutoff"] == 2009 and cfg["backtest"]["llm_cutoffs"] == []
+    assert out[out["place_level"] == "taluka"]["year"].max() == 2005
+    assert out[out["place_level"] == "country"]["year"].max() == 2020   # yearly data kept; only tested years limited
+    assert any("EXPLORATORY" in w for w in m.w)
+
+
+def test_authorship_branding_and_no_other_email():
+    """Every code file carries the author/lab header; the only email anywhere is the lab address."""
+    import re
+    from pathlib import Path
+
+    from rof.authorship import LAB_EMAIL, author_dict
+
+    root = Path(__file__).resolve().parents[1]
+    code = [p for p in root.rglob("*.py") if "outputs" not in p.parts and ".venv" not in p.parts and p.stat().st_size > 0]
+    assert code
+    for p in code:
+        head = p.read_text(encoding="utf-8").splitlines()[:7]
+        assert head[1] == "# Author: KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent)", p
+        assert head[6].startswith("# License: AGPL-3.0-only"), p
+    email = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z0-9.-]*[A-Za-z]")
+    allowed = {LAB_EMAIL, "noreply@anthropic.com"}
+    texts = {".py", ".md", ".cff", ".yaml", ".toml", ".txt", ".sh", ".bat", ".html"}
+    for p in root.rglob("*"):
+        if not p.is_file() or "outputs" in p.parts or ".venv" in p.parts:
+            continue
+        if p.suffix not in texts and p.name not in {"LICENSE", "Dockerfile"}:
+            continue
+        found = set(email.findall(p.read_text(encoding="utf-8", errors="ignore"))) - allowed
+        assert not found, (p, found)
+    d = author_dict()
+    assert d["publisher"].startswith("KP26 Research Lab") and d["lab_contact"] == LAB_EMAIL
+    assert "AGPL-3.0-only" in d["license_code"]
+    for bad in ("Ltd", "Limited", "Director"):
+        assert bad not in d["publisher"]
+
+
+def test_release_metadata_is_complete_and_fresh():
+    """The package carries its own reproducibility metadata, and it matches the real files."""
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    import yaml
+
+    from rof import __version__
+
+    root = Path(__file__).resolve().parents[1]
+    for name in ("CITATION.cff", "LICENSE", "NOTICE.md", "COMMERCIAL.md", "REPRODUCE.md", "SHA256SUMS.txt"):
+        assert (root / name).is_file(), f"missing {name}"
+    cff = yaml.safe_load((root / "CITATION.cff").read_text(encoding="utf-8"))
+    assert str(cff["version"]) == __version__
+    r = subprocess.run([sys.executable, str(root / "tools" / "make_release.py"), "--check"], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_authors_yaml_matches_code():
+    from pathlib import Path
+
+    import yaml
+
+    from rof.authorship import AUTHOR_AFFILIATIONS, AUTHOR_NAME, AUTHOR_NOTE, AUTHOR_ORCID
+
+    a = yaml.safe_load((Path(__file__).resolve().parents[1] / "AUTHORS.yaml").read_text(encoding="utf-8"))
+    who = a["authors"][0]
+    assert who["name"] == AUTHOR_NAME and who["orcid"] == AUTHOR_ORCID
+    assert who["affiliations"] == AUTHOR_AFFILIATIONS and a["note"] == AUTHOR_NOTE
