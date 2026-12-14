@@ -6,13 +6,13 @@
 
 > **In easy words:** every 3 months the project checks if the public data has changed. Only when it has, a new set of
 > forward-looking lists (an "issue") is made, sealed with SHA-256, written up as a world report and shown on the live page.
-> Until the study is registered on OSF, every issue is a **practice** issue and is never counted or scored.
+> The study was registered on OSF on 14 December 2026 (https://doi.org/10.17605/OSF.IO/CSDQ5). The issue made before that day is a **practice** issue and is never counted or scored; issues made from now on use the registered configuration and are counted.
 
 ## Status today (facts)
 
 | Item | Value |
 |---|---|
-| Counted issues | 0 (the study is not registered; see `OSF_REGISTRATION.md`) |
+| Counted issues | 0 so far (registered 14 December 2026; the first counted issue is made when a data source next changes) |
 | Practice issues | 1: `live/practice/2026-Q4/` |
 | Practice issue made from | exploratory run `20261102T171906Z_real_7bd75ae9`, software 0.3.0, method B (gradient boosting) |
 | Places in the practice issue | 226 countries, 35 Indian states, 628 districts, 5,881 talukas |
@@ -33,7 +33,7 @@
 | A source has a newer version than `live/sources.json` | the same workflow downloads the data (`tools/fetch_data.py`), runs the code, checks every fingerprint of the run, stops if a known-answer check failed, seals the issue, writes the world report, commits it and rebuilds the live page | automatic |
 | Any step fails | nothing is published; GitHub emails the author; the files of the failed attempt are not committed | automatic |
 
-Which configuration runs: before registration there is no file `live/REGISTERED.json`, so the run uses `config_exploratory.yaml` (registered test years stay sealed) and the issue is a practice issue. After registration that file names the registered configuration and issues are counted.
+Which configuration runs: the file `live/REGISTERED.json` (added on 14 December 2026) names the registered configuration, `config_confirmatory.yaml`, so issues are counted. Without that file the run would use `config_exploratory.yaml` and make a practice issue.
 
 A test without publishing: Actions, `live-quarterly`, "Run workflow", tick "force", leave "publish" off. The issue is then named `<quarter>-test-<number>`, is not committed, and can be downloaded from the run page for 90 days.
 

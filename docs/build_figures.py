@@ -154,7 +154,7 @@ def key_numbers():
         (f"{int(k.passed.sum())} of {int(k.checks.sum())}", "known-answer checks passed", "before any result was read", "#008a17"),
         (f"{d.cutoff.nunique()}", "'today' years tested", f"{d.cutoff.min()} to {d.cutoff.max()}, early years only", "#f2a600"),
         ("0", "sealed test years looked at", "2012, 2015; India 2005 to 2013", "#ee7fac"),
-        ("not run", "AI method (C) on real data", "runs after registration", "#9a9a9a"),
+        ("not run", "AI method (C) on real data", "runs in the registered test", "#9a9a9a"),
     ]
     fig, axes = plt.subplots(2, 4, figsize=(11.5, 4.6))
     for ax, (big, label, small, col) in zip(axes.ravel(), tiles):
@@ -176,7 +176,7 @@ def history_test():
     ax.set_xlim(1999, 2025.5)
     ax.set_ylim(0, 4.2)
     ax.set_axis_off()
-    rows = [(2007, "exploratory (done)", "#257de0"), (2012, "sealed until registration", "#9a9a9a"), (2015, "sealed: main registered test", "#9a9a9a")]
+    rows = [(2007, "exploratory (done)", "#257de0"), (2012, "sealed: second registered year", "#9a9a9a"), (2015, "sealed: main registered test", "#9a9a9a")]
     for i, (t, note, col) in enumerate(rows):
         y = 3.2 - i * 1.15
         ax.add_patch(plt.Rectangle((2000, y), t - 2000, 0.5, facecolor="#cfe2f9" if col != "#9a9a9a" else "#e3e3e3", edgecolor="white"))

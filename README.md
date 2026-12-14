@@ -249,7 +249,7 @@ Every 3 months a workflow checks the public data sources. Only when the data cha
 
 | Fact | Value |
 |---|---|
-| Status | **practice** (the study is not registered; practice issues are never counted or scored) |
+| Status | registered 14 December 2026; the one issue so far is a **practice** issue (never scored); issues from now on are counted |
 | Practice issue | [`live/practice/2026-Q4/`](live/practice/2026-Q4/), from the exploratory run |
 | Places | 226 countries, 35 Indian states, 628 districts, 5,881 talukas (no village data exists in the source) |
 | Data year | countries 2024; India 2005 census |

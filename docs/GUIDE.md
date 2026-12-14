@@ -137,7 +137,10 @@ A scorer can run without errors and still measure nothing. So each run first pas
 
 ### 2.6 What is registered and what is not
 
-The plan fixes the main test in advance: cutoff year 2015 for countries (and 2012 as a second), census 2005 to 2013 for India. These years have not been looked at. Items marked [CONFIRM] in the plan are still to be confirmed by the author. Nothing is registered yet.
+The plan fixes the main test in advance: cutoff year 2015 for countries (and 2012 as a second), census 2005 to 2013 for India. These years have not been looked at. The plan was registered and made public on OSF on 14 December 2026 (https://doi.org/10.17605/OSF.IO/CSDQ5), before any of these years was opened. A second country group (jobs by industry, ILOSTAT, 35 countries) is tested at 2015 too.
+
+![What the registered test checks: data years, main 'today' year and outcome years for each source.](img/registered_test.png)
+
 
 ## Part 3. For people who want to check or rebuild
 
@@ -152,8 +155,9 @@ python -m rof verify              # re-checks every SHA-256 of the run
 ### 3.2 Real data
 
 ```
-python tools/fetch_data.py                                # BACI (2.4 GB zip) and SHRUG (2.2 GB)
+python tools/fetch_data.py                               # BACI, SHRUG, ILOSTAT and DGCI&S
 python -m rof run --config config_exploratory.yaml        # early years only; registered years stay sealed
+python -m rof run --config config_confirmatory.yaml       # the registered study (needs Ollama with the two models); run once
 ```
 
 Exact versions, seeds and model names: `REPRODUCE.md`.

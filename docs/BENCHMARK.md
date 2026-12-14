@@ -51,7 +51,7 @@ No look-ahead: B is trained only on earlier cutoffs whose outcome window ended o
 | Comparison | paired over places: mean difference, 95% range from 10,000 bootstrap resamples of places (seed 20261028), Wilcoxon signed-rank p-value, Holm correction |
 | Supported when | Holm-adjusted p < 0.05 **and** the mean difference is positive |
 
-## 5. Registered tests (sealed until OSF registration)
+## 5. Registered tests (registered on OSF, 14 December 2026, doi:10.17605/OSF.IO/CSDQ5; run once)
 
 | Hypothesis | Test | Primary year |
 |---|---|---|

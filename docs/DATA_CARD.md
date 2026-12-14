@@ -33,7 +33,7 @@ Each run folder has `READ_ME_FIRST` (results at a glance), `DATA_DICTIONARY` (ev
 Every run tests every scorer on cases with a known answer before its results are read (`checks/known_answer_checks.md`). A method that fails is reported as uninformative, not replaced. Exploratory runs made before registration (`config_exploratory.yaml`) test only early years and carry an EXPLORATORY banner.
 
 ## Safety
-The safety policy (`safety/safety_policy.yaml`, see `docs/SAFETY.md`) changes only what is shown as a recommendation, never a score. All history-test outputs include every activity. The level 2 lists are provisional until confirmed before the OSF registration.
+The safety policy (`safety/safety_policy.yaml`, see `docs/SAFETY.md`) changes only what is shown as a recommendation, never a score. All history-test outputs include every activity. The level 2 lists were confirmed by the author on 14 December 2026 and are part of the OSF registration.
 
 ## Use of AI assistance
 An AI assistant (Claude, by Anthropic) was used to help draft text, write and test code, and prepare documents. The research idea, the study design and every key decision were made by the author, who reviewed all outputs and takes full responsibility for the work.

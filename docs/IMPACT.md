@@ -21,7 +21,7 @@ This document is not part of the preregistration. The preregistration describes 
 | Machine learning against the classic formula, countries, 2007 to 2009 | mean AUC 0.729 against 0.671 (difference +0.057, 95% range 0.046 to 0.068), 222 countries | `results/exploratory_countries/comparisons.csv` |
 | AI method (C) on real data | **not run yet** | - |
 | Registered tests (2012, 2015; India 2005 to 2013) | **sealed, not looked at** | `OSF_REGISTRATION.md` |
-| Preregistration | **draft, not registered yet** | `prereg/` |
+| Preregistration | **registered on OSF, 14 December 2026**: https://doi.org/10.17605/OSF.IO/CSDQ5 | `prereg/`, `OSF_REGISTRATION.md` |
 
 ## 2. What these numbers mean, and do not mean
 
@@ -38,7 +38,7 @@ This document is not part of the preregistration. The preregistration describes 
 
 | Who | What the tool gives them | Evidence today |
 |---|---|---|
-| Researchers | A fixed, open test: same places, labels, scores and seeds for every method | Exists now; 25 tests pass; reruns free |
+| Researchers | A fixed, open test: same places, labels, scores and seeds for every method | Exists now; 29 tests pass; reruns free |
 | Builders of AI advice tools | A design where the AI may only use numbers that code computed and a checker verified | The checker passes its known-answer checks (3 of 3). Effect on accuracy: not tested yet (H2, H3) |
 | Countries and policy teams | Ranked options with plain plans and traceable numbers | Countries, early years only: AUC 0.729 (B) and 0.671 (A) |
 | Indian states, districts, talukas | The same at local level | Exploratory run (1998 census as today): B minus A in AUC was +0.003 for districts, -0.001 for talukas and -0.031 for states; every 95% range includes zero. Tables are with the OSF project. Data ends in 2013 |
