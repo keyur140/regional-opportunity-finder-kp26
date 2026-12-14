@@ -9,8 +9,10 @@
 
     python tools/build_site.py --issue-dir live/practice/2026-Q4 --out site
 
-The page lets anyone search a country, Indian state, district or taluka and see its ranked opportunities.
-Every number shown is copied from the sealed issue files; the page computes nothing.
+The page lets anyone search a country, Indian state, district or taluka and see its ranked opportunities, in an
+Easy view (plain sentences) or an Expert view (all numbers). It also shows the ledger (every sealed issue with its
+seal and scoring status) and the track record (history-test scores from the result tables in the repository).
+Every number shown is copied from the sealed issue files and result tables; the page computes nothing.
 """
 from __future__ import annotations
 
@@ -61,6 +63,60 @@ def place_records(opp: pd.DataFrame, stg: pd.DataFrame) -> dict:
     return out
 
 
+def ledger() -> list[dict]:
+    """Every sealed issue in the repository (practice and counted), newest first, with its seal and scoring status.
+    Scores are read from live/scores/<issue>.json when that file exists; nothing is computed here."""
+    rows = []
+    for kind_dir, counted in (("issues", True), ("practice", False)):
+        for d in sorted((ROOT / "live" / kind_dir).glob("*/")):
+            mf = d / "ISSUE_MANIFEST.json"
+            if not mf.exists():
+                continue
+            man = json.loads(mf.read_text(encoding="utf-8"))
+            root = (d / "ISSUE_ROOT.txt").read_text(encoding="utf-8").strip().splitlines()[-1].split()[-1]
+            g = man.get("groups", {})
+            cy = (g.get("exports_country") or {}).get("data_year")
+            sf = ROOT / "live" / "scores" / f"{man['issue']}.json"
+            score = json.loads(sf.read_text(encoding="utf-8")) if sf.exists() else None
+            if not counted:
+                status = "Practice: never scored"
+            elif score:
+                status = "Scored"
+            else:
+                status = f"Waiting: scored once, when trade data for {cy + int(man.get('horizon_years', 5))} exist" if cy else "Waiting for outcome data"
+            rows.append({"issue": man["issue"], "counted": counted, "kind": man["kind"], "status": status, "score": score,
+                         "country_year": cy, "india_year": (g.get("employment_state") or {}).get("data_year"),
+                         "places": int(sum(v.get("places", 0) for v in g.values())), "run": man.get("made_from_run"),
+                         "software": man.get("software_version"), "methods": man.get("method_used"), "root": root,
+                         "folder": f"live/{kind_dir}/{d.name}"})
+    return sorted(rows, key=lambda r: (r["issue"], r["counted"]), reverse=True)
+
+
+def track_record() -> dict:
+    """History-test scores copied from the result tables in the repository: the registered test when its tables
+    exist (results/registered/), and the exploratory early-years run. Nothing is computed here except rounding."""
+    out = {"registration": None, "registered": None, "exploratory": None}
+    rj = ROOT / "live" / "REGISTERED.json"
+    if rj.exists():
+        out["registration"] = json.loads(rj.read_text(encoding="utf-8"))
+    for key, folder in (("registered", "registered"), ("exploratory", "exploratory_countries")):
+        lb = ROOT / "results" / folder / "leaderboard_by_year.csv"
+        if not lb.exists():
+            continue
+        d = pd.read_csv(lb)
+        d = d[d["method"].isin(["R_random", "A_density", "B_ml"]) | d["method"].str.startswith("C_")]
+        rec = {"by_year": [[r.group, int(r.cutoff), r.method, _num(r.auc, 3), _num(r.p_at_10, 3)] for r in d.itertuples()], "tests": []}
+        cp = ROOT / "results" / folder / "comparisons.csv"
+        if cp.exists():
+            c = pd.read_csv(cp)
+            c = c[c["metric"] == "auc"]
+            rec["tests"] = [[r.analysis, r.group, r.method_a, r.method_b, int(r.n_places), _num(r.mean_a, 3), _num(r.mean_b, 3),
+                             _num(r.mean_diff, 3), _num(r.ci_low, 3), _num(r.ci_high, 3), _num(r.p_holm, 4), _txt(getattr(r, "gate_status", None))]
+                            for r in c.itertuples()]
+        out[key] = rec
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--issue-dir", required=True)
@@ -103,6 +159,8 @@ def main() -> int:
         shutil.copytree(issue_dir / "report", out / "report", dirs_exist_ok=True)
     (out / "data" / "index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (out / "data" / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+    (out / "data" / "ledger.json").write_text(json.dumps(ledger(), ensure_ascii=False, indent=1), encoding="utf-8")
+    (out / "data" / "track.json").write_text(json.dumps(track_record(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (out / "index.html").write_text((ROOT / "tools" / "site_template.html").read_text(encoding="utf-8"), encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
     size = sum(p.stat().st_size for p in out.rglob("*") if p.is_file())

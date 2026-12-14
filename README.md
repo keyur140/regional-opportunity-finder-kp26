@@ -254,11 +254,20 @@ Every 3 months a workflow checks the public data sources. Only when the data cha
 | Places | 226 countries, 35 Indian states, 628 districts, 5,881 talukas (no village data exists in the source) |
 | Data year | countries 2024; India 2005 census |
 | World report | [`WORLD_REPORT.md`](live/practice/2026-Q4/report/WORLD_REPORT.md) · [`WORLD_REPORT.pdf`](live/practice/2026-Q4/report/WORLD_REPORT.pdf) |
-| Live page online | not yet: GitHub Pages needs the repository to be public |
+| Live page online | not yet: the author switches GitHub Pages on once (Settings, Pages, branch `gh-pages`) |
+| Live page views | **Easy** (plain words: more likely than not, possible, less likely, unlikely) and **Expert** (every number and fingerprint) |
+| Track record | on the page: registration status, test results by year, and the score of every counted issue, good or bad |
+| Ledger | on the page: every sealed issue with its type (practice or counted), data year, places, status and SHA-256 seal |
 
 ![Live page, home: practice banner, number of places, search by level.](docs/img/live_home.png)
 
-![Live page, one country (India): top 10 opportunities with chance, relatedness, world growth and what each builds on.](docs/img/live_country.png)
+![Live page, Easy view for one country (India): top 10 with a plain word and a chance out of 100.](docs/img/live_easy.png)
+
+![Live page, track record: registration status and history test scores by year.](docs/img/live_track_record.png)
+
+![Live page, ledger: every sealed issue.](docs/img/live_ledger.png)
+
+![Live page, Expert view for one country (India): top 10 opportunities with chance, relatedness, world growth and what each builds on.](docs/img/live_country.png)
 
 ![Live page, one Indian district (Pune). India data: non-commercial licence.](docs/img/live_district.png)
 

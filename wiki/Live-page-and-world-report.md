@@ -13,3 +13,14 @@ Every 3 months a GitHub workflow checks the public data. Only when the data chan
 ![Live page, home](https://raw.githubusercontent.com/keyur140/regional-opportunity-finder-kp26/main/docs/img/live_home.png)
 
 ![Live page, one country](https://raw.githubusercontent.com/keyur140/regional-opportunity-finder-kp26/main/docs/img/live_country.png)
+
+## Easy view, Expert view, track record and ledger
+
+| Part of the live page | What it shows |
+|---|---|
+| Easy view (default) | Top 10 per place as cards. Fixed words: *more likely than not* (50 in 100 or more), *possible* (20 to 49), *less likely* (5 to 19), *unlikely* (under 5). |
+| Expert view | Every number: chance, relatedness, world growth, what it builds on, row fingerprints. |
+| Track record | Registration (DOI), the registered test results once run, history test scores by year, and how many counted issues have been scored. Misses are shown like hits. |
+| Ledger | One row per sealed issue: practice or counted, data year, number of places, status, SHA-256 seal. |
+
+The words in Easy view are a fixed scale applied to the same numbers; they do not change any score or rank. The page is built by `tools/build_site.py`, which writes `data/ledger.json` and `data/track.json` from `live/`, `live/REGISTERED.json` and `results/`. Scores of counted issues are read from `live/scores/<issue>.json` when they exist (first one is due five years after the first counted issue).

@@ -19,7 +19,7 @@
 | Data year, countries | 2024 (CEPII BACI, version V202601) |
 | Data year, India | 2005 (Economic Census through SHRUG; the 2013 census was removed in that run to keep the registered test sealed) |
 | Smallest Indian unit | taluka (sub-district). The source has no village-level industry table. |
-| Live page online | no. GitHub Pages needs a public repository. |
+| Live page online | not yet. The author switches GitHub Pages on once (branch `gh-pages`). |
 | 3-month routine (`live-quarterly`) | tested once in full on GitHub on 2026-12-14 (run 49266166431, test mode, not published): downloaded BACI V202601 and SHRUG, ran the exploratory configuration in about 30 minutes, 2,712 run files re-checked by SHA-256, 43 of 43 known-answer checks passed, test issue sealed and world report written. The whole job took about 46 minutes. |
 | Not yet tested | the scheduled start (first date: 5 January 2027), the "publish" step that commits a new issue, and a counted issue (needs registration) |
 | Page build workflow (`live-site`) | ran on GitHub on 2026-12-14 and built the page into the gh-pages branch |
@@ -72,3 +72,14 @@ python tools/build_site.py --issue-dir live/issues/2027-Q1 --out site    # optio
 1. Make the repository public.
 2. Settings, Pages, Source: "Deploy from a branch", branch `gh-pages`, folder `/`.
 3. Actions, `live-site`, "Run workflow".
+
+## Easy view, Expert view, track record and ledger
+
+| Part of the live page | What it shows |
+|---|---|
+| Easy view (default) | Top 10 per place as cards. Fixed words: *more likely than not* (50 in 100 or more), *possible* (20 to 49), *less likely* (5 to 19), *unlikely* (under 5). |
+| Expert view | Every number: chance, relatedness, world growth, what it builds on, row fingerprints. |
+| Track record | Registration (DOI), the registered test results once run, history test scores by year, and how many counted issues have been scored. Misses are shown like hits. |
+| Ledger | One row per sealed issue: practice or counted, data year, number of places, status, SHA-256 seal. |
+
+The words in Easy view are a fixed scale applied to the same numbers; they do not change any score or rank. The page is built by `tools/build_site.py`, which writes `data/ledger.json` and `data/track.json` from `live/`, `live/REGISTERED.json` and `results/`. Scores of counted issues are read from `live/scores/<issue>.json` when they exist (first one is due five years after the first counted issue).

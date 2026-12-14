@@ -34,26 +34,60 @@ th{color:var(--muted);font-weight:600;font-size:.8rem}td.num{text-align:right;fo
 .tile{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:10px;padding:10px 12px}
 .tile b{display:block;font-size:1.5rem}.tile span{color:var(--muted);font-size:.85rem}
 details{margin-top:8px}summary{cursor:pointer;color:var(--muted)}code{font-size:.78rem;word-break:break-all}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#000;padding:10px 14px;z-index:9}.skip:focus{left:8px;top:8px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+nav.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav.top div{max-width:1060px;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+nav.top a{color:var(--ink);text-decoration:none;padding:8px 4px;font-weight:600;font-size:.93rem}nav.top a:hover{text-decoration:underline}
+.seg{margin-left:auto;display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:var(--card);color:var(--ink);font:inherit;font-weight:600;padding:8px 16px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+ol.easy{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+ol.easy li{border:1px solid var(--line);border-left:6px solid var(--muted);border-radius:10px;padding:10px 12px}
+ol.easy li.w3{border-left-color:var(--aqua)}ol.easy li.w2{border-left-color:var(--blue)}ol.easy li.w1{border-left-color:var(--yellow)}
+ol.easy b.t{font-size:1.02rem}.word{display:inline-block;border-radius:999px;background:var(--chip);padding:2px 10px;font-size:.85rem;font-weight:600;margin-right:6px}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700;background:var(--chip)}
+.badge.p{background:var(--warnbg);color:var(--warnink)}.badge.c{background:#d9f3e4;color:#0b5a2a}
+.yr{display:grid;grid-template-columns:52px 1fr;gap:4px 10px;align-items:center;margin:8px 0}
+.yr .b{display:flex;align-items:center;gap:8px;font-size:.85rem;font-variant-numeric:tabular-nums}
+.yr .b i{display:block;height:12px;border-radius:0 4px 4px 0;min-width:2px}
+.key span{display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-size:.88rem}.key i{width:14px;height:12px;border-radius:3px;display:inline-block}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.fact{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.fact b{display:block;font-size:1.15rem}
+body.easy .x{display:none}body.expert .e{display:none}
 footer{color:var(--muted);font-size:.85rem;padding:8px 16px 30px;max-width:1060px;margin:0 auto}a{color:var(--blue)}
+section{scroll-margin-top:110px}
 </style>
 </head>
-<body>
+<body class="easy">
+<a class="skip" href="#find">Skip to the search</a>
 <header><h1>Regional Opportunity Finder</h1><p>What could your place grow next? Search a country, Indian state, district or taluka.</p></header>
-<main>
+<nav class="top" aria-label="Sections"><div>
+  <a href="#find">Find a place</a><a href="#track">Track record</a><a href="#ledger">Ledger</a><a href="#read">How to read</a>
+  <span class="seg" role="group" aria-label="View"><button type="button" id="bEasy" aria-pressed="true">Easy</button><button type="button" id="bExp" aria-pressed="false">Expert</button></span>
+</div></nav>
+<main id="main">
 <div id="banner" class="banner" hidden></div>
 <p id="rep" hidden style="margin:0 0 12px"><a href="report/WORLD_REPORT.pdf">World report for this issue (PDF)</a> · <a href="report/WORLD_REPORT.md">text version</a></p>
 <section class="tiles" id="tiles"></section>
-<section class="card" style="margin-top:14px">
+<section class="card" style="margin-top:14px" id="find">
+  <h2>Find a place</h2>
   <div class="tabs" id="tabs" role="group" aria-label="Level"></div>
   <label for="q" class="muted">Type a place name</label>
   <input id="q" type="search" placeholder="For example: Kenya, Gujarat, Pune" autocomplete="off">
-  <ul id="hits"></ul>
+  <ul id="hits" aria-live="polite"></ul>
 </section>
-<section class="card" id="place" hidden></section>
+<section class="card" id="place" hidden tabindex="-1" aria-live="polite"></section>
 <section class="card" id="common"></section>
-<section class="card">
+<section class="card" id="track"><h2>Track record</h2><div id="trackbody" class="muted">Loading…</div></section>
+<section class="card" id="ledger"><h2>Ledger: every sealed issue</h2>
+  <p class="muted">Each issue is a set of lists that was locked with a SHA-256 seal before any outcome existed. Issues are never edited. Practice issues are never scored. Counted issues are scored once, five years later, and the score is shown here whether it is good or bad.</p>
+  <div id="ledgerbody" class="muted">Loading…</div></section>
+<section class="card" id="read">
   <h2>How to read this page</h2>
   <ul>
+    <li><b>Easy view</b> uses four fixed words: <i>more likely than not</i> (50 in 100 or more), <i>possible</i> (20 to 49 in 100), <i>less likely</i> (5 to 19 in 100), <i>unlikely</i> (under 5 in 100). <b>Expert view</b> shows every number.</li>
     <li><b>Chance</b> is the model's estimate that the place becomes strong in this activity within <span id="hz">5</span> years. It is an estimate, not a promise.</li>
     <li><b>Relatedness</b> shows how close the activity is to what the place already does well (0 to 1).</li>
     <li>New strengths are rare. In the history test so far, about 14 in 100 top-10 suggestions for countries came true within five years. Treat the list as a first screen.</li>
@@ -70,25 +104,50 @@ footer{color:var(--muted);font-size:.85rem;padding:8px 16px 30px;max-width:1060p
 <script>
 const $=s=>document.querySelector(s),esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LV={c:"Countries",s:"Indian states",d:"Indian districts",t:"Indian talukas"},LN={c:"country",s:"state",d:"district",t:"taluka"};
-let INDEX=[],META={},level="c",cache={};
+let INDEX=[],META={},level="c",cache={},cur=null,LEDGER=[],TRACK={};
+const WORD=p=>p==null?["not estimated",0]:p>=.5?["more likely than not",3]:p>=.2?["possible",2]:p>=.05?["less likely",1]:["unlikely",0];
+const MN={R_random:"Random order",A_density:"A: classic formula",B_ml:"B: machine learning"},MC={A_density:"var(--blue)",B_ml:"var(--orange)"};
+const mname=m=>MN[m]||m.replace(/^C_/,"C: AI model "),mcol=(m,i)=>MC[m]||["var(--aqua)","var(--yellow)"][i%2];
+const GN={exports_country:"Countries (exports)",employment_country:"Countries (jobs)",employment_state:"Indian states",employment_district:"Indian districts",employment_taluka:"Indian talukas"};
+function view(v){document.body.className=v;$("#bEasy").setAttribute("aria-pressed",v==="easy");$("#bExp").setAttribute("aria-pressed",v==="expert");try{localStorage.setItem("rofView",v)}catch(e){}}
 async function j(u){const r=await fetch(u);if(!r.ok)throw new Error(u);return r.json()}
 function tabs(){const have=[...new Set(INDEX.map(r=>r[2]))];$("#tabs").innerHTML=Object.keys(LV).filter(k=>have.includes(k)).map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===level}">${LV[k]} (${INDEX.filter(r=>r[2]===k).length})</button>`).join("");
  $("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{level=b.dataset.k;tabs();search()})}
-function search(){const q=$("#q").value.trim().toLowerCase();const rows=INDEX.filter(r=>r[2]===level&&(!q||r[1].toLowerCase().includes(q))).slice(0,q?60:25);
+function search(){const q=$("#q").value.trim().toLowerCase();const rows=INDEX.filter(r=>r[2]===level&&(!q||r[1].toLowerCase().includes(q)));if(q){const k=r=>{const n=r[1].toLowerCase();return n===q?0:n.startsWith(q)?1:2};rows.sort((a,b)=>k(a)-k(b))}rows.length=Math.min(rows.length,q?60:25);
  $("#hits").innerHTML=rows.map(r=>`<li><button type="button" data-id="${esc(r[0])}" data-f="${esc(r[3])}">${esc(r[1])}<span class="lvl">${LN[r[2]]}</span></button></li>`).join("")||`<li class="muted">No place found.</li>`;
  $("#hits").querySelectorAll("button").forEach(b=>b.onclick=()=>show(b.dataset.id,b.dataset.f))}
 async function show(id,f){cache[f]??=await j(`data/${f}.json`);const p=cache[f][id],el=$("#place");const max=Math.max(...p.o.map(o=>o[2]||0),.0001);
- el.hidden=false;el.innerHTML=`<h2>${esc(p.n)}</h2><p class="muted">Data year ${p.y} · method ${esc(p.m)} · looking ${META.horizon} years ahead${level!=="c"?" · India data: non-commercial licence":""}</p>
- <div class="tablewrap"><table><thead><tr><th>#</th><th>Opportunity</th><th>Chance</th><th></th><th>Relatedness</th><th>World growth per year</th><th>Builds on</th></tr></thead><tbody>${p.o.map(o=>`<tr><td class="num">${o[0]}</td><td>${esc(o[1])}${o[6]===2?`<br><span class="warn" title="${esc(o[8])}">Warning</span> <span class="muted">${esc(o[7])}</span>`:""}</td><td class="num">${o[2]==null?"":(o[2]*100).toFixed(1)+"%"}</td><td><div class="bar" aria-hidden="true"><i style="width:${Math.round(100*(o[2]||0)/max)}%"></i></div></td><td class="num">${o[3]==null?"":o[3].toFixed(2)}</td><td class="num">${o[4]==null?"":(o[4]>0?"+":"")+o[4].toFixed(1)+"%"}</td><td class="muted">${esc((o[9]||"").split(";").slice(0,2).join(";"))}</td></tr>`).join("")}</tbody></table></div>
+ el.hidden=false;el.innerHTML=`<h2>${esc(p.n)}</h2><p class="muted">Data year ${p.y} · <span class="x">method ${esc(p.m)} · </span>looking ${META.horizon} years ahead${level!=="c"?" · India data: non-commercial licence":""}</p>
+ <div class="e"><p>These are the new activities this place is most likely to become strong in, best first. An estimate, not a promise.</p>
+ <ol class="easy">${p.o.map(o=>{const w=WORD(o[2]);const b=(o[9]||"").split(";").slice(0,2).map(t=>t.trim()).filter(Boolean).join(" and ");return `<li class="w${w[1]}"><b class="t">${o[0]}. ${esc(o[1])}</b><br><span class="word">${w[0]}</span>${o[2]==null?"":`about ${Math.round(o[2]*100)} in 100`}${b?`<br><span class="muted">Builds on what the place already does well: ${esc(b)}</span>`:""}${o[6]===2?`<br><span class="warn">Warning</span> <span class="muted">${esc(o[7])}</span>`:""}</li>`}).join("")}</ol></div>
+ <div class="tablewrap x"><table><thead><tr><th>#</th><th>Opportunity</th><th>Chance</th><th></th><th>Relatedness</th><th>World growth per year</th><th>Builds on</th></tr></thead><tbody>${p.o.map(o=>`<tr><td class="num">${o[0]}</td><td>${esc(o[1])}${o[6]===2?`<br><span class="warn" title="${esc(o[8])}">Warning</span> <span class="muted">${esc(o[7])}</span>`:""}</td><td class="num">${o[2]==null?"":(o[2]*100).toFixed(1)+"%"}</td><td><div class="bar" aria-hidden="true"><i style="width:${Math.round(100*(o[2]||0)/max)}%"></i></div></td><td class="num">${o[3]==null?"":o[3].toFixed(2)}</td><td class="num">${o[4]==null?"":(o[4]>0?"+":"")+o[4].toFixed(1)+"%"}</td><td class="muted">${esc((o[9]||"").split(";").slice(0,2).join(";"))}</td></tr>`).join("")}</tbody></table></div>
  <h3 style="margin:14px 0 2px;font-size:1rem">Strong today</h3><div class="chips">${p.s.map(s=>`<span>${esc(s[0])}</span>`).join("")||'<span class="muted">none listed</span>'}</div>
- <details><summary>Fingerprints of these rows (SHA-256)</summary>${p.o.map(o=>`<div><code>${o[0]}. ${esc(o[10])}</code></div>`).join("")}</details>`;
- el.scrollIntoView({behavior:"smooth",block:"start"});history.replaceState(null,"","#"+encodeURIComponent(id))}
+ <details class="x"><summary>Fingerprints of these rows (SHA-256)</summary>${p.o.map(o=>`<div><code>${o[0]}. ${esc(o[10])}</code></div>`).join("")}</details>`;
+ el.scrollIntoView({block:"start"});el.focus({preventScroll:true});history.replaceState(null,"","#"+encodeURIComponent(id))}
+function bars(rec){const groups=[...new Set(rec.by_year.map(r=>r[0]))];return groups.map(g=>{const rows=rec.by_year.filter(r=>r[0]===g&&r[3]!=null),years=[...new Set(rows.map(r=>r[1]))].sort(),ms=[...new Set(rows.map(r=>r[2]))].filter(m=>m!=="R_random");
+ return `<h3 style="font-size:1rem;margin:14px 0 4px">${esc(GN[g]||g)}</h3><p class="key">${ms.map((m,i)=>`<span><i style="background:${mcol(m,i)}"></i>${esc(mname(m))}</span>`).join("")}<span class="muted">score 0.5 = guessing, 1.0 = perfect</span></p><p class="muted" style="margin:0 0 6px">A year with no bar for a method means the method had too few earlier years to learn from.</p>
+ ${years.map(y=>`<div class="yr"><b>${y}</b><div>${ms.map((m,i)=>{const r=rows.find(r=>r[1]===y&&r[2]===m);return r?`<div class="b"><i style="background:${mcol(m,i)};width:${Math.max(0,Math.round((r[3]-.5)*200))}%"></i>${r[3].toFixed(3)}</div>`:""}).join("")}</div></div>`).join("")}`}).join("")}
+function tests(rec,which){const t=rec.tests.filter(r=>r[0]===which);if(!t.length)return"";return `<div class="tablewrap" tabindex="0" role="region" aria-label="Table, scroll sideways to see all columns"><table><thead><tr><th>Group</th><th>Compared</th><th>Places</th><th>Scores</th><th>Difference (95% range)</th><th class="x">Holm p</th><th class="x">Checks</th></tr></thead><tbody>${t.map(r=>`<tr><td>${esc(GN[r[1]]||r[1])}</td><td>${esc(mname(r[3]))} against ${esc(mname(r[2]))}</td><td class="num">${r[4]}</td><td class="num">${r[6]} against ${r[5]}</td><td class="num">${r[7]>0?"+":""}${r[7]} (${r[8]} to ${r[9]})</td><td class="num x">${r[10]}</td><td class="x">${esc(r[11]||"")}</td></tr>`).join("")}</tbody></table></div>`}
+function track(){const T=TRACK,counted=LEDGER.filter(r=>r.counted),scored=counted.filter(r=>r.score);let h=`<div class="grid2">
+ <div class="fact"><b>${T.registration?"Registered":"Not registered"}</b>${T.registration?`Plan fixed in public before the test: <a href="${esc(T.registration.osf)}">${esc(T.registration.osf.replace("https://doi.org/","doi:"))}</a>`:"The study plan is not registered yet."}</div>
+ <div class="fact"><b>${T.registered?"Done":"Not run yet"}</b>Registered test on the sealed years${T.registered?"":" (run once; results appear here, good or bad)"}</div>
+ <div class="fact"><b>${scored.length} of ${counted.length}</b>counted live issues scored so far${counted.length?"":" (the first counted issue is made when the data next change)"}</div></div>`;
+ if(T.registered){h+=`<h3 style="font-size:1.05rem;margin:16px 0 4px">Registered test</h3>${tests(T.registered,"primary")}${bars(T.registered)}`}
+ if(T.exploratory){const p=T.exploratory.tests.find(r=>r[0]==="pooled_all_cutoffs"&&r[2]==="A_density"&&r[3]==="B_ml");
+  h+=`<h3 style="font-size:1.05rem;margin:16px 0 4px">Practice test on early years <span class="badge p">exploratory, not the registered result</span></h3>
+  ${p?`<p>For ${p[4]} countries, machine learning scored ${p[6]} and the classic formula scored ${p[5]} (0.5 is guessing, 1.0 is perfect). Difference ${p[7]>0?"+":""}${p[7]}, 95% range ${p[8]} to ${p[9]}.</p>`:""}
+  <div class="x">${tests(T.exploratory,"pooled_all_cutoffs")}</div>${bars(T.exploratory)}`}
+ $("#trackbody").className="";$("#trackbody").innerHTML=h}
+function ledger(){const G="https://github.com/keyur140/regional-opportunity-finder-kp26/tree/main/";$("#ledgerbody").className="";
+ $("#ledgerbody").innerHTML=LEDGER.length?`<div class="tablewrap" tabindex="0" role="region" aria-label="Table, scroll sideways to see all columns"><table><thead><tr><th>Issue</th><th>Type</th><th>Data used</th><th>Places</th><th>Status</th><th class="x">Seal (SHA-256)</th></tr></thead><tbody>${LEDGER.map(r=>`<tr><td><a href="${G}${esc(r.folder)}"><b>${esc(r.issue)}</b></a></td><td><span class="badge ${r.counted?"c":"p"}">${r.counted?"Counted":"Practice"}</span></td><td>${r.country_year?`countries ${r.country_year}`:""}${r.india_year?`<br>India census ${r.india_year}`:""}</td><td class="num">${r.places.toLocaleString()}</td><td>${esc(r.status)}${r.score&&r.score.summary?`<br>${esc(r.score.summary)}`:""}</td><td class="x"><code>${esc(r.root)}</code><br><span class="muted">run ${esc(r.run)} · software ${esc(r.software)}</span></td></tr>`).join("")}</tbody></table></div>`:"<p>No issue yet.</p>"}
 (async()=>{try{[META,INDEX]=await Promise.all([j("data/meta.json"),j("data/index.json")]);
- if(META.practice){$("#banner").hidden=false;$("#banner").textContent="PRACTICE ISSUE "+META.issue+": a rehearsal made before the study was registered. It is never counted or scored. Country lists use trade data up to "+(META.groups.exports_country?.data_year??"")+"; India lists use the "+(META.groups.employment_state?.data_year??"")+" census."}
+ $("#bEasy").onclick=()=>view("easy");$("#bExp").onclick=()=>view("expert");try{const v=localStorage.getItem("rofView");if(v==="expert")view(v)}catch(e){}
+ Promise.all([j("data/ledger.json"),j("data/track.json")]).then(([l,t])=>{LEDGER=l;TRACK=t;track();ledger()}).catch(()=>{$("#trackbody").textContent="The track record could not be loaded.";$("#ledgerbody").textContent="The ledger could not be loaded."});
+ if(META.practice){$("#banner").hidden=false;$("#banner").textContent="PRACTICE ISSUE "+META.issue+": a rehearsal made before the study was registered (14 December 2026). It is never counted or scored. Country lists use trade data up to "+(META.groups.exports_country?.data_year??"")+"; India lists use the "+(META.groups.employment_state?.data_year??"")+" census."}
  if(META.report)$("#rep").hidden=false;$("#hz").textContent=META.horizon;const g=META.groups,n=k=>g[k]?.places??0;
  $("#tiles").innerHTML=[[n("exports_country"),"countries","--blue"],[n("employment_state"),"Indian states","--orange"],[n("employment_district"),"Indian districts","--aqua"],[n("employment_taluka"),"Indian talukas","--yellow"]].filter(t=>t[0]).map(t=>`<div class="tile" style="border-left-color:var(${t[2]})"><b>${t[0].toLocaleString()}</b><span>${t[1]}</span></div>`).join("");
  const c=META.common.country||[];const mx=Math.max(...c.map(x=>x[1]),1);
- $("#common").innerHTML=`<h2>Most common top-3 opportunities across countries</h2><p class="muted">Number of countries where the activity is ranked 1 to 3 in this issue.</p><div class="tablewrap"><table style="min-width:0"><tbody>${c.map(x=>`<tr><td>${esc(x[0])}</td><td style="width:45%"><div class="bar"><i style="width:${Math.round(100*x[1]/mx)}%;background:var(--blue)"></i></div></td><td class="num">${x[1]}</td></tr>`).join("")}</tbody></table></div>`;
+ $("#common").innerHTML=`<h2>Most common top-3 opportunities across countries</h2><p class="muted">Number of countries where the activity is ranked 1 to 3 in this issue.</p><div class="tablewrap" tabindex="0" role="region" aria-label="Table, scroll sideways to see all columns"><table style="min-width:0"><tbody>${c.map(x=>`<tr><td>${esc(x[0])}</td><td style="width:45%"><div class="bar"><i style="width:${Math.round(100*x[1]/mx)}%;background:var(--blue)"></i></div></td><td class="num">${x[1]}</td></tr>`).join("")}</tbody></table></div>`;
  $("#seal").innerHTML=`Issue ${esc(META.issue)} · ${esc(META.kind)} · made from run <code>${esc(META.run)}</code> (software ${esc(META.software)}) · seal <code>${esc(META.root)}</code>`;
  tabs();search();$("#q").oninput=search;
  const h=decodeURIComponent(location.hash.slice(1));if(h){const r=INDEX.find(r=>r[0]===h);if(r){level=r[2];tabs();search();show(r[0],r[3])}}

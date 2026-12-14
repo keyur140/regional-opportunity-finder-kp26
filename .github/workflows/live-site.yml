@@ -10,7 +10,7 @@ name: live-site
 on:
   push:
     branches: [main]
-    paths: ["live/**", "tools/build_site.py", "tools/site_template.html", ".github/workflows/live-site.yml"]
+    paths: ["live/**", "results/**", "tools/build_site.py", "tools/site_template.html", ".github/workflows/live-site.yml"]
   workflow_dispatch:
   workflow_call:
 
