@@ -25,7 +25,8 @@ Licence: code AGPL-3.0-only, or a paid commercial licence (see `COMMERCIAL.md`);
 ![Earlier versions](https://img.shields.io/badge/v0.1%20to%20v0.3-MIT-0ca30c)
 ![Docs licence](https://img.shields.io/badge/docs-CC%20BY%204.0-0ca30c)
 [![Preregistration](https://img.shields.io/badge/OSF%20preregistration-10.17605%2FOSF.IO%2FCSDQ5-2a9d8f)](https://doi.org/10.17605/OSF.IO/CSDQ5)
-![Status](https://img.shields.io/badge/results-exploratory%20early%20years%20only-eb6834)
+![Status](https://img.shields.io/badge/registered%20test-sealed%2C%20run%20once%20next-eb6834)
+![Tests](https://img.shields.io/badge/tests-29%20passing-0ca30c)
 [![tests](https://github.com/keyur140/regional-opportunity-finder-kp26/actions/workflows/tests.yml/badge.svg)](https://github.com/keyur140/regional-opportunity-finder-kp26/actions/workflows/tests.yml)
 ![Known-answer checks](https://img.shields.io/badge/known--answer%20checks-43%20of%2043-0ca30c)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/keyur140/regional-opportunity-finder-kp26/badge)](https://scorecard.dev/viewer/?uri=github.com/keyur140/regional-opportunity-finder-kp26)
@@ -33,7 +34,7 @@ Licence: code AGPL-3.0-only, or a paid commercial licence (see `COMMERCIAL.md`);
 
 ```mermaid
 flowchart LR
-    A["Free public data<br/>world trade,<br/>Indian census"] --> B["Exact engine<br/>strengths, relatedness,<br/>complexity"]
+    A["Free public data<br/>world trade, jobs by industry,<br/>Indian census and state exports"] --> B["Exact engine<br/>strengths, relatedness,<br/>complexity"]
     B --> C["6 methods<br/>classic formula,<br/>machine learning, checked AI"]
     C --> D["History test<br/>pretend a past year is today,<br/>check 5 years later"]
     D --> E["Known-answer checks<br/>and number checker"]
@@ -61,6 +62,37 @@ Every country, state and village asks the same question: *what new business or i
 
 ![The project in eight numbers. Exploratory.](docs/img/key_numbers.png)
 
+## In easy words
+
+- **The question:** which new products or industries is a place most likely to grow next?
+- **What we do:** pretend a past year is "today", let each method guess, then check what really happened 5 years later (8 years for the Indian census). The plan was fixed in public on OSF before the test years were opened.
+- **What is compared:** the classic formula (A), machine learning (B), and two free open AI models (C) that may only re-order candidates using numbers that code computed.
+- **What you get:** ranked lists and plain-language plans for every country and Indian state, district and taluka, with a safety label and a fingerprint on every file.
+- **What it is not:** a promise. A high rank means "similar places often grew this", not "it will happen".
+
+## Data sources
+
+| Source | What | Places | Years | Licence | Role |
+|---|---|---|---|---|---|
+| CEPII BACI (HS92) | Exports by product (HS 4-digit) | 226 countries | 2000 to 2024 | Etalab 2.0 (open) | Tested (main year 2015) |
+| ILOSTAT (ILO) | Jobs by industry (ISIC Rev.4, 2-digit, 89 industries) | 35 countries with every year | 2008 to 2020 | CC BY 4.0 | Tested (main year 2015) |
+| Economic Census of India via SHRUG | Jobs in 90 industries | 35 states, 628 districts, 5,881 talukas | 1990, 1998, 2005, 2013 | CC BY-NC-SA 4.0 | Tested (main year 2005, answer 2013) |
+| DGCI&S (Government of India) | Exports by state of origin (HS 4-digit) | 36 states and union territories | financial years 2017-18 to 2025-26 | Government of India data | Forward lists only, never tested |
+
+![What the registered test checks: data years, main 'today' year and outcome years for each source.](docs/img/registered_test.png)
+
+## The registered test (fixed on OSF before any test year was opened)
+
+| | |
+|---|---|
+| Registration | https://doi.org/10.17605/OSF.IO/CSDQ5 (14 December 2026, public) |
+| Hypotheses | H1: B beats A. H2: C beats B. H3: C beats A. Mean per-place ROC AUC, two-sided, Holm-corrected, p < 0.05 and a positive difference |
+| Groups tested | country exports, country jobs, Indian states, districts, talukas (5 groups) |
+| AI models (method C) | Qwen2.5 7B Instruct and Llama 3.1 8B, open weights, run locally with Ollama, temperature 0, seed 20261028 |
+| Checks before any result is read | 6 known-answer gates (G1 to G6); a failed gate marks the test "uninformative", nothing is swapped |
+| Status | sealed; run once next with `config_confirmatory.yaml` |
+| Changes after registration | listed in the deviations log in `OSF_REGISTRATION.md` (1 so far: a code fix so each group uses its registered main year) |
+
 ## First signs (exploratory, early years only)
 
 > **Not the registered result.** Before registration, the study was run once on early years only, to prove the pipeline and the checks work on real data. The registered test years are still sealed. Tables: [`results/exploratory_countries/`](results/exploratory_countries/).
@@ -83,7 +115,7 @@ Every scorer must first pass tests where the right answer is already known. All 
 
 | Fact | Value |
 |---|---|
-| Working software | 6 methods, rolling history test, reports, web app; 25 automatic tests pass |
+| Working software | 6 methods, rolling history test, reports, web app; 29 automatic tests pass |
 | Known-answer checks on real data | 43 of 43 passed |
 | Real-data test so far | countries only, 'today' years 2002 to 2009 (exploratory) |
 | Machine learning against the classic formula (countries, 2007 to 2009) | mean AUC 0.729 against 0.671; difference +0.057 (95% range 0.046 to 0.068); 222 countries |
