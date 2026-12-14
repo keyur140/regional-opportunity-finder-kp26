@@ -1,15 +1,52 @@
 # Regional Opportunity Finder
 
+![Banner](https://capsule-render.vercel.app/api?type=waving&color=0:257DE0,50:00B894,100:F2A600&height=120&section=header&text=Regional%20Opportunity%20Finder&fontColor=ffffff&fontSize=34)
+
 A KP26 Research Lab project by KEYUR SHAILESHKUMAR PATEL (ORCID https://orcid.org/0009-0008-5261-043X).
+Affiliations: 1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; 2) KP26 Research Lab, London, UK.
 *Conducted independently; not an official Brunel University London project.*
 
-Checked-number AI that ranks the new export products and industries a country or Indian state can grow next, tested by pretending past years are "today".
+[![Preregistration](https://img.shields.io/badge/OSF%20preregistration-10.17605%2FOSF.IO%2FCSDQ5-2a9d8f)](https://doi.org/10.17605/OSF.IO/CSDQ5)
+![Version](https://img.shields.io/badge/version-0.5.0-2a78d6)
+![Tests](https://img.shields.io/badge/tests-29%20passing-0ca30c)
+![Registered test](https://img.shields.io/badge/registered%20test-sealed%2C%20run%20once%20next-eb6834)
 
-**Status:** software version 0.5.0. Preregistration plan is final (v0.5) and waits in a private OSF draft; not registered yet. Real-data results so far are exploratory (countries, early years). The registered test years are sealed.
+**In easy words:** the tool reads free public data, finds what each place is already good at, and ranks the new products and industries it is most likely to grow next. Code computes every number; the AI may only use numbers that code computed.
 
-- [[Quick start]]
-- [[The benchmark]]
-- [[Results so far]]
-- [[Reproduce and verify]]
-- [[Licence and commercial use]]
-- [[How to cite]]
+```mermaid
+flowchart LR
+    A["Free public data"] --> B["Exact engine"]
+    B --> C["6 methods"]
+    C --> D["History test"]
+    D --> E["Known-answer checks"]
+    E --> F["Ranked lists and plans"]
+    F --> G["Sealed with SHA-256"]
+```
+
+## Status (facts, 14 December 2026)
+
+| What | Value |
+|---|---|
+| Software | version 0.5.0, 29 automatic tests pass |
+| Preregistration | registered and public on OSF: https://doi.org/10.17605/OSF.IO/CSDQ5 |
+| Registered test years | sealed; not run yet |
+| Real-data results so far | exploratory only (countries, early years) |
+| AI method (C) on real data | not run yet |
+
+## Pages
+
+| Page | What is in it |
+|---|---|
+| [[Guide for everyone]] | The project without technical words |
+| [[Preregistration]] | What was fixed on OSF before the test |
+| [[Data sources]] | The four public data sources and their licences |
+| [[The benchmark]] | The exact test and the methods |
+| [[Known answer checks]] | The six checks every run must pass first |
+| [[Safety policy]] | What is never recommended, and what carries a warning |
+| [[Results so far]] | Exploratory numbers and pictures |
+| [[Live page and world report]] | The 3-month routine |
+| [[Quick start]] | Run it in about 5 minutes |
+| [[Reproduce and verify]] | Re-check every fingerprint |
+| [[Licence and commercial use]] | AGPL, commercial licence, data licences |
+| [[How to cite]] | Citation text |
+| [[FAQ]] | Short answers |

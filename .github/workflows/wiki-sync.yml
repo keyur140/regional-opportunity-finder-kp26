@@ -1,8 +1,11 @@
-# Copies the pages in wiki/ to the GitHub wiki (Actions > wiki-sync > Run workflow).
+# Copies the pages in wiki/ to the GitHub wiki: on every push that changes wiki/, or by hand (Actions > wiki-sync > Run workflow).
 # The wiki must exist first: open the Wiki tab once and save any first page; this workflow then replaces it.
 name: wiki-sync
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['wiki/**']
 permissions:
   contents: read
 jobs:
