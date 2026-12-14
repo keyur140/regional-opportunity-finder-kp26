@@ -46,11 +46,11 @@ def tbl(rows, widths):
 
 
 s = [p("Finding Business Opportunities for Countries and States", T),
-     p("What this research can change, in easy language", SUB), Spacer(1, 4 * mm),
+     p("Impact in easy language: facts only", SUB), Spacer(1, 4 * mm),
      p(f"<b>{LAB_NAME}</b>", S), p(f"<b>Author:</b> {AUTHOR_WITH_LAB} | <b>ORCID:</b> {AUTHOR_ORCID}", S),
      p("<b>Affiliations:</b> " + "; ".join(f"{i + 1}) {a}" for i, a in enumerate(AUTHOR_AFFILIATIONS)), S),
      p(f"<i>{AUTHOR_NOTE}</i>", S), p(f"<i>{LAB_NOTE}</i>", S), p(f"<b>Use of AI assistance:</b> {AI_ASSISTANCE}", S),
-     p("Version: draft 3, 2 November 2026 (adds section 7: known-answer checks and a first look at real data)", S),
+     p("Version: draft 4, 14 December 2026 (sections 3 and 4 rewritten as checked facts; numbers from the exploratory run files)", S),
 
      p("1. The idea in one paragraph", H1),
      p("Every country, state and village asks the same question: what new business or industry can we grow here? Today "
@@ -69,45 +69,36 @@ s = [p("Finding Business Opportunities for Countries and States", T),
        "model, and our AI assistant. The main year (2015) and all tests are written down on OSF before we run anything, so "
        "nobody can say we picked the best result afterwards."),
 
-     p("3. Who it helps, and how much (honest levels)", H1),
-     tbl([["Who", "What they get", "Realistic impact"],
-          ["Researchers", "A new open benchmark: does an AI with checked numbers beat the classic method at predicting new industries?",
-           "High, if results are strong. Anyone can rerun it for free, so it can become a reference test."],
-          ["Indian states and districts", "A ranked list of growth options with plans and traceable numbers",
-           "Medium. Useful as a first screen for planning offices; not a final decision."],
-          ["Countries and policy teams", "Same, at country level, comparable with Harvard Growth Lab style tools",
-           "Medium. Adds plain-language plans and number checks that current tools lack."],
-          ["Small towns and villages", "A free starting point where no consultant is affordable",
-           "Potentially large later, but local data is thin, so Study 1 can only show early promise."],
-          ["Other AI builders", "A design where AI must show where every number came from",
-           "Medium to high. The idea applies to any AI that gives advice with numbers."]],
-         [34 * mm, 68 * mm, 68 * mm]),
+     p("3. Where the project stands: checked facts", H1),
+     tbl([["Fact", "Value"],
+          ["Working software", "6 methods, rolling history test, reports, web app; 25 automatic tests pass"],
+          ["Known-answer checks on real data", "43 of 43 passed"],
+          ["Real-data test so far", "Exploratory only. Countries: 'today' years 2002 to 2009. India: census years 1990 and 1998"],
+          ["Countries, 2007 to 2009: machine learning (B) against the classic formula (A)", "Mean AUC 0.729 against 0.671. Difference +0.057 (95% range 0.046 to 0.068), 222 countries"],
+          ["Countries: top-10 suggestions that came true within 5 years", "About 14 in 100 (B), 10 in 100 (A), 3 in 100 (random)"],
+          ["India: B minus A in AUC", "Districts +0.003, talukas -0.001, states -0.031. Every 95% range includes zero"],
+          ["AI method (C) on real data", "Not run yet"],
+          ["Registered test years (2012, 2015; India 2005 to 2013)", "Sealed, not looked at"],
+          ["Preregistration", "Draft, not registered yet"]],
+         [70 * mm, 100 * mm]),
      Spacer(1, 3),
-     p("<b>What it will not do:</b> it cannot promise a business will succeed, it does not replace local knowledge or politics, "
-       "and if our AI does not beat the classic formula, we will report that honestly. A clear \"no\" is still a useful result."),
+     p("An AUC of 0.73 means: take one product a country later became strong in and one it did not; the method ranks the "
+       "right one higher about 73 times in 100. Guessing gives 50. It is a ranking score, not a success rate."),
+     p("<b>What it will not do:</b> promise that a business will succeed, replace local knowledge or politics, or hide weak "
+       "results. If the AI method does not beat the baselines, that is reported in full."),
 
-     p("4. Your recognition: an honest answer", H1),
-     p("You asked if this makes you proud, respected, or a genius. Here is the straight answer."),
-     *bl(["You will be the first and only author. The idea, the choices (countries plus Indian states, both kinds of opportunity, "
-          "all years 2000 to 2026, ranked plans) and the approvals are yours, and every file will name you with your ORCID.",
-          "What earns respect in research is not the size of the claim, it is the proof. A preregistered, fully reproducible study, "
-          "where anyone can download the zip and get the same numbers, is something many published papers do not have. That is a "
-          "solid reason to be proud.",
-          "\"Genius\" is not a fair word to promise. The field (economic complexity) has strong experts, and our work builds on "
-          "theirs. If our tool beats their method on history tests, that is a real, citable contribution, especially for an MSc "
-          "student working independently.",
-          "Realistic path: OSF preregistration, then a preprint on arXiv or SSRN, then submission to a journal or workshop in "
-          "regional economics, economic complexity or AI for social good. Acceptance is never guaranteed and depends on the "
-          "results and the reviewers.",
-          "For your career: it shows research design, open science, data engineering and AI evaluation together. That is strong "
-          "for PhD applications and jobs."]),
+     p("4. Authorship", H1),
+     *bl(["Sole author: " + AUTHOR_NAME + ". Every file carries the author's name and ORCID.",
+          "The author designed the study and made every key decision: places, outcomes, years, methods, models, licence and safety policy.",
+          "An AI assistant helped write code and drafts; the author reviewed everything and takes full responsibility.",
+          "Planned record: OSF preregistration first, then one run on the sealed years, then a public report of every result."]),
 
-     p("5. What makes this study different", H1),
+     p("5. How the study is built", H1),
      *bl(["Checked numbers: the AI may only state numbers that exact code computed, each with a SHA-256 fingerprint.",
-          "Tested on real history over many years, not on opinions or demos.",
-          "Fully open and free: open data, open-source code and open-weight AI models; no paid services needed.",
-          "Preregistered on OSF before any results exist.",
-          "Covers Indian states as well as countries, where free tools like this are rare."]),
+          "Tested on real history over many years, with the test years sealed until registration.",
+          "Open: public data, open-source code and open-weight AI models; no paid services needed.",
+          "The plan is written down for OSF before the sealed years are run.",
+          "Covers Indian states, districts and talukas as well as countries."]),
 
      p("6. Safety: honest and harmless", H1),
      p("<b>One rule:</b> hide only what a public growth tool must never promote, show everything else with a warning when it "
@@ -129,9 +120,7 @@ s = [p("Finding Business Opportunities for Countries and States", T),
      p("Before registering the study, we ran it once on real data, looking only at early years so that the years of the "
        "real test stay unseen. India's data come from the government's Economic Census (1990 to 2013) for every state, "
        "district and taluka. The checks caught two weak checks of our own and one bug, all fixed before registration. "
-       "After the fixes, all 43 checks passed. First signs (exploratory, not the final result): for countries, machine "
-       "learning beat the classic formula; for Indian states, districts and talukas the two were about equal; both were "
-       "far better than guessing."),
+       "After the fixes, all 43 checks passed. The numbers are in section 3. They are exploratory, not the final result."),
      Spacer(1, 4),
      p("<b>How to cite (draft):</b> PATEL, KEYUR SHAILESHKUMAR (2026). Finding Business Opportunities for Countries and States "
        "with Checked-Number AI: a preregistered history test. Independent research, " + LAB_NAME + ". ORCID: " + AUTHOR_ORCID, S)]

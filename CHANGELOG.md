@@ -10,6 +10,8 @@
 - No change to study logic: the demo results are byte-for-byte the same as 0.3.0.
 - Same day, documents only (code fingerprint unchanged): `docs/BENCHMARK.md` (exact definitions and year-by-year scores), `docs/IMPACT.md` and the README impact section rewritten as facts only, `docs/MODEL_CARD.md`, `ISSUES.md`, `CONTRIBUTING.md`, `SECURITY.md`, `wiki/`, Scorecard and wiki-sync workflows.
 
+- Same day: impact PDF and project brief rewritten as facts only (`docs/build_impact.py`, `docs/build_brief.py`). These two scripts are part of the code fingerprint, so it changed; no study code changed.
+
 ## 0.4.0 (2026-12-11)
 - KP26 Research Lab branding. Code licence AGPL-3.0-only, or a commercial licence (`COMMERCIAL.md`). Versions 0.1.0 to 0.3.0 stay MIT.
 - `REPRODUCE.md`, `NOTICE.md`, `SHA256SUMS.txt`, and `tools/make_release.py` to refresh them; tests that fail if they are stale.

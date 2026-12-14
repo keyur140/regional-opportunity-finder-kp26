@@ -219,7 +219,7 @@ s.append(p("<b>AI path check (build test of v0.1.0, 28 Oct 2026).</b> Method C a
            "results). 809 AI calls were logged with fingerprints; 485 of 486 AI-written plans passed the number checker and "
            "the one that failed was replaced by the checked template; all 366 file fingerprints verified. After you chose two "
            "models, a second test ran both C methods (Qwen2.5 7B and Llama 3.1 8B slots) through the whole pipeline. Real method C "
-           "results need a real model (for example qwen2.5:7b-instruct through Ollama) on your computer. Version 0.2.0 passes the same "
+           "results need a real model (for example qwen2.5:7b-instruct through Ollama) on your computer. The software passes the same "
            "full-pipeline test with the stand-in AI, now also checking the safety policy and its logs."))
 fig = run_dir / "reports/figures/history_exports_country.png"
 if fig.exists():
@@ -248,21 +248,26 @@ s += [p("8. The software", H1),
       PageBreak()]
 
 # ---------------- 9 impact ----------------
-s += [p("9. Impact, in easy language", H1),
-      tbl([["Who", "What they get", "Realistic impact"],
-           ["Researchers", "An open benchmark with fixed years, scoring and six methods to beat", "High if results are strong"],
-           ["Indian states and districts", "Ranked growth options with plans and traceable numbers", "Medium: a first screen for planners"],
-           ["Countries and policy teams", "The same at country level, with checked plans", "Medium: adds what current tools lack"],
-           ["Small towns and villages", "A free starting point where consultants are unaffordable", "Large later; local data is thin today"],
-           ["Other AI builders", "A design where AI must show where every number came from", "Medium to high"]],
-          [40 * mm, 80 * mm, 50 * mm]),
-      p("<b>What it will not do:</b> promise success, replace local knowledge or politics, or hide bad results. If the AI "
-        "does not beat the classic method, we publish that; a clear 'no' is still useful science."),
-      p("9.1 Your recognition, honestly", H2),
-      *bl(["You are the sole and first author; every file carries your name and ORCID.",
-           "Respect in research comes from proof. A preregistered, fully reproducible study that anyone can rerun is stronger than most published work.",
-           "'Genius' is not a fair promise. If the method beats strong baselines on real history, it is a real, citable contribution, especially for an independent MSc researcher.",
-           "Path: OSF registration, then a preprint (arXiv or SSRN), then a journal or workshop in economic complexity, regional studies or AI for social good. Acceptance is never guaranteed."]),
+s += [p("9. Impact: facts only", H1),
+      tbl([["Fact", "Value"],
+           ["Working software", "6 methods, rolling history test, reports, web app; 25 automatic tests pass"],
+           ["Known-answer checks on real data", "43 of 43 passed"],
+           ["Real-data test so far", "Exploratory only. Countries: 'today' years 2002 to 2009. India: census years 1990 and 1998"],
+           ["Countries, 2007 to 2009: machine learning (B) against the classic formula (A)", "Mean AUC 0.729 against 0.671. Difference +0.057 (95% range 0.046 to 0.068), 222 countries"],
+           ["Countries: top-10 suggestions that came true within 5 years", "About 14 in 100 (B), 10 in 100 (A), 3 in 100 (random)"],
+           ["India: B minus A in AUC", "Districts +0.003, talukas -0.001, states -0.031. Every 95% range includes zero"],
+           ["AI method (C) on real data", "Not run yet"],
+           ["Registered test years (2012, 2015; India 2005 to 2013)", "Sealed, not looked at"],
+           ["Preregistration", "Draft, not registered yet"]],
+          [70 * mm, 100 * mm]),
+      p("An AUC of 0.73 means the method ranks a real future strength above a non-strength about 73 times in 100; guessing "
+        "gives 50. It is a ranking score, not a success rate. Numbers come from the exploratory run files."),
+      p("<b>What it will not do:</b> promise success, replace local knowledge or politics, or hide weak results. If the AI "
+        "method does not beat the baselines, that is reported in full."),
+      p("9.1 Authorship", H2),
+      *bl(["Sole author; every file carries the author's name and ORCID.",
+           "The author designed the study and made every key decision. An AI assistant helped write code and drafts.",
+           "Planned record: OSF registration, then one run on the sealed years, then a public report of every result."]),
       p("10. Limits and ethics", H1),
       *bl(["RCA measures relative strength, not size or wages. Trade data record where goods leave from, not always where they are made.",
            "State data cover fewer years and definitions can change.",
