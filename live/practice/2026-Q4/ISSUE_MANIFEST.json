@@ -1,0 +1,45 @@
+{
+  "author_name": "KEYUR SHAILESHKUMAR PATEL",
+  "author_orcid": "https://orcid.org/0009-0008-5261-043X",
+  "code_sha256": "a1313535cae9e3ec62e2f2b7f514eb683d83f58a103ce73d55eb162fdbf91325",
+  "config_sha256": "8b976cd92952c2e15710860e14d18bdad7e9c53ac432bbf0ad69d38258ca7d9c",
+  "groups": {
+    "employment_district": {
+      "data_year": 2005,
+      "licence": "CC BY-NC-SA 4.0",
+      "places": 628,
+      "source": "Economic Census of India via SHRUG v2"
+    },
+    "employment_state": {
+      "data_year": 2005,
+      "licence": "CC BY-NC-SA 4.0",
+      "places": 35,
+      "source": "Economic Census of India via SHRUG v2"
+    },
+    "employment_taluka": {
+      "data_year": 2005,
+      "licence": "CC BY-NC-SA 4.0",
+      "places": 5881,
+      "source": "Economic Census of India via SHRUG v2"
+    },
+    "exports_country": {
+      "data_year": 2024,
+      "licence": "CC BY 4.0",
+      "places": 226,
+      "source": "CEPII BACI"
+    }
+  },
+  "horizon_years": 5,
+  "issue": "2026-Q4",
+  "kind": "PRACTICE (never counted or scored)",
+  "made_from_run": "20261102T171906Z_real_7bd75ae9",
+  "method_used": [
+    "B_ml"
+  ],
+  "note": "Rows are copied unchanged from the run's forecast files. Safety level 1 activities are not listed; see the run's safety_exclusions_log.csv.",
+  "publisher": "KP26 Research Lab (independent; not a registered company)",
+  "run_manifest_sha256": "71d7bad0918726cc665d939deaadee85aa4e071038c8b7bb6c3ea64e45dffe90",
+  "run_sha256sums_sha256": "aa72b967b485026f66fb68063619c19c3e00bd80ea3bda74c744495a4bcf606c",
+  "run_type": "exploratory",
+  "software_version": "0.3.0"
+}

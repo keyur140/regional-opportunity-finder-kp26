@@ -1,0 +1,351 @@
+place_id,rank,activity_id,activity_name,rca,value_now,data_year
+IN-S01,1,SHRIC80,Education,2.2422935092450293,124899.633,2005
+IN-S01,2,SHRIC47,"Retail of food, beverages, and tobacco",1.3114051452805089,81738.246,2005
+IN-S01,3,SHRIC48,Retail in specialized stores,1.233020185353482,81732.662,2005
+IN-S01,4,SHRIC13,Manufacture of other textiles,3.1786740707018306,35940.673,2005
+IN-S01,5,SHRIC81,Health and hospitals,1.156662054828093,19444.857,2005
+IN-S01,6,SHRIC10,Food product manufacturing,1.0345467736906893,14170.612,2005
+IN-S01,7,SHRIC08,Grain milling and grain products,1.0794916970110071,13553.104,2005
+IN-S01,8,SHRIC51,Hotels and accomodations,2.0791081086888883,13254.382,2005
+IN-S01,9,SHRIC17,Saw milling,6.084660523537895,11106.798,2005
+IN-S01,10,SHRIC64,Telecoms,1.0222583051192735,9002.494,2005
+IN-S02,1,SHRIC80,Education,2.3420825405659897,110507.0,2005
+IN-S02,2,SHRIC47,"Retail of food, beverages, and tobacco",1.0267863765760128,54211.0,2005
+IN-S02,3,SHRIC54,Other land transport,2.135475980576438,27481.0,2005
+IN-S02,4,SHRIC52,Restaurants and bars,1.2771396813624167,23626.0,2005
+IN-S02,5,SHRIC81,Health and hospitals,1.453136135504111,20693.0,2005
+IN-S02,6,SHRIC08,Grain milling and grain products,1.835539382090526,19521.0,2005
+IN-S02,7,SHRIC33,Electric power generation and distribution,8.136902357541848,13961.0,2005
+IN-S02,8,SHRIC51,Hotels and accomodations,2.09385253126706,11307.0,2005
+IN-S02,9,SHRIC65,Monetary intermediation,1.5371170416118776,9361.0,2005
+IN-S02,10,SHRIC62,Postal activities,3.77592380422171,6113.0,2005
+IN-S03,1,SHRIC48,Retail in specialized stores,1.1172266840137686,262026.955,2005
+IN-S03,2,SHRIC80,Education,1.1775228594506475,232069.07,2005
+IN-S03,3,SHRIC72,"Manufacturing of equipment and goods, some repair. Ships, machinery, instruments, electronics, paper, wood products, etc.",1.1777893389470413,196874.85,2005
+IN-S03,4,SHRIC50,"Repair of personal goods, finishing of textiles, preparation of textile fiber",1.1534781901317674,120383.591,2005
+IN-S03,5,SHRIC81,Health and hospitals,1.3546360416981065,80574.961,2005
+IN-S03,6,SHRIC90,Personal services n.e.c,1.1223701907833852,73220.183,2005
+IN-S03,7,SHRIC13,Manufacture of other textiles,1.703490810663798,68148.957,2005
+IN-S03,8,SHRIC24,Stone and cement (non-metallic minerals),1.1092474614092471,55074.0,2005
+IN-S03,9,SHRIC85,"Unions, community services and professional organizations",1.1280569183646214,52172.148,2005
+IN-S03,10,SHRIC30,Manufacture of transport equipment,12.923753875948016,49541.481,2005
+IN-S04,1,SHRIC48,Retail in specialized stores,1.125775952188527,21707.257,2005
+IN-S04,2,SHRIC81,Health and hospitals,2.0260204093516765,9907.626,2005
+IN-S04,3,SHRIC36,Construction and civil engineering,9.455792731654528,9517.141,2005
+IN-S04,4,SHRIC37,Building completion and finishing,26.647002002839148,9179.112,2005
+IN-S04,5,SHRIC65,Monetary intermediation,4.290051129021472,8971.941,2005
+IN-S04,6,SHRIC54,Other land transport,1.9611664501219213,8666.843,2005
+IN-S04,7,SHRIC87,"Business, management, call centers, architects, business cleaning, and professional services",2.460822278729466,5875.377,2005
+IN-S04,8,SHRIC75,Legal activities,7.708996811783714,4533.242,2005
+IN-S04,9,SHRIC64,Telecoms,1.5670756207060772,4014.391,2005
+IN-S04,10,SHRIC51,Hotels and accomodations,1.970704904586628,3654.53,2005
+IN-S05,1,SHRIC80,Education,1.7569656491996133,95439.499,2005
+IN-S05,2,SHRIC48,Retail in specialized stores,1.030239434136441,66597.788,2005
+IN-S05,3,SHRIC47,"Retail of food, beverages, and tobacco",1.0578381986073242,64298.946,2005
+IN-S05,4,SHRIC72,"Manufacturing of equipment and goods, some repair. Ships, machinery, instruments, electronics, paper, wood products, etc.",1.0280390701526927,47364.091,2005
+IN-S05,5,SHRIC52,Restaurants and bars,1.499436039444013,31934.273,2005
+IN-S05,6,SHRIC81,Health and hospitals,1.6914872286003602,27730.849,2005
+IN-S05,7,SHRIC54,Other land transport,1.1236507966001632,16647.403,2005
+IN-S05,8,SHRIC08,Grain milling and grain products,1.121408751949743,13730.286,2005
+IN-S05,9,SHRIC51,Hotels and accomodations,2.152729326238769,13383.448,2005
+IN-S05,10,SHRIC64,Telecoms,1.1287371446710643,9693.736,2005
+IN-S06,1,SHRIC72,"Manufacturing of equipment and goods, some repair. Ships, machinery, instruments, electronics, paper, wood products, etc.",1.4729232294223331,200062.648,2005
+IN-S06,2,SHRIC80,Education,1.22067055028254,195483.3,2005
+IN-S06,3,SHRIC24,Stone and cement (non-metallic minerals),3.248547444299158,131060.153,2005
+IN-S06,4,SHRIC90,Personal services n.e.c,1.0205386873836113,54098.776,2005
+IN-S06,5,SHRIC81,Health and hospitals,1.1074910127513242,53527.994,2005
+IN-S06,6,SHRIC13,Manufacture of other textiles,1.4299377816029204,46483.609,2005
+IN-S06,7,SHRIC64,Telecoms,1.2936931370643292,32754.876,2005
+IN-S06,8,SHRIC40,Sale and of motor vehicles (and motorcycle repair),1.255431340958346,31328.698,2005
+IN-S06,9,SHRIC42,Wholesale on fee or contract basis,3.714587190044888,25518.538,2005
+IN-S06,10,SHRIC45,Wholesale trade of household and other goods,1.2217200322145696,25485.905,2005
+IN-S07,1,SHRIC48,Retail in specialized stores,1.396491854804974,1113812.573,2005
+IN-S07,2,SHRIC72,"Manufacturing of equipment and goods, some repair. Ships, machinery, instruments, electronics, paper, wood products, etc.",1.5699375960383457,892429.772,2005
+IN-S07,3,SHRIC14,Manufacturing of clothing,2.581117744930282,710000.184,2005
+IN-S07,4,SHRIC81,Health and hospitals,1.3538709245239595,273856.957,2005
+IN-S07,5,SHRIC52,Restaurants and bars,1.0379731036719122,272751.572,2005
+IN-S07,6,SHRIC45,Wholesale trade of household and other goods,3.086273541614293,269444.014,2005
+IN-S07,7,SHRIC87,"Business, management, call centers, architects, business cleaning, and professional services",2.128563946667503,210214.621,2005
+IN-S07,8,SHRIC40,Sale and of motor vehicles (and motorcycle repair),1.8795752134208543,196297.536,2005
+IN-S07,9,SHRIC64,Telecoms,1.4879460841548788,157665.851,2005
+IN-S07,10,SHRIC75,Legal activities,4.494385491889262,109320.62,2005
+IN-S08,1,SHRIC80,Education,1.4849901153785878,457708.186,2005
+IN-S08,2,SHRIC24,Stone and cement (non-metallic minerals),2.805801297792784,217867.42,2005
+IN-S08,3,SHRIC54,Other land transport,1.2777830406138768,107416.868,2005
+IN-S08,4,SHRIC90,Personal services n.e.c,1.0219733025574962,104268.095,2005
+IN-S08,5,SHRIC81,Health and hospitals,1.023528416921417,95212.635,2005
+IN-S08,6,SHRIC08,Grain milling and grain products,1.1945208679106252,82986.915,2005
+IN-S08,7,SHRIC85,"Unions, community services and professional organizations",1.0539102505979192,76230.459,2005
+IN-S08,8,SHRIC13,Manufacture of other textiles,1.0261921119773352,64204.474,2005
+IN-S08,9,SHRIC64,Telecoms,1.134301487744404,55274.791,2005
+IN-S08,10,SHRIC40,Sale and of motor vehicles (and motorcycle repair),1.1410503776625367,54803.478,2005
+IN-S09,1,SHRIC47,"Retail of food, beverages, and tobacco",1.9521523712935336,1362889.0,2005
+IN-S09,2,SHRIC48,Retail in specialized stores,1.3191347417995,979429.0,2005
+IN-S09,3,SHRIC50,"Repair of personal goods, finishing of textiles, preparation of textile fiber",1.2135646825397794,400959.0,2005
+IN-S09,4,SHRIC08,Grain milling and grain products,1.9694951853783815,276970.0,2005
+IN-S09,5,SHRIC24,Stone and cement (non-metallic minerals),1.6738070123258135,263089.0,2005
+IN-S09,6,SHRIC13,Manufacture of other textiles,1.619858974743295,205152.0,2005
+IN-S09,7,SHRIC10,Food product manufacturing,1.1215690252679835,172077.0,2005
+IN-S09,8,SHRIC07,Dairy,2.4860077305860107,71864.0,2005
+IN-S09,9,SHRIC71,Rental of personal and household goods,1.430026445209028,52246.0,2005
+IN-S09,10,SHRIC31,Manufacture of furniture,1.0315532262166982,49567.0,2005
+IN-S10,1,SHRIC47,"Retail of food, beverages, and tobacco",1.944214150666018,392227.767,2005
+IN-S10,2,SHRIC48,Retail in specialized stores,1.6505551330574817,354128.841,2005
+IN-S10,3,SHRIC49,Retail in non-specialized stores,1.1114194121006793,180908.328,2005
+IN-S10,4,SHRIC08,Grain milling and grain products,2.8902563459532638,117452.329,2005
+IN-S10,5,SHRIC90,Personal services n.e.c,1.5489720678724967,92441.049,2005
+IN-S10,6,SHRIC52,Restaurants and bars,1.076340008897799,76083.1,2005
+IN-S10,7,SHRIC24,Stone and cement (non-metallic minerals),1.3336001815303815,60571.791,2005
+IN-S10,8,SHRIC64,Telecoms,1.034180586789206,29478.432,2005
+IN-S10,9,SHRIC07,Dairy,2.973256977239527,24836.41,2005
+IN-S10,10,SHRIC51,Hotels and accomodations,1.117792121370787,23064.777,2005
+IN-S11,1,SHRIC51,Hotels and accomodations,14.585144438587124,2795.223,2005
+IN-S11,2,SHRIC47,"Retail of food, beverages, and tobacco",1.392708949433489,2609.589,2005
+IN-S11,3,SHRIC48,Retail in specialized stores,1.2913842499778374,2573.382,2005
+IN-S11,4,SHRIC52,Restaurants and bars,2.767719818899494,1817.098,2005
+IN-S11,5,SHRIC81,Health and hospitals,2.336035070489265,1180.595,2005
+IN-S11,6,SHRIC65,Monetary intermediation,3.6769371941111615,794.705,2005
+IN-S11,7,SHRIC90,Personal services n.e.c,1.0755986987629726,596.196,2005
+IN-S11,8,SHRIC89,"Broadcasting, publishing, gambling, and sports",4.347527074653372,506.688,2005
+IN-S11,9,SHRIC64,Telecoms,1.8098906155516792,479.157,2005
+IN-S11,10,SHRIC54,Other land transport,1.0464388306061083,477.921,2005
+IN-S12,1,SHRIC80,Education,2.058797674463172,10606.082,2005
+IN-S12,2,SHRIC47,"Retail of food, beverages, and tobacco",1.1725527619598088,6759.171,2005
+IN-S12,3,SHRIC49,Retail in non-specialized stores,1.3892585317192752,6461.457,2005
+IN-S12,4,SHRIC33,Electric power generation and distribution,20.962822626687696,3927.0,2005
+IN-S12,5,SHRIC81,Health and hospitals,1.874854998217731,2915.0,2005
+IN-S12,6,SHRIC52,Restaurants and bars,1.2224062735844712,2469.0,2005
+IN-S12,7,SHRIC36,Construction and civil engineering,7.174939413926809,2296.0,2005
+IN-S12,8,SHRIC64,Telecoms,1.5261468570026655,1243.0,2005
+IN-S12,9,SHRIC51,Hotels and accomodations,1.8699868256412528,1102.538,2005
+IN-S12,10,SHRIC39,Maintenance and repair of motor vehicles,2.5516647478698555,1055.0,2005
+IN-S13,1,SHRIC80,Education,2.390866134743294,23568.0,2005
+IN-S13,2,SHRIC49,Retail in non-specialized stores,1.6352305263825384,14553.0,2005
+IN-S13,3,SHRIC85,"Unions, community services and professional organizations",5.626222642696766,13015.0,2005
+IN-S13,4,SHRIC47,"Retail of food, beverages, and tobacco",1.170866049204052,12915.0,2005
+IN-S13,5,SHRIC52,Restaurants and bars,1.3431340266878562,5191.0,2005
+IN-S13,6,SHRIC81,Health and hospitals,1.684666852063173,5012.0,2005
+IN-S13,7,SHRIC08,Grain milling and grain products,1.5171919209052365,3371.0,2005
+IN-S13,8,SHRIC51,Hotels and accomodations,2.418924750751853,2729.0,2005
+IN-S13,9,SHRIC39,Maintenance and repair of motor vehicles,2.0704220966889397,1638.0,2005
+IN-S13,10,SHRIC83,"Social work, residential care, and welfare",3.0408293255653387,1428.0,2005
+IN-S14,1,SHRIC47,"Retail of food, beverages, and tobacco",2.193357819123285,45419.153,2005
+IN-S14,2,SHRIC80,Education,1.4950278126668015,27666.81,2005
+IN-S14,3,SHRIC48,Retail in specialized stores,1.053929734014055,23210.165,2005
+IN-S14,4,SHRIC85,"Unions, community services and professional organizations",3.8153142122382926,16569.138,2005
+IN-S14,5,SHRIC50,"Repair of personal goods, finishing of textiles, preparation of textile fiber",1.3297289885443169,13031.156,2005
+IN-S14,6,SHRIC52,Restaurants and bars,1.7111279874878826,12415.28,2005
+IN-S14,7,SHRIC02,Fishing and aquaculture,3.9615487971480055,6642.346,2005
+IN-S14,8,SHRIC54,Other land transport,1.0874695487068942,5488.797,2005
+IN-S14,9,SHRIC08,Grain milling and grain products,1.2234366909581404,5103.194,2005
+IN-S14,10,SHRIC31,Manufacture of furniture,3.4332405547476683,4893.144,2005
+IN-S15,1,SHRIC80,Education,3.509337222559882,11010.0,2005
+IN-S15,2,SHRIC47,"Retail of food, beverages, and tobacco",1.5316449102737402,5377.0,2005
+IN-S15,3,SHRIC85,"Unions, community services and professional organizations",3.4730315025420406,2557.0,2005
+IN-S15,4,SHRIC54,Other land transport,1.980875760525585,1695.0,2005
+IN-S15,5,SHRIC52,Restaurants and bars,1.2991232358037794,1598.0,2005
+IN-S15,6,SHRIC83,"Social work, residential care, and welfare",10.290238148151818,1538.0,2005
+IN-S15,7,SHRIC81,Health and hospitals,1.5038974068773745,1424.0,2005
+IN-S15,8,SHRIC08,Grain milling and grain products,1.7478553672885226,1236.0,2005
+IN-S15,9,SHRIC31,Manufacture of furniture,3.141272500820716,759.0,2005
+IN-S15,10,SHRIC51,Hotels and accomodations,1.43705628066213,516.0,2005
+IN-S16,1,SHRIC80,Education,1.875301999201064,52105.819,2005
+IN-S16,2,SHRIC47,"Retail of food, beverages, and tobacco",1.5252370724180158,47421.151,2005
+IN-S16,3,SHRIC48,Retail in specialized stores,1.1194219577583524,37013.963,2005
+IN-S16,4,SHRIC72,"Manufacturing of equipment and goods, some repair. Ships, machinery, instruments, electronics, paper, wood products, etc.",1.1351464094369306,26751.097,2005
+IN-S16,5,SHRIC54,Other land transport,2.1115749950548226,16001.908,2005
+IN-S16,6,SHRIC85,"Unions, community services and professional organizations",2.034434372374821,13265.343,2005
+IN-S16,7,SHRIC01,Forestry and logging,4.305410273209002,7428.85,2005
+IN-S16,8,SHRIC10,Food product manufacturing,1.0586595441699664,7233.377,2005
+IN-S16,9,SHRIC31,Manufacture of furniture,2.040660527620985,4366.764,2005
+IN-S16,10,SHRIC51,Hotels and accomodations,1.021978628731524,3249.904,2005
+IN-S17,1,SHRIC80,Education,1.8604734793709736,22660.0,2005
+IN-S17,2,SHRIC47,"Retail of food, beverages, and tobacco",1.3811974376158442,18824.0,2005
+IN-S17,3,SHRIC52,Restaurants and bars,2.8760498732446016,13734.0,2005
+IN-S17,4,SHRIC85,"Unions, community services and professional organizations",2.4028910252033926,6868.0,2005
+IN-S17,5,SHRIC36,Construction and civil engineering,8.51871650845323,6445.0,2005
+IN-S17,6,SHRIC04,Mining and quarrying,6.528614653033143,5256.0,2005
+IN-S17,7,SHRIC81,Health and hospitals,1.1420272050067133,4198.0,2005
+IN-S17,8,SHRIC54,Other land transport,1.069267302195938,3552.0,2005
+IN-S17,9,SHRIC39,Maintenance and repair of motor vehicles,2.0715769556080907,2025.0,2005
+IN-S17,10,SHRIC65,Monetary intermediation,1.1698160941895357,1839.0,2005
+IN-S18,1,SHRIC49,Retail in non-specialized stores,1.6418490259267524,224251.606,2005
+IN-S18,2,SHRIC80,Education,1.4151987087929054,214098.533,2005
+IN-S18,3,SHRIC48,Retail in specialized stores,1.1508508966284898,207191.571,2005
+IN-S18,4,SHRIC52,Restaurants and bars,1.475426954965677,87514.132,2005
+IN-S18,5,SHRIC54,Other land transport,1.892168474752372,78073.98,2005
+IN-S18,6,SHRIC10,Food product manufacturing,1.9602563151045749,72925.414,2005
+IN-S18,7,SHRIC85,"Unions, community services and professional organizations",1.8458143907543405,65530.591,2005
+IN-S18,8,SHRIC24,Stone and cement (non-metallic minerals),1.1565823319943456,44080.152,2005
+IN-S18,9,SHRIC02,Fishing and aquaculture,2.0261201931961774,27772.063,2005
+IN-S18,10,SHRIC36,Construction and civil engineering,2.291402294721599,21533.268,2005
+IN-S19,1,SHRIC47,"Retail of food, beverages, and tobacco",1.1354060627366904,993731.859,2005
+IN-S19,2,SHRIC48,Retail in specialized stores,1.0051109642079818,935554.392,2005
+IN-S19,3,SHRIC72,"Manufacturing of equipment and goods, some repair. Ships, machinery, instruments, electronics, paper, wood products, etc.",1.0425269422073038,691608.417,2005
+IN-S19,4,SHRIC12,Tobacco products,2.2105532906751173,503302.754,2005
+IN-S19,5,SHRIC54,Other land transport,2.097118600123883,447374.8,2005
+IN-S19,6,SHRIC13,Manufacture of other textiles,2.0264545194242403,321741.173,2005
+IN-S19,7,SHRIC10,Food product manufacturing,1.4242183580617906,273933.174,2005
+IN-S19,8,SHRIC85,"Unions, community services and professional organizations",1.072283240185657,196819.255,2005
+IN-S19,9,SHRIC02,Fishing and aquaculture,1.707465549116705,121003.211,2005
+IN-S19,10,SHRIC43,Wholesale agricultural trade,2.479693973465892,84012.273,2005
+IN-S20,1,SHRIC47,"Retail of food, beverages, and tobacco",1.5744767434027656,142415.094,2005
+IN-S20,2,SHRIC48,Retail in specialized stores,1.169082133844217,112460.969,2005
+IN-S20,3,SHRIC72,"Manufacturing of equipment and goods, some repair. Ships, machinery, instruments, electronics, paper, wood products, etc.",1.459671777885115,100076.005,2005
+IN-S20,4,SHRIC80,Education,1.0785314354056903,87183.209,2005
+IN-S20,5,SHRIC24,Stone and cement (non-metallic minerals),2.52136843811838,51346.0,2005
+IN-S20,6,SHRIC04,Mining and quarrying,7.425040556023022,39673.158,2005
+IN-S20,7,SHRIC52,Restaurants and bars,1.19796274577394,37967.112,2005
+IN-S20,8,SHRIC08,Grain milling and grain products,1.4330328642360477,26110.005,2005
+IN-S20,9,SHRIC40,Sale and of motor vehicles (and motorcycle repair),1.165577446085526,14681.802,2005
+IN-S20,10,SHRIC51,Hotels and accomodations,1.2978443308422725,12007.051,2005
+IN-S21,1,SHRIC49,Retail in non-specialized stores,1.5263206603617232,393728.907,2005
+IN-S21,2,SHRIC72,"Manufacturing of equipment and goods, some repair. Ships, machinery, instruments, electronics, paper, wood products, etc.",1.3987855169026508,338977.816,2005
+IN-S21,3,SHRIC80,Education,1.122312557933375,320670.69,2005
+IN-S21,4,SHRIC01,Forestry and logging,9.667360498893398,171532.096,2005
+IN-S21,5,SHRIC52,Restaurants and bars,1.288995869915193,144398.0,2005
+IN-S21,6,SHRIC85,"Unions, community services and professional organizations",1.7373791147415385,116493.0,2005
+IN-S21,7,SHRIC24,Stone and cement (non-metallic minerals),1.4241855524692828,102513.788,2005
+IN-S21,8,SHRIC13,Manufacture of other textiles,1.382483438973822,80182.0,2005
+IN-S21,9,SHRIC08,Grain milling and grain products,1.1362720493853429,73177.662,2005
+IN-S21,10,SHRIC02,Fishing and aquaculture,2.005785060985394,51925.0,2005
+IN-S22,1,SHRIC80,Education,1.365626912414129,124269.402,2005
+IN-S22,2,SHRIC49,Retail in non-specialized stores,1.1989836496716066,98503.458,2005
+IN-S22,3,SHRIC01,Forestry and logging,17.296658307153827,97743.162,2005
+IN-S22,4,SHRIC24,Stone and cement (non-metallic minerals),1.7746396161311633,40682.963,2005
+IN-S22,5,SHRIC08,Grain milling and grain products,1.226684058775245,25160.289,2005
+IN-S22,6,SHRIC83,"Social work, residential care, and welfare",5.2821324922094055,22898.663,2005
+IN-S22,7,SHRIC25,Iron and steel manufacture,4.223351390502671,18018.265,2005
+IN-S22,8,SHRIC40,Sale and of motor vehicles (and motorcycle repair),1.058201762493655,15005.097,2005
+IN-S22,9,SHRIC51,Hotels and accomodations,1.3654860862140232,14221.098,2005
+IN-S22,10,SHRIC04,Mining and quarrying,1.7811240095021328,10713.323,2005
+IN-S23,1,SHRIC49,Retail in non-specialized stores,2.043350239233455,556678.643,2005
+IN-S23,2,SHRIC80,Education,1.228289609250985,370643.553,2005
+IN-S23,3,SHRIC12,Tobacco products,3.29373047165346,289316.879,2005
+IN-S23,4,SHRIC72,"Manufacturing of equipment and goods, some repair. Ships, machinery, instruments, electronics, paper, wood products, etc.",1.049478361819291,268598.676,2005
+IN-S23,5,SHRIC24,Stone and cement (non-metallic minerals),1.7138405457820327,130285.579,2005
+IN-S23,6,SHRIC90,Personal services n.e.c,1.0811295135066306,107989.161,2005
+IN-S23,7,SHRIC08,Grain milling and grain products,1.4502612008314224,98639.909,2005
+IN-S23,8,SHRIC81,Health and hospitals,1.01394395894427,92341.981,2005
+IN-S23,9,SHRIC40,Sale and of motor vehicles (and motorcycle repair),1.2300777973803871,57839.754,2005
+IN-S23,10,SHRIC51,Hotels and accomodations,1.1656088162495528,40255.22,2005
+IN-S24,1,SHRIC49,Retail in non-specialized stores,2.202037684220336,724240.561,2005
+IN-S24,2,SHRIC72,"Manufacturing of equipment and goods, some repair. Ships, machinery, instruments, electronics, paper, wood products, etc.",1.867554092205032,577032.027,2005
+IN-S24,3,SHRIC50,"Repair of personal goods, finishing of textiles, preparation of textile fiber",1.9340166337004108,373097.397,2005
+IN-S24,4,SHRIC90,Personal services n.e.c,1.5062401398339076,181632.27,2005
+IN-S24,5,SHRIC54,Other land transport,1.4710395112183037,146159.352,2005
+IN-S24,6,SHRIC85,"Unions, community services and professional organizations",1.0220932422621156,87378.046,2005
+IN-S24,7,SHRIC45,Wholesale trade of household and other goods,1.569640265694902,74485.086,2005
+IN-S24,8,SHRIC22,Chemical products,2.10825511380736,62500.747,2005
+IN-S24,9,SHRIC65,Monetary intermediation,1.0933328531048043,51408.169,2005
+IN-S24,10,SHRIC39,Maintenance and repair of motor vehicles,1.6387187277019155,47911.964,2005
+IN-S25,1,SHRIC72,"Manufacturing of equipment and goods, some repair. Ships, machinery, instruments, electronics, paper, wood products, etc.",5.650180245705501,24958.0,2005
+IN-S25,2,SHRIC14,Manufacturing of clothing,1.3436246824020537,2872.0,2005
+IN-S25,3,SHRIC02,Fishing and aquaculture,5.764338334278359,2720.0,2005
+IN-S25,4,SHRIC22,Chemical products,5.790175983762756,2454.0,2005
+IN-S25,5,SHRIC21,Pharmaceuticals,21.628333270792595,2143.0,2005
+IN-S25,6,SHRIC51,Hotels and accomodations,2.2615355149755345,1348.0,2005
+IN-S25,7,SHRIC26,Manufacture of precious and non-ferrous metals,14.325039876542307,1154.0,2005
+IN-S25,8,SHRIC25,Iron and steel manufacture,2.5760498480938945,629.0,2005
+IN-S25,9,SHRIC31,Manufacture of furniture,1.3662615287129878,548.0,2005
+IN-S25,10,SHRIC11,Beverage manufacturing,2.4485371850108697,547.0,2005
+IN-S26,1,SHRIC72,"Manufacturing of equipment and goods, some repair. Ships, machinery, instruments, electronics, paper, wood products, etc.",3.68314308969456,14062.0,2005
+IN-S26,2,SHRIC13,Manufacture of other textiles,10.009350514808798,9146.0,2005
+IN-S26,3,SHRIC22,Chemical products,7.26954697986607,2663.0,2005
+IN-S26,4,SHRIC50,"Repair of personal goods, finishing of textiles, preparation of textile fiber",1.090710667033378,2600.0,2005
+IN-S26,5,SHRIC25,Iron and steel manufacture,10.277373620713432,2169.0,2005
+IN-S26,6,SHRIC26,Manufacture of precious and non-ferrous metals,28.76669414879108,2003.0,2005
+IN-S26,7,SHRIC21,Pharmaceuticals,23.37673915828626,2002.0,2005
+IN-S26,8,SHRIC87,"Business, management, call centers, architects, business cleaning, and professional services",1.647809881615501,1093.0,2005
+IN-S26,9,SHRIC51,Hotels and accomodations,1.88668223793989,972.0,2005
+IN-S26,10,SHRIC20,Manufacture of refined petroleum products,55.983503681978696,724.0,2005
+IN-S27,1,SHRIC80,Education,1.1705126413797835,758610.358,2005
+IN-S27,2,SHRIC47,"Retail of food, beverages, and tobacco",1.0154713709748957,736427.626,2005
+IN-S27,3,SHRIC72,"Manufacturing of equipment and goods, some repair. Ships, machinery, instruments, electronics, paper, wood products, etc.",1.046797398144082,575413.439,2005
+IN-S27,4,SHRIC52,Restaurants and bars,1.1491286530572415,291995.072,2005
+IN-S27,5,SHRIC81,Health and hospitals,1.25493676416009,245467.537,2005
+IN-S27,6,SHRIC90,Personal services n.e.c,1.082713285135038,232275.229,2005
+IN-S27,7,SHRIC54,Other land transport,1.2398304307271353,219156.926,2005
+IN-S27,8,SHRIC85,"Unions, community services and professional organizations",1.10451715382885,167986.706,2005
+IN-S27,9,SHRIC40,Sale and of motor vehicles (and motorcycle repair),1.280263272011458,129294.524,2005
+IN-S27,10,SHRIC65,Monetary intermediation,1.5350672709383293,128409.687,2005
+IN-S28,1,SHRIC47,"Retail of food, beverages, and tobacco",1.390636217517692,1131407.369,2005
+IN-S28,2,SHRIC50,"Repair of personal goods, finishing of textiles, preparation of textile fiber",1.1504563035180757,442961.375,2005
+IN-S28,3,SHRIC12,Tobacco products,1.9126743461955955,404815.202,2005
+IN-S28,4,SHRIC90,Personal services n.e.c,1.60797726752435,387001.292,2005
+IN-S28,5,SHRIC52,Restaurants and bars,1.0341130344021152,294793.538,2005
+IN-S28,6,SHRIC54,Other land transport,1.1334585546403062,224771.701,2005
+IN-S28,7,SHRIC10,Food product manufacturing,1.1099003083820975,198444.691,2005
+IN-S28,8,SHRIC02,Fishing and aquaculture,2.886929573909006,190181.644,2005
+IN-S28,9,SHRIC85,"Unions, community services and professional organizations",1.0895530440826182,185906.214,2005
+IN-S28,10,SHRIC11,Beverage manufacturing,4.944480816805692,154210.621,2005
+IN-S29,1,SHRIC47,"Retail of food, beverages, and tobacco",1.0186932067058616,481779.588,2005
+IN-S29,2,SHRIC80,Education,1.0944113247990015,462557.616,2005
+IN-S29,3,SHRIC12,Tobacco products,3.516743314841169,432669.189,2005
+IN-S29,4,SHRIC52,Restaurants and bars,1.259843926959926,208769.097,2005
+IN-S29,5,SHRIC10,Food product manufacturing,1.9926415403590847,207101.961,2005
+IN-S29,6,SHRIC85,"Unions, community services and professional organizations",1.419327601984944,140775.7,2005
+IN-S29,7,SHRIC87,"Business, management, call centers, architects, business cleaning, and professional services",2.243487967205955,139723.117,2005
+IN-S29,8,SHRIC51,Hotels and accomodations,1.7646961383122646,85362.849,2005
+IN-S29,9,SHRIC65,Monetary intermediation,1.279807174582876,69816.41,2005
+IN-S29,10,SHRIC40,Sale and of motor vehicles (and motorcycle repair),1.0033182639229634,66078.802,2005
+IN-S30,1,SHRIC49,Retail in non-specialized stores,1.506272574353326,22153.0,2005
+IN-S30,2,SHRIC54,Other land transport,3.0146516907300835,13394.0,2005
+IN-S30,3,SHRIC52,Restaurants and bars,2.0103788703657712,12840.0,2005
+IN-S30,4,SHRIC51,Hotels and accomodations,4.150956994236346,7739.0,2005
+IN-S30,5,SHRIC10,Food product manufacturing,1.6860419583949686,6754.0,2005
+IN-S30,6,SHRIC87,"Business, management, call centers, architects, business cleaning, and professional services",2.5783288907968145,6189.0,2005
+IN-S30,7,SHRIC44,"Wholesale of food, beverages, and tobacco",4.622254073428073,4784.0,2005
+IN-S30,8,SHRIC85,"Unions, community services and professional organizations",1.1957173409930992,4571.0,2005
+IN-S30,9,SHRIC65,Monetary intermediation,1.6931653738228114,3560.0,2005
+IN-S30,10,SHRIC36,Construction and civil engineering,3.3679400138051734,3408.0,2005
+IN-S31,1,SHRIC02,Fishing and aquaculture,22.52362603990325,1487.0,2005
+IN-S31,2,SHRIC80,Education,1.556277587703937,1134.0,2005
+IN-S31,3,SHRIC85,"Unions, community services and professional organizations",5.239890711229155,896.0,2005
+IN-S31,4,SHRIC49,Retail in non-specialized stores,1.1552647612999822,760.0,2005
+IN-S31,5,SHRIC54,Other land transport,2.173739547185471,432.0,2005
+IN-S31,6,SHRIC13,Manufacture of other textiles,1.987695413440063,294.0,2005
+IN-S31,7,SHRIC10,Food product manufacturing,1.4510339799095788,260.0,2005
+IN-S31,8,SHRIC61,Support activities for transport,9.420630230108609,187.0,2005
+IN-S31,9,SHRIC56,Coastal and sea water transport,121.34918261853082,179.0,2005
+IN-S31,10,SHRIC59,Storage and warehousing,5.461457787608028,176.0,2005
+IN-S32,1,SHRIC80,Education,1.1234810488669262,327013.525,2005
+IN-S32,2,SHRIC49,Retail in non-specialized stores,1.1087220482356852,291359.191,2005
+IN-S32,3,SHRIC14,Manufacturing of clothing,1.6181781389031795,193312.521,2005
+IN-S32,4,SHRIC52,Restaurants and bars,1.5052836836152377,171783.927,2005
+IN-S32,5,SHRIC85,"Unions, community services and professional organizations",2.149879495844196,146849.973,2005
+IN-S32,6,SHRIC10,Food product manufacturing,1.89296149875123,135491.334,2005
+IN-S32,7,SHRIC54,Other land transport,1.4953126862763344,118708.613,2005
+IN-S32,8,SHRIC81,Health and hospitals,1.257924920476569,110505.59,2005
+IN-S32,9,SHRIC13,Manufacture of other textiles,1.1565808799460902,68335.673,2005
+IN-S32,10,SHRIC65,Monetary intermediation,1.6802460619074728,63124.88,2005
+IN-S33,1,SHRIC50,"Repair of personal goods, finishing of textiles, preparation of textile fiber",2.14804165855968,694629.395,2005
+IN-S33,2,SHRIC49,Retail in non-specialized stores,1.057553288689596,583054.029,2005
+IN-S33,3,SHRIC52,Restaurants and bars,1.372462880469124,328598.277,2005
+IN-S33,4,SHRIC12,Tobacco products,1.26831528245557,225453.89,2005
+IN-S33,5,SHRIC22,Chemical products,3.8211570051639314,189891.433,2005
+IN-S33,6,SHRIC13,Manufacture of other textiles,1.524191187044168,188934.564,2005
+IN-S33,7,SHRIC85,"Unions, community services and professional organizations",1.317253668190779,188768.564,2005
+IN-S33,8,SHRIC64,Telecoms,1.1838614490431372,114297.001,2005
+IN-S33,9,SHRIC40,Sale and of motor vehicles (and motorcycle repair),1.0207576691753202,97131.77,2005
+IN-S33,10,SHRIC87,"Business, management, call centers, architects, business cleaning, and professional services",1.0599788099105725,95379.911,2005
+IN-S34,1,SHRIC48,Retail in specialized stores,1.0781586971176575,11372.0,2005
+IN-S34,2,SHRIC80,Education,1.1578028251822896,10262.0,2005
+IN-S34,3,SHRIC81,Health and hospitals,3.537918005943576,9464.0,2005
+IN-S34,4,SHRIC52,Restaurants and bars,1.1458813261338283,3982.0,2005
+IN-S34,5,SHRIC13,Manufacture of other textiles,1.510708050856968,2718.0,2005
+IN-S34,6,SHRIC51,Hotels and accomodations,2.4645004109973296,2500.0,2005
+IN-S34,7,SHRIC73,"Data processing, programming, consulting, and software",5.413590646998471,2405.0,2005
+IN-S34,8,SHRIC64,Telecoms,1.6220660696869158,2273.0,2005
+IN-S34,9,SHRIC87,"Business, management, call centers, architects, business cleaning, and professional services",1.5665669526326695,2046.0,2005
+IN-S34,10,SHRIC02,Fishing and aquaculture,1.9562849359389567,1571.0,2005
+IN-S35,1,SHRIC47,"Retail of food, beverages, and tobacco",2.206578681154063,3652.0,2005
+IN-S35,2,SHRIC48,Retail in specialized stores,1.376591350322104,2423.0,2005
+IN-S35,3,SHRIC80,Education,1.0851341070894849,1605.0,2005
+IN-S35,4,SHRIC39,Maintenance and repair of motor vehicles,8.483016534605952,1007.0,2005
+IN-S35,5,SHRIC51,Hotels and accomodations,4.714086641837758,798.0,2005
+IN-S35,6,SHRIC81,Health and hospitals,1.7204419942406404,768.0,2005
+IN-S35,7,SHRIC17,Saw milling,15.638452131322133,758.0,2005
+IN-S35,8,SHRIC36,Construction and civil engineering,5.507399237957716,506.0,2005
+IN-S35,9,SHRIC59,Storage and warehousing,7.123873498954694,466.0,2005
+IN-S35,10,SHRIC61,Support activities for transport,11.242707759883364,453.0,2005

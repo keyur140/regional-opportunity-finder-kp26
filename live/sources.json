@@ -1,0 +1,8 @@
+{
+  "versions": {
+    "baci_hs92": "V202601",
+    "shrug_dataverse": "5.0"
+  },
+  "checked_utc": "2026-12-14",
+  "note": "Data source versions used by the newest sealed issue."
+}

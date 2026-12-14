@@ -11,6 +11,8 @@
 - Same day, documents only (code fingerprint unchanged): `docs/BENCHMARK.md` (exact definitions and year-by-year scores), `docs/IMPACT.md` and the README impact section rewritten as facts only, `docs/MODEL_CARD.md`, `ISSUES.md`, `CONTRIBUTING.md`, `SECURITY.md`, `wiki/`, Scorecard and wiki-sync workflows.
 
 - Same day: impact PDF and project brief rewritten as facts only (`docs/build_impact.py`, `docs/build_brief.py`). These two scripts are part of the code fingerprint, so it changed; no study code changed.
+- Same day: pictures in every document (`docs/img/`), web app screenshots (`tools/make_screenshots.py`).
+- Same day: live page and 3-month world report, as practice. New: `tools/make_issue.py`, `tools/make_world_report.py`, `tools/build_site.py`, `tools/site_template.html`, `tools/check_sources.py`, workflows `live-quarterly` and `live-site`, `docs/LIVE_PROTOCOL.md`, practice issue `live/practice/2026-Q4/` (226 countries; 35 Indian states, 628 districts, 5,881 talukas under CC BY-NC-SA 4.0). Plan draft: new section 4.9 (live stage, descriptive). India practice lists are now in this repository in their own non-commercial folder; India exploratory score tables are still not. No study code changed.
 
 ## 0.4.0 (2026-12-11)
 - KP26 Research Lab branding. Code licence AGPL-3.0-only, or a commercial licence (`COMMERCIAL.md`). Versions 0.1.0 to 0.3.0 stay MIT.

@@ -1,0 +1,54 @@
+# Regional Opportunity Finder: builds the live page from the newest sealed issue (docs/LIVE_PROTOCOL.md).
+# Author: KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent). ORCID 0009-0008-5261-043X.
+#
+# Runs when an issue or the page template changes. Uses the newest counted issue (live/issues/);
+# if there is none yet it uses the newest practice issue (live/practice/) and the page says PRACTICE.
+# The page is pushed to the gh-pages branch. GitHub Pages serves it once the repository is public
+# and Pages is set to "Deploy from a branch: gh-pages".
+name: live-site
+
+on:
+  push:
+    branches: [main]
+    paths: ["live/**", "tools/build_site.py", "tools/site_template.html", ".github/workflows/live-site.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: live-site
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Pick the newest issue and check its seal
+        id: pick
+        run: |
+          d="$(ls -d live/issues/*/ 2>/dev/null | sort | tail -1)"
+          [ -n "$d" ] || d="$(ls -d live/practice/*/ | sort | tail -1)"
+          echo "dir=${d%/}" >> "$GITHUB_OUTPUT"
+          (cd "$d" && sha256sum -c --quiet SHA256SUMS.txt)
+          (cd "$d/report" && sha256sum -c --quiet REPORT_SHA256SUMS.txt)
+      - name: Build the page
+        run: python tools/build_site.py --issue-dir "${{ steps.pick.outputs.dir }}" --out _site
+      - name: Publish (gh-pages branch)
+        run: |
+          cd _site
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Live page from ${{ steps.pick.outputs.dir }} (${{ github.sha }})"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages

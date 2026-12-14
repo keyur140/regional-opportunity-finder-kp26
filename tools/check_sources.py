@@ -1,0 +1,77 @@
+# Regional Opportunity Finder (Study 1) — KP26 Research Lab
+# Author: KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent)
+# ORCID: https://orcid.org/0009-0008-5261-043X
+# Affiliations: (1) MSc Artificial Intelligence student, Department of Computer Science,
+#               Brunel University London, UK; (2) KP26 Research Lab, London, UK
+# Note: Conducted independently; not an official Brunel University London project.
+# License: AGPL-3.0-only, or commercial licence (see COMMERCIAL.md). Docs and outputs: CC BY 4.0.
+"""Checks whether the public data sources have a newer version than the last sealed issue used.
+
+    python tools/check_sources.py            # prints the result, exit code 0
+    python tools/check_sources.py --update   # also writes the versions seen now into live/sources.json
+
+Reads two public pages, sends no personal data:
+    CEPII BACI page       -> newest "BACI_HS92_V<number>" file name
+    Harvard Dataverse API -> newest version number of the SHRUG data set (doi:10.7910/DVN/DPESAK)
+Prints "changed=true" when a source is newer than live/sources.json. It does not download data and makes no forecast.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import re
+import sys
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+STATE = ROOT / "live" / "sources.json"
+BACI_URL = "https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37"
+SHRUG_URL = "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/DPESAK"
+
+
+def _get(url: str) -> str:
+    req = urllib.request.Request(url, headers={"User-Agent": "regional-opportunity-finder source check"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def baci_version() -> str:
+    found = sorted(set(re.findall(r"BACI_HS92_V(\d{6}[a-z]?)", _get(BACI_URL))))
+    if not found:
+        raise RuntimeError("no BACI_HS92_V<number> name found on the CEPII page")
+    return "V" + found[-1]
+
+
+def shrug_version() -> str:
+    v = json.loads(_get(SHRUG_URL))["data"]["latestVersion"]
+    return f"{v['versionNumber']}.{v['versionMinorNumber']}"
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--update", action="store_true")
+    a = ap.parse_args()
+    old = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
+    now, errors = {}, []
+    for key, fn in (("baci_hs92", baci_version), ("shrug_dataverse", shrug_version)):
+        try:
+            now[key] = fn()
+        except Exception as e:  # a source page can be down; report it, do not guess
+            errors.append(f"{key}: {e}")
+    changed = [k for k, v in now.items() if old.get("versions", {}).get(k) != v]
+    for k, v in now.items():
+        print(f"{k}: last used {old.get('versions', {}).get(k, 'none')}, now {v}")
+    for e in errors:
+        print("could not check " + e)
+    print("changed=" + ("true" if changed else "false"))
+    print("check_failed=" + ("true" if errors else "false"))
+    if a.update and not errors:
+        STATE.write_text(json.dumps({"versions": now, "checked_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),
+                                     "note": "Data source versions used by the newest sealed issue."}, indent=2) + "\n", encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regional Opportunity Finder: live page</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f1f1f;--muted:#5f6670;--line:#e2e5ea;--blue:#257de0;--orange:#f47230;--aqua:#00b894;--yellow:#f2a600;--warnbg:#fff6da;--warnink:#6b4e00;--chip:#eef3fb}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141516;--card:#1d1f21;--ink:#efefef;--muted:#a3a9b2;--line:#2f3337;--blue:#338ced;--orange:#e76624;--aqua:#00a888;--yellow:#d28e05;--warnbg:#3a2f0a;--warnink:#f5dc8a;--chip:#22303f}}
+:root[data-theme=dark]{--bg:#141516;--card:#1d1f21;--ink:#efefef;--muted:#a3a9b2;--line:#2f3337;--blue:#338ced;--orange:#e76624;--aqua:#00a888;--yellow:#d28e05;--warnbg:#3a2f0a;--warnink:#f5dc8a;--chip:#22303f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(100deg,#257de0,#00b894 55%,#f2a600);color:#fff;padding:28px 16px 22px}
+header h1{margin:0 0 4px;font-size:1.7rem}header p{margin:0;opacity:.95}
+main{max-width:1060px;margin:0 auto;padding:16px}
+.banner{background:var(--warnbg);color:var(--warnink);border-radius:10px;padding:12px 14px;margin:0 0 14px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+input[type=search]{width:100%;padding:12px 14px;font:inherit;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+#hits{list-style:none;margin:8px 0 0;padding:0;max-height:300px;overflow:auto}
+#hits li button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);font:inherit;padding:8px 10px;border-radius:8px;cursor:pointer}
+#hits li button:hover,#hits li button:focus{background:var(--chip)}
+.lvl{font-size:.75rem;color:var(--muted);margin-left:6px}
+h2{font-size:1.25rem;margin:0 0 6px}.muted{color:var(--muted);font-size:.9rem}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px}
+@media (max-width:640px){table{min-width:0}th:nth-child(n+5),td:nth-child(n+5){display:none}}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.93rem}
+th{color:var(--muted);font-weight:600;font-size:.8rem}td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:8px;border-radius:4px;background:var(--line);min-width:70px}.bar i{display:block;height:8px;border-radius:4px;background:var(--orange)}
+.warn{display:inline-block;background:var(--warnbg);color:var(--warnink);border-radius:6px;padding:1px 7px;font-size:.8rem;font-weight:600}
+.chips span{display:inline-block;background:var(--chip);border-radius:999px;padding:3px 10px;margin:3px 4px 0 0;font-size:.85rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:10px;padding:10px 12px}
+.tile b{display:block;font-size:1.5rem}.tile span{color:var(--muted);font-size:.85rem}
+details{margin-top:8px}summary{cursor:pointer;color:var(--muted)}code{font-size:.78rem;word-break:break-all}
+footer{color:var(--muted);font-size:.85rem;padding:8px 16px 30px;max-width:1060px;margin:0 auto}a{color:var(--blue)}
+</style>
+</head>
+<body>
+<header><h1>Regional Opportunity Finder</h1><p>What could your place grow next? Search a country, Indian state, district or taluka.</p></header>
+<main>
+<div id="banner" class="banner" hidden></div>
+<p id="rep" hidden style="margin:0 0 12px"><a href="report/WORLD_REPORT.pdf">World report for this issue (PDF)</a> · <a href="report/WORLD_REPORT.md">text version</a></p>
+<section class="tiles" id="tiles"></section>
+<section class="card" style="margin-top:14px">
+  <div class="tabs" id="tabs" role="group" aria-label="Level"></div>
+  <label for="q" class="muted">Type a place name</label>
+  <input id="q" type="search" placeholder="For example: Kenya, Gujarat, Pune" autocomplete="off">
+  <ul id="hits"></ul>
+</section>
+<section class="card" id="place" hidden></section>
+<section class="card" id="common"></section>
+<section class="card">
+  <h2>How to read this page</h2>
+  <ul>
+    <li><b>Chance</b> is the model's estimate that the place becomes strong in this activity within <span id="hz">5</span> years. It is an estimate, not a promise.</li>
+    <li><b>Relatedness</b> shows how close the activity is to what the place already does well (0 to 1).</li>
+    <li>New strengths are rare. In the history test so far, about 14 in 100 top-10 suggestions for countries came true within five years. Treat the list as a first screen.</li>
+    <li>Weapons, ammunition and explosives are never listed. Risky legal goods are shown at their true rank with a warning.</li>
+    <li>There is no village data. The smallest area is the taluka (sub-district). India lists use the census year shown on each place.</li>
+  </ul>
+</section>
+</main>
+<footer>
+<p id="seal"></p>
+<p>KP26 Research Lab · KEYUR SHAILESHKUMAR PATEL · ORCID <a href="https://orcid.org/0009-0008-5261-043X">0009-0008-5261-043X</a>. Conducted independently; not an official Brunel University London project. KP26 Research Lab is the author's personal research name, not a registered company.</p>
+<p>Country lists: CC BY 4.0 (source: CEPII BACI). India lists: CC BY-NC-SA 4.0, non-commercial (source: Economic Census of India via SHRUG v2). Code: <a href="https://github.com/keyur140/regional-opportunity-finder-kp26">GitHub</a>, AGPL-3.0-only.</p>
+</footer>
+<script>
+const $=s=>document.querySelector(s),esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LV={c:"Countries",s:"Indian states",d:"Indian districts",t:"Indian talukas"},LN={c:"country",s:"state",d:"district",t:"taluka"};
+let INDEX=[],META={},level="c",cache={};
+async function j(u){const r=await fetch(u);if(!r.ok)throw new Error(u);return r.json()}
+function tabs(){const have=[...new Set(INDEX.map(r=>r[2]))];$("#tabs").innerHTML=Object.keys(LV).filter(k=>have.includes(k)).map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===level}">${LV[k]} (${INDEX.filter(r=>r[2]===k).length})</button>`).join("");
+ $("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{level=b.dataset.k;tabs();search()})}
+function search(){const q=$("#q").value.trim().toLowerCase();const rows=INDEX.filter(r=>r[2]===level&&(!q||r[1].toLowerCase().includes(q))).slice(0,q?60:25);
+ $("#hits").innerHTML=rows.map(r=>`<li><button type="button" data-id="${esc(r[0])}" data-f="${esc(r[3])}">${esc(r[1])}<span class="lvl">${LN[r[2]]}</span></button></li>`).join("")||`<li class="muted">No place found.</li>`;
+ $("#hits").querySelectorAll("button").forEach(b=>b.onclick=()=>show(b.dataset.id,b.dataset.f))}
+async function show(id,f){cache[f]??=await j(`data/${f}.json`);const p=cache[f][id],el=$("#place");const max=Math.max(...p.o.map(o=>o[2]||0),.0001);
+ el.hidden=false;el.innerHTML=`<h2>${esc(p.n)}</h2><p class="muted">Data year ${p.y} · method ${esc(p.m)} · looking ${META.horizon} years ahead${level!=="c"?" · India data: non-commercial licence":""}</p>
+ <div class="tablewrap"><table><thead><tr><th>#</th><th>Opportunity</th><th>Chance</th><th></th><th>Relatedness</th><th>World growth per year</th><th>Builds on</th></tr></thead><tbody>${p.o.map(o=>`<tr><td class="num">${o[0]}</td><td>${esc(o[1])}${o[6]===2?`<br><span class="warn" title="${esc(o[8])}">Warning</span> <span class="muted">${esc(o[7])}</span>`:""}</td><td class="num">${o[2]==null?"":(o[2]*100).toFixed(1)+"%"}</td><td><div class="bar" aria-hidden="true"><i style="width:${Math.round(100*(o[2]||0)/max)}%"></i></div></td><td class="num">${o[3]==null?"":o[3].toFixed(2)}</td><td class="num">${o[4]==null?"":(o[4]>0?"+":"")+o[4].toFixed(1)+"%"}</td><td class="muted">${esc((o[9]||"").split(";").slice(0,2).join(";"))}</td></tr>`).join("")}</tbody></table></div>
+ <h3 style="margin:14px 0 2px;font-size:1rem">Strong today</h3><div class="chips">${p.s.map(s=>`<span>${esc(s[0])}</span>`).join("")||'<span class="muted">none listed</span>'}</div>
+ <details><summary>Fingerprints of these rows (SHA-256)</summary>${p.o.map(o=>`<div><code>${o[0]}. ${esc(o[10])}</code></div>`).join("")}</details>`;
+ el.scrollIntoView({behavior:"smooth",block:"start"});history.replaceState(null,"","#"+encodeURIComponent(id))}
+(async()=>{try{[META,INDEX]=await Promise.all([j("data/meta.json"),j("data/index.json")]);
+ if(META.practice){$("#banner").hidden=false;$("#banner").textContent="PRACTICE ISSUE "+META.issue+": a rehearsal made before the study was registered. It is never counted or scored. Country lists use trade data up to "+(META.groups.exports_country?.data_year??"")+"; India lists use the "+(META.groups.employment_state?.data_year??"")+" census."}
+ if(META.report)$("#rep").hidden=false;$("#hz").textContent=META.horizon;const g=META.groups,n=k=>g[k]?.places??0;
+ $("#tiles").innerHTML=[[n("exports_country"),"countries","--blue"],[n("employment_state"),"Indian states","--orange"],[n("employment_district"),"Indian districts","--aqua"],[n("employment_taluka"),"Indian talukas","--yellow"]].filter(t=>t[0]).map(t=>`<div class="tile" style="border-left-color:var(${t[2]})"><b>${t[0].toLocaleString()}</b><span>${t[1]}</span></div>`).join("");
+ const c=META.common.country||[];const mx=Math.max(...c.map(x=>x[1]),1);
+ $("#common").innerHTML=`<h2>Most common top-3 opportunities across countries</h2><p class="muted">Number of countries where the activity is ranked 1 to 3 in this issue.</p><div class="tablewrap"><table style="min-width:0"><tbody>${c.map(x=>`<tr><td>${esc(x[0])}</td><td style="width:45%"><div class="bar"><i style="width:${Math.round(100*x[1]/mx)}%;background:var(--blue)"></i></div></td><td class="num">${x[1]}</td></tr>`).join("")}</tbody></table></div>`;
+ $("#seal").innerHTML=`Issue ${esc(META.issue)} · ${esc(META.kind)} · made from run <code>${esc(META.run)}</code> (software ${esc(META.software)}) · seal <code>${esc(META.root)}</code>`;
+ tabs();search();$("#q").oninput=search;
+ const h=decodeURIComponent(location.hash.slice(1));if(h){const r=INDEX.find(r=>r[0]===h);if(r){level=r[2];tabs();search();show(r[0],r[3])}}
+}catch(e){$("#banner").hidden=false;$("#banner").textContent="The data could not be loaded. Please reload the page."}})();
+</script>
+</body>
+</html>

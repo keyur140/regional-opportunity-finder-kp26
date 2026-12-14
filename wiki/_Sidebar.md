@@ -2,6 +2,7 @@
 - [[Quick start]]
 - [[The benchmark]]
 - [[Results so far]]
+- [[Live page and world report]]
 - [[Reproduce and verify]]
 - [[Licence and commercial use]]
 - [[How to cite]]

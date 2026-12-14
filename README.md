@@ -208,6 +208,29 @@ All screenshots show the demo run (made-up data, yellow DEMO banner). They are t
 
 ![Web app, Trust and fingerprints tab. Demo data.](docs/img/app_trust.png)
 
+## Live page and 3-month world report
+
+Every 3 months a workflow checks the public data sources. A new world report is made only when the data changed. Rules: [`docs/LIVE_PROTOCOL.md`](docs/LIVE_PROTOCOL.md).
+
+| Fact | Value |
+|---|---|
+| Status | **practice** (the study is not registered; practice issues are never counted or scored) |
+| Practice issue | [`live/practice/2026-Q4/`](live/practice/2026-Q4/), from the exploratory run |
+| Places | 226 countries, 35 Indian states, 628 districts, 5,881 talukas (no village data exists in the source) |
+| Data year | countries 2024; India 2005 census |
+| World report | [`WORLD_REPORT.md`](live/practice/2026-Q4/report/WORLD_REPORT.md) · [`WORLD_REPORT.pdf`](live/practice/2026-Q4/report/WORLD_REPORT.pdf) |
+| Live page online | not yet: GitHub Pages needs the repository to be public |
+
+![Live page, home: practice banner, number of places, search by level.](docs/img/live_home.png)
+
+![Live page, one country (India): top 10 opportunities with chance, relatedness, world growth and what each builds on.](docs/img/live_country.png)
+
+![Live page, one Indian district (Pune). India data: non-commercial licence.](docs/img/live_district.png)
+
+![World report chart: most common top-3 opportunities across countries. Practice issue.](live/practice/2026-Q4/report/img/world_common_top3.png)
+
+![World report chart: highest estimated chances, coloured by continent. Practice issue.](live/practice/2026-Q4/report/img/highest_chances.png)
+
 ## The benchmark
 
 | Code | Method |
@@ -238,7 +261,9 @@ LICENSE         AGPL-3.0-only (code) and CC BY 4.0 (documents and outputs)
 NOTICE.md       copyright, licences, third-party data and models
 REPRODUCE.md    exact steps, seeds, models and fingerprints to check every result
 SHA256SUMS.txt  SHA-256 of every file in this package
-tools/          make_release.py: refreshes the files above for each version
+tools/          make_release.py (refreshes the files above), make_issue.py, make_world_report.py,
+                build_site.py + site_template.html, check_sources.py (live page and 3-month report)
+live/           sealed issues: practice/ (never scored), issues/ (counted, after registration), sources.json
 results/        country-level exploratory result tables (figures are drawn from these)
 AUTHORS.yaml, CHANGELOG.md, ISSUES.md, LICENSE-DOCS.md, RESPONSIBLE_USE.md, OSF_REGISTRATION.md,
 CONTRIBUTING.md, SECURITY.md, wiki/ (pages for the GitHub wiki)
