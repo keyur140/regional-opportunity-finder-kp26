@@ -17,9 +17,9 @@
 
 **Use of AI assistance:** An AI assistant (Claude, by Anthropic) was used to help draft text, write and test code, and prepare documents. The research idea, the study design and every key decision were made by the author, who reviewed all outputs and takes full responsibility for the work.
 
-Licence: code AGPL-3.0-only, or a paid commercial licence (see `COMMERCIAL.md`); documents and data outputs CC BY 4.0 (see `LICENSE`). Version 0.4.1.
+Licence: code AGPL-3.0-only, or a paid commercial licence (see `COMMERCIAL.md`); documents and data outputs CC BY 4.0 (see `LICENSE`). Version 0.5.0.
 
-![Version](https://img.shields.io/badge/version-0.4.1-2a78d6)
+![Version](https://img.shields.io/badge/version-0.5.0-2a78d6)
 ![Python](https://img.shields.io/badge/python-3.11%2B-2a78d6)
 ![Code licence](https://img.shields.io/badge/code-AGPL--3.0%20%2B%20commercial-0ca30c)
 ![Earlier versions](https://img.shields.io/badge/v0.1%20to%20v0.3-MIT-0ca30c)
@@ -102,7 +102,7 @@ Exact benchmark definition: [`docs/BENCHMARK.md`](docs/BENCHMARK.md). Full impac
 | Level | What it covers | What you see |
 |---|---|---|
 | 1. Not recommended | Weapons and ammunition (HS 93), armoured fighting vehicles (HS 8710), explosives and detonators (HS 3601 to 3603) | Never shown as an opportunity. Written to `forecast/safety_exclusions_log.csv` with the rank it would have had, so nothing is secretly hidden |
-| 2. Shown with a warning | Legal but risky or controlled: radioactive materials, hazardous chemicals, tobacco, pollution-heavy activities, sectors with child or forced labour risk | Shown at its true rank with a warning, its source and the rule id |
+| 2. Shown with a warning | Legal but risky or controlled: radioactive materials, hazardous chemicals, tobacco, pollution-heavy activities (the author's own list) | Shown at its true rank with a warning, its source and the rule id |
 | 3. Shown normally | Everything else | Shown at its true rank |
 
 - The history test and every preregistered statistic use **all** products and industries. The policy only changes what is shown as a recommendation, never a score.
@@ -290,7 +290,7 @@ COMMERCIAL.md   the paid licence option
 
 ## How to cite
 
-PATEL, KEYUR SHAILESHKUMAR (2026). *Regional Opportunity Finder: checked-number AI for finding new industries in countries and Indian states* (Version 0.4.1) [Software]. KP26 Research Lab. ORCID: https://orcid.org/0009-0008-5261-043X
+PATEL, KEYUR SHAILESHKUMAR (2026). *Regional Opportunity Finder: checked-number AI for finding new industries in countries and Indian states* (Version 0.5.0) [Software]. KP26 Research Lab. ORCID: https://orcid.org/0009-0008-5261-043X
 
 Affiliations: (1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; (2) KP26 Research Lab, London, UK.
 Conducted independently; not an official Brunel University London project.

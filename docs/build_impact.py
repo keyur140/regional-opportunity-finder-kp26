@@ -119,7 +119,7 @@ s = [p("Finding Business Opportunities for Countries and States", T),
      *bl(["<b>Never recommended:</b> weapons, ammunition and explosives. They are still written in a log with their score, so "
           "nothing is secretly hidden.",
           "<b>Shown with a warning:</b> risky but legal things, like radioactive materials, dangerous chemicals, tobacco, polluting "
-          "industries and goods with a risk of child labour. They keep their true place in the list, with a warning and its source.",
+          "industries. They keep their true place in the list, with a warning and its source.",
           "<b>The science is never changed:</b> the history test uses every product, so the results are exactly what the data say.",
           "<b>People are protected:</b> no personal data is used, so the tool cannot be used to find or target anyone, including "
           "vulnerable people. It contains no information about making weapons. It must not be used to plan harm."]),

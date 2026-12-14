@@ -28,7 +28,8 @@ sys.path.insert(0, str(ROOT))
 from rof import __version__  # noqa: E402
 
 FILES = ["prereg/OSF_preregistration.md", "docs/GUIDE.pdf", "docs/impact-easy-language.pdf", "docs/Project_Brief.pdf",
-         "CITATION.cff", "LICENSE", "LICENSE-DOCS.md", "NOTICE.md", "REPRODUCE.md", "SHA256SUMS.txt", "README.md"]
+         "CITATION.cff", "LICENSE", "LICENSE-DOCS.md", "NOTICE.md", "REPRODUCE.md", "SHA256SUMS.txt", "README.md",
+         "config_confirmatory.yaml", "safety/safety_policy.yaml", "docs/DATA_SOURCES.md", "OSF_REGISTRATION.md"]
 
 
 def main() -> int:

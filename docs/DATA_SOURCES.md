@@ -22,23 +22,23 @@ Check each source's own licence and terms before use, and record the download da
 - Why this source: it is the only free official source that reaches district and taluka level and goes back to 1990. Official state-of-origin export data start only in 2018-19 (section 3).
 - Census rounds are 7 to 8 years apart, so the tool treats them as census data: each round is a 'today' year and the outcome is the next round (see `rof/features.py`).
 
-## 3. Indian state exports (convert to the template; recent years only)
+## 3. Indian state exports (DGCI&S; forward-looking lists only)
 
-- Look for state-wise, commodity-wise export data from DGCI&S, for example through the NIRYAT portal (https://niryat.gov.in) or the state export data published by the Department of Commerce.
-- Export the tables to CSV and convert them to `data/templates/long_format_template.csv` format: `outcome=exports`, `place_level=state`, `place_id` like `IN-GJ` (codes are in `rof/data/geo.py`), `parent_id=IND`, `continent=Asia`, `activity_id` the HS code (use the same level, ideally HS4 written as `HS0101`).
-- Save as `data/raw/india_state_exports.csv`.
-- Note: official state and district export data exist only from 2018-19, which is too short for the history test; use them for today's opportunities only.
+- Source: DGCI&S (Directorate General of Commercial Intelligence and Statistics, Kolkata), Foreign Trade Data Dissemination Portal, guest page "Export By State of Origin", report "State Of Origin By Commodity", HS 4-digit, US$ (https://ftddp.dgciskol.gov.in/dgcis/guestindex.html). These are the same figures the NIRYAT portal shows; on 14 December 2026 the NIRYAT website presented a security certificate for another name, so it is not used.
+- How: `python -m rof.data.dgcis download` (one file per financial year from 2017-18 into `data/raw/dgcis/`), then `python -m rof.data.dgcis` writes `data/raw/dgcis_state_exports.csv`. The year is the financial year labelled by its first calendar year (2023 = April 2023 to March 2024).
+- Use: this series is too short for the history test, so `config_confirmatory.yaml` lists the group `exports_state` under `data.forecast_only_groups`: it gets today's opportunity lists, and never enters a test.
+- Caveat (DGCI&S): the state of origin is written by the exporter on the shipping bill and is not checked; some exporters give the state of purchase or of their office. Rows with an unspecified state are dropped.
 
-## 4. Indian state employment by industry, yearly (optional, convert to the template)
+## 4. Indian state employment by industry, yearly (optional, not used in the registered study)
 
 - Annual Survey of Industries (ASI), Ministry of Statistics and Programme Implementation (MoSPI): state × NIC 2-digit industry, number of persons engaged, per year.
 - Convert with `outcome=employment`, `activity_id` like `NIC13`. Save as `data/raw/india_state_employment.csv`.
 
-## 5. Country employment by industry (optional)
+## 5. Country employment by industry (ILOSTAT; tested group)
 
-- ILOSTAT bulk download (https://ilostat.ilo.org/data/bulk/): employment by sex and economic activity (ISIC). Use total of both sexes.
-- Convert with `outcome=employment`, `place_level=country`, `parent_id` = continent. Save as `data/raw/country_employment.csv`.
-- With only about 20 ISIC sections, relatedness has little to work with; treat this group as exploratory.
+- Source: ILOSTAT, International Labour Organization, indicator EMP_TEMP_SEX_EC2_NB_A (employment by economic activity, ISIC Rev.4 2-digit divisions, annual, thousands), licence CC BY 4.0.
+- How: `python -m rof.data.ilostat download`, then `python -m rof.data.ilostat` writes `data/raw/ilostat_country_employment.csv`.
+- Rules (fixed before registration): total of both sexes; regional aggregates and ISIC Rev.3 rows dropped; **balanced panel**: only countries with data in every year 2008 to 2020 (35 countries, 89 industries; 28 in Europe), because a missing year would look like 'no jobs'; an industry missing in some years of a kept country is filled by a straight line between reported years (nearest year at the ends).
 
 ## Checking your file
 

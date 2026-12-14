@@ -5,7 +5,7 @@ A KP26 Research Lab project by KEYUR SHAILESHKUMAR PATEL (ORCID https://orcid.or
 
 Checked-number AI that ranks the new export products and industries a country or Indian state can grow next, tested by pretending past years are "today".
 
-**Status:** software version 0.4.1. Preregistration is a draft, not registered yet. Real-data results so far are exploratory (countries, early years). The registered test years are sealed.
+**Status:** software version 0.5.0. Preregistration plan is final (v0.5) and waits in a private OSF draft; not registered yet. Real-data results so far are exploratory (countries, early years). The registered test years are sealed.
 
 - [[Quick start]]
 - [[The benchmark]]

@@ -132,6 +132,7 @@ def run(config_path: str, out_root: str = "outputs/runs") -> Path:
     chk_on = bool(kac.settings(cfg)["enabled"])
     chk = (kac.static_checks() + kac.llm_checks(clients, cfg, int(cfg["seed"]), c_name)) if chk_on else []
     all_res, opps, strengths, excl = [], [], [], []
+    forecast_only = set(cfg["data"].get("forecast_only_groups") or [])
     for (outcome, level), gdf in df.groupby(["outcome", "place_level"]):
         name = f"{outcome}_{level}"
         if gdf["place_id"].nunique() < int(cfg["data"].get("min_places_per_group", 10)):
@@ -142,12 +143,16 @@ def run(config_path: str, out_root: str = "outputs/runs") -> Path:
         manifest.add_output(f"prepared_{name}", p)
         g = GroupData(gdf, cfg["features"])
         log.info("Group %s: %d places, %d activities, years %s-%s", name, len(g.places), len(g.acts), g.years[0], g.years[-1])
-        if chk_on:
-            chk += kac.data_checks(name, g, cfg, int(cfg["seed"]))
-        res, preds = run_group(name, g, cfg, clients, run_dir / "backtest", manifest)
-        if chk_on:
-            chk += kac.flat_checks(name, preds, cfg, int(cfg["backtest"].get("llm_top_k", 25)))
-        all_res.append(res)
+        if name in forecast_only:
+            # too short a history for the history test (for example DGCI&S state exports from 2017-18): forward lists only
+            manifest.warn(f"Group {name} is forecast-only (data.forecast_only_groups): no history test, no hypothesis.")
+        else:
+            if chk_on:
+                chk += kac.data_checks(name, g, cfg, int(cfg["seed"]))
+            res, preds = run_group(name, g, cfg, clients, run_dir / "backtest", manifest)
+            if chk_on:
+                chk += kac.flat_checks(name, preds, cfg, int(cfg["backtest"].get("llm_top_k", 25)))
+            all_res.append(res)
         o, s, x = forecast_group(name, g, cfg, client, manifest, policy)
         opps.append(o)
         strengths.append(s)

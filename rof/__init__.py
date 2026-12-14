@@ -6,4 +6,4 @@
 # Note: Conducted independently; not an official Brunel University London project.
 # License: AGPL-3.0-only, or commercial licence (see COMMERCIAL.md). Docs and outputs: CC BY 4.0.
 """Regional Opportunity Finder: checked-number AI for finding new industries."""
-__version__ = "0.4.1"
+__version__ = "0.5.0"

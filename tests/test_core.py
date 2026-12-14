@@ -431,3 +431,81 @@ def test_authors_yaml_matches_code():
     who = a["authors"][0]
     assert who["name"] == AUTHOR_NAME and who["orcid"] == AUTHOR_ORCID
     assert who["affiliations"] == AUTHOR_AFFILIATIONS and a["note"] == AUTHOR_NOTE
+
+
+# ---------- data sources added in 0.5.0 (ILOSTAT, DGCI&S) ----------
+
+def test_ilostat_balanced_panel_and_gap_filling(tmp_path):
+    """Only countries with every panel year stay; a missing industry-year is filled, never read as 'no jobs'."""
+    from rof.data import ilostat
+    rows = []
+    for c, years in {"AAA": range(2008, 2021), "BBB": range(2009, 2021)}.items():   # BBB misses 2008: dropped
+        for y in years:
+            for code, v in {"A01": 10.0, "C10": 5.0}.items():
+                if c == "AAA" and code == "C10" and y == 2012:
+                    continue                                                        # one gap inside the series
+                rows.append({"ref_area": c, "source": "x", "indicator": ilostat.INDICATOR, "sex": "SEX_T",
+                             "classif1": f"EC2_ISIC4_{code}", "time": y, "obs_value": v + (y - 2008)})
+            rows.append({"ref_area": c, "source": "x", "indicator": ilostat.INDICATOR, "sex": "SEX_T",
+                         "classif1": "EC2_ISIC4_TOTAL", "time": y, "obs_value": 99.0})
+    rows.append({"ref_area": "X01", "source": "x", "indicator": ilostat.INDICATOR, "sex": "SEX_T",
+                 "classif1": "EC2_ISIC4_A01", "time": 2010, "obs_value": 1.0})
+    pd.DataFrame(rows).to_csv(tmp_path / f"{ilostat.INDICATOR}.csv.gz", index=False)
+    df = validate(ilostat.build(tmp_path))
+    assert set(df["place_id"]) == {"AAA"}
+    assert set(df["activity_id"]) == {"ISICA01", "ISICC10"}
+    assert sorted(df["year"].unique()) == list(range(2008, 2021))
+    gap = df[(df["activity_id"] == "ISICC10") & (df["year"] == 2012)]["value"].iloc[0]
+    assert gap == pytest.approx((5.0 + 4) * 1000)                                  # straight line: 2011 = 8, 2013 = 10
+
+
+def test_dgcis_states_and_unspecified_dropped(tmp_path):
+    import json
+    from rof.data import dgcis
+    rows = [{"STATE": "GUJARAT", "HS_CODE": "0104", "COMMODITY": "LIVE SHEEP AND GOATS", "DVALUE": "100"},
+            {"STATE": "ANDAMAN & NICOBAR", "HS_CODE": "303", "COMMODITY": "FISH FROZEN", "DVALUE": "7"},
+            {"STATE": "UNSPECIFIED", "HS_CODE": "0104", "COMMODITY": "LIVE SHEEP AND GOATS", "DVALUE": "5"}]
+    (tmp_path / "FY2017.json").write_text(json.dumps({"fy": 2017, "rows": rows}))
+    rows2 = [dict(r, STATE="ANDAMAN AND NICOBAR ISLANDS") if r["STATE"].startswith("ANDAMAN") else r for r in rows]
+    (tmp_path / "FY2018.json").write_text(json.dumps({"fy": 2018, "rows": rows2}))
+    df = validate(dgcis.build(tmp_path))
+    assert set(df["place_id"]) == {"IN-GJ", "IN-AN"}                                # both spellings -> one place
+    assert set(df["activity_id"]) == {"HS0104", "HS0303"}
+    assert df["value"].sum() == pytest.approx(214.0)
+
+
+def test_forecast_only_group_has_no_history_test(tmp_path):
+    """A group listed in data.forecast_only_groups gets forward lists but never enters the history test."""
+    from pathlib import Path
+
+    import yaml
+
+    from rof.data import synthetic
+    from rof.pipeline import ROOT, run
+    df = synthetic.generate(seed=1, years=(2000, 2012), n_products=20, n_industries=10, n_capabilities=8)
+    extra = df[(df["outcome"] == "exports") & (df["place_level"] == "country")].copy()
+    extra["place_level"] = "state"
+    extra = extra[extra["year"] >= 2008]
+    p = tmp_path / "extra.csv"
+    extra.to_csv(p, index=False)
+    cfg = yaml.safe_load((ROOT / "config.yaml").read_text())
+    cfg["data"]["years"] = [2000, 2012]
+    cfg["data"]["synthetic_sizes"] = {"n_products": 20, "n_industries": 10, "n_capabilities": 8}
+    cfg["backtest"].update({"primary_cutoff": 2006, "llm_cutoffs": [], "n_bootstrap": 100, "extra_baselines": False})
+    cfg["data"]["forecast_only_groups"] = ["exports_state"]
+    cfgp = tmp_path / "cfg.yaml"
+    cfgp.write_text(yaml.safe_dump(cfg))
+    import rof.pipeline as pl
+    orig = pl.load_data
+    pl.load_data = lambda c, m: validate(pd.concat([orig(c, m), extra], ignore_index=True))
+    out = "outputs/_test_runs_fo"
+    try:
+        rd = run(str(cfgp), out)
+        res = pd.read_csv(rd / "backtest/results_per_place.csv")
+        assert "exports_state" not in set(res["group"])
+        opps = pd.read_csv(rd / "forecast/opportunities.csv")
+        assert "exports_state" in set(opps["group"])
+    finally:
+        pl.load_data = orig
+        import shutil
+        shutil.rmtree(Path(ROOT) / out, ignore_errors=True)

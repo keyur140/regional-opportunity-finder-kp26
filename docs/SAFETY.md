@@ -10,7 +10,7 @@ Affiliations: 1) MSc Artificial Intelligence student, Department of Computer Sci
 | Level | What it covers | What the user sees |
 |---|---|---|
 | 1. Not recommended | Arms and ammunition (HS 93), tanks and armoured fighting vehicles (HS 8710), explosives, propellants, detonators and fuses (HS 3601 to 3603) | Never shown as an opportunity. Every held-back candidate is written to `forecast/safety_exclusions_log.csv` with its score and the rank it would have had |
-| 2. Shown with a warning | Radioactive materials (HS 2844, 2845); hazardous chemicals and pesticides (HS 3808, 2852, 2805, 2524); tobacco (HS 24); pollution-heavy activities (coal, coke, crude and refined oil, cement; NIC 19, 23, 24); goods with child or forced labour risk (list to be filled) | Shown at its true rank with a warning, its source and the rule id. Also listed in `forecast/safety_warnings_log.csv` |
+| 2. Shown with a warning | Radioactive materials (HS 2844, 2845); hazardous chemicals and pesticides (HS 3808, 2852, 2805, 2524); tobacco (HS 24); pollution-heavy activities (coal, coke, crude and refined oil, cement; industry divisions 19, 23, 24 in NIC and ISIC; the author's own list, not a published classification) | Shown at its true rank with a warning, its source and the rule id. Also listed in `forecast/safety_warnings_log.csv` |
 | 3. Shown normally | Everything else | Shown at its true rank |
 
 ## Why it is built this way
@@ -29,7 +29,7 @@ Affiliations: 1) MSc Artificial Intelligence student, Department of Computer Sci
 ## Limits of the policy
 
 - Matching works on product and industry codes. Industry data at NIC 2-digit level are too coarse to separate weapons from other metal products, so level 1 applies mainly to HS product data.
-- Level 2 lists are **provisional**. The author confirms them, and a published source for each, before the OSF registration. Open question: which published lists to use for pollution intensity and for goods made with child or forced labour.
+- Level 2 lists were **confirmed by the author on 14 December 2026** for the OSF registration: nuclear, chemicals and tobacco keep their treaty and HS sources; the pollution list is named as the author's own list; the planned row for goods with child or forced labour risk was removed because it had no codes and no published source. Any later change is a deviation.
 - A warning is a prompt to check, not a full impact assessment.
 
 ## How to change the policy

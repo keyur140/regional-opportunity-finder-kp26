@@ -12,12 +12,12 @@ Everything you need is inside this package. Nothing is hidden, nothing is random
 <!-- release-facts:start (written by tools/make_release.py; do not edit by hand) -->
 | Fact | Value |
 |---|---|
-| Software version | 0.4.1 |
+| Software version | 0.5.0 |
 | Master seed (`config.yaml` → `seed`) | 20261028 |
 | LLM seed (`config.yaml` → `llm.seed`) | 20261028 |
 | LLM temperature | 0 |
 | Python hash seed | `PYTHONHASHSEED=0` |
-| Code fingerprint (SHA-256, same method as `manifest.json` → `code_sha256.combined`) | `e3143d5fc9014b72257e25a48a045ae1193bf3666bde9a4bdca5acd60085cde2` |
+| Code fingerprint (SHA-256, same method as `manifest.json` → `code_sha256.combined`) | `d0a8cafce7c296b7bed0ea58777dddfb8dda2fbf21a369084f630347a381980b` |
 | `config.yaml` SHA-256 | `4559e782c5e3e4f579699a798597858658868f48ed8de9a63acea37c71037727` |
 | `requirements.txt` SHA-256 | `7f2c1857a07f8a055c2b140954fb3a17f5cdf373b815a33cdb9ed9026c3a3de7` |
 

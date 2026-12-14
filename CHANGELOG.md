@@ -2,6 +2,15 @@
 
 **Author:** KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID 0009-0008-5261-043X
 
+## 0.5.0 (2026-12-14)
+- Plan FINAL v0.5 for OSF submission: every [CONFIRM] item fixed by the author (India main test census 2005 to 2013; ILOSTAT country employment added as a tested group; DGCI&S state exports for forward lists only; safety lists fixed; section 4.9 kept).
+- New loaders `rof/data/ilostat.py` (ISIC Rev.4 2-digit, balanced panel 2008 to 2020, 35 countries) and `rof/data/dgcis.py` (exports by state of origin, HS4, financial years from 2017-18). `tools/fetch_data.py` downloads both.
+- New setting `data.forecast_only_groups`: a group listed there gets forward lists and never enters the history test.
+- New registered configuration `config_confirmatory.yaml`.
+- Safety policy 0.3.0: confirmed; pollution list named as the author's own list and extended to the same ISIC divisions; empty child or forced labour row removed.
+- Three new tests (28 in total). No change to methods, metrics, test years or checks.
+- Files deposited in a private OSF registration draft (OSF no longer lets anyone create new projects).
+
 ## 0.4.1 (2026-12-14)
 - First version on GitHub. Second affiliation is now "KP26 Research Lab, London, UK".
 - README with banner, badges, flow diagram, timeline and three result figures drawn from the saved tables (`docs/build_figures.py`).

@@ -7,7 +7,8 @@
 # License: AGPL-3.0-only, or commercial licence (see COMMERCIAL.md). Docs and outputs: CC BY 4.0.
 """Downloads the public data for a real run. Used by the 3-month workflow; can be run by hand.
 
-    python tools/fetch_data.py            # CEPII BACI (newest HS92 version) and SHRUG (Economic Census of India)
+    python tools/fetch_data.py            # CEPII BACI (newest HS92 version), SHRUG (Economic Census of India),
+                                          # ILOSTAT (country employment by industry) and DGCI&S (Indian state exports)
 
 Writes data/raw/baci/ (yearly CSV files from --from-year on, plus the two code files), data/raw/shrug/ and
 data/raw/india_shrug_employment.csv, and data/raw/FETCHED.json with the SHA-256 of every downloaded archive.
@@ -98,15 +99,40 @@ def fetch_shrug() -> dict:
             "india_shrug_employment.csv": _sha(RAW / "india_shrug_employment.csv")}
 
 
+def fetch_ilostat() -> dict:
+    sys.path.insert(0, str(ROOT))
+    from rof.data import ilostat
+
+    files = ilostat.download(RAW / "ilostat")
+    subprocess.run([sys.executable, "-m", "rof.data.ilostat"], cwd=ROOT, check=True)
+    return {"source": ilostat.DATA_URL, "files": {p.name: _sha(p) for p in files},
+            "ilostat_country_employment.csv": _sha(RAW / "ilostat_country_employment.csv")}
+
+
+def fetch_dgcis() -> dict:
+    sys.path.insert(0, str(ROOT))
+    from rof.data import dgcis
+
+    files = dgcis.download(RAW / "dgcis")
+    subprocess.run([sys.executable, "-m", "rof.data.dgcis"], cwd=ROOT, check=True)
+    return {"source": dgcis.BASE + "guestindex.html", "files": {p.name: _sha(p) for p in files},
+            "dgcis_state_exports.csv": _sha(RAW / "dgcis_state_exports.csv")}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--from-year", type=int, default=2000)
     ap.add_argument("--no-india", action="store_true")
+    ap.add_argument("--no-extra", action="store_true", help="skip ILOSTAT and DGCI&S")
     a = ap.parse_args()
     RAW.mkdir(parents=True, exist_ok=True)
     rec = {"fetched_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     if not a.no_india:
         rec["shrug"] = fetch_shrug()
+    if not a.no_extra:
+        rec["ilostat"] = fetch_ilostat()
+        if not a.no_india:
+            rec["dgcis"] = fetch_dgcis()
     rec["baci"] = fetch_baci(a.from_year)
     (RAW / "FETCHED.json").write_text(json.dumps(rec, indent=2) + "\n", encoding="utf-8")
     print("data ready:", RAW)

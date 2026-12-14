@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software or data, please cite it as below."
 title: "Regional Opportunity Finder: checked-number AI for finding new industries in countries and Indian states"
-version: 0.4.1
+version: 0.5.0
 date-released: 2026-12-14
 authors:
   - given-names: "KEYUR SHAILESHKUMAR"

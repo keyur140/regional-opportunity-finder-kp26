@@ -23,8 +23,8 @@
 # Fix it BEFORE the real-data run and the OSF registration; record any later change in the
 # deviations table.
 
-version: "0.2.0"
-status: "PROVISIONAL - the author confirms the level 2 lists and their sources before OSF registration"
+version: "0.3.0"
+status: "CONFIRMED by the author on 14 December 2026 for the OSF registration (keep the lists, name every source honestly)"
 
 level1:
   - id: L1-ARMS
@@ -61,14 +61,11 @@ level2:
     source: "Harmonized System (WCO), chapter 24; WHO Framework Convention on Tobacco Control"
   - id: L2-POLLUTION-HEAVY
     label: "Pollution-heavy and high-emission activities"
-    codes: [HS2701, HS2702, HS2704, HS2709, HS2710, HS2523, NIC19, NIC23, NIC24]
+    codes: [HS2701, HS2702, HS2704, HS2709, HS2710, HS2523, NIC19, NIC23, NIC24, ISICC19, ISICC23, ISICC24]
     warning: "Pollution-heavy or high-emission activity. Check environmental impact and climate commitments before acting."
-    source: "PROVISIONAL author list of fossil fuel, cement and basic metal activities; a published classification is to be confirmed"
-  - id: L2-LABOUR-RISK
-    label: "Goods with a known risk of child or forced labour"
-    codes: []
-    warning: "Known risk of child or forced labour in this sector. Check supply chains and labour conditions."
-    source: "To be filled from a published international list of goods made with child or forced labour (open question)"
+    source: "The author's own list (not a published classification): coal, coke, crude oil, refined petroleum and cement products (HS), and the same industries as industry divisions 19, 23 and 24 (coke and refined petroleum, non-metallic mineral products, basic metals) in NIC and ISIC Rev.4"
+  # A row for goods with a known risk of child or forced labour was planned but had no codes and no published source;
+  # it was removed by the author on 14 December 2026 rather than kept empty.
     # Rules can be limited to some places, for example:  places: [XXX, YYY]
 
 # Demo rules: used ONLY with synthetic demo data, so the tests and the demo exercise every path.
