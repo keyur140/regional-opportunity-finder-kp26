@@ -8,6 +8,7 @@
 - New files: `AUTHORS.yaml`, `CHANGELOG.md`, `LICENSE-DOCS.md`, `RESPONSIBLE_USE.md`, `OSF_REGISTRATION.md`, `.zenodo.json`, a tests workflow.
 - Country-level exploratory result tables in `results/exploratory_countries/`. India tables are not in this repository (source data is non-commercial).
 - No change to study logic: the demo results are byte-for-byte the same as 0.3.0.
+- Same day, documents only (code fingerprint unchanged): `docs/BENCHMARK.md` (exact definitions and year-by-year scores), `docs/IMPACT.md` and the README impact section rewritten as facts only, `docs/MODEL_CARD.md`, `ISSUES.md`, `CONTRIBUTING.md`, `SECURITY.md`, `wiki/`, Scorecard and wiki-sync workflows.
 
 ## 0.4.0 (2026-12-11)
 - KP26 Research Lab branding. Code licence AGPL-3.0-only, or a commercial licence (`COMMERCIAL.md`). Versions 0.1.0 to 0.3.0 stay MIT.

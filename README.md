@@ -28,6 +28,7 @@ Licence: code AGPL-3.0-only, or a paid commercial licence (see `COMMERCIAL.md`);
 ![Status](https://img.shields.io/badge/results-exploratory%20early%20years%20only-eb6834)
 [![tests](https://github.com/keyur140/regional-opportunity-finder-kp26/actions/workflows/tests.yml/badge.svg)](https://github.com/keyur140/regional-opportunity-finder-kp26/actions/workflows/tests.yml)
 ![Known-answer checks](https://img.shields.io/badge/known--answer%20checks-43%20of%2043-0ca30c)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/keyur140/regional-opportunity-finder-kp26/badge)](https://scorecard.dev/viewer/?uri=github.com/keyur140/regional-opportunity-finder-kp26)
 ![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5261--043X-a6ce39)
 
 ```mermaid
@@ -69,21 +70,22 @@ Every scorer must first pass tests where the right answer is already known. All 
 
 ![Known-answer checks: 43 of 43 passed.](docs/img/known_answer_checks.png)
 
-## Impact, in easy language
+## Impact: facts only
 
-| Who | What they get | Realistic impact |
-|---|---|---|
-| Researchers | An open benchmark: fixed test years, fixed scoring, six methods to beat, and a leaderboard any new method can join | High if results are strong; anyone can rerun it for free |
-| Indian states and districts | Ranked growth options with plans and traceable numbers | Medium: a first screen for planning offices, not a final decision |
-| Countries and policy teams | The same at country level, with plain-language plans and number checks | Medium: adds what current tools lack |
-| Small towns and villages | A free starting point where no consultant is affordable | Large later; local data is thin today |
-| Other AI builders | A design where AI must show where every number came from | Medium to high: works for any AI that gives advice with numbers |
+| Fact | Value |
+|---|---|
+| Working software | 6 methods, rolling history test, reports, web app; 25 automatic tests pass |
+| Known-answer checks on real data | 43 of 43 passed |
+| Real-data test so far | countries only, 'today' years 2002 to 2009 (exploratory) |
+| Machine learning against the classic formula (countries, 2007 to 2009) | mean AUC 0.729 against 0.671; difference +0.057 (95% range 0.046 to 0.068); 222 countries |
+| Top-10 suggestions that came true within 5 years | about 14 in 100 (B), 10 in 100 (A), 3 in 100 (random) |
+| AI method (C) on real data | not run yet |
+| Registered test years (2012, 2015; India 2005 to 2013) | sealed, not looked at |
+| Preregistration | draft, not registered yet |
 
-**What it will not do:** promise success, replace local knowledge or politics, or hide bad results. If the AI does not beat the classic method, we report that.
+**What it will not do:** promise success, replace local knowledge or politics, or hide weak results. If the AI method does not beat the baselines, that is reported in full.
 
-**What is new:** (1) an AI restricted to checked numbers, tested against the classic relatedness formula and strong machine learning models; (2) a rolling history test over every year from 2002 to the latest data, for countries **and** Indian states; (3) names hidden during the test so the AI cannot "remember" what really happened; (4) every number fingerprinted, every AI prompt logged, the whole study preregistered on OSF. To our knowledge no published study combines these; a full prior-art check is part of the paper.
-
-A longer easy-language version is in `docs/impact-easy-language.pdf`.
+Exact benchmark definition: [`docs/BENCHMARK.md`](docs/BENCHMARK.md). Full impact page: [`docs/IMPACT.md`](docs/IMPACT.md) and `docs/impact-easy-language.pdf`. Problems found so far: [`ISSUES.md`](ISSUES.md).
 
 ## Safety and harm
 
@@ -197,6 +199,8 @@ Choose exports or industries, then world, continent, country or Indian state. Ta
 | B | Gradient boosting |
 | C | Language model re-ranking with checked numbers and hidden names, run separately with Qwen2.5 7B and Llama 3.1 8B |
 
+Exact definitions, registered tests and scores so far: [`docs/BENCHMARK.md`](docs/BENCHMARK.md).
+
 Primary metric: AUC per place at the 2015 cutoff, with 5-year horizon; also average precision and top-10 hit rate, for every cutoff year. To add your own method, return one score per candidate row (see `rof/methods/baselines.py`).
 
 ## Project layout
@@ -216,7 +220,8 @@ REPRODUCE.md    exact steps, seeds, models and fingerprints to check every resul
 SHA256SUMS.txt  SHA-256 of every file in this package
 tools/          make_release.py: refreshes the files above for each version
 results/        country-level exploratory result tables (figures are drawn from these)
-AUTHORS.yaml, CHANGELOG.md, LICENSE-DOCS.md, RESPONSIBLE_USE.md, OSF_REGISTRATION.md
+AUTHORS.yaml, CHANGELOG.md, ISSUES.md, LICENSE-DOCS.md, RESPONSIBLE_USE.md, OSF_REGISTRATION.md,
+CONTRIBUTING.md, SECURITY.md, wiki/ (pages for the GitHub wiki)
 COMMERCIAL.md   the paid licence option
 ```
 
