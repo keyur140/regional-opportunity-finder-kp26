@@ -24,7 +24,7 @@ Licence: code AGPL-3.0-only, or a paid commercial licence (see `COMMERCIAL.md`);
 ![Code licence](https://img.shields.io/badge/code-AGPL--3.0%20%2B%20commercial-0ca30c)
 ![Earlier versions](https://img.shields.io/badge/v0.1%20to%20v0.3-MIT-0ca30c)
 ![Docs licence](https://img.shields.io/badge/docs-CC%20BY%204.0-0ca30c)
-![Preregistration](https://img.shields.io/badge/OSF%20preregistration-draft%2C%20not%20registered%20yet-eb6834)
+[![Preregistration](https://img.shields.io/badge/OSF%20preregistration-10.17605%2FOSF.IO%2FCSDQ5-2a9d8f)](https://doi.org/10.17605/OSF.IO/CSDQ5)
 ![Status](https://img.shields.io/badge/results-exploratory%20early%20years%20only-eb6834)
 [![tests](https://github.com/keyur140/regional-opportunity-finder-kp26/actions/workflows/tests.yml/badge.svg)](https://github.com/keyur140/regional-opportunity-finder-kp26/actions/workflows/tests.yml)
 ![Known-answer checks](https://img.shields.io/badge/known--answer%20checks-43%20of%2043-0ca30c)
@@ -47,7 +47,8 @@ timeline
     Oct 2026 : Software built (v0.1, v0.2) : Safety policy
     Nov 2026 : Known-answer checks (v0.3) : Exploratory run on early years only
     Dec 2026 : KP26 Research Lab, AGPL (v0.4) : GitHub
-    Next : OSF registration : Sealed test years 2012 and 2015, India 2005 to 2013, run once
+    14 Dec 2026 : OSF registration (doi 10.17605/OSF.IO/CSDQ5)
+    Next : Sealed test years 2012 and 2015, India 2005 to 2013, run once
 ```
 
 ---
@@ -89,7 +90,7 @@ Every scorer must first pass tests where the right answer is already known. All 
 | Top-10 suggestions that came true within 5 years | about 14 in 100 (B), 10 in 100 (A), 3 in 100 (random) |
 | AI method (C) on real data | not run yet |
 | Registered test years (2012, 2015; India 2005 to 2013) | sealed, not looked at |
-| Preregistration | draft, not registered yet |
+| Preregistration | registered on OSF, 14 December 2026: https://doi.org/10.17605/OSF.IO/CSDQ5 |
 
 **What it will not do:** promise success, replace local knowledge or politics, or hide weak results. If the AI method does not beat the baselines, that is reported in full.
 
@@ -110,7 +111,7 @@ Exact benchmark definition: [`docs/BENCHMARK.md`](docs/BENCHMARK.md). Full impac
 - The warning is added by code, not by the AI, so the AI cannot drop it. The chat must repeat it and refuses to help with weapons or harm.
 - The project uses no personal data and contains no technical information about making any weapon, pathogen or toxin.
 - **The tool must not be used to plan harm to people.**
-- The level 2 lists are **provisional**: the author confirms them and their sources before the OSF registration (see `docs/SAFETY.md`).
+- The level 2 lists were **confirmed by the author** on 14 December 2026 and registered (see `docs/SAFETY.md`).
 
 ## Quick start (about 5 minutes)
 
@@ -134,7 +135,7 @@ The demo uses **synthetic (made-up) data** so you can test everything without do
 
 ## Running the real study
 
-1. **Register the preregistration on OSF first** (`prereg/OSF_preregistration.md`). Fix the items marked [CONFIRM].
+1. The plan is registered on OSF (https://doi.org/10.17605/OSF.IO/CSDQ5); the registered configuration is `config_confirmatory.yaml`.
 2. Download the data (free) as described in `docs/DATA_SOURCES.md` and put it in `data/raw/`.
 3. In `config.yaml` set `data.source: real`.
 4. Turn on the free local AI: install [Ollama](https://ollama.com), run `ollama pull qwen2.5:7b-instruct` and `ollama pull llama3.1:8b` (the two preregistered models), and set `llm.provider: ollama`. To use an API instead, set `llm.provider: openai_compatible`, `llm.base_url` and `llm.model`, and put your key in the environment variable `ROF_API_KEY`.
@@ -254,7 +255,7 @@ Primary metric: AUC per place at the 2015 cutoff, with 5-year horizon; also aver
 rof/            the engine (data, maths, methods, history test, statistics, reports, chat, hashing)
 app/            web app (Streamlit)
 tests/          automatic checks
-prereg/         OSF preregistration draft (methods only)
+prereg/         OSF preregistration (methods only; registered as doi:10.17605/OSF.IO/CSDQ5)
 safety/         safety policy (three levels; fingerprinted in every run)
 docs/           GUIDE.md (the guide for everyone), data sources, data card, safety policy guide, impact PDF
 data/templates/ CSV template for Indian state and employment data
@@ -294,6 +295,8 @@ PATEL, KEYUR SHAILESHKUMAR (2026). *Regional Opportunity Finder: checked-number 
 
 Affiliations: (1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; (2) KP26 Research Lab, London, UK.
 Conducted independently; not an official Brunel University London project.
+
+Preregistration: PATEL, KEYUR SHAILESHKUMAR (2026). *Can a language model restricted to checked numbers predict regional diversification better than relatedness and machine learning? A rolling history test on countries and Indian states, 2000–2026.* OSF Registries. https://doi.org/10.17605/OSF.IO/CSDQ5
 
 Machine-readable citation: `CITATION.cff`.
 

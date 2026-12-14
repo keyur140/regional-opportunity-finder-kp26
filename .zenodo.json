@@ -12,7 +12,8 @@
   "license": "AGPL-3.0-only",
   "keywords": ["economic complexity", "relatedness", "regional development", "large language models", "preregistration", "open science", "reproducibility"],
   "related_identifiers": [
-    {"identifier": "https://github.com/keyur140/regional-opportunity-finder-kp26", "relation": "isSupplementTo", "scheme": "url"}
+    {"identifier": "https://github.com/keyur140/regional-opportunity-finder-kp26", "relation": "isSupplementTo", "scheme": "url"},
+    {"identifier": "10.17605/OSF.IO/CSDQ5", "relation": "isDocumentedBy", "scheme": "doi"}
   ],
   "access_right": "open"
 }

@@ -89,6 +89,9 @@ class ReportWriter:
         self.client, self.manifest, self.synthetic = client, manifest, synthetic
         self.run_id = run_dir.name
         self.primary = int(cfg["backtest"]["primary_cutoff"])
+        # each group's preregistered main year (2015 for yearly data, 2005 for census data)
+        self._prim = (self.res["is_primary"].astype(bool) if "is_primary" in self.res
+                      else self.res["cutoff"] == self.primary) if len(self.res) else pd.Series(dtype=bool)
         self.plan_audit = []
         self.excl = exclusions if exclusions is not None else pd.DataFrame(
             columns=["group", "place_id", "activity_id", "rank_if_shown", "would_be_in_top_n", "safety_rule", "safety_label"])
@@ -111,7 +114,7 @@ class ReportWriter:
                 + (f" {self.cfg['report']['extra_licence_note']}" if self.cfg["report"].get("extra_licence_note") else "") + "\n")
 
     def track_record(self, group: str) -> dict | None:
-        r = self.res[(self.res["group"] == group) & (self.res["cutoff"] == self.primary)]
+        r = self.res[(self.res["group"] == group) & (self._prim)]
         if r.empty:
             r = self.res[self.res["group"] == group]
         if r.empty:
@@ -327,7 +330,7 @@ class ReportWriter:
             f = self.fig_history(grp)
             if f:
                 txt += f"![History test]({f})\n\n"
-            prim = self.res[(self.res["group"] == grp) & (self.res["cutoff"] == self.primary)]
+            prim = self.res[(self.res["group"] == grp) & (self._prim)]
             pooled = prim.empty
             if pooled:
                 prim = self.res[self.res["group"] == grp]

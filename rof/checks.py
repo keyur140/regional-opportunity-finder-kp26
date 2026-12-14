@@ -128,7 +128,7 @@ def data_checks(name: str, g, cfg: dict, seed: int) -> list[dict]:
     H = int(bt["horizon"])
     last = int(g.years[-1])
     cands = g.cutoffs(bt)
-    c = int(bt["primary_cutoff"]) if int(bt["primary_cutoff"]) in cands else (cands[-1] if cands else None)
+    c = g.primary(bt) if g.primary(bt) in cands else (cands[-1] if cands else None)
     out = []
     if c is None:
         return [_row("G3 planted signal", name, "all", "no year with outcomes", None, "-", False, "Not enough years to run the check.")]

@@ -40,7 +40,7 @@ def _flat(d: dict, pre: str = "") -> dict:
 def summarise(run_dir: Path, cfg: dict, manifest: dict, results: pd.DataFrame, comps: pd.DataFrame,
               opps: pd.DataFrame, exclusions: pd.DataFrame, plan_audit: pd.DataFrame) -> dict:
     primary = int(cfg["backtest"]["primary_cutoff"])
-    prim = results[results["cutoff"] == primary]
+    prim = results[results["is_primary"].astype(bool)] if "is_primary" in results else results[results["cutoff"] == primary]
     auc = {f"{g}|{m}": round(float(v), 4) for (g, m), v in prim.groupby(["group", "method"])["auc"].mean().items()}
     p10 = {f"{g}|{m}": round(float(v), 4) for (g, m), v in prim.groupby(["group", "method"])["p_at_10"].mean().items()}
     tests = []

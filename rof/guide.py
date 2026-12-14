@@ -68,6 +68,7 @@ COLUMNS = {
     "analysis": "primary (main preregistered year) or pooled (all years averaged)",
     "cutoff": "'Today' year: features use only data up to this year",
     "horizon": "Years ahead the outcome is checked (5; shorter for recent cutoffs)",
+    "is_primary": "True if this cutoff is the preregistered main year of the group (2015 for yearly data, 2005 for census data)",
     "method": "Method code (R_random, A_density, B1_logit, B2_forest, B_ml, C_<model>)",
     "n": "Number of candidate activities scored for this place",
     "positives": "How many of those candidates really became strong",

@@ -13,6 +13,10 @@ contact:
     email: "kp26.research.lab@gmail.com"
 abstract: "Open-source tool and preregistered benchmark that ranks the new export products and industries that countries and Indian states are most likely to grow next, with every number computed by exact code and SHA-256 traced. Conducted independently; not an official Brunel University London project. KP26 Research Lab is the author's personal research name (independent; not a registered company). Code licence: AGPL-3.0-only, or a commercial licence from the author (see COMMERCIAL.md). Versions 0.1.0 to 0.3.0 remain under the MIT License. Use of AI assistance: An AI assistant (Claude, by Anthropic) was used to help draft text, write and test code, and prepare documents. The research idea, the study design and every key decision were made by the author, who reviewed all outputs and takes full responsibility for the work."
 license: AGPL-3.0-only
+identifiers:
+  - type: doi
+    value: 10.17605/OSF.IO/CSDQ5
+    description: "OSF preregistration of Study 1 (registered 14 December 2026)"
 keywords:
   - economic complexity
   - relatedness

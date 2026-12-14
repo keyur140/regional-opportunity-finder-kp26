@@ -509,3 +509,20 @@ def test_forecast_only_group_has_no_history_test(tmp_path):
         pl.load_data = orig
         import shutil
         shutil.rmtree(Path(ROOT) / out, ignore_errors=True)
+
+
+def test_census_group_main_year_is_2005_and_in_confirmatory_family():
+    """Plan 1.2: census data are tested at 2005 (outcome = 2013 census); yearly data at 2015. Method C runs at each."""
+    from rof.backtest import compare
+    cfg = {"seed": 1, "features": {}, "backtest": {"primary_cutoff": 2015, "n_bootstrap": 50, "metrics": ["auc"]}}
+    years = [1990, 1998, 2005, 2013]
+    rows = [{"outcome": "employment", "place_level": "state", "place_id": f"S{i}", "place_name": f"S{i}", "parent_id": "IND",
+             "continent": "Asia", "activity_id": f"I{j}", "activity_name": f"I{j}", "year": y, "value": float(1 + (i * j + y) % 7)}
+            for i in range(12) for j in range(15) for y in years]
+    g = GroupData(validate(pd.DataFrame(rows)), cfg["features"])
+    assert g.census and g.primary(cfg["backtest"]) == 2005
+    res = pd.DataFrame([{"group": "employment_state", "cutoff": c, "is_primary": c == 2005, "method": m, "place_id": f"S{i}",
+                         "auc": 0.5 + 0.01 * i * (m == "B_ml")} for c in (1998, 2005) for m in ("A_density", "B_ml") for i in range(12)])
+    cmp = compare(res, cfg)
+    prim = cmp[cmp["analysis"] == "primary"]
+    assert len(prim) == 1 and prim["group"].iloc[0] == "employment_state"

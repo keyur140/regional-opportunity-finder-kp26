@@ -52,6 +52,11 @@ class GroupData:
         first = int(self.years[0]) + int(self.cfg.get("smooth_years", 3)) - 1
         return [c for c in range(max(first, int(bt["first_cutoff"])), int(self.years[-1])) if c <= last_cut]
 
+    def primary(self, bt: dict) -> int:
+        """The preregistered main 'today' year of this group (plan 1.2): primary_cutoff (2015) for yearly data,
+        census_primary_cutoff (2005, outcome = the 2013 census) for census data."""
+        return int(bt.get("census_primary_cutoff", 2005)) if self.census else int(bt["primary_cutoff"])
+
     def table(self, cutoff: int, horizon: int) -> pd.DataFrame:
         key = (cutoff, horizon)
         if key not in self._cache:
@@ -92,7 +97,9 @@ def run_group(name: str, g: GroupData, cfg: dict, clients: dict, out_dir: Path, 
     k = int(bt.get("precision_k", 10))
     last = int(g.years[-1])
     cutoffs = g.cutoffs(bt)
-    llm_cutoffs = set(int(c) for c in bt.get("llm_cutoffs", [bt["primary_cutoff"]]))
+    primary = g.primary(bt)
+    # method C always runs at the group's main year (plan 1.2: H2 and H3 for every group), plus any extra years listed
+    llm_cutoffs = set(int(c) for c in bt.get("llm_cutoffs", [])) | {primary}
     llm_k = int(bt.get("llm_top_k", 25))
     llm_max_places = int(bt.get("llm_max_places", 10_000))
     rows = []
@@ -131,11 +138,12 @@ def run_group(name: str, g: GroupData, cfg: dict, clients: dict, out_dir: Path, 
             y = tab["label"].to_numpy()[idx]
             for mth, s in scores.items():
                 m = place_metrics(y, s[idx], k)
-                rows.append({"group": name, "cutoff": c, "horizon": h, "method": mth, "place_id": pid, **m})
+                rows.append({"group": name, "cutoff": c, "horizon": h, "is_primary": c == primary, "method": mth,
+                             "place_id": pid, **m})
         last_preds = tab[["place_id", "activity_id", "cutoff", "horizon", "label", "density"]].copy()
         for mth, s in scores.items():
             last_preds[f"score_{mth}"] = s
-        if c == int(bt["primary_cutoff"]):
+        if c == primary:
             preds_primary = tab[["place_id", "activity_id", "cutoff", "horizon", "label", "density"]].copy()
             for mth, s in scores.items():
                 preds_primary[f"score_{mth}"] = s
@@ -159,7 +167,8 @@ def compare(results: pd.DataFrame, cfg: dict) -> pd.DataFrame:
     c_methods = sorted(m for m in results["method"].unique() if m.startswith("C_"))
     pairs = [("A_density", "B_ml")] + [(a, cm) for cm in c_methods for a in ("B_ml", "A_density")]
     out = []
-    for analysis, sub in [("primary", results[results["cutoff"] == int(bt["primary_cutoff"])]),
+    prim = results["is_primary"].astype(bool) if "is_primary" in results else results["cutoff"] == int(bt["primary_cutoff"])
+    for analysis, sub in [("primary", results[prim]),
                           ("pooled_all_cutoffs", results)]:
         for metric in bt.get("metrics", ["auc", "ap", "p_at_10"]):
             for grp in sorted(sub["group"].unique()):
