@@ -6,6 +6,10 @@ A KP26 Research Lab project by KEYUR SHAILESHKUMAR PATEL (ORCID https://orcid.or
 Affiliations: 1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; 2) KP26 Research Lab, London, UK.
 *Conducted independently; not an official Brunel University London project.*
 
+[![Open the live page](https://img.shields.io/badge/LIVE%20PAGE-open%20the%20forecasts%2C%20track%20record%20and%20ledger-257DE0?style=for-the-badge)](https://keyur140.github.io/regional-opportunity-finder-kp26/)
+
+**Live page:** <https://keyur140.github.io/regional-opportunity-finder-kp26/>
+
 [![Preregistration](https://img.shields.io/badge/OSF%20preregistration-10.17605%2FOSF.IO%2FCSDQ5-2a9d8f)](https://doi.org/10.17605/OSF.IO/CSDQ5)
 ![Version](https://img.shields.io/badge/version-0.5.0-2a78d6)
 ![Tests](https://img.shields.io/badge/tests-29%20passing-0ca30c)

@@ -24,7 +24,7 @@ Places grow into things that are close to what they already do well. A place tha
 | Ranked list | For each place, the 10 new activities with the highest chance | `forecast/opportunities.csv` in a run; `live/` for sealed issues |
 | Written reports | World, continent, country and state reports in plain language | `reports/` in a run; `live/.../report/WORLD_REPORT.pdf` |
 | Web app | Maps, tables, a chat that answers only with checked numbers | `app/` (start with `run_app.sh` or `run_app.bat`) |
-| Live page | Search any country, Indian state, district or taluka | built by `tools/build_site.py` (online after the repository is public) |
+| Live page | Search any country, Indian state, district or taluka | <https://keyur140.github.io/regional-opportunity-finder-kp26/> (built by `tools/build_site.py`) |
 | Proof files | A SHA-256 fingerprint of every file, the settings, the code version | `manifest.json`, `SHA256SUMS.txt` in every run and issue |
 
 ![Live page: search a place and see its list.](img/live_home.png)

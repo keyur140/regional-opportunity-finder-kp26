@@ -1,5 +1,7 @@
 # Live rules: the 3-month world report and the live page
 
+**Link:** <https://keyur140.github.io/regional-opportunity-finder-kp26/>
+
 **Author:** KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID https://orcid.org/0009-0008-5261-043X
 **Affiliations:** 1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; 2) KP26 Research Lab, London, UK
 *Conducted independently; not an official Brunel University London project.*
@@ -19,7 +21,7 @@
 | Data year, countries | 2024 (CEPII BACI, version V202601) |
 | Data year, India | 2005 (Economic Census through SHRUG; the 2013 census was removed in that run to keep the registered test sealed) |
 | Smallest Indian unit | taluka (sub-district). The source has no village-level industry table. |
-| Live page online | not yet. The author switches GitHub Pages on once (branch `gh-pages`). |
+| Live page link | <https://keyur140.github.io/regional-opportunity-finder-kp26/> (GitHub Pages, branch `gh-pages`) |
 | 3-month routine (`live-quarterly`) | tested once in full on GitHub on 2026-12-14 (run 49266166431, test mode, not published): downloaded BACI V202601 and SHRUG, ran the exploratory configuration in about 30 minutes, 2,712 run files re-checked by SHA-256, 43 of 43 known-answer checks passed, test issue sealed and world report written. The whole job took about 46 minutes. |
 | Not yet tested | the scheduled start (first date: 5 January 2027), the "publish" step that commits a new issue, and a counted issue (needs registration) |
 | Page build workflow (`live-site`) | ran on GitHub on 2026-12-14 and built the page into the gh-pages branch |

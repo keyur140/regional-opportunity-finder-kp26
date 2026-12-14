@@ -1,5 +1,7 @@
 # Live page and world report
 
+**Link:** <https://keyur140.github.io/regional-opportunity-finder-kp26/>
+
 Every 3 months a GitHub workflow checks the public data. Only when the data changed, it downloads the data, runs the code, seals a new issue, writes the world report and rebuilds the live page.
 
 - Status: the study was registered on 14 December 2026. The one issue so far (2026-Q4) is a **practice** issue made before registration; it is never scored. Issues made from now on use the registered configuration and are counted.

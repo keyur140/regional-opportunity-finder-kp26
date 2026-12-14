@@ -4,6 +4,10 @@
 
 # Regional Opportunity Finder
 
+<p align="center"><a href="https://keyur140.github.io/regional-opportunity-finder-kp26/"><img alt="Open the live page" src="https://img.shields.io/badge/LIVE%20PAGE-open%20the%20forecasts%2C%20track%20record%20and%20ledger-257DE0?style=for-the-badge"></a></p>
+
+**Live page:** <https://keyur140.github.io/regional-opportunity-finder-kp26/> (search any place, Easy or Expert view, track record, ledger)
+
 **A KP26 Research Lab project**
 
 **Checked-number AI for finding the new products and industries that countries and Indian states can grow next.**
@@ -254,7 +258,7 @@ Every 3 months a workflow checks the public data sources. Only when the data cha
 | Places | 226 countries, 35 Indian states, 628 districts, 5,881 talukas (no village data exists in the source) |
 | Data year | countries 2024; India 2005 census |
 | World report | [`WORLD_REPORT.md`](live/practice/2026-Q4/report/WORLD_REPORT.md) · [`WORLD_REPORT.pdf`](live/practice/2026-Q4/report/WORLD_REPORT.pdf) |
-| Live page online | not yet: the author switches GitHub Pages on once (Settings, Pages, branch `gh-pages`) |
+| Live page link | <https://keyur140.github.io/regional-opportunity-finder-kp26/> (served by GitHub Pages from branch `gh-pages`) |
 | Live page views | **Easy** (plain words: more likely than not, possible, less likely, unlikely) and **Expert** (every number and fingerprint) |
 | Track record | on the page: registration status, test results by year, and the score of every counted issue, good or bad |
 | Ledger | on the page: every sealed issue with its type (practice or counted), data year, places, status and SHA-256 seal |

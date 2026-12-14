@@ -1,4 +1,5 @@
 - [[Home]]
+- [**Live page (open)**](https://keyur140.github.io/regional-opportunity-finder-kp26/)
 - [[Guide for everyone]]
 - [[Preregistration]]
 - [[Data sources]]
