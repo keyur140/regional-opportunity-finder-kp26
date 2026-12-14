@@ -17,7 +17,7 @@ Everything you need is inside this package. Nothing is hidden, nothing is random
 | LLM seed (`config.yaml` → `llm.seed`) | 20261028 |
 | LLM temperature | 0 |
 | Python hash seed | `PYTHONHASHSEED=0` |
-| Code fingerprint (SHA-256, same method as `manifest.json` → `code_sha256.combined`) | `24a3f73d02c21a44b3d46b3eab05939d734700b1fc18653ce372c4530761dcd3` |
+| Code fingerprint (SHA-256, same method as `manifest.json` → `code_sha256.combined`) | `e3143d5fc9014b72257e25a48a045ae1193bf3666bde9a4bdca5acd60085cde2` |
 | `config.yaml` SHA-256 | `4559e782c5e3e4f579699a798597858658868f48ed8de9a63acea37c71037727` |
 | `requirements.txt` SHA-256 | `7f2c1857a07f8a055c2b140954fb3a17f5cdf373b815a33cdb9ed9026c3a3de7` |
 

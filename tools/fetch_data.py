@@ -49,6 +49,8 @@ def _download(url: str, dest: Path) -> None:
                     if not b:
                         break
                     f.write(b)
+            if dest.stat().st_size == 0:
+                raise OSError("empty file")
             return
         except Exception as e:
             print(f"download failed ({e}); try {attempt + 1} of 4")
@@ -82,7 +84,14 @@ def fetch_baci(from_year: int) -> dict:
 
 
 def fetch_shrug() -> dict:
-    subprocess.run([sys.executable, "-m", "rof.data.shrug", "download"], cwd=ROOT, check=True)
+    sys.path.insert(0, str(ROOT))
+    from rof.data.shrug import FILE_IDS
+
+    (RAW / "shrug").mkdir(parents=True, exist_ok=True)
+    for name, fid in FILE_IDS.items():  # the Dataverse server refuses the default Python client name, so one is set here
+        if not (RAW / "shrug" / name).exists():
+            print("downloading", name)
+            _download(f"https://dataverse.harvard.edu/api/access/datafile/{fid}?format=original", RAW / "shrug" / name)
     subprocess.run([sys.executable, "-m", "rof.data.shrug"], cwd=ROOT, check=True)
     files = sorted(p for p in (RAW / "shrug").rglob("*") if p.is_file())
     return {"source": "Harvard Dataverse doi:10.7910/DVN/DPESAK", "files": {p.name: _sha(p) for p in files},
@@ -95,9 +104,10 @@ def main() -> int:
     ap.add_argument("--no-india", action="store_true")
     a = ap.parse_args()
     RAW.mkdir(parents=True, exist_ok=True)
-    rec = {"fetched_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "baci": fetch_baci(a.from_year)}
+    rec = {"fetched_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     if not a.no_india:
         rec["shrug"] = fetch_shrug()
+    rec["baci"] = fetch_baci(a.from_year)
     (RAW / "FETCHED.json").write_text(json.dumps(rec, indent=2) + "\n", encoding="utf-8")
     print("data ready:", RAW)
     return 0

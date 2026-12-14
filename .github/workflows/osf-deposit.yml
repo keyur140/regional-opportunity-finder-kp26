@@ -1,0 +1,50 @@
+# Regional Opportunity Finder: deposit the package on OSF (OSF_REGISTRATION.md).
+# Author: KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent). ORCID 0009-0008-5261-043X.
+#
+# Started by hand. Uploads the full package zip, the plan draft, the guide and PDFs, the fingerprint lists and the
+# newest live issue to one folder of an OSF project, then compares the SHA-256 that OSF reports for every file with
+# the local file. It does NOT register anything: registration is done by the author on osf.io and cannot be undone.
+# Needs the repository secret OSF_TOKEN (osf.io, Settings, Personal access tokens, scope osf.full_write).
+name: osf-deposit
+
+on:
+  workflow_dispatch:
+    inputs:
+      node:
+        description: "OSF project id (the 5 letters in https://osf.io/abcde/)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  deposit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Every file matches SHA256SUMS.txt
+        run: sha256sum -c --quiet SHA256SUMS.txt
+      - name: Collect the files
+        id: collect
+        run: |
+          name="$(python tools/make_osf_deposit.py --out _deposit | tail -1)"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          { echo "### Deposit $name"; echo '```'; cat _deposit/DEPOSIT_SHA256SUMS.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload to OSF and check every SHA-256
+        env:
+          OSF_TOKEN: ${{ secrets.OSF_TOKEN }}
+          NODE: ${{ inputs.node }}
+        run: |
+          [ -n "$OSF_TOKEN" ] || { echo "::error::Repository secret OSF_TOKEN is not set."; exit 1; }
+          case "$NODE" in *[!a-z0-9]*|"") echo "::error::The OSF project id must be letters and digits only."; exit 1;; esac
+          python tools/osf_upload.py "$NODE" _deposit "${{ steps.collect.outputs.name }}"
+          echo "Uploaded to https://osf.io/$NODE/files/osfstorage (folder ${{ steps.collect.outputs.name }})." >> "$GITHUB_STEP_SUMMARY"

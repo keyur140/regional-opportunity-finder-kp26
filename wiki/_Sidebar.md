@@ -1,4 +1,5 @@
 - [[Home]]
+- [[Guide for everyone]]
 - [[Quick start]]
 - [[The benchmark]]
 - [[Results so far]]

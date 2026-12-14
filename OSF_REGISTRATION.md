@@ -14,6 +14,7 @@
 | Registration link and DOI | to be added on the day of registration |
 | Code fingerprint, config fingerprint, release zip SHA-256 | to be added from the real files on the day of registration (`python tools/make_release.py`) |
 | Git commit registered | to be added |
+| Files deposited on OSF | none yet (needs the author's OSF project id and the `OSF_TOKEN` secret) |
 
 ## What is sealed until registration
 
@@ -26,8 +27,9 @@ Only early years were used so far (countries 2002 to 2009; India 1990 and 1998).
 
 1. Confirm the items marked **[CONFIRM]** in the plan.
 2. Run `python tools/make_release.py`, commit, and tag the commit.
-3. On OSF: create the project, upload the plan, the release zip, `SHA256SUMS.txt` and the exploratory run files, then choose "Register" with the template above.
-4. Copy the registration link, DOI, commit and fingerprints into the table above and into `README.md`, `CITATION.cff` and `.zenodo.json`.
-5. Only then run the sealed test years, once.
+3. On OSF: create the project (OSF does not let a program create projects). Add the repository secret `OSF_TOKEN` on GitHub. Then run the workflow `osf-deposit` with the project id: it uploads the package zip, the plan, the guide and PDFs, the fingerprint lists and the newest live issue, and checks the SHA-256 of every uploaded file. Then, on osf.io, choose "Register" with the template above. Registration is done by the author by hand; it cannot be undone.
+4. After registration, add the file `live/REGISTERED.json` (`{"config": "<registered config file>", "osf": "<registration link>"}`). From then on the 3-month routine makes counted issues with the registered configuration.
+5. Copy the registration link, DOI, commit and fingerprints into the table above and into `README.md`, `CITATION.cff` and `.zenodo.json`.
+6. Only then run the sealed test years, once.
 
 Any change after registration is recorded in a deviations log.

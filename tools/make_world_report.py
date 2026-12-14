@@ -24,6 +24,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.ticker  # noqa: E402
 import pandas as pd  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -87,23 +88,45 @@ def _md_table(df):
     return "\n".join(out)
 
 
+def _pct(v):
+    return "" if pd.isna(v) else f"{100 * v:.1f}%"
+
+
+def _top3_table(opp, stg, name_col="Place"):
+    """One row per place: its three highest-ranked opportunities and its strongest activity today."""
+    rows = []
+    s1 = stg[stg["rank"] == 1].set_index("place_id").activity_name if stg is not None else {}
+    for pid, g in opp[opp["rank"] <= 3].sort_values(["place_name", "rank"]).groupby("place_id", sort=False):
+        g = g.sort_values("rank")
+        cells = [f"{_short(r.activity_name, 38)} ({_pct(r.ml_prob)})" + (" ⚠" if r.safety_level == 2 else "") for r in g.itertuples()]
+        cells += [""] * (3 - len(cells))
+        rows.append((g.place_name.iloc[0], *cells, _short(s1.get(pid, ""), 38)))
+    rows.sort(key=lambda r: str(r[0]))
+    return pd.DataFrame(rows, columns=[name_col, "Rank 1 (chance)", "Rank 2 (chance)", "Rank 3 (chance)", "Strongest today"])
+
+
 def main() -> int:
+    import re as _re
+
     ap = argparse.ArgumentParser()
     ap.add_argument("--issue-dir", required=True)
     a = ap.parse_args()
     d = Path(a.issue_dir)
     man = json.loads((d / "ISSUE_MANIFEST.json").read_text())
-    import re as _re
     root = _re.search(r"[0-9a-f]{64}", (d / "ISSUE_ROOT.txt").read_text()).group(0)
     out = d / "report"
     (out / "img").mkdir(parents=True, exist_ok=True)
     practice = "PRACTICE" in man["kind"]
+    hz = man["horizon_years"]
     opp = pd.read_csv(d / "countries" / "opportunities.csv")
     opp["place_name"] = opp.place_name.map(_fix)
+    stg = pd.read_csv(d / "countries" / "strengths.csv")
     top3 = opp[opp["rank"] <= 3]
     top1 = opp[opp["rank"] == 1]
     n_c = opp.place_id.nunique()
     year = int(opp.data_year.max())
+    n_act = opp.activity_id.nunique()
+    warn = opp[opp.safety_level == 2]
 
     common = top3.groupby("activity_name").place_id.nunique().sort_values(ascending=False).head(12)
     _barh(list(common.index), list(common.values), BLUE, "Most common top-3 opportunities, all countries",
@@ -119,9 +142,26 @@ def main() -> int:
     best = opp.sort_values("ml_prob", ascending=False).head(12)
     _barh([f"{r.place_name}: {r.activity_name}" for r in best.itertuples()], [100 * v for v in best.ml_prob],
           [CONT_COL.get(c, VIOLET) for c in best.continent], "Highest estimated chances in this issue",
-          "Country and activity pairs with the highest model chance of becoming a new strength in 5 years.",
+          f"Country and activity pairs with the highest model chance of becoming a new strength in {hz} years.",
           "chance, %", out / "img" / "highest_chances.png", "{:.1f}%",
           legend={c: CONT_COL.get(c, VIOLET) for c in dict.fromkeys(best.continent)})
+
+    # how sure is the model: spread of the rank-1 chance over countries
+    fig, ax = plt.subplots(figsize=(9, 3.6), dpi=160)
+    edges = [i / 20 for i in range(0, 21)]
+    ax.hist(top1.ml_prob, bins=edges, color=BLUE, edgecolor="white", linewidth=2)
+    med = float(top1.ml_prob.median())
+    ax.axvline(med, color=INK, linewidth=1)
+    ax.text(med, ax.get_ylim()[1] * 0.95, f"  median {100 * med:.1f}%", color=INK, fontsize=10, va="top")
+    ax.set_xlim(0, max(0.5, float(top1.ml_prob.max()) + 0.05))
+    ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
+    ax.set_xlabel("estimated chance of the rank-1 opportunity", color=MUTED)
+    ax.set_ylabel("countries", color=MUTED)
+    ax.set_title(f"How sure is the model? Chance of the rank-1 opportunity in each of {n_c} countries", loc="left", fontsize=13, fontweight="bold", color=INK, pad=12)
+    _frame(ax)
+    fig.tight_layout()
+    fig.savefig(out / "img" / "top1_chance_spread.png")
+    plt.close(fig)
 
     L = []
     w = L.append
@@ -133,23 +173,62 @@ def main() -> int:
         w("> **Practice issue.** Made before the study was registered, from the exploratory run. It is never counted or scored. "
           "It shows what a real issue will look like.")
         w("")
+    w("## In one minute")
+    w("")
+    w(f"- **What this is.** For each of {n_c} countries, a list of the 10 export products it is most likely to become strong in within {hz} years, that it is not strong in today.")
+    w(f"- **Where the numbers come from.** Public trade data up to {year} (CEPII BACI), {n_act:,} different products appear in the lists. A computer model learned from past years which new strengths appeared.")
+    w(f"- **How sure the model is.** For a country's rank-1 opportunity the model's chance is between {_pct(top1.ml_prob.min())} and {_pct(top1.ml_prob.max())}; the middle country is at {_pct(top1.ml_prob.median())}. So most single suggestions are more likely not to happen than to happen. The list is useful as a short list to study, not as a prediction of one thing.")
+    w(f"- **Most frequent suggestion.** \"{common.index[0]}\" is in the top 3 of {int(common.iloc[0])} countries.")
+    w(f"- **Warnings.** {len(warn)} of the {len(opp):,} listed rows are risky legal goods and carry a warning. Weapons, ammunition and explosives are not listed.")
+    w("- **What it is not.** It is not investment advice, and it does not know about politics, prices, laws or local skills that are not in the trade data.")
+    w("")
     w("## What this issue is")
     w("")
     w(_md_table(pd.DataFrame([
         ("Issue", man["issue"]), ("Kind", man["kind"]), ("Made from run", man["made_from_run"]),
-        ("Software version of the run", man["software_version"]), ("Method", ", ".join(man["method_used"])),
-        ("Looking ahead", f"{man['horizon_years']} years"), ("Issue fingerprint (SHA-256)", f"`{root}`"),
+        ("Run type", man.get("run_type", "")), ("Software version of the run", man["software_version"]),
+        ("Method", ", ".join(man["method_used"])), ("Looking ahead", f"{hz} years"),
+        ("Code fingerprint of the run (SHA-256)", f"`{man.get('code_sha256', '')}`"),
+        ("Issue fingerprint (SHA-256)", f"`{root}`"),
     ], columns=["Item", "Value"])))
     w("")
     w("## Places covered")
     w("")
     names = {"exports_country": "Countries", "employment_state": "Indian states", "employment_district": "Indian districts", "employment_taluka": "Indian talukas"}
-    w(_md_table(pd.DataFrame([(names.get(k, k), g["places"], g["data_year"], g["source"], g["licence"]) for k, g in sorted(man["groups"].items(), key=lambda kv: list(names).index(kv[0]) if kv[0] in names else 9)],
+    w(_md_table(pd.DataFrame([(names.get(k, k), f"{g['places']:,}", g["data_year"], g["source"], g["licence"])
+                              for k, g in sorted(man["groups"].items(), key=lambda kv: list(names).index(kv[0]) if kv[0] in names else 9)],
                              columns=["Level", "Places", "Data year", "Source", "Licence"])))
+    w("")
+    w("## How the lists are made, in easy words")
+    w("")
+    w("1. **Count what each place sells.** For every place and product, the engine works out if the place is *strong* in it: it sells a bigger share of it than the world does on average.")
+    w("2. **Measure which products go together.** Two products are *related* when the same places tend to be strong in both. Shirts and trousers are related. Shirts and aircraft engines are not.")
+    w("3. **Look at what a place is not yet strong in.** These are the candidates.")
+    w("4. **Learn from the past.** The model looks at earlier years: which candidates did become strengths 5 years later, and what did they look like before (how related, how big, how fast the world market grew)? It then gives every candidate of today a chance between 0% and 100%.")
+    w("5. **Rank, check and seal.** Candidates are sorted by chance. Every number is checked against the engine's own calculation. The files are sealed with SHA-256 fingerprints so nobody, including the author, can change them later without it showing.")
+    w("")
+    w("Before any result is read, the run must pass known-answer checks: tests where the right answer is known in advance (for example, scores that are perfectly right must get the top mark, and shuffled answers must score like guessing). How well the method did on past years is in `docs/BENCHMARK.md`.")
+    w("")
+    ex = top1.sort_values("place_name").iloc[0]
+    w("## How to read one row: a worked example")
+    w("")
+    w(_md_table(pd.DataFrame([
+        ("Place", ex.place_name), ("Rank", int(ex["rank"])), ("Opportunity", ex.activity_name),
+        ("Chance", f"{_pct(ex.ml_prob)}: out of 100 cases that look like this one in past data, about {round(100 * ex.ml_prob)} became a new strength within {hz} years"),
+        ("Relatedness", f"{ex.density:.2f} on a scale from 0 to 1: how close the product is to what the place is already strong in"),
+        ("Strength today", f"{ex.rca_now:.2f}: below 1 means the place sells less of it than the world average; 1 or more would mean it is already strong"),
+        ("World growth per year", f"{ex.growth_pct_per_year:+.1f}%: how fast world trade in this product changed per year in recent years"),
+        ("Builds on", str(ex.related_strengths)),
+        ("Row fingerprint", f"`{ex.fact_sha256}`"),
+    ], columns=["Column", "Value and meaning"])))
     w("")
     w("## The world")
     w("")
     w("![Most common top-3 opportunities](img/world_common_top3.png)")
+    w("")
+    w("The same product can be a top suggestion in many countries. That does not mean all of them will succeed: they would compete in the same world market.")
+    w("")
+    w("![How sure is the model](img/top1_chance_spread.png)")
     w("")
     w("![Highest chances](img/highest_chances.png)")
     w("")
@@ -160,46 +239,107 @@ def main() -> int:
     t.columns = ["Country", "Continent", "Activity", "Chance", "Relatedness", "World growth per year"]
     w(_md_table(t))
     w("")
+    w("Very small places can show high chances with low relatedness, because their trade data are thin and one shipment can change the picture. Read small places with extra care.")
+    w("")
+    if len(warn):
+        w("### Rows with a warning (risky legal goods)")
+        w("")
+        k = warn.groupby(["activity_name", "safety_label"], dropna=False).place_id.nunique().sort_values(ascending=False).reset_index()
+        k.columns = ["Activity", "Warning group", "Countries where it is listed"]
+        w(_md_table(k.fillna("")))
+        w("")
+        w("These rows keep their true rank. The warning text and its published source are shown on the live page and in the CSV file (columns `safety_warning`, `safety_source`).")
+        w("")
     w("## By continent")
     w("")
     w("![Chance of rank-1 by continent](img/continent_top1_chance.png)")
+    w("")
+    w(_md_table(pd.DataFrame({"Continent": cont.index, "Countries": cont.countries.values, "Median chance of rank 1": [_pct(v) for v in cont.median_top1]})))
     w("")
     for c in sorted(top3.continent.dropna().unique()):
         sub = top3[top3.continent == c]
         k = sub.groupby("activity_name").place_id.nunique().sort_values(ascending=False).head(5)
         w(f"### {c} ({sub.place_id.nunique()} countries)")
         w("")
-        w(_md_table(pd.DataFrame({"Activity": k.index, "Countries with it in top 3": k.values})))
+        w(_md_table(pd.DataFrame({"Most common activity": k.index, "Countries with it in top 3": k.values})))
+        w("")
+        w(f"Every country in {c}, with its three highest-ranked opportunities. ⚠ marks a row with a warning.")
+        w("")
+        w(_md_table(_top3_table(opp[opp.continent == c], stg, "Country")))
         w("")
     ind = d / "india-CC-BY-NC-SA"
     if ind.exists():
         w("## India (non-commercial licence, CC BY-NC-SA 4.0)")
         w("")
+        iy = None
         for lvl, label in (("states", "states"), ("districts", "districts")):
             f = ind / f"{lvl}_opportunities.csv"
             if not f.exists():
                 continue
             o = pd.read_csv(f)
+            iy = int(o.data_year.max())
             o3 = o[o["rank"] <= 3]
             k = o3.groupby("activity_name").place_id.nunique().sort_values(ascending=False).head(8)
             _barh(list(k.index), list(k.values), ORANGE, f"Most common top-3 opportunities, Indian {label}",
-                  f"Number of {label} (of {o.place_id.nunique()}) where the activity is ranked 1 to 3. Census year {int(o.data_year.max())}.",
+                  f"Number of {label} (of {o.place_id.nunique()}) where the activity is ranked 1 to 3. Census year {iy}.",
                   label, out / "img" / f"india_{lvl}_common_top3.png")
             w(f"![India {label}](img/india_{lvl}_common_top3.png)")
             w("")
-        w("India lists come from the Economic Census of India through SHRUG. The paid commercial licence does not cover them.")
+            if lvl == "states":
+                sf = ind / "states_strengths.csv"
+                w("Every state and union territory, with its three highest-ranked opportunities.")
+                w("")
+                w(_md_table(_top3_table(o, pd.read_csv(sf) if sf.exists() else None, "State")))
+                w("")
+        w(f"For India the lists are about **industries by number of workers**, not exports. They use the Economic Census of India (year {iy}) through SHRUG. "
+          "Districts and talukas (sub-districts) are in the CSV files of this issue and on the live page. The source has no village-level table. "
+          "The paid commercial licence does not cover the India files.")
         w("")
-    w("## How to read this report")
+    w("## Limits (facts)")
     w("")
-    w("- **Chance** is the model's estimate that the place gains the activity as a new strength within 5 years. It is an estimate from past patterns.")
-    w("- **Relatedness** (0 to 1) is how close the activity is to what the place already does well.")
-    w("- A list is a starting point for local study. It is not advice to invest.")
-    w("- Activities at safety level 1 (weapons, ammunition, explosives) are not listed. Risky legal goods keep their true rank and carry a warning on the live page.")
-    w("- Full lists for every place: the CSV files in this issue folder, and the live page.")
+    w("- The model only sees trade or employment tables. It does not see laws, prices, wages, ports, power supply, skills or politics.")
+    w("- A chance is learned from the past. If the world changes in a new way, past patterns can fail.")
+    w(f"- Trade data arrive late: this issue uses data up to {year}.")
+    w("- Product names are official customs names (HS 4-digit). Some are broad and some sound odd.")
+    w("- Trade through another country (re-exports) can make a small place look strong in a product it does not make.")
+    if practice:
+        w("- This is a practice issue: it will never be scored, so it says nothing about how good the method is.")
+    w("")
+    w("## Check it yourself")
+    w("")
+    w("```")
+    w(f"cd live/{'practice' if practice else 'issues'}/{man['issue']}")
+    w("sha256sum -c SHA256SUMS.txt                       # every sealed file is unchanged")
+    w("cd report && sha256sum -c REPORT_SHA256SUMS.txt   # this report is unchanged")
+    w("```")
+    w("")
+    w("On Windows use `certutil -hashfile <file> SHA256` and compare by eye. The issue fingerprint above is the SHA-256 of `SHA256SUMS.txt`.")
+    w("")
+    w("## Words used")
+    w("")
+    w(_md_table(pd.DataFrame([
+        ("Activity", "An export product (countries) or an industry (India)."),
+        ("Strong / strength", "The place has a bigger share of the activity than the world average (RCA of 1 or more)."),
+        ("RCA", "Revealed comparative advantage: the place's share of an activity divided by the world's share."),
+        ("Opportunity", "An activity the place is not strong in today, ranked by its chance."),
+        ("Chance", f"The model's estimate that the activity becomes a strength within {hz} years."),
+        ("Relatedness", "How close an activity is to the place's present strengths, from 0 to 1."),
+        ("Method B", "Gradient boosting, a standard machine-learning model, trained only on past years."),
+        ("Issue", "One dated, sealed set of lists."),
+        ("Sealed", "Fingerprinted with SHA-256 so any later change is visible."),
+        ("SHA-256", "A 64-character fingerprint of a file. Change one letter in the file and the fingerprint changes."),
+        ("Practice issue", "An issue made before registration. Never counted or scored."),
+        ("Taluka", "An Indian sub-district (also called tehsil or mandal)."),
+    ], columns=["Word", "Meaning"])))
+    w("")
+    w("## Sources and licences")
+    w("")
+    w("- Countries: CEPII BACI (Gaulier and Zignago 2010), built from UN Comtrade. This report's country text, tables and charts: CC BY 4.0.")
+    w("- India: Economic Census of India through SHRUG v2 (Development Data Lab). India tables and charts: CC BY-NC-SA 4.0.")
+    w(f"- How to cite: PATEL, KEYUR SHAILESHKUMAR ({man['issue'][:4]}). *Regional Opportunity Finder: world report, issue {man['issue']}"
+      + (" (practice)" if practice else "") + f"*. KP26 Research Lab. ORCID: {AUTHOR_ORCID}")
     w("")
     w(f"*{AI_ASSISTANCE}*")
-    w("")
-    w("Text and charts: CC BY 4.0. India tables: CC BY-NC-SA 4.0.")
     (out / "WORLD_REPORT.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 
     _pdf(out, L, man, practice)
@@ -210,7 +350,7 @@ def main() -> int:
     return 0
 
 
-def _pdf(out: Path, lines: list, man: dict, practice: bool) -> None:
+def _pdf(out: Path, lines: list, man: dict, practice: bool, name: str = "WORLD_REPORT.pdf", title: str | None = None) -> None:
     from reportlab.lib import colors
     from reportlab.lib.pagesizes import A4
     from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
@@ -227,7 +367,7 @@ def _pdf(out: Path, lines: list, man: dict, practice: bool) -> None:
     C = ParagraphStyle("c", parent=B, fontSize=8, leading=10)
 
     def inline(t):
-        t = t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        t = t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("⚠", "(!)")
         t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
         t = re.sub(r"`(.+?)`", r"<font face='Courier' size='7'>\1</font>", t)
         return re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<i>\1</i>", t)
@@ -237,13 +377,24 @@ def _pdf(out: Path, lines: list, man: dict, practice: bool) -> None:
     def flush():
         if rows:
             n = len(rows[0])
-            wd = [170 * mm / n] * n if n != 2 else [50 * mm, 120 * mm]
+            wd = {2: [45 * mm, 125 * mm], 5: [30 * mm, 37 * mm, 37 * mm, 37 * mm, 29 * mm]}.get(n, [170 * mm / n] * n)
             t = Table([[Paragraph(inline(c), C) for c in r] for r in rows], colWidths=wd, repeatRows=1)
             t.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#e8f1fc")), ("GRID", (0, 0), (-1, -1), 0.3, colors.HexColor("#c9ced6")), ("VALIGN", (0, 0), (-1, -1), "TOP")]))
             story.extend([t, Spacer(1, 6)])
             rows.clear()
 
+    code = False
     for ln in "\n".join(lines).split("\n"):
+        if ln.startswith("```"):
+            code = not code
+            continue
+        if code:
+            story.append(Paragraph(ln.replace("&", "&amp;").replace("<", "&lt;").replace(" ", "&nbsp;"), ParagraphStyle("k", parent=C, fontName="Courier")))
+            continue
+        if re.match(r"\d+\. ", ln):
+            flush()
+            story.append(Paragraph(inline(ln), B))
+            continue
         if ln.startswith("|"):
             cells = [c.strip() for c in ln.strip("|").split("|")]
             if not all(set(c) <= {"-"} for c in cells):
@@ -270,8 +421,8 @@ def _pdf(out: Path, lines: list, man: dict, practice: bool) -> None:
         else:
             story.append(Spacer(1, 4))
     flush()
-    doc = SimpleDocTemplate(str(out / "WORLD_REPORT.pdf"), pagesize=A4, leftMargin=20 * mm, rightMargin=20 * mm, topMargin=16 * mm, bottomMargin=16 * mm,
-                            title=f"World report, issue {man['issue']}" + (" (PRACTICE)" if practice else ""), author=AUTHOR_NAME, invariant=1)
+    doc = SimpleDocTemplate(str(out / name), pagesize=A4, leftMargin=20 * mm, rightMargin=20 * mm, topMargin=16 * mm, bottomMargin=16 * mm,
+                            title=title or f"World report, issue {man['issue']}" + (" (PRACTICE)" if practice else ""), author=AUTHOR_NAME, invariant=1)
     doc.build(story)
 
 

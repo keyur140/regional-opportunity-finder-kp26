@@ -52,6 +52,8 @@ timeline
 
 ---
 
+> **New here?** Read [the guide for everyone](docs/GUIDE.md) ([PDF](docs/GUIDE.pdf)): part 1 needs no technical knowledge.
+
 ## What it does, in one paragraph
 
 Every country, state and village asks the same question: *what new business or industry can we grow here?* This tool reads free public data, finds what each place is already good at, and ranks the new products and industries it is most likely to succeed in next. For each one it writes a plain-language plan: why it fits, how big the world market is, the first steps, and how reliable the suggestion is. **The AI never invents numbers.** Exact code computes every number, a number checker rejects any AI sentence that contains a number not found in the data, and every fact carries a SHA-256 fingerprint.
@@ -210,7 +212,7 @@ All screenshots show the demo run (made-up data, yellow DEMO banner). They are t
 
 ## Live page and 3-month world report
 
-Every 3 months a workflow checks the public data sources. A new world report is made only when the data changed. Rules: [`docs/LIVE_PROTOCOL.md`](docs/LIVE_PROTOCOL.md).
+Every 3 months a workflow checks the public data sources. Only when the data changed, it downloads the data, runs the code, seals a new issue, writes the world report and rebuilds the live page. Rules: [`docs/LIVE_PROTOCOL.md`](docs/LIVE_PROTOCOL.md).
 
 | Fact | Value |
 |---|---|
@@ -254,15 +256,16 @@ app/            web app (Streamlit)
 tests/          automatic checks
 prereg/         OSF preregistration draft (methods only)
 safety/         safety policy (three levels; fingerprinted in every run)
-docs/           data sources, data card, safety policy guide, impact PDF
+docs/           GUIDE.md (the guide for everyone), data sources, data card, safety policy guide, impact PDF
 data/templates/ CSV template for Indian state and employment data
 config.yaml     every setting of the study
 LICENSE         AGPL-3.0-only (code) and CC BY 4.0 (documents and outputs)
 NOTICE.md       copyright, licences, third-party data and models
 REPRODUCE.md    exact steps, seeds, models and fingerprints to check every result
 SHA256SUMS.txt  SHA-256 of every file in this package
-tools/          make_release.py (refreshes the files above), make_issue.py, make_world_report.py,
-                build_site.py + site_template.html, check_sources.py (live page and 3-month report)
+tools/          make_release.py (refreshes the files above); fetch_data.py, check_sources.py, make_issue.py,
+                make_world_report.py, build_site.py + site_template.html (3-month routine and live page);
+                make_osf_deposit.py, osf_upload.py (OSF deposit)
 live/           sealed issues: practice/ (never scored), issues/ (counted, after registration), sources.json
 results/        country-level exploratory result tables (figures are drawn from these)
 AUTHORS.yaml, CHANGELOG.md, ISSUES.md, LICENSE-DOCS.md, RESPONSIBLE_USE.md, OSF_REGISTRATION.md,
