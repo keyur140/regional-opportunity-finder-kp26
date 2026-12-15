@@ -445,3 +445,32 @@ jobs:
           name: sealed-run-final
           path: final
           retention-days: 90
+
+  keep:
+    # copies the final folder to branch sealed-run-result, so the results can be read with git (and later checked and
+    # deposited on OSF) after the artifact expires; it changes nothing in the folder
+    needs: final
+    if: ${{ inputs.stage == 'final' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Final folder to branch sealed-run-result (files over 95 MB are listed, not copied)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -o pipefail
+          gh run download "$RUN_ID" -R "$REPO" -n sealed-run-final -D final
+          mkdir res && cd res && git init -q -b sealed-run-result
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp -r ../final/. .
+          find . -path ./.git -prune -o -type f -size +95M -print | tee too_big.txt | xargs -r rm -f
+          find . -path ./.git -prune -o -type f -print0 | sort -z | xargs -0 sha256sum | grep -v " ./SHA256SUMS.txt$" > SHA256SUMS.txt
+          git add -A && git commit -q -m "Sealed run: final folder of run ${RUN_ID} (artifact sealed-run-final)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" HEAD:sealed-run-result
+          { echo "### Branch sealed-run-result"; echo "files: $(wc -l < SHA256SUMS.txt)"; echo "too big, not copied: $(wc -l < too_big.txt)"; } >> "$GITHUB_STEP_SUMMARY"
