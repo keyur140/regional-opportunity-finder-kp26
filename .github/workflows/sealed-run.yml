@@ -1,0 +1,57 @@
+# Regional Opportunity Finder: the sealed run of the registered plan (doi:10.17605/OSF.IO/CSDQ5) on GitHub's machines.
+# Author: KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent). ORCID 0009-0008-5261-043X.
+#
+# Started by hand. stage = bench: a speed test of the two registered models (Qwen2.5 7B, Llama 3.1 8B, via Ollama)
+# on synthetic numbers only. No study data is read and no result is made.
+name: sealed-run
+
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: "bench"
+        required: true
+        default: bench
+        type: choice
+        options: [bench]
+
+permissions:
+  contents: read
+
+jobs:
+  bench:
+    if: ${{ inputs.stage == 'bench' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ["qwen2.5:7b-instruct", "llama3.1:8b"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Machine
+        run: |
+          nproc; lscpu | grep -E "Model name|^CPU\(s\)|Thread"; free -g; df -h / /mnt
+      - name: Install Python packages
+        run: pip install -q -r requirements.txt
+      - name: Install Ollama and the model
+        env:
+          MODEL: ${{ matrix.model }}
+        run: |
+          set -o pipefail
+          curl -fsSL https://ollama.com/install.sh | sh 2>&1 | tail -3
+          ollama --version
+          for i in 1 2 3 4 5 6 7 8 9 10; do curl -s http://127.0.0.1:11434/api/tags > /dev/null && break; sleep 2; done
+          ollama pull "$MODEL" 2>&1 | tail -1
+          ollama list
+      - name: Speed test (synthetic numbers only)
+        env:
+          MODEL: ${{ matrix.model }}
+        run: |
+          python tools/llm_cpu_bench.py "$MODEL" 6 | tee bench.txt
+          { echo "### $MODEL"; echo '```'; ollama --version; ollama list; tail -40 bench.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
