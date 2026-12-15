@@ -300,7 +300,11 @@ jobs:
           left=$(( (JOB_START + 335 * 60 - start) / 60 ))   # the job may run 355 min; keep 20 min for the closing steps
           budget=$(( left < BUDGET_MIN ? left : BUDGET_MIN )); [ "$budget" -ge 5 ] || budget=5
           echo "time budget for the pipeline: ${budget} min"
-          timeout "${budget}m" python tools/sealed_lane_run.py run --config "$CONFIG" --out shard_runs > shard.log 2>&1
+          # GitHub lost lane machines with "runner lost communication ... starves it for CPU/Memory": the AI server and the
+          # pipeline get a lower CPU priority and are the first the kernel stops when memory runs out, never the runner itself
+          # (same programs and inputs, so the answers do not change)
+          for p in $(pgrep -f "ollama" || true); do sudo renice -n 10 -p "$p" > /dev/null 2>&1; echo 500 | sudo tee "/proc/$p/oom_score_adj" > /dev/null 2>&1; done
+          ( echo 500 > /proc/self/oom_score_adj 2>/dev/null; exec timeout "${budget}m" nice -n 10 python tools/sealed_lane_run.py run --config "$CONFIG" --out shard_runs ) > shard.log 2>&1
           code=$?
           kill "$saver" "$memlog" 2>/dev/null; wait "$saver" "$memlog" 2>/dev/null
           tail -20 shard.log; tail -2 ck.log 2>/dev/null
