@@ -1,4 +1,24 @@
 {
  "inputs_run": "49443886167",
- "code_commit": "df9a7073bbc3d0690986ffd9300c96706055e27e"
+ "code_commit": "df9a7073bbc3d0690986ffd9300c96706055e27e",
+ "finished": {
+  "1": []
+ },
+ "rounds": [
+  {
+   "phase": "1",
+   "round": 1,
+   "utc": "2026-12-15T09:22:05+00:00",
+   "shards_run": 17,
+   "finished_now": 0,
+   "new_answers": 1031,
+   "merge": "1031 answers (llama3.1:8b: 167, qwen2.5:7b-instruct: 864); SHA-256 8ac171dd5db4b25c534246e6e37541f22d708ba05d60826e656a89df9459a521",
+   "next": {
+    "action": "run",
+    "phase": "1",
+    "round": 2,
+    "only": "qwen:0,qwen:1,qwen:2,qwen:3,qwen:4,qwen:5,qwen:6,qwen:7,qwen:8,qwen:9,qwen:10,qwen:11,qwen:12,llama:0,llama:1,llama:2,llama:3,llama:4,llama:5,llama:6"
+   }
+  }
+ ]
 }
