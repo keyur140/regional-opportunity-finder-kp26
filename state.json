@@ -20,5 +20,122 @@
     "only": "qwen:0,qwen:1,qwen:2,qwen:3,qwen:4,qwen:5,qwen:6,qwen:7,qwen:8,qwen:9,qwen:10,qwen:11,qwen:12,llama:0,llama:1,llama:2,llama:3,llama:4,llama:5,llama:6"
    }
   }
- ]
+ ],
+ "lanes": {
+  "layout": {
+   "1": {
+    "qwen": 9,
+    "llama": 6
+   },
+   "2": {
+    "qwen": 15
+   }
+  },
+  "phase": "1",
+  "since": "2026-12-15T09:22:15+00:00",
+  "lanes": {
+   "1": {
+    "qwen:0": {
+     "state": "running",
+     "runs": 0,
+     "fails": 0
+    },
+    "qwen:1": {
+     "state": "running",
+     "runs": 0,
+     "fails": 0
+    },
+    "qwen:2": {
+     "state": "running",
+     "runs": 0,
+     "fails": 0
+    },
+    "qwen:3": {
+     "state": "running",
+     "runs": 0,
+     "fails": 0
+    },
+    "qwen:4": {
+     "state": "running",
+     "runs": 0,
+     "fails": 0
+    },
+    "qwen:5": {
+     "state": "running",
+     "runs": 0,
+     "fails": 0
+    },
+    "qwen:6": {
+     "state": "running",
+     "runs": 0,
+     "fails": 0
+    },
+    "qwen:7": {
+     "state": "running",
+     "runs": 0,
+     "fails": 0
+    },
+    "qwen:8": {
+     "state": "running",
+     "runs": 0,
+     "fails": 0
+    },
+    "llama:0": {
+     "state": "running",
+     "runs": 0,
+     "fails": 0
+    },
+    "llama:1": {
+     "state": "running",
+     "runs": 0,
+     "fails": 0
+    },
+    "llama:2": {
+     "state": "running",
+     "runs": 0,
+     "fails": 0
+    },
+    "llama:3": {
+     "state": "running",
+     "runs": 0,
+     "fails": 0
+    },
+    "llama:4": {
+     "state": "running",
+     "runs": 0,
+     "fails": 0
+    },
+    "llama:5": {
+     "state": "running",
+     "runs": 0,
+     "fails": 0
+    }
+   }
+  },
+  "log": [
+   {
+    "utc": "2026-12-15T09:22:15+00:00",
+    "event": "start",
+    "phase": "1",
+    "restart": false,
+    "started": [
+     "qwen:0",
+     "qwen:1",
+     "qwen:2",
+     "qwen:3",
+     "qwen:4",
+     "qwen:5",
+     "qwen:6",
+     "qwen:7",
+     "qwen:8",
+     "llama:0",
+     "llama:1",
+     "llama:2",
+     "llama:3",
+     "llama:4",
+     "llama:5"
+    ]
+   }
+  ]
+ }
 }

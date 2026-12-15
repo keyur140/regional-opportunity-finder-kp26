@@ -1,6 +1,31 @@
 # Sealed run on GitHub: progress
 
-Plan: https://doi.org/10.17605/OSF.IO/CSDQ5 · workflow `.github/workflows/sealed-run.yml` · answers in `llm_cache.jsonl` (one per AI task, sorted by key).
+Plan: https://doi.org/10.17605/OSF.IO/CSDQ5 · workflow `.github/workflows/sealed-run.yml` · bookkeeping `tools/sealed_state.py`.
+Answers: `llm_cache.jsonl` (round 1) and `answers/` (one file per lane job; one answer per AI task, sorted by key). The final run reads all of them.
+
+**Now:** phase 1 · **answers so far: 1,031** (llama3.1:8b: 167, qwen2.5:7b-instruct: 864) · updated 2026-12-15T09:22:15+00:00 UTC
+
+## Lanes (at most 15 jobs at once)
+
+| Phase | Lane | Model | State | Jobs | Answers added | Last job ended (UTC) | Last decision |
+|---|---|---|---|---|---|---|---|
+| 1 | qwen:0 | qwen2.5:7b-instruct | running | 0 | 0 |  |  |
+| 1 | qwen:1 | qwen2.5:7b-instruct | running | 0 | 0 |  |  |
+| 1 | qwen:2 | qwen2.5:7b-instruct | running | 0 | 0 |  |  |
+| 1 | qwen:3 | qwen2.5:7b-instruct | running | 0 | 0 |  |  |
+| 1 | qwen:4 | qwen2.5:7b-instruct | running | 0 | 0 |  |  |
+| 1 | qwen:5 | qwen2.5:7b-instruct | running | 0 | 0 |  |  |
+| 1 | qwen:6 | qwen2.5:7b-instruct | running | 0 | 0 |  |  |
+| 1 | qwen:7 | qwen2.5:7b-instruct | running | 0 | 0 |  |  |
+| 1 | qwen:8 | qwen2.5:7b-instruct | running | 0 | 0 |  |  |
+| 1 | llama:0 | llama3.1:8b | running | 0 | 0 |  |  |
+| 1 | llama:1 | llama3.1:8b | running | 0 | 0 |  |  |
+| 1 | llama:2 | llama3.1:8b | running | 0 | 0 |  |  |
+| 1 | llama:3 | llama3.1:8b | running | 0 | 0 |  |  |
+| 1 | llama:4 | llama3.1:8b | running | 0 | 0 |  |  |
+| 1 | llama:5 | llama3.1:8b | running | 0 | 0 |  |  |
+
+## Round mode (before lanes)
 
 | Phase | Round | Finished (UTC) | Jobs | Finished jobs | New answers | Next |
 |---|---|---|---|---|---|---|
