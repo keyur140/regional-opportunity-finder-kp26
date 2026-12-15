@@ -22,6 +22,36 @@ class LLMUnavailable(RuntimeError):
     pass
 
 
+class _Shard:
+    """Split the AI tasks of one run over many machines (execution setting, not a study setting).
+
+    ROF_LLM_SHARD=i/n          this job answers the tasks whose cache key (SHA-256 of model, settings and prompt)
+                               gives i when divided by n; every other task raises LLMUnavailable at once
+    ROF_LLM_SHARD_MODEL=name   this job answers tasks of this model only
+    ROF_LLM_SHARD_JSON_ONLY=1  this job answers only re-ranking tasks (JSON answers), not written plans, because
+                               plan prompts depend on re-ranking answers that other jobs give
+    A shard job writes its answers to ROF_LLM_CACHE; its own outputs are not results. The final run reads the merged
+    cache, so every answer is the one the model gave once for exactly that prompt."""
+
+    def __init__(self, spec: str):
+        i, n = spec.split("/")
+        self.i, self.n = int(i), int(n)
+        self.model = os.environ.get("ROF_LLM_SHARD_MODEL") or None
+        self.json_only = os.environ.get("ROF_LLM_SHARD_JSON_ONLY") == "1"
+
+    def owns(self, model: str, key: str, json_mode: bool) -> bool:
+        if self.model and model != self.model:
+            return False
+        if self.json_only and not json_mode:
+            return False
+        return int(key, 16) % self.n == self.i
+
+
+def _shard() -> _Shard | None:
+    spec = os.environ.get("ROF_LLM_SHARD")
+    return _Shard(spec) if spec else None
+
+
 class LLMClient:
     _log_lock = threading.Lock()  # several models may write the call log at the same time
 
@@ -42,6 +72,8 @@ class LLMClient:
     def ping(self) -> bool:
         if not self.enabled:
             return False
+        if _shard() is not None:   # shard job: every model counts as present; answers come from the cache or this job
+            return True
         try:
             if self.provider == "ollama":
                 return requests.get(f"{self.base_url}/api/tags", timeout=5).ok
@@ -98,6 +130,9 @@ class LLMClient:
             if key in cache:
                 self._log(system, user, cache[key], 0.0, cached=True)
                 return cache[key]
+            sh = _shard()
+            if sh is not None and not sh.owns(self.model, key, json_mode):
+                raise LLMUnavailable("shard job: this task belongs to another job")
         text = self._ask(system, user, json_mode)
         if cpath:
             with LLMClient._log_lock, open(cpath, "a") as f:

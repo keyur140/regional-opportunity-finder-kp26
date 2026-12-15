@@ -1,22 +1,70 @@
 # Regional Opportunity Finder: the sealed run of the registered plan (doi:10.17605/OSF.IO/CSDQ5) on GitHub's machines.
 # Author: KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent). ORCID 0009-0008-5261-043X.
 #
-# Started by hand. stage = bench: a speed test of the two registered models (Qwen2.5 7B, Llama 3.1 8B, via Ollama)
-# on synthetic numbers only. No study data is read and no result is made.
+# GitHub's free machines have no GPU, so the AI tasks (method C: about 23,000 answers from the two registered models,
+# Qwen2.5 7B and Llama 3.1 8B, run by Ollama on CPU) are split over up to 20 parallel jobs. Same models, same settings,
+# same prompts; only the machine differs (execution setting, see OSF_REGISTRATION.md, Deviations).
+#
+#   stage bench   speed test on synthetic numbers (no study data)
+#   stage inputs  downloads every input file, stops if any differs from live/SEALED_INPUTS_SHA256.txt, keeps them
+#                 as an artifact, then starts phase 1
+#   stage run     one round of shard jobs. Each job runs the whole registered pipeline and answers only the AI tasks it
+#                 owns (rof/llm_client.py, ROF_LLM_SHARD); its own outputs are thrown away. The "collect" job merges the
+#                 answers into branch sealed-run-state and starts the next round by itself, then phase 2, then final.
+#   stage final   the real run: the registered pipeline with every answer read from the merged file, the checks
+#                 (python -m rof verify), the results report. Kept as an artifact for the author to review and publish.
 name: sealed-run
 
 on:
   workflow_dispatch:
     inputs:
       stage:
-        description: "bench"
+        description: "bench, inputs, run or final"
         required: true
         default: bench
         type: choice
-        options: [bench]
+        options: [bench, inputs, run, final]
+      phase:
+        description: "run stage: 1 = re-ranking answers (both models), 2 = written plans (first model)"
+        required: false
+        default: "1"
+        type: choice
+        options: ["1", "2"]
+      round:
+        description: "run stage: round number"
+        required: false
+        default: "1"
+        type: string
+      only:
+        description: "run stage: only these shards, e.g. qwen:3,llama:1 (empty = all)"
+        required: false
+        default: ""
+        type: string
+      inputs_run:
+        description: "id of the inputs run whose artifact holds the data (empty = read from branch sealed-run-state)"
+        required: false
+        default: ""
+        type: string
+      max_round:
+        description: "stop after this many rounds in one phase"
+        required: false
+        default: "12"
+        type: string
 
 permissions:
   contents: read
+
+concurrency:
+  group: sealed-run-${{ inputs.stage == 'bench' && github.run_id || 'main' }}
+  cancel-in-progress: false
+
+env:
+  OLLAMA_VERSION: "0.40.22"
+  QWEN_ID: "845dbda0ea48"
+  LLAMA_ID: "46e0c10c039e"
+  CONFIG: config_confirmatory.yaml
+  STATE_BRANCH: sealed-run-state
+  BUDGET_MIN: "315"
 
 jobs:
   bench:
@@ -36,7 +84,7 @@ jobs:
           python-version: "3.12"
       - name: Machine
         run: |
-          nproc; lscpu | grep -E "Model name|^CPU\(s\)|Thread"; free -g; df -h / /mnt
+          nproc; lscpu | grep -E "Model name|^CPU\(s\)|Thread"; free -g; df -h /
       - name: Install Python packages
         run: pip install -q -r requirements.txt
       - name: Install Ollama and the model
@@ -45,8 +93,8 @@ jobs:
         run: |
           set -o pipefail
           curl -fsSL https://ollama.com/install.sh | sh 2>&1 | tail -3
+          for i in $(seq 1 30); do curl -s http://127.0.0.1:11434/api/tags > /dev/null && break; sleep 2; done
           ollama --version
-          for i in 1 2 3 4 5 6 7 8 9 10; do curl -s http://127.0.0.1:11434/api/tags > /dev/null && break; sleep 2; done
           ollama pull "$MODEL" 2>&1 | tail -1
           ollama list
       - name: Speed test (synthetic numbers only)
@@ -55,3 +103,261 @@ jobs:
         run: |
           python tools/llm_cpu_bench.py "$MODEL" 6 | tee bench.txt
           { echo "### $MODEL"; echo '```'; ollama --version; ollama list; tail -40 bench.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  inputs:
+    if: ${{ inputs.stage == 'inputs' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: Download every input and check it against the registered SHA-256
+        run: python tools/sealed_inputs.py fetch --dir sealed-inputs | tee inputs_check.txt
+      - name: Keep the inputs for the shard jobs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sealed-inputs
+          path: sealed-inputs
+          compression-level: 0
+          retention-days: 30
+      - name: Record the inputs run and start phase 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -e
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git clone -q --depth 1 --branch "$STATE_BRANCH" "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" state; then :; else
+            mkdir state && cd state && git init -q -b "$STATE_BRANCH" && git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" && cd ..; fi
+          python - <<'PY'
+          import json, os, pathlib
+          p = pathlib.Path("state/state.json")
+          st = json.loads(p.read_text()) if p.exists() else {}
+          st["inputs_run"] = os.environ["GITHUB_RUN_ID"]
+          st["code_commit"] = os.environ["GITHUB_SHA"]
+          p.write_text(json.dumps(st, indent=1) + "\n")
+          PY
+          cp inputs_check.txt state/INPUTS_CHECK.txt
+          cd state && git add -A && git commit -q -m "Inputs checked (run ${GITHUB_RUN_ID})" && git push -q origin "HEAD:${STATE_BRANCH}"
+          gh workflow run sealed-run.yml -R "$REPO" --ref "${GITHUB_REF_NAME}" -f stage=run -f phase=1 -f round=1 -f inputs_run="${GITHUB_RUN_ID}"
+
+  plan:
+    if: ${{ inputs.stage == 'run' }}
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      inputs_run: ${{ steps.m.outputs.inputs_run }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: m
+        env:
+          PHASE: ${{ inputs.phase }}
+          ONLY: ${{ inputs.only }}
+          INPUTS_RUN: ${{ inputs.inputs_run }}
+        run: |
+          echo "matrix=$(python3 tools/sealed_state.py plan --phase "$PHASE" --only "$ONLY")" >> "$GITHUB_OUTPUT"
+          if [ -z "$INPUTS_RUN" ]; then
+            git fetch -q --depth 1 origin "$STATE_BRANCH"
+            INPUTS_RUN=$(git show FETCH_HEAD:state.json | python3 -c "import json,sys; print(json.load(sys.stdin)['inputs_run'])")
+          fi
+          echo "inputs_run=$INPUTS_RUN" >> "$GITHUB_OUTPUT"
+
+  shard:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    permissions:
+      contents: read
+      actions: read
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: shard ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: Inputs (checked against the registered SHA-256)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUTS_RUN: ${{ needs.plan.outputs.inputs_run }}
+        run: |
+          gh run download "$INPUTS_RUN" -R "$GITHUB_REPOSITORY" -n sealed-inputs -D sealed-inputs
+          python tools/sealed_inputs.py install --dir sealed-inputs
+          rm -rf sealed-inputs
+      - name: Ollama and the model (pinned version and model id)
+        env:
+          MODEL: ${{ matrix.model }}
+          SHORT: ${{ matrix.short }}
+        run: |
+          set -o pipefail
+          curl -fsSL https://ollama.com/install.sh | sh 2>&1 | tail -2
+          for i in $(seq 1 30); do curl -s http://127.0.0.1:11434/api/tags > /dev/null && break; sleep 2; done
+          ollama pull "$MODEL" 2>&1 | tail -1
+          ollama --version | tee ollama.txt; ollama list | tee -a ollama.txt
+          want=$([ "$SHORT" = qwen ] && echo "$QWEN_ID" || echo "$LLAMA_ID")
+          grep -q "$want" ollama.txt || { echo "model id differs from the pinned one ($want)"; exit 1; }
+          curl -s http://127.0.0.1:11434/api/tags >> ollama.txt
+      - name: Answers so far
+        run: |
+          git fetch -q --depth 1 origin "$STATE_BRANCH" && git show FETCH_HEAD:llm_cache.jsonl > cache.jsonl 2>/dev/null || : > cache.jsonl
+          wc -l < cache.jsonl | tee start_lines.txt
+      - name: Run the pipeline and answer this shard's tasks (time budget)
+        id: run
+        env:
+          ROF_LLM_CACHE: ${{ github.workspace }}/cache.jsonl
+          ROF_LLM_SHARD: ${{ matrix.i }}/${{ matrix.n }}
+          ROF_LLM_SHARD_MODEL: ${{ matrix.model }}
+          ROF_LLM_SHARD_JSON_ONLY: ${{ matrix.json_only }}
+          ROF_LLM_BASE_URLS: '{"qwen2.5:7b-instruct": "http://127.0.0.1:11434", "llama3.1:8b": "http://127.0.0.1:11434"}'
+        run: |
+          set +e
+          start=$(date +%s)
+          timeout "${BUDGET_MIN}m" python -m rof run --config "$CONFIG" --out shard_runs > shard.log 2>&1
+          code=$?
+          tail -20 shard.log
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "seconds=$(( $(date +%s) - start ))" >> "$GITHUB_OUTPUT"
+          [ "$code" = 0 ] || [ "$code" = 124 ]
+      - name: Keep this shard's answers
+        if: ${{ always() }}
+        env:
+          NAME: ${{ matrix.name }}
+          SHARD: ${{ matrix.short }}:${{ matrix.i }}
+          CODE: ${{ steps.run.outputs.code }}
+          SECS: ${{ steps.run.outputs.seconds }}
+          ROUND: ${{ inputs.round }}
+        run: |
+          mkdir -p out
+          tail -n +$(( $(cat start_lines.txt 2>/dev/null || echo 0) + 1 )) cache.jsonl > out/shard_new.jsonl 2>/dev/null || : > out/shard_new.jsonl
+          for f in shard_runs/*/logs/llm_calls.jsonl; do [ -f "$f" ] && grep '"cached": false' "$f" >> out/llm_calls_answered_here.jsonl; done
+          cp ollama.txt shard.log out/ 2>/dev/null || true
+          python3 - <<'PY'
+          import json, os
+          n = sum(1 for _ in open("out/shard_new.jsonl"))
+          json.dump({"shard": os.environ["SHARD"], "name": os.environ["NAME"], "round": os.environ["ROUND"],
+                     "exit_code": os.environ.get("CODE"), "complete": os.environ.get("CODE") == "0",
+                     "new_answers": n, "seconds": os.environ.get("SECS"), "runner": os.environ.get("RUNNER_NAME")},
+                    open("out/status.json", "w"))
+          print(open("out/status.json").read())
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ always() }}
+        with:
+          name: shard-${{ matrix.name }}-r${{ inputs.round }}
+          path: out
+          retention-days: 30
+
+  collect:
+    needs: [plan, shard]
+    if: ${{ always() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Merge the answers and start the next round
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PHASE: ${{ inputs.phase }}
+          ROUND: ${{ inputs.round }}
+          MAXR: ${{ inputs.max_round }}
+          INPUTS_RUN: ${{ needs.plan.outputs.inputs_run }}
+        run: |
+          set -e
+          gh run download "$GITHUB_RUN_ID" -R "$REPO" -p "shard-*" -D shards || true
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git clone -q --depth 1 --branch "$STATE_BRANCH" "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" state
+          python3 tools/sealed_state.py collect --phase "$PHASE" --round "$ROUND" --shards shards --state state --max-round "$MAXR" | tee next.txt
+          cd state && git add -A && git commit -q -m "Phase ${PHASE} round ${ROUND} answers (run ${GITHUB_RUN_ID})" && git push -q origin "HEAD:${STATE_BRANCH}" && cd ..
+          { echo "### Phase $PHASE, round $ROUND"; echo '```'; cat next.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          action=$(python3 -c "import json; print(json.load(open('state/next.json'))['action'])")
+          if [ "$action" = run ]; then
+            read -r p r o < <(python3 -c "import json; n=json.load(open('state/next.json')); print(n['phase'], n['round'], n['only'] or '-')")
+            [ "$o" = "-" ] && o=""
+            gh workflow run sealed-run.yml -R "$REPO" --ref "$GITHUB_REF_NAME" -f stage=run -f phase="$p" -f round="$r" -f only="$o" -f inputs_run="$INPUTS_RUN" -f max_round="$MAXR"
+          elif [ "$action" = final ]; then
+            gh workflow run sealed-run.yml -R "$REPO" --ref "$GITHUB_REF_NAME" -f stage=final -f inputs_run="$INPUTS_RUN"
+          else
+            echo "stopped: $(cat state/next.json)"; exit 1
+          fi
+
+  final:
+    if: ${{ inputs.stage == 'final' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: Inputs (checked against the registered SHA-256)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUTS_RUN: ${{ inputs.inputs_run }}
+        run: |
+          if [ -z "$INPUTS_RUN" ]; then git fetch -q --depth 1 origin "$STATE_BRANCH"; INPUTS_RUN=$(git show FETCH_HEAD:state.json | python3 -c "import json,sys; print(json.load(sys.stdin)['inputs_run'])"); fi
+          gh run download "$INPUTS_RUN" -R "$GITHUB_REPOSITORY" -n sealed-inputs -D sealed-inputs
+          python tools/sealed_inputs.py install --dir sealed-inputs | tee inputs_check.txt
+          rm -rf sealed-inputs
+      - name: Ollama and both models (pinned version and model ids)
+        run: |
+          set -o pipefail
+          curl -fsSL https://ollama.com/install.sh | sh 2>&1 | tail -2
+          for i in $(seq 1 30); do curl -s http://127.0.0.1:11434/api/tags > /dev/null && break; sleep 2; done
+          ollama pull qwen2.5:7b-instruct 2>&1 | tail -1
+          ollama pull llama3.1:8b 2>&1 | tail -1
+          ollama --version | tee ollama.txt; ollama list | tee -a ollama.txt
+          grep -q "$QWEN_ID" ollama.txt && grep -q "$LLAMA_ID" ollama.txt
+      - name: All answers
+        run: |
+          git fetch -q --depth 1 origin "$STATE_BRANCH" && git show FETCH_HEAD:llm_cache.jsonl > llm_cache.jsonl
+          wc -l < llm_cache.jsonl; sha256sum llm_cache.jsonl | tee cache_sha.txt
+      - name: The sealed run (registered pipeline, every answer from the file; a missing one is asked live)
+        env:
+          ROF_LLM_CACHE: ${{ github.workspace }}/llm_cache.jsonl
+          ROF_LLM_BASE_URLS: '{"qwen2.5:7b-instruct": "http://127.0.0.1:11434", "llama3.1:8b": "http://127.0.0.1:11434"}'
+        run: |
+          python -m rof run --config "$CONFIG" --out outputs/runs
+          run_dir=$(ls -d outputs/runs/*_real_* | tail -1)
+          python -m rof verify --run-dir "$run_dir"
+          echo "RUN_DIR=$run_dir" >> "$GITHUB_ENV"
+          python3 -c "import json,sys; L=[json.loads(l) for l in open(sys.argv[1])]; print('AI calls:', len(L), 'from the answer file:', sum(x['cached'] for x in L), 'asked live:', sum(not x['cached'] for x in L))" "$run_dir/logs/llm_calls.jsonl" | tee calls.txt
+      - name: Results report
+        run: |
+          python tools/make_results_report.py --run "$RUN_DIR"
+          { echo "### Sealed run"; echo '```'; cat calls.txt cache_sha.txt; head -40 docs/RESULTS.md; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p final && cp -r "$RUN_DIR" final/ && cp -r results docs/RESULTS.md docs/RESULTS.pdf ollama.txt calls.txt cache_sha.txt inputs_check.txt llm_cache.jsonl final/
+          mkdir -p final/img && cp docs/img/results_*.png final/img/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sealed-run-final
+          path: final
+          retention-days: 90

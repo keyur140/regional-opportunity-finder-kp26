@@ -25,7 +25,7 @@ from .backtest import GroupData, c_name, compare, run_group
 from .data.baci import load_baci
 from .data.generic import load_long_csv
 from .data.synthetic import generate
-from .hashing import Manifest, sha256_text, write_checksums
+from .hashing import Manifest, sha256_file, sha256_text, write_checksums
 from .llm_client import LLMClient
 from .opportunities import forecast_group
 from .guide import data_dictionary, read_me_first
@@ -122,8 +122,16 @@ def run(config_path: str, out_root: str = "outputs/runs") -> Path:
     # gives each model its own Ollama server (for example one per GPU), ROF_LLM_PARALLEL_MODELS=1 runs the models
     # at the same time. Each server answers one request at a time, so every answer is the same as in a serial run.
     url_map = json.loads(os.environ.get("ROF_LLM_BASE_URLS", "{}") or "{}")
-    if url_map or os.environ.get("ROF_LLM_PARALLEL_MODELS"):
+    if url_map or os.environ.get("ROF_LLM_PARALLEL_MODELS") or os.environ.get("ROF_LLM_CACHE"):
         manifest.data["llm_execution"] = {"base_urls": url_map, "parallel_models": os.environ.get("ROF_LLM_PARALLEL_MODELS") == "1"}
+        cpath = os.environ.get("ROF_LLM_CACHE")
+        if cpath:   # answers given earlier (for example by shard jobs) and reused for exactly the same prompts
+            cp = Path(cpath)
+            manifest.data["llm_execution"]["answer_cache"] = {
+                "file": cp.name, "answers_at_start": sum(1 for _ in cp.open()) if cp.exists() else 0,
+                "sha256_at_start": sha256_file(cp) if cp.exists() else None,
+                "shard": os.environ.get("ROF_LLM_SHARD"), "shard_model": os.environ.get("ROF_LLM_SHARD_MODEL"),
+                "shard_json_only": os.environ.get("ROF_LLM_SHARD_JSON_ONLY") == "1"}
     for m in models:
         c = LLMClient({**cfg["llm"], "model": m, "base_url": url_map.get(m, cfg["llm"].get("base_url"))},
                       log_path=str(run_dir / "logs" / "llm_calls.jsonl"))

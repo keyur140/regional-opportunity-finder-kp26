@@ -567,3 +567,47 @@ def test_results_report_verdicts(tmp_path):
     (run / "checks/known_answer_checks.csv").write_text("gate,group,method,what,measured,expected,passed,meaning\nG1 metric code,all,all,x,0,1,False,m\n")
     text = main(["--run", str(run), "--out", str(tmp_path / "res2"), "--docs", str(tmp_path / "docs2"), "--no-pdf"]).read_text()
     assert "NOT VALID" in text and "| Question |" not in text
+
+
+# ---------- shard mode of the AI client (execution setting) ----------
+def test_llm_shards_split_every_task_once(tmp_path, monkeypatch):
+    """With ROF_LLM_SHARD every task is answered by exactly one job; the merged cache then answers everything,
+    and a final run without shard settings asks the model nothing new."""
+    from rof import llm_client as L
+
+    asked = []
+
+    def fake_ask(self, system, user, json_mode):
+        asked.append((self.model, user))
+        return f"answer {self.model} {user}"
+
+    monkeypatch.setattr(L.LLMClient, "_ask", fake_ask)
+    tasks = [(m, f"prompt {k}", k % 3 == 0) for m in ["qwen", "llama"] for k in range(40)]
+    parts = []
+    for model, n in [("qwen", 3), ("llama", 2)]:
+        for i in range(n):
+            cache = tmp_path / f"{model}{i}.jsonl"
+            monkeypatch.setenv("ROF_LLM_CACHE", str(cache))
+            monkeypatch.setenv("ROF_LLM_SHARD", f"{i}/{n}")
+            monkeypatch.setenv("ROF_LLM_SHARD_MODEL", model)
+            L.LLMClient._cache = None
+            for m, u, j in tasks:
+                c = L.LLMClient({"provider": "ollama", "model": m})
+                assert c.ping()
+                try:
+                    c.chat("sys", u, json_mode=j)
+                except L.LLMUnavailable:
+                    pass
+            parts.append(cache)
+    assert len(asked) == len(tasks) and len(set(asked)) == len(tasks)          # each task asked once, none missed
+    merged = tmp_path / "merged.jsonl"
+    merged.write_text("".join(p.read_text() for p in parts if p.exists()))
+    for k in ["ROF_LLM_SHARD", "ROF_LLM_SHARD_MODEL"]:
+        monkeypatch.delenv(k)
+    monkeypatch.setenv("ROF_LLM_CACHE", str(merged))
+    L.LLMClient._cache = None
+    asked.clear()
+    for m, u, j in tasks:
+        assert L.LLMClient({"provider": "ollama", "model": m}).chat("sys", u, json_mode=j) == f"answer {m} {u}"
+    assert asked == []
+    L.LLMClient._cache = None
