@@ -2,41 +2,53 @@
 # Author: KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent). ORCID 0009-0008-5261-043X.
 #
 # GitHub's free machines have no GPU, so the AI tasks (method C: about 23,000 answers from the two registered models,
-# Qwen2.5 7B and Llama 3.1 8B, run by Ollama on CPU) are split over up to 20 parallel jobs. Same models, same settings,
-# same prompts; only the machine differs (execution setting, see OSF_REGISTRATION.md, Deviations).
+# Qwen2.5 7B and Llama 3.1 8B, run by Ollama on CPU) are split over 15 parallel lanes, so at most 15 jobs run at once
+# (GitHub allows 20 per account; the author keeps 5 free for other work). Same models, same settings, same prompts;
+# only the machine differs (execution setting, see OSF_REGISTRATION.md, Deviations).
 #
 #   stage bench   speed test on synthetic numbers (no study data)
 #   stage inputs  downloads every input file, stops if any differs from live/SEALED_INPUTS_SHA256.txt, keeps them
 #                 as an artifact, then starts phase 1
-#   stage run     one round of shard jobs. Each job runs the whole registered pipeline and answers only the AI tasks it
-#                 owns (rof/llm_client.py, ROF_LLM_SHARD); its own outputs are thrown away. The "collect" job merges the
-#                 answers into branch sealed-run-state and starts the next round by itself, then phase 2, then final.
+#   stage run     starts the lanes of a phase (tools/sealed_state.py start)
+#   stage lane    one job of one lane: runs the whole registered pipeline and answers only the AI tasks the lane owns
+#                 (rof/llm_client.py, ROF_LLM_SHARD); its own outputs are thrown away. It adds its answers to branch
+#                 sealed-run-state and starts the lane's next job by itself; the last lane of phase 1 starts phase 2
+#                 (written plans), the last lane of phase 2 starts the final stage (tools/sealed_state.py lane-end)
 #   stage final   the real run: the registered pipeline with every answer read from the merged file, the checks
 #                 (python -m rof verify), the results report. Kept as an artifact for the author to review and publish.
+#
+# Round 1 (15 Dec 2026) ran in an earlier "round mode" (20 shard jobs per round, all had to end before the next); its
+# answers are in llm_cache.jsonl of the state branch and count like every other answer.
 name: sealed-run
+run-name: "sealed-run ${{ inputs.stage }}${{ inputs.stage == 'lane' && format(' p{0} {1} job {2}', inputs.phase, inputs.lane, inputs.round) || '' }}${{ inputs.stage == 'run' && format(' phase {0}', inputs.phase) || '' }}"
 
 on:
   workflow_dispatch:
     inputs:
       stage:
-        description: "bench, inputs, run or final"
+        description: "bench, inputs, run (start the lanes of a phase), lane (one lane job) or final"
         required: true
         default: bench
         type: choice
-        options: [bench, inputs, run, final]
+        options: [bench, inputs, run, lane, final]
       phase:
-        description: "run stage: 1 = re-ranking answers (both models), 2 = written plans (first model)"
+        description: "run and lane stages: 1 = re-ranking answers (both models), 2 = written plans (first model)"
         required: false
         default: "1"
         type: choice
         options: ["1", "2"]
+      lane:
+        description: "lane stage: which lane, e.g. qwen:3 (tools/sealed_state.py LANES)"
+        required: false
+        default: ""
+        type: string
       round:
-        description: "run stage: round number"
+        description: "lane stage: job number of this lane in this phase"
         required: false
         default: "1"
         type: string
       only:
-        description: "run stage: only these shards, e.g. qwen:3,llama:1 (empty = all)"
+        description: "run stage: empty = start every lane that is not running or done; 'restart' or 'restart:qwen:3,llama:1' = also lanes marked running whose job was lost (only when no job of those lanes runs)"
         required: false
         default: ""
         type: string
@@ -45,17 +57,22 @@ on:
         required: false
         default: ""
         type: string
-      max_round:
-        description: "stop after this many rounds in one phase"
+      merge_run:
+        description: "run stage: id of a round-mode run whose shard answers (artifacts shard-*) are added first"
         required: false
-        default: "12"
+        default: ""
+        type: string
+      max_round:
+        description: "kept for older dispatches (round mode); a lane stops after 20 jobs in one phase"
+        required: false
+        default: "20"
         type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: sealed-run-${{ inputs.stage == 'bench' && github.run_id || 'main' }}
+  group: sealed-run-${{ inputs.stage == 'bench' && github.run_id || inputs.stage == 'lane' && format('lane-{0}-{1}', inputs.phase, inputs.lane) || 'main' }}
   cancel-in-progress: false
 
 env:
@@ -150,61 +167,81 @@ jobs:
           cd state && git add -A && git commit -q -m "Inputs checked (run ${GITHUB_RUN_ID})" && git push -q origin "HEAD:${STATE_BRANCH}"
           gh workflow run sealed-run.yml -R "$REPO" --ref "${GITHUB_REF_NAME}" -f stage=run -f phase=1 -f round=1 -f inputs_run="${GITHUB_RUN_ID}"
 
-  plan:
+  start:
     if: ${{ inputs.stage == 'run' }}
     runs-on: ubuntu-latest
-    outputs:
-      matrix: ${{ steps.m.outputs.matrix }}
-      inputs_run: ${{ steps.m.outputs.inputs_run }}
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - id: m
+      - name: Start the lanes of this phase (at most 15 jobs at once)
         env:
+          GH_TOKEN: ${{ github.token }}
           PHASE: ${{ inputs.phase }}
           ONLY: ${{ inputs.only }}
           INPUTS_RUN: ${{ inputs.inputs_run }}
+          MERGE_RUN: ${{ inputs.merge_run }}
         run: |
-          echo "matrix=$(python3 tools/sealed_state.py plan --phase "$PHASE" --only "$ONLY")" >> "$GITHUB_OUTPUT"
-          if [ -z "$INPUTS_RUN" ]; then
-            git fetch -q --depth 1 origin "$STATE_BRANCH"
-            INPUTS_RUN=$(git show FETCH_HEAD:state.json | python3 -c "import json,sys; print(json.load(sys.stdin)['inputs_run'])")
+          set -eo pipefail
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          args=()
+          if [ -n "$MERGE_RUN" ]; then
+            gh run download "$MERGE_RUN" -R "$GITHUB_REPOSITORY" -p "shard-*" -D shards
+            ls shards
+            args+=(--merge-dir shards --merge-run "$MERGE_RUN")
           fi
-          echo "inputs_run=$INPUTS_RUN" >> "$GITHUB_OUTPUT"
+          case "$ONLY" in
+            restart) args+=(--restart) ;;
+            restart:*) args+=(--restart --lanes "${ONLY#restart:}") ;;
+            *) ;;   # empty, or a shard list from round mode: start every lane that is not running or done
+          esac
+          python3 tools/sealed_state.py start --phase "$PHASE" "${args[@]}" --inputs-run "$INPUTS_RUN" --dispatch | tee start.txt
+          { echo "### Start phase $PHASE"; echo '```'; cat start.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
-  shard:
-    needs: plan
+  lane:
+    if: ${{ inputs.stage == 'lane' }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     permissions:
-      contents: read
-      actions: read
-    strategy:
-      fail-fast: false
-      max-parallel: 15   # GitHub allows 20 jobs at once per account, shared by all repositories: leave 5 for other work
-      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
-    name: shard ${{ matrix.name }}
+      contents: write
+      actions: write
+    name: lane p${{ inputs.phase }} ${{ inputs.lane }} job ${{ inputs.round }}
     steps:
+      - name: Job start time (the pipeline stops in time for the closing steps)
+        run: echo "JOB_START=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
+      - name: Lane settings
+        id: cfg
+        env:
+          PHASE: ${{ inputs.phase }}
+          LANE: ${{ inputs.lane }}
+        run: |
+          set -o pipefail
+          python3 tools/sealed_state.py lane-info --phase "$PHASE" --lane "$LANE" | tee -a "$GITHUB_OUTPUT"
       - run: pip install -q -r requirements.txt
       - name: Inputs (checked against the registered SHA-256)
         env:
           GH_TOKEN: ${{ github.token }}
-          INPUTS_RUN: ${{ needs.plan.outputs.inputs_run }}
+          INPUTS_RUN: ${{ inputs.inputs_run }}
         run: |
+          if [ -z "$INPUTS_RUN" ]; then git fetch -q --depth 1 origin "$STATE_BRANCH"; INPUTS_RUN=$(git show FETCH_HEAD:state.json | python3 -c "import json,sys; print(json.load(sys.stdin)['inputs_run'])"); fi
           gh run download "$INPUTS_RUN" -R "$GITHUB_REPOSITORY" -n sealed-inputs -D sealed-inputs
           python tools/sealed_inputs.py install --dir sealed-inputs
           rm -rf sealed-inputs
       - name: Ollama and the model (pinned version and model id)
         env:
-          MODEL: ${{ matrix.model }}
-          SHORT: ${{ matrix.short }}
+          MODEL: ${{ steps.cfg.outputs.model }}
+          SHORT: ${{ steps.cfg.outputs.short }}
         run: |
           set -o pipefail
           curl -fsSL https://ollama.com/install.sh | sh 2>&1 | tail -2
@@ -216,93 +253,86 @@ jobs:
           curl -s http://127.0.0.1:11434/api/tags >> ollama.txt
       - name: Answers so far
         run: |
-          git fetch -q --depth 1 origin "$STATE_BRANCH" && git show FETCH_HEAD:llm_cache.jsonl > cache.jsonl 2>/dev/null || : > cache.jsonl
+          set -o pipefail
+          git clone -q --depth 1 --branch "$STATE_BRANCH" "https://github.com/${GITHUB_REPOSITORY}.git" state_ro
+          python3 tools/sealed_state.py answers --state state_ro --out cache.jsonl | tee answers_start.txt
           wc -l < cache.jsonl | tee start_lines.txt
-      - name: Run the pipeline and answer this shard's tasks (time budget)
+          rm -rf state_ro
+      - name: Run the pipeline and answer this lane's tasks (time budget)
         id: run
         env:
           ROF_LLM_CACHE: ${{ github.workspace }}/cache.jsonl
-          ROF_LLM_SHARD: ${{ matrix.i }}/${{ matrix.n }}
-          ROF_LLM_SHARD_MODEL: ${{ matrix.model }}
-          ROF_LLM_SHARD_JSON_ONLY: ${{ matrix.json_only }}
+          ROF_LLM_SHARD: ${{ steps.cfg.outputs.i }}/${{ steps.cfg.outputs.n }}
+          ROF_LLM_SHARD_MODEL: ${{ steps.cfg.outputs.model }}
+          ROF_LLM_SHARD_JSON_ONLY: ${{ steps.cfg.outputs.json_only }}
           ROF_LLM_BASE_URLS: '{"qwen2.5:7b-instruct": "http://127.0.0.1:11434", "llama3.1:8b": "http://127.0.0.1:11434"}'
+          ROF_LANE_ERRORS: ${{ github.workspace }}/ai_errors.jsonl
         run: |
           set +e
+          : > ai_errors.jsonl
           start=$(date +%s)
-          timeout "${BUDGET_MIN}m" python -m rof run --config "$CONFIG" --out shard_runs > shard.log 2>&1
+          left=$(( (JOB_START + 335 * 60 - start) / 60 ))   # the job may run 355 min; keep 20 min for the closing steps
+          budget=$(( left < BUDGET_MIN ? left : BUDGET_MIN )); [ "$budget" -ge 5 ] || budget=5
+          echo "time budget for the pipeline: ${budget} min"
+          timeout "${budget}m" python tools/sealed_lane_run.py run --config "$CONFIG" --out shard_runs > shard.log 2>&1
           code=$?
           tail -20 shard.log
+          echo "failed AI calls: $(wc -l < ai_errors.jsonl)"
           echo "code=$code" >> "$GITHUB_OUTPUT"
           echo "seconds=$(( $(date +%s) - start ))" >> "$GITHUB_OUTPUT"
           [ "$code" = 0 ] || [ "$code" = 124 ]
-      - name: Keep this shard's answers
+      - name: Keep this lane's answers
         if: ${{ always() }}
         env:
-          NAME: ${{ matrix.name }}
-          SHARD: ${{ matrix.short }}:${{ matrix.i }}
+          NAME: ${{ steps.cfg.outputs.name }}
+          PHASE: ${{ inputs.phase }}
+          LANE: ${{ inputs.lane }}
+          ROUND: ${{ inputs.round }}
           CODE: ${{ steps.run.outputs.code }}
           SECS: ${{ steps.run.outputs.seconds }}
-          ROUND: ${{ inputs.round }}
         run: |
           mkdir -p out
           tail -n +$(( $(cat start_lines.txt 2>/dev/null || echo 0) + 1 )) cache.jsonl > out/shard_new.jsonl 2>/dev/null || : > out/shard_new.jsonl
-          for f in shard_runs/*/logs/llm_calls.jsonl; do [ -f "$f" ] && grep '"cached": false' "$f" >> out/llm_calls_answered_here.jsonl; done
-          cp ollama.txt shard.log out/ 2>/dev/null || true
+          for f in shard_runs/*/logs/llm_calls.jsonl; do { [ -f "$f" ] && grep '"cached": false' "$f" >> out/llm_calls_answered_here.jsonl; } || true; done
+          cp ollama.txt shard.log ai_errors.jsonl answers_start.txt out/ 2>/dev/null || true
           python3 - <<'PY'
           import json, os
-          n = sum(1 for _ in open("out/shard_new.jsonl"))
-          json.dump({"shard": os.environ["SHARD"], "name": os.environ["NAME"], "round": os.environ["ROUND"],
-                     "exit_code": os.environ.get("CODE"), "complete": os.environ.get("CODE") == "0",
-                     "new_answers": n, "seconds": os.environ.get("SECS"), "runner": os.environ.get("RUNNER_NAME"),
-                     "commit": os.environ.get("GITHUB_SHA")},
+          def lines(p):
+              try:
+                  return sum(1 for _ in open(p))
+              except OSError:
+                  return None
+          start = open("start_lines.txt").read().strip() if os.path.exists("start_lines.txt") else None
+          json.dump({"phase": os.environ["PHASE"], "lane": os.environ["LANE"], "name": os.environ.get("NAME"),
+                     "round": os.environ["ROUND"], "exit_code": os.environ.get("CODE") or None,
+                     "complete": os.environ.get("CODE") == "0", "new_answers": lines("out/shard_new.jsonl"),
+                     "start_count": int(start) if start else None, "ai_errors": lines("ai_errors.jsonl"),
+                     "seconds": os.environ.get("SECS"), "runner": os.environ.get("RUNNER_NAME"),
+                     "commit": os.environ.get("GITHUB_SHA"), "run_id": os.environ.get("GITHUB_RUN_ID")},
                     open("out/status.json", "w"))
           print(open("out/status.json").read())
           PY
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ always() }}
         with:
-          name: shard-${{ matrix.name }}-r${{ inputs.round }}
+          name: lane-p${{ inputs.phase }}-${{ steps.cfg.outputs.short }}-${{ steps.cfg.outputs.i }}-r${{ inputs.round }}
           path: out
           retention-days: 30
-
-  collect:
-    needs: [plan, shard]
-    if: ${{ always() && needs.plan.result == 'success' }}
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      actions: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Merge the answers and start the next round
+      - name: Add the answers to the state branch and start what comes next
+        if: ${{ always() }}
         env:
           GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
           PHASE: ${{ inputs.phase }}
+          LANE: ${{ inputs.lane }}
           ROUND: ${{ inputs.round }}
-          MAXR: ${{ inputs.max_round }}
-          INPUTS_RUN: ${{ needs.plan.outputs.inputs_run }}
+          INPUTS_RUN: ${{ inputs.inputs_run }}
+          JOB_STATUS: ${{ job.status }}
         run: |
-          set -e
-          gh run download "$GITHUB_RUN_ID" -R "$REPO" -p "shard-*" -D shards || true
+          set -o pipefail
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git clone -q --depth 1 --branch "$STATE_BRANCH" "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" state
-          python3 tools/sealed_state.py collect --phase "$PHASE" --round "$ROUND" --shards shards --state state --max-round "$MAXR" | tee next.txt
-          cd state && git add -A && git commit -q -m "Phase ${PHASE} round ${ROUND} answers (run ${GITHUB_RUN_ID})" && git push -q origin "HEAD:${STATE_BRANCH}" && cd ..
-          { echo "### Phase $PHASE, round $ROUND"; echo '```'; cat next.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          action=$(python3 -c "import json; print(json.load(open('state/next.json'))['action'])")
-          if [ "$action" = run ]; then
-            read -r p r o < <(python3 -c "import json; n=json.load(open('state/next.json')); print(n['phase'], n['round'], n['only'] or '-')")
-            [ "$o" = "-" ] && o=""
-            gh workflow run sealed-run.yml -R "$REPO" --ref "$GITHUB_REF_NAME" -f stage=run -f phase="$p" -f round="$r" -f only="$o" -f inputs_run="$INPUTS_RUN" -f max_round="$MAXR"
-          elif [ "$action" = final ]; then
-            gh workflow run sealed-run.yml -R "$REPO" --ref "$GITHUB_REF_NAME" -f stage=final -f inputs_run="$INPUTS_RUN"
-          else
-            echo "stopped: $(cat state/next.json)"; exit 1
-          fi
+          python3 tools/sealed_state.py lane-end --phase "$PHASE" --lane "$LANE" --round "$ROUND" --status out/status.json --new out/shard_new.jsonl --cancelled "$([ "$JOB_STATUS" = cancelled ] && echo true || echo false)" --inputs-run "$INPUTS_RUN" --dispatch | tee end.txt
+          { echo "### Lane $LANE, phase $PHASE, job $ROUND"; echo '```'; cat out/status.json 2>/dev/null; echo; cat end.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY" || true
 
   final:
     if: ${{ inputs.stage == 'final' }}
@@ -337,10 +367,15 @@ jobs:
           ollama pull llama3.1:8b 2>&1 | tail -1
           ollama --version | tee ollama.txt; ollama list | tee -a ollama.txt
           grep -q "$QWEN_ID" ollama.txt && grep -q "$LLAMA_ID" ollama.txt
-      - name: All answers
+      - name: All answers (round 1 file plus one file per lane job, merged and sorted by key)
         run: |
-          git fetch -q --depth 1 origin "$STATE_BRANCH" && git show FETCH_HEAD:llm_cache.jsonl > llm_cache.jsonl
-          wc -l < llm_cache.jsonl; sha256sum llm_cache.jsonl | tee cache_sha.txt
+          set -o pipefail
+          git clone -q --depth 1 --branch "$STATE_BRANCH" "https://github.com/${GITHUB_REPOSITORY}.git" state_ro
+          python3 tools/sealed_state.py answers --state state_ro --out llm_cache.jsonl | tee answers.txt
+          sha256sum llm_cache.jsonl | tee cache_sha.txt
+          cp state_ro/state.json sealed_run_state.json; cp state_ro/README.md SEALED_RUN_PROGRESS.md
+          (cd state_ro && git log -1 --format='state branch commit %H %cI') | tee -a answers.txt
+          rm -rf state_ro
       - name: The sealed run (registered pipeline, every answer from the file; a missing one is asked live)
         env:
           ROF_LLM_CACHE: ${{ github.workspace }}/llm_cache.jsonl
@@ -354,8 +389,8 @@ jobs:
       - name: Results report
         run: |
           python tools/make_results_report.py --run "$RUN_DIR"
-          { echo "### Sealed run"; echo '```'; cat calls.txt cache_sha.txt; head -40 docs/RESULTS.md; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          mkdir -p final && cp -r "$RUN_DIR" final/ && cp -r results docs/RESULTS.md docs/RESULTS.pdf ollama.txt calls.txt cache_sha.txt inputs_check.txt llm_cache.jsonl final/
+          { echo "### Sealed run"; echo '```'; cat calls.txt answers.txt cache_sha.txt; head -40 docs/RESULTS.md; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p final && cp -r "$RUN_DIR" final/ && cp -r results docs/RESULTS.md docs/RESULTS.pdf ollama.txt calls.txt answers.txt cache_sha.txt inputs_check.txt llm_cache.jsonl sealed_run_state.json SEALED_RUN_PROGRESS.md final/
           mkdir -p final/img && cp docs/img/results_*.png final/img/
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

@@ -611,3 +611,177 @@ def test_llm_shards_split_every_task_once(tmp_path, monkeypatch):
         assert L.LLMClient({"provider": "ollama", "model": m}).chat("sys", u, json_mode=j) == f"answer {m} {u}"
     assert asked == []
     L.LLMClient._cache = None
+
+
+# ---------- sealed run on GitHub: lanes (tools/sealed_state.py)
+def _sealed_state_module():
+    import importlib.util
+    from pathlib import Path
+    p = Path(__file__).resolve().parents[1] / "tools" / "sealed_state.py"
+    spec = importlib.util.spec_from_file_location("sealed_state", p)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _answers_file(path, recs):
+    import json
+    path.write_text("".join(json.dumps({"key": k, "model": m, "text": t}) + "\n" for k, m, t in recs))
+    return path
+
+
+def test_sealed_lanes_phases_and_final(tmp_path):
+    """Phase 1 lanes end when a full pass had no failed AI call; then phase 2 starts; a phase-2 lane is done only when
+    no other lane added answers during its pass; new answers send finished lanes through one more pass; then final."""
+    import json
+    S = _sealed_state_module()
+    st = tmp_path / "state"
+    st.mkdir()
+    (st / "state.json").write_text(json.dumps({"inputs_run": "7", "rounds": [
+        {"phase": "1", "round": 1, "utc": "u", "shards_run": 20, "finished_now": 0, "new_answers": 1, "merge": "",
+         "next": {"action": "run"}}]}))
+    _answers_file(st / "llm_cache.jsonl", [("r1", "qwen2.5:7b-instruct", "round one")])
+    out = S.start(st, "1")
+    lanes1 = S.lane_ids("1")
+    assert len(lanes1) == 15 and [d["lane"] for d in out["dispatch"]] == lanes1
+    assert all(d["round"] == 1 for d in out["dispatch"])
+    st0 = lambda code, start, errors=0: {"exit_code": code, "start_count": start, "ai_errors": errors}  # noqa: E731
+    # time budget used: the lane's next job goes on, answers kept in their own file
+    r = S.lane_end(st, "1", "qwen:0", 1, st0("124", 1), _answers_file(tmp_path / "a", [("q1", "qwen2.5:7b-instruct", "x")]))
+    assert r["dispatch"] == [{"phase": "1", "lane": "qwen:0", "round": 2}]
+    assert (st / "answers/p1/qwen-0/r001.jsonl").exists()
+    # a full pass with a failed AI call is not done
+    r = S.lane_end(st, "1", "qwen:0", 2, st0("0", 2, errors=1), None)
+    assert r["dispatch"] == [{"phase": "1", "lane": "qwen:0", "round": 3}] and "failed AI call" in r["why"]
+    # in phase 1 other lanes' answers do not matter: a clean full pass is done
+    for lane in lanes1:
+        r = S.lane_end(st, "1", lane, 3, st0("0", 0), None)
+    assert [d["lane"] for d in r["dispatch"]] == S.lane_ids("2") and "phase 2" in r["why"]
+    state = json.loads((st / "state.json").read_text())
+    assert state["lanes"]["phase"] == "2" and state["rounds"]          # round-mode history kept
+    # phase 2: lane 0 ends first, clean -> done
+    base = 2
+    lanes2 = S.lane_ids("2")
+    r = S.lane_end(st, "2", lanes2[0], 1, st0("0", base), None)
+    assert r["dispatch"] == [] and not r["final"]
+    # lane 1 adds a first plan answer: done itself, and lane 0 gets one more pass
+    r = S.lane_end(st, "2", lanes2[1], 1, st0("0", base), _answers_file(tmp_path / "b", [("p1", "qwen2.5:7b-instruct", "plan")]))
+    assert [d["lane"] for d in r["dispatch"]] == [lanes2[0]]
+    # the other lanes started before that answer existed: one more pass each
+    for lane in lanes2[2:]:
+        r = S.lane_end(st, "2", lane, 1, st0("0", base), None)
+        assert r["dispatch"] == [{"phase": "2", "lane": lane, "round": 2}]
+    # second passes see everything and add nothing: the last one starts the final run
+    for lane in [lanes2[0]] + lanes2[2:]:
+        r = S.lane_end(st, "2", lane, 2, st0("0", base + 1), None)
+    assert r["final"] and r["dispatch"] == []
+    assert json.loads((st / "state.json").read_text())["lanes"]["phase"] == "final"
+    assert "answers so far: 3" in (st / "README.md").read_text()
+    info = S.answers(st, tmp_path / "all.jsonl")
+    assert info["answers"] == 3 and len(info["sha256"]) == 64
+
+
+def test_sealed_lanes_stop_rules(tmp_path):
+    import json
+    S = _sealed_state_module()
+
+    def fresh():
+        import shutil
+        st = tmp_path / "s"
+        shutil.rmtree(st, ignore_errors=True)
+        st.mkdir()
+        _answers_file(st / "llm_cache.jsonl", [("k1", "llama3.1:8b", "a")])
+        S.start(st, "1")
+        return st
+
+    st0 = lambda code, errors=0: {"exit_code": code, "start_count": 1, "ai_errors": errors}  # noqa: E731
+    # two different answers for one task stop everything
+    st = fresh()
+    r = S.lane_end(st, "1", "llama:0", 1, st0("124"), _answers_file(tmp_path / "c", [("k1", "llama3.1:8b", "b")]))
+    assert r["dispatch"] == [] and "two different answers" in r["why"]
+    r = S.lane_end(st, "1", "llama:1", 1, st0("124"), None)
+    assert r["dispatch"] == []
+    with pytest.raises(SystemExit):
+        S.lane_end(st, "1", "nope:0", 1, st0("0"), None)
+    # three failed jobs in a row stop the lane
+    st = fresh()
+    for k in (1, 2):
+        assert S.lane_end(st, "1", "llama:2", k, st0("1"), None)["dispatch"]
+    r = S.lane_end(st, "1", "llama:2", 3, st0(None), None)
+    assert r["dispatch"] == [] and "lane stopped" in r["why"]
+    assert json.loads((st / "state.json").read_text())["lanes"]["lanes"]["1"]["llama:2"]["state"] == "failed"
+    # a cancelled job and the STOP file start nothing; start refuses while STOP exists, then restarts the lane
+    st = fresh()
+    assert S.lane_end(st, "1", "qwen:4", 1, st0("124"), None, cancelled=True)["dispatch"] == []
+    (st / "STOP").write_text("")
+    assert S.lane_end(st, "1", "qwen:5", 1, st0("124"), None)["dispatch"] == []
+    assert S.start(st, "1")["dispatch"] == []
+    (st / "STOP").unlink()
+    assert [d["lane"] for d in S.start(st, "1")["dispatch"]] == ["qwen:4", "qwen:5"]
+    assert [d["lane"] for d in S.start(st, "1", ["qwen:0"], restart=True)["dispatch"]] == ["qwen:0"]
+    # a lane setting outside the layout is refused
+    with pytest.raises(SystemExit):
+        S.lane_info("1", "qwen:9")
+    assert S.lane_info("2", "qwen:14")["n"] == 15
+
+
+def test_sealed_state_push_retries(tmp_path, monkeypatch):
+    """lane-end commits to the state branch; when another job pushed first it starts again from the new state."""
+    import json
+    import subprocess
+    S = _sealed_state_module()
+    monkeypatch.setattr(S, "SLEEP", lambda s: None)
+    for k, v in {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.org", "GIT_COMMITTER_NAME": "t",
+                 "GIT_COMMITTER_EMAIL": "t@example.org"}.items():
+        monkeypatch.setenv(k, v)
+    run = lambda *a, cwd=None: subprocess.run(a, cwd=cwd, check=True, capture_output=True)  # noqa: E731
+    bare = tmp_path / "remote.git"
+    run("git", "init", "-q", "--bare", str(bare))
+    seed = tmp_path / "seed"
+    run("git", "init", "-q", "-b", S.BRANCH, str(seed))
+    _answers_file(seed / "llm_cache.jsonl", [("k0", "qwen2.5:7b-instruct", "a")])
+    S.start(seed, "1")
+    run("git", "add", "-A", cwd=seed)
+    run("git", "commit", "-q", "-m", "seed", cwd=seed)
+    run("git", "push", "-q", str(bare), f"HEAD:{S.BRANCH}", cwd=seed)
+    calls = []
+
+    def end(d):
+        calls.append(1)
+        if len(calls) == 1:            # another lane pushes between our clone and our push
+            other = tmp_path / "other"
+            run("git", "clone", "-q", "--branch", S.BRANCH, str(bare), str(other))
+            S.lane_end(other, "1", "llama:0", 1, {"exit_code": "124", "start_count": 1},
+                       _answers_file(tmp_path / "o", [("k2", "llama3.1:8b", "b")]))
+            run("git", "add", "-A", cwd=other)
+            run("git", "commit", "-q", "-m", "other", cwd=other)
+            run("git", "push", "-q", "origin", f"HEAD:{S.BRANCH}", cwd=other)
+        return S.lane_end(d, "1", "qwen:0", 1, {"exit_code": "124", "start_count": 1},
+                          _answers_file(tmp_path / "n", [("k1", "qwen2.5:7b-instruct", "c")]))
+
+    out = S.transact(str(bare), tmp_path / "work", end, "lane end")
+    assert len(calls) == 2 and out["dispatch"] == [{"phase": "1", "lane": "qwen:0", "round": 2}]
+    check = tmp_path / "check"
+    run("git", "clone", "-q", "--branch", S.BRANCH, str(bare), str(check))
+    assert S.answers(check, tmp_path / "all.jsonl")["answers"] == 3
+    log = json.loads((check / "state.json").read_text())["lanes"]["log"]
+    assert [e.get("lane") for e in log if "lane" in e] == ["llama:0", "qwen:0"]
+
+
+def test_sealed_merge_round_artifacts(tmp_path):
+    """The answers kept by a cancelled round-mode run are added once; a different answer for a known task stops."""
+    S = _sealed_state_module()
+    st = tmp_path / "state"
+    st.mkdir()
+    _answers_file(st / "llm_cache.jsonl", [("k1", "qwen2.5:7b-instruct", "a")])
+    shards = tmp_path / "shards"
+    for name, recs in {"shard-p1-qwen-0-r1": [("k1", "qwen2.5:7b-instruct", "a"), ("k2", "qwen2.5:7b-instruct", "b")],
+                       "shard-p1-llama-3-r1": [("k3", "llama3.1:8b", "c")]}.items():
+        (shards / name).mkdir(parents=True)
+        _answers_file(shards / name / "shard_new.jsonl", recs)
+    assert S.merge_round_artifacts(st, shards, "42") == {"answers_in_artifacts": 3, "added": 2}
+    assert S.merge_round_artifacts(st, shards, "42")["added"] == 0              # a second time adds nothing
+    assert S.answers(st, tmp_path / "all.jsonl")["answers"] == 3
+    _answers_file(shards / "shard-p1-llama-3-r1" / "shard_new.jsonl", [("k3", "llama3.1:8b", "other")])
+    with pytest.raises(SystemExit):
+        S.merge_round_artifacts(st, shards, "43")
