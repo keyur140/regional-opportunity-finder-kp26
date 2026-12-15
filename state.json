@@ -590,6 +590,16 @@
     "next": [
      "llama:0"
     ]
+   },
+   {
+    "utc": "2026-12-15T20:18:26+00:00",
+    "event": "start",
+    "phase": "1",
+    "restart": true,
+    "started": [
+     "qwen:1",
+     "qwen:7"
+    ]
    }
   ]
  }
