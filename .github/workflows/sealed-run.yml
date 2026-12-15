@@ -253,7 +253,8 @@ jobs:
           n = sum(1 for _ in open("out/shard_new.jsonl"))
           json.dump({"shard": os.environ["SHARD"], "name": os.environ["NAME"], "round": os.environ["ROUND"],
                      "exit_code": os.environ.get("CODE"), "complete": os.environ.get("CODE") == "0",
-                     "new_answers": n, "seconds": os.environ.get("SECS"), "runner": os.environ.get("RUNNER_NAME")},
+                     "new_answers": n, "seconds": os.environ.get("SECS"), "runner": os.environ.get("RUNNER_NAME"),
+                     "commit": os.environ.get("GITHUB_SHA")},
                     open("out/status.json", "w"))
           print(open("out/status.json").read())
           PY
