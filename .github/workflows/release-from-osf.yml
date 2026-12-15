@@ -1,0 +1,71 @@
+# Regional Opportunity Finder: attach files from the public OSF registration to a GitHub release.
+# Author: KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent). ORCID 0009-0008-5261-043X.
+#
+# Started by hand. Downloads every file of one OSF folder (tools/osf_release_files.py), checks each SHA-256 against
+# the hash OSF stores AND against the folder's own SHA256SUMS list, and stops on any difference. Only then it creates
+# the release (if it does not exist) and attaches the files. OSF stays the permanent record (DOI); GitHub shows a
+# checked copy. With dry_run = true it only downloads and checks.
+name: release-from-osf
+
+on:
+  workflow_dispatch:
+    inputs:
+      node:
+        description: "OSF registration id (csdq5 = the registered plan)"
+        required: true
+        default: csdq5
+        type: string
+      folder:
+        description: "Folder on OSF (registrations keep files under 'Archive of OSF Storage/')"
+        required: true
+        default: "Archive of OSF Storage/regional-opportunity-finder-v0.5.0-fbd0605"
+        type: string
+      tag:
+        description: "Release tag, for example v0.5.0"
+        required: true
+        default: v0.5.0
+        type: string
+      dry_run:
+        description: "Only download and check, do not touch releases"
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Download from OSF and check every SHA-256
+        env:
+          NODE: ${{ inputs.node }}
+          FOLDER: ${{ inputs.folder }}
+        run: python tools/osf_release_files.py --node "$NODE" --folder "$FOLDER" --out dist | tee dist_check.txt
+      - name: Summary
+        run: |
+          { echo "### Files from OSF, checked"; echo '```'; cat dist_check.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Create or update the release
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          NODE: ${{ inputs.node }}
+          FOLDER: ${{ inputs.folder }}
+        run: |
+          cp dist_check.txt "dist/OSF_CHECK_${TAG}.txt"
+          if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Regional Opportunity Finder $TAG" \
+              --notes "Files copied from the public OSF registration https://osf.io/${NODE}/ (folder: ${FOLDER}). Every file was checked against the SHA-256 that OSF stores and against the deposit's SHA256SUMS list; see OSF_CHECK_${TAG}.txt. Plan: https://doi.org/10.17605/OSF.IO/CSDQ5. Author: KEYUR SHAILESHKUMAR PATEL (ORCID 0009-0008-5261-043X), KP26 Research Lab."
+          fi
+          gh release upload "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --clobber

@@ -526,3 +526,44 @@ def test_census_group_main_year_is_2005_and_in_confirmatory_family():
     cmp = compare(res, cfg)
     prim = cmp[cmp["analysis"] == "primary"]
     assert len(prim) == 1 and prim["group"].iloc[0] == "employment_state"
+
+
+# ---------- results report (registered verdict rule) ----------
+def test_results_report_verdicts(tmp_path):
+    """The verdict rule of plan 1.2 (Holm p < 0.05 AND positive difference), missing comparisons listed, and a run
+    with a failed known-answer check is reported as NOT VALID."""
+    import json
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+    from make_results_report import main
+
+    run = tmp_path / "run"
+    (run / "backtest").mkdir(parents=True)
+    (run / "checks").mkdir()
+    cols = "analysis,group,metric,method_a,method_b,n_places,mean_a,mean_b,mean_diff,ci_low,ci_high,p_value,p_holm,gate_status"
+    rows = ["primary,exports_country,auc,A_density,B_ml,200,0.67,0.73,0.06,0.05,0.07,1e-9,1e-8,passed",
+            "primary,exports_country,auc,B_ml,C_qwen2.5-7b-instruct,200,0.73,0.70,-0.03,-0.04,-0.02,1e-5,1e-4,passed",
+            "primary,exports_country,auc,A_density,C_qwen2.5-7b-instruct,200,0.67,0.68,0.01,-0.01,0.03,0.2,0.4,passed"]
+    (run / "backtest/comparisons.csv").write_text(cols + "\n" + "\n".join(rows) + "\n")
+    (run / "backtest/leaderboard_by_year.csv").write_text(
+        "group,cutoff,method,auc,ap,p_at_10\n" + "\n".join(f"exports_country,2015,{m},{v},0.1,0.1" for m, v in
+                                                          [("A_density", 0.67), ("B_ml", 0.73), ("C_qwen2.5-7b-instruct", 0.70)]) + "\n")
+    (run / "backtest/results_per_place.csv").write_text("group,cutoff,is_primary\nexports_country,2015,True\n")
+    (run / "checks/known_answer_checks.csv").write_text("gate,group,method,what,measured,expected,passed,meaning\nG1 metric code,all,all,x,1,1,True,m\n")
+    man = {"run_id": "t", "config": {"data": {"source": "synthetic"}, "run_type": "confirmatory", "backtest": {"primary_cutoff": 2015}},
+           "llm_models_used": [{"model": "qwen2.5:7b-instruct"}, {"model": "llama3.1:8b"}]}
+    (run / "manifest.json").write_text(json.dumps(man))
+    md = main(["--run", str(run), "--out", str(tmp_path / "res"), "--docs", str(tmp_path / "docs"), "--no-pdf"])
+    h = pd.read_csv(tmp_path / "res/hypotheses.csv").set_index(["hypothesis", "method_b"])["verdict"]
+    assert h[("H1", "B_ml")] == "supported"
+    assert h[("H2", "C_qwen2.5-7b-instruct")].startswith("not supported (clear difference the other way)")
+    assert h[("H3", "C_qwen2.5-7b-instruct")] == "not supported (no clear difference)"
+    assert h[("H2", "C_llama3.1-8b")] == "missing from the run"          # never dropped silently
+    text = md.read_text()
+    assert "DEMO, NOT A RESULT" in text and "KEYUR SHAILESHKUMAR PATEL" in text
+    # a failed known-answer check makes the run not valid: no verdict table
+    (run / "checks/known_answer_checks.csv").write_text("gate,group,method,what,measured,expected,passed,meaning\nG1 metric code,all,all,x,0,1,False,m\n")
+    text = main(["--run", str(run), "--out", str(tmp_path / "res2"), "--docs", str(tmp_path / "docs2"), "--no-pdf"]).read_text()
+    assert "NOT VALID" in text and "| Question |" not in text
