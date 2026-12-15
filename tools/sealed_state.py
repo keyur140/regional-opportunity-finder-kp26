@@ -27,6 +27,9 @@ were done through one more pass. When every lane is done, the final run starts (
     python tools/sealed_state.py lane-end  --phase 1 --lane qwen:3 --round 2 --status out/status.json
                                            --new out/shard_new.jsonl [--cancelled true] --repo OWNER/NAME [--dispatch]
 
+    python tools/sealed_state.py checkpoint --phase 1 --lane qwen:3 --round 2 --new FILE   answers of a running job
+    python tools/sealed_state.py lost-lanes --state DIR --active titles.txt   lanes whose job GitHub lost (watchdog)
+
 start and lane-end change the state branch in one commit (with retries when another lane pushed first); with
 --dispatch they then start the jobs that the new state asks for. A file named STOP in the state branch stops every
 lane at the end of its job (delete it, then run stage "run" to go on).
@@ -43,7 +46,7 @@ import subprocess
 import sys
 import time
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 MODELS = {"qwen": "qwen2.5:7b-instruct", "llama": "llama3.1:8b"}
@@ -223,7 +226,7 @@ def lane_end(state: Path, phase: str, lane: str, rnd: int, status: dict, new_fil
     entry = {"utc": now(), "phase": phase, "lane": lane, "round": rnd, "exit_code": code or None,
              "new_answers": len(new), "ai_errors": errors, "start_count": start_count, "answers_before": len(old),
              "seconds": status.get("seconds"), "runner": status.get("runner"), "run_id": status.get("run_id"),
-             "commit": status.get("commit")}
+             "commit": status.get("commit"), "diag": status.get("diag")}
     out = {"dispatch": [], "final": False, "why": ""}
     L["runs"] = max(int(L.get("runs", 0)), int(rnd))
     if conflicts:
@@ -248,13 +251,16 @@ def lane_end(state: Path, phase: str, lane: str, rnd: int, status: dict, new_fil
     elif cancelled:
         L["state"], why = "stopped", "job cancelled"
     elif code == "124":
-        L["fails"] = 0 if fresh else L.get("fails", 0) + 1
-        again, why = True, f"time budget used, {len(fresh)} new answers: next job goes on"
+        L["fails"] = 0 if new else L.get("fails", 0) + 1
+        again, why = True, f"time budget used, {len(new)} new answers: next job goes on"
+    elif code == "75":
+        L["fails"] = 0 if new else L.get("fails", 0) + 1
+        again, why = True, f"the AI server of that machine stopped answering, {len(new)} new answers: next job goes on"
     elif code == "0" and errors == 0 and not stale:
         L["fails"], L["state"] = 0, "done"
         why = "done: full pass, every task of this lane has an answer"
     elif code == "0":
-        L["fails"] = 0 if (fresh or stale) else L.get("fails", 0) + 1
+        L["fails"] = 0 if (new or stale) else L.get("fails", 0) + 1
         again = True
         why = ("full pass, but other lanes added answers meanwhile: one more pass" if stale
                else f"full pass with {errors} failed AI call(s): asking those again")
@@ -269,7 +275,7 @@ def lane_end(state: Path, phase: str, lane: str, rnd: int, status: dict, new_fil
         else:
             L["state"] = "running"
             out["dispatch"].append({"phase": phase, "lane": lane, "round": L["runs"] + 1})
-    if phase == "2" and fresh and ln.get("phase") == "2" and not halt:
+    if phase == "2" and new and ln.get("phase") == "2" and not halt:
         # new answers may create corrected-plan tasks for lanes that had finished: one more pass for them
         for other, O in ln["lanes"]["2"].items():
             if other != lane and O["state"] == "done" and O["runs"] < MAX_RUNS:
@@ -306,6 +312,26 @@ def checkpoint(state: Path, phase: str, lane: str, rnd: int, new_file: Path) -> 
         keep, _ = load_answers([p]) if p.exists() else ({}, [])
         write_answers(p, {**keep, **fresh})
     return {"saved": len(fresh)}
+
+
+def lost_lanes(state: Path, active: list[str], grace_min: int = 20) -> list[str]:
+    """Lanes marked running that have no job on GitHub (the machine was lost before the job's closing steps).
+    active = titles of the sealed-run workflow runs that are not completed."""
+    st = load_state(state)
+    ln = st.get("lanes") or {}
+    phase = ln.get("phase")
+    if phase not in ("1", "2") or ln.get("stopped") or (state / "STOP").exists():
+        return []
+    if any(t.startswith("sealed-run run") for t in active):       # a start is already on its way
+        return []
+    last = {}
+    for e in ln.get("log", []):
+        for lane in ([e["lane"]] if "lane" in e else []) + list(e.get("started", [])) + list(e.get("next", [])):
+            last[lane] = max(last.get(lane, ""), e["utc"])
+    limit = (datetime.now(timezone.utc) - timedelta(minutes=grace_min)).isoformat(timespec="seconds")
+    return [lane for lane, L in ln["lanes"][phase].items()
+            if L["state"] == "running" and last.get(lane, "") < limit
+            and not any(t.startswith(f"sealed-run lane p{phase} {lane} job ") for t in active)]
 
 
 # ---------- git and GitHub
@@ -364,7 +390,7 @@ def dispatch(repo: str, ref: str, out: dict, inputs_run: str, dry: bool = False)
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("action", choices=["lane-info", "answers", "start", "lane-end", "checkpoint"])
+    ap.add_argument("action", choices=["lane-info", "answers", "start", "lane-end", "checkpoint", "lost-lanes"])
     ap.add_argument("--phase", default="1")
     ap.add_argument("--lane", default="")
     ap.add_argument("--lanes", default="", help="start: only these lanes (comma list)")
@@ -373,7 +399,8 @@ def main(argv=None) -> int:
     ap.add_argument("--status")
     ap.add_argument("--new")
     ap.add_argument("--cancelled", default="false")
-    ap.add_argument("--state", help="answers: a copy of the state branch")
+    ap.add_argument("--state", help="answers, lost-lanes: a copy of the state branch")
+    ap.add_argument("--active", help="lost-lanes: file with the titles of the sealed-run runs that are not completed")
     ap.add_argument("--out")
     ap.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", ""))
     ap.add_argument("--ref", default=os.environ.get("GITHUB_REF_NAME", "main"))
@@ -390,6 +417,10 @@ def main(argv=None) -> int:
         return 0
     if a.action == "answers":
         print(json.dumps(answers(Path(a.state), Path(a.out))))
+        return 0
+    if a.action == "lost-lanes":
+        titles = [t.strip() for t in Path(a.active).read_text().splitlines() if t.strip()]
+        print(",".join(lost_lanes(Path(a.state), titles)))
         return 0
     remote = a.remote or f"https://x-access-token:{os.environ['GH_TOKEN']}@github.com/{a.repo}.git"
     work = Path("state_rw")

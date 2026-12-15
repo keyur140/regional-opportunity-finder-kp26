@@ -220,6 +220,14 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
+      - name: Machine (facts for the log) and extra swap space, so that a memory peak slows the job instead of killing it
+        continue-on-error: true
+        run: |
+          lscpu | grep -E "Model name|^CPU\(s\)|Thread" | tee machine.txt
+          free -m | tee -a machine.txt
+          mk() { sudo chmod 600 /swap_rof && sudo mkswap -q /swap_rof && sudo swapon /swap_rof; }
+          { sudo fallocate -l 12G /swap_rof && mk; } || { sudo rm -f /swap_rof; sudo dd if=/dev/zero of=/swap_rof bs=1M count=12288 status=none && mk; }
+          swapon --show | tee -a machine.txt; df -h / | tail -1
       - name: Lane settings
         id: cfg
         env:
@@ -267,6 +275,7 @@ jobs:
           ROF_LLM_SHARD_JSON_ONLY: ${{ steps.cfg.outputs.json_only }}
           ROF_LLM_BASE_URLS: '{"qwen2.5:7b-instruct": "http://127.0.0.1:11434", "llama3.1:8b": "http://127.0.0.1:11434"}'
           ROF_LANE_ERRORS: ${{ github.workspace }}/ai_errors.jsonl
+          ROF_LANE_STOP_AFTER_FAILS: "12"   # 12 failed AI calls in a row: this machine's AI server is gone, go on with a new job
           GH_TOKEN: ${{ github.token }}
           PHASE: ${{ inputs.phase }}
           LANE: ${{ inputs.lane }}
@@ -281,6 +290,11 @@ jobs:
               python3 tools/sealed_state.py checkpoint --phase "$PHASE" --lane "$LANE" --round "$ROUND" --new ck_new.jsonl > ck.log 2>&1
             done ) &
           saver=$!
+          ( while :; do
+              echo "$(date -u +%H:%M) avail_mb=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo) swap_used_mb=$(free -m | awk '/Swap/{print $3}') top=$(ps -eo rss,comm --sort=-rss | awk 'NR>1 && NR<5{printf "%s:%d ", $2, $1/1024}')" >> mem.log
+              sleep 300
+            done ) &
+          memlog=$!
           : > ai_errors.jsonl
           start=$(date +%s)
           left=$(( (JOB_START + 335 * 60 - start) / 60 ))   # the job may run 355 min; keep 20 min for the closing steps
@@ -288,12 +302,15 @@ jobs:
           echo "time budget for the pipeline: ${budget} min"
           timeout "${budget}m" python tools/sealed_lane_run.py run --config "$CONFIG" --out shard_runs > shard.log 2>&1
           code=$?
-          kill "$saver" 2>/dev/null; wait "$saver" 2>/dev/null
+          kill "$saver" "$memlog" 2>/dev/null; wait "$saver" "$memlog" 2>/dev/null
           tail -20 shard.log; tail -2 ck.log 2>/dev/null
           echo "failed AI calls: $(wc -l < ai_errors.jsonl)"
+          echo "memory while running (every 5 min; lowest free memory first):"; sort -t= -k2 -n mem.log | head -3; tail -2 mem.log
+          sudo dmesg 2>/dev/null | grep -i -E "out of memory|oom-kill|killed process" | tail -5
+          journalctl -u ollama --no-pager 2>/dev/null | grep -i -E "level=ERROR|killed|out of memory|more system memory|panic|signal" | tail -6 | cut -c1-300
           echo "code=$code" >> "$GITHUB_OUTPUT"
           echo "seconds=$(( $(date +%s) - start ))" >> "$GITHUB_OUTPUT"
-          [ "$code" = 0 ] || [ "$code" = 124 ]
+          [ "$code" = 0 ] || [ "$code" = 124 ] || [ "$code" = 75 ]
       - name: Keep this lane's answers
         if: ${{ always() }}
         env:
@@ -307,7 +324,7 @@ jobs:
           mkdir -p out
           tail -n +$(( $(cat start_lines.txt 2>/dev/null || echo 0) + 1 )) cache.jsonl > out/shard_new.jsonl 2>/dev/null || : > out/shard_new.jsonl
           for f in shard_runs/*/logs/llm_calls.jsonl; do { [ -f "$f" ] && grep '"cached": false' "$f" >> out/llm_calls_answered_here.jsonl; } || true; done
-          cp ollama.txt shard.log ai_errors.jsonl answers_start.txt out/ 2>/dev/null || true
+          cp ollama.txt shard.log ai_errors.jsonl answers_start.txt machine.txt mem.log ck.log out/ 2>/dev/null || true
           python3 - <<'PY'
           import json, os
           def lines(p):
@@ -316,12 +333,26 @@ jobs:
               except OSError:
                   return None
           start = open("start_lines.txt").read().strip() if os.path.exists("start_lines.txt") else None
+          diag = {}
+          try:
+              import collections, re
+              diag["cpu"] = next((l.split(":", 1)[1].strip() for l in open("machine.txt") if l.startswith("Model name")), None)
+              mem = [dict(kv.split("=", 1) for kv in l.split()[1:3]) for l in open("mem.log")] if os.path.exists("mem.log") else []
+              if mem:
+                  diag["min_avail_mb"] = min(int(m["avail_mb"]) for m in mem)
+                  diag["max_swap_used_mb"] = max(int(m["swap_used_mb"]) for m in mem)
+              errs = [json.loads(l) for l in open("ai_errors.jsonl")] if os.path.exists("ai_errors.jsonl") else []
+              if errs:
+                  top = collections.Counter(re.sub(r"0x[0-9a-f]+|\d+", "N", e["error"][:120] + " | " + e.get("body", "")[:200]) for e in errs).most_common(3)
+                  diag["errors"] = {"first_utc": errs[0]["utc"], "last_utc": errs[-1]["utc"], "top": top}
+          except Exception as e:
+              diag["diag_error"] = str(e)[:200]
           json.dump({"phase": os.environ["PHASE"], "lane": os.environ["LANE"], "name": os.environ.get("NAME"),
                      "round": os.environ["ROUND"], "exit_code": os.environ.get("CODE") or None,
                      "complete": os.environ.get("CODE") == "0", "new_answers": lines("out/shard_new.jsonl"),
                      "start_count": int(start) if start else None, "ai_errors": lines("ai_errors.jsonl"),
                      "seconds": os.environ.get("SECS"), "runner": os.environ.get("RUNNER_NAME"),
-                     "commit": os.environ.get("GITHUB_SHA"), "run_id": os.environ.get("GITHUB_RUN_ID")},
+                     "commit": os.environ.get("GITHUB_SHA"), "run_id": os.environ.get("GITHUB_RUN_ID"), "diag": diag},
                     open("out/status.json", "w"))
           print(open("out/status.json").read())
           PY

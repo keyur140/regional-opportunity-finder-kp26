@@ -801,3 +801,68 @@ def test_sealed_checkpoint_keeps_answers_of_a_running_job(tmp_path):
     r = S.lane_end(st, "2", "qwen:0", 1, {"exit_code": "0", "start_count": 1, "ai_errors": 0}, full)
     assert "done" in r["why"] and S.answers(st, tmp_path / "all.jsonl")["answers"] == 3
     assert len((st / "answers/p2/qwen-0/r001.jsonl").read_text().splitlines()) == 2
+    # a job whose answers were all saved by checkpoints still made progress
+    S.checkpoint(st, "2", "qwen:1", 1, _answers_file(tmp_path / "c1", [("p3", "qwen2.5:7b-instruct", "z")]))
+    r = S.lane_end(st, "2", "qwen:1", 1, {"exit_code": "124", "start_count": 3, "ai_errors": 0},
+                   _answers_file(tmp_path / "c2", [("p3", "qwen2.5:7b-instruct", "z")]))
+    assert "1 new answers" in r["why"] and {"phase": "2", "lane": "qwen:1", "round": 2} in r["dispatch"]
+    assert {"phase": "2", "lane": "qwen:0", "round": 2} in r["dispatch"]      # the finished lane gets one more pass
+
+
+def test_sealed_lost_lanes_and_early_stop(tmp_path, monkeypatch):
+    """The watchdog finds lanes marked running that have no job on GitHub, but only after a grace time and never while
+    a start is on its way; a job that ended early because its AI server died goes on with a new job."""
+    import json
+    S = _sealed_state_module()
+    st = tmp_path / "state"
+    st.mkdir()
+    _answers_file(st / "llm_cache.jsonl", [("k1", "llama3.1:8b", "a")])
+    S.start(st, "1")
+    active = [f"sealed-run lane p1 {lane} job 1" for lane in S.lane_ids("1") if lane not in ("qwen:6", "qwen:8")]
+    assert S.lost_lanes(st, active) == []                                   # just started: inside the grace time
+    state = json.loads((st / "state.json").read_text())
+    for e in state["lanes"]["log"]:
+        e["utc"] = "2026-12-15T09:22:15+00:00"
+    (st / "state.json").write_text(json.dumps(state))
+    assert S.lost_lanes(st, active) == ["qwen:6", "qwen:8"]
+    assert S.lost_lanes(st, active + ["sealed-run run phase 1"]) == []      # a start is already queued
+    assert S.lost_lanes(st, active + ["sealed-run lane p1 qwen:6 job 1"]) == ["qwen:8"]
+    assert S.lost_lanes(st, active + ["sealed-run lane p2 qwen:6 job 1"]) == ["qwen:6", "qwen:8"]   # other phase
+    (st / "STOP").write_text("")
+    assert S.lost_lanes(st, active) == []
+    (st / "STOP").unlink()
+    r = S.lane_end(st, "1", "llama:0", 1, {"exit_code": "75", "start_count": 1, "ai_errors": 12},
+                   _answers_file(tmp_path / "n", [("k2", "llama3.1:8b", "b")]))
+    assert r["dispatch"] == [{"phase": "1", "lane": "llama:0", "round": 2}] and "stopped answering" in r["why"]
+    # the wrapper ends the job with exit code 75 after n failed calls in a row, and not before
+    import importlib.util
+    from pathlib import Path
+    from rof import llm_client as L
+    original = L.LLMClient._ask
+    try:
+        monkeypatch.setenv("ROF_LANE_STOP_AFTER_FAILS", "3")
+        monkeypatch.setenv("ROF_LANE_ERRORS", str(tmp_path / "errors.jsonl"))
+        monkeypatch.delenv("ROF_LLM_CACHE", raising=False)
+        calls = []
+
+        def flaky(self, system, user, json_mode):
+            calls.append(user)
+            if user.startswith("ok"):
+                return "fine"
+            raise L.LLMUnavailable("server gone")
+
+        L.LLMClient._ask = flaky
+        spec = importlib.util.spec_from_file_location("sealed_lane_run", Path(__file__).resolve().parents[1] / "tools" / "sealed_lane_run.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        c = L.LLMClient({"provider": "ollama", "model": "llama3.1:8b"})
+        for u in ["bad 1", "bad 2", "ok 1", "bad 3", "bad 4"]:               # a success resets the count
+            try:
+                c.chat("s", u)
+            except L.LLMUnavailable:
+                pass
+        with pytest.raises(SystemExit) as stop:
+            c.chat("s", "bad 5")
+        assert stop.value.code == 75 and len((tmp_path / "errors.jsonl").read_text().splitlines()) == 5
+    finally:
+        L.LLMClient._ask = original
