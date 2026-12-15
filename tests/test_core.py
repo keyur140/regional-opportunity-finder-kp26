@@ -785,3 +785,19 @@ def test_sealed_merge_round_artifacts(tmp_path):
     _answers_file(shards / "shard-p1-llama-3-r1" / "shard_new.jsonl", [("k3", "llama3.1:8b", "other")])
     with pytest.raises(SystemExit):
         S.merge_round_artifacts(st, shards, "43")
+
+
+def test_sealed_checkpoint_keeps_answers_of_a_running_job(tmp_path):
+    """Answers saved while a job runs are not lost, not counted twice, and are not taken for another lane's answers."""
+    S = _sealed_state_module()
+    st = tmp_path / "state"
+    st.mkdir()
+    _answers_file(st / "llm_cache.jsonl", [("k1", "qwen2.5:7b-instruct", "a")])
+    S.start(st, "2")
+    part = _answers_file(tmp_path / "part", [("p1", "qwen2.5:7b-instruct", "x")])
+    assert S.checkpoint(st, "2", "qwen:0", 1, part) == {"saved": 1}
+    assert S.checkpoint(st, "2", "qwen:0", 1, part) == {"saved": 0}
+    full = _answers_file(tmp_path / "full", [("p1", "qwen2.5:7b-instruct", "x"), ("p2", "qwen2.5:7b-instruct", "y")])
+    r = S.lane_end(st, "2", "qwen:0", 1, {"exit_code": "0", "start_count": 1, "ai_errors": 0}, full)
+    assert "done" in r["why"] and S.answers(st, tmp_path / "all.jsonl")["answers"] == 3
+    assert len((st / "answers/p2/qwen-0/r001.jsonl").read_text().splitlines()) == 2

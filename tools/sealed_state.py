@@ -221,7 +221,7 @@ def lane_end(state: Path, phase: str, lane: str, rnd: int, status: dict, new_fil
     errors = int(status.get("ai_errors") or 0)
     start_count = status.get("start_count")
     entry = {"utc": now(), "phase": phase, "lane": lane, "round": rnd, "exit_code": code or None,
-             "new_answers": len(fresh), "ai_errors": errors, "start_count": start_count, "answers_before": len(old),
+             "new_answers": len(new), "ai_errors": errors, "start_count": start_count, "answers_before": len(old),
              "seconds": status.get("seconds"), "runner": status.get("runner"), "run_id": status.get("run_id"),
              "commit": status.get("commit")}
     out = {"dispatch": [], "final": False, "why": ""}
@@ -237,7 +237,8 @@ def lane_end(state: Path, phase: str, lane: str, rnd: int, status: dict, new_fil
         p = state / "answers" / f"p{phase}" / f"{info['short']}-{info['i']}" / f"r{int(rnd):03d}.jsonl"
         keep, _ = load_answers([p]) if p.exists() else ({}, [])
         write_answers(p, {**keep, **fresh})
-    stale = phase == "2" and start_count is not None and len(old) > int(start_count)
+    own_saved = sum(1 for k in new if k in old)          # this job's answers already saved by its checkpoints
+    stale = phase == "2" and start_count is not None and len(old) - own_saved > int(start_count)
     halt = ln.get("stopped") or (state / "STOP").exists()
     again = False
     if ln.get("phase") != phase:
@@ -290,6 +291,21 @@ def lane_end(state: Path, phase: str, lane: str, rnd: int, status: dict, new_fil
     ln["log"].append(entry)
     save_state(state, st)
     return out
+
+
+def checkpoint(state: Path, phase: str, lane: str, rnd: int, new_file: Path) -> dict:
+    """Saves the answers a running lane job has so far, so they are kept if GitHub loses the machine. No decision."""
+    info = lane_info(phase, lane)
+    old, _ = load_answers(answer_files(state))
+    new, _ = load_answers([new_file]) if Path(new_file).exists() else ({}, [])
+    if any(k in old and old[k]["text"] != r["text"] for k, r in new.items()):
+        return {"saved": 0, "why": "a task has two different answers: left for the end of the job"}
+    fresh = {k: r for k, r in new.items() if k not in old}
+    if fresh:
+        p = state / "answers" / f"p{phase}" / f"{info['short']}-{info['i']}" / f"r{int(rnd):03d}.jsonl"
+        keep, _ = load_answers([p]) if p.exists() else ({}, [])
+        write_answers(p, {**keep, **fresh})
+    return {"saved": len(fresh)}
 
 
 # ---------- git and GitHub
@@ -348,7 +364,7 @@ def dispatch(repo: str, ref: str, out: dict, inputs_run: str, dry: bool = False)
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("action", choices=["lane-info", "answers", "start", "lane-end"])
+    ap.add_argument("action", choices=["lane-info", "answers", "start", "lane-end", "checkpoint"])
     ap.add_argument("--phase", default="1")
     ap.add_argument("--lane", default="")
     ap.add_argument("--lanes", default="", help="start: only these lanes (comma list)")
@@ -377,6 +393,10 @@ def main(argv=None) -> int:
         return 0
     remote = a.remote or f"https://x-access-token:{os.environ['GH_TOKEN']}@github.com/{a.repo}.git"
     work = Path("state_rw")
+    if a.action == "checkpoint":
+        print(json.dumps(transact(remote, Path("state_ck"), lambda d: checkpoint(d, a.phase, a.lane, a.round, Path(a.new)),
+                                  f"Phase {a.phase} lane {a.lane} job {a.round}: answers so far", tries=5)))
+        return 0
     if a.action == "start":
         lanes = [x for x in a.lanes.split(",") if x]
         def _start(d):

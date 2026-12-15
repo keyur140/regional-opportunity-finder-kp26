@@ -267,8 +267,20 @@ jobs:
           ROF_LLM_SHARD_JSON_ONLY: ${{ steps.cfg.outputs.json_only }}
           ROF_LLM_BASE_URLS: '{"qwen2.5:7b-instruct": "http://127.0.0.1:11434", "llama3.1:8b": "http://127.0.0.1:11434"}'
           ROF_LANE_ERRORS: ${{ github.workspace }}/ai_errors.jsonl
+          GH_TOKEN: ${{ github.token }}
+          PHASE: ${{ inputs.phase }}
+          LANE: ${{ inputs.lane }}
+          ROUND: ${{ inputs.round }}
         run: |
           set +e
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # every 20 minutes the answers so far go to the state branch, so they are kept if GitHub loses this machine
+          ( while sleep 1200; do
+              tail -n +$(( $(cat start_lines.txt) + 1 )) cache.jsonl > ck_new.jsonl
+              python3 tools/sealed_state.py checkpoint --phase "$PHASE" --lane "$LANE" --round "$ROUND" --new ck_new.jsonl > ck.log 2>&1
+            done ) &
+          saver=$!
           : > ai_errors.jsonl
           start=$(date +%s)
           left=$(( (JOB_START + 335 * 60 - start) / 60 ))   # the job may run 355 min; keep 20 min for the closing steps
@@ -276,7 +288,8 @@ jobs:
           echo "time budget for the pipeline: ${budget} min"
           timeout "${budget}m" python tools/sealed_lane_run.py run --config "$CONFIG" --out shard_runs > shard.log 2>&1
           code=$?
-          tail -20 shard.log
+          kill "$saver" 2>/dev/null; wait "$saver" 2>/dev/null
+          tail -20 shard.log; tail -2 ck.log 2>/dev/null
           echo "failed AI calls: $(wc -l < ai_errors.jsonl)"
           echo "code=$code" >> "$GITHUB_OUTPUT"
           echo "seconds=$(( $(date +%s) - start ))" >> "$GITHUB_OUTPUT"
