@@ -62,7 +62,7 @@
     },
     "qwen:5": {
      "state": "running",
-     "runs": 0,
+     "runs": 1,
      "fails": 0
     },
     "qwen:6": {
@@ -134,6 +134,25 @@
      "llama:3",
      "llama:4",
      "llama:5"
+    ]
+   },
+   {
+    "utc": "2026-12-15T14:40:01+00:00",
+    "phase": "1",
+    "lane": "qwen:5",
+    "round": 1,
+    "exit_code": "124",
+    "new_answers": 93,
+    "ai_errors": 0,
+    "start_count": 1031,
+    "answers_before": 1031,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000593",
+    "run_id": "49506949498",
+    "commit": "4e24dd13e63dd17c252a82c25ad8fa71d1f07fa7",
+    "decision": "time budget used, 93 new answers: next job goes on",
+    "next": [
+     "qwen:5"
     ]
    }
   ]
