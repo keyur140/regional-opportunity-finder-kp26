@@ -3,7 +3,7 @@
 Plan: https://doi.org/10.17605/OSF.IO/CSDQ5 · workflow `.github/workflows/sealed-run.yml` · bookkeeping `tools/sealed_state.py`.
 Answers: `llm_cache.jsonl` (round 1) and `answers/` (one file per lane job; one answer per AI task, sorted by key). The final run reads all of them.
 
-**Now:** phase 1 · **answers so far: 1,124** (llama3.1:8b: 167, qwen2.5:7b-instruct: 957) · updated 2026-12-15T14:40:01+00:00 UTC
+**Now:** phase 1 · **answers so far: 1,376** (llama3.1:8b: 167, qwen2.5:7b-instruct: 1,209) · updated 2026-12-15T14:40:35+00:00 UTC
 
 ## Lanes (at most 15 jobs at once)
 
@@ -11,7 +11,7 @@ Answers: `llm_cache.jsonl` (round 1) and `answers/` (one file per lane job; one 
 |---|---|---|---|---|---|---|---|
 | 1 | qwen:0 | qwen2.5:7b-instruct | running | 0 | 0 |  |  |
 | 1 | qwen:1 | qwen2.5:7b-instruct | running | 0 | 0 |  |  |
-| 1 | qwen:2 | qwen2.5:7b-instruct | running | 0 | 0 |  |  |
+| 1 | qwen:2 | qwen2.5:7b-instruct | running | 1 | 252 | 2026-12-15T14:40:35+00:00 | time budget used, 252 new answers: next job goes on |
 | 1 | qwen:3 | qwen2.5:7b-instruct | running | 0 | 0 |  |  |
 | 1 | qwen:4 | qwen2.5:7b-instruct | running | 0 | 0 |  |  |
 | 1 | qwen:5 | qwen2.5:7b-instruct | running | 1 | 93 | 2026-12-15T14:40:01+00:00 | time budget used, 93 new answers: next job goes on |
