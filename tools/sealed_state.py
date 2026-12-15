@@ -62,6 +62,8 @@ def collect(phase: str, rnd: int, shards: Path, state: Path, max_round: int) -> 
     print(r.stdout, r.stderr)
     if r.returncode:
         nxt = {"action": "stop", "why": "two different answers for one task (see the log)"}
+    elif not rows or all(str(s.get("exit_code")) not in ("0", "124") for s in rows):
+        nxt = {"action": "stop", "why": "no shard job ended normally or by its time budget (see the job logs)"}
     else:
         left = [s for s in all_shards(phase) if s not in done]
         if left and rnd >= max_round:
