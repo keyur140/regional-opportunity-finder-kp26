@@ -382,6 +382,15 @@
     "next": [
      "llama:5"
     ]
+   },
+   {
+    "utc": "2026-12-15T16:33:25+00:00",
+    "event": "start",
+    "phase": "1",
+    "restart": true,
+    "started": [
+     "qwen:8"
+    ]
    }
   ]
  }
