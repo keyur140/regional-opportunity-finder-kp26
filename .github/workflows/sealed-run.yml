@@ -419,7 +419,6 @@ jobs:
           sha256sum llm_cache.jsonl | tee cache_sha.txt
           cp state_ro/state.json sealed_run_state.json; cp state_ro/README.md SEALED_RUN_PROGRESS.md
           (cd state_ro && git log -1 --format='state branch commit %H %cI') | tee -a answers.txt
-          rm -rf state_ro
       - name: The sealed run (registered pipeline, every answer from the file; a missing one is asked live)
         env:
           ROF_LLM_CACHE: ${{ github.workspace }}/llm_cache.jsonl
@@ -432,9 +431,10 @@ jobs:
           python3 -c "import json,sys; L=[json.loads(l) for l in open(sys.argv[1])]; print('AI calls:', len(L), 'from the answer file:', sum(x['cached'] for x in L), 'asked live:', sum(not x['cached'] for x in L))" "$run_dir/logs/llm_calls.jsonl" | tee calls.txt
       - name: Results report
         run: |
-          python tools/make_results_report.py --run "$RUN_DIR"
+          python tools/make_results_report.py --run "$RUN_DIR" --state-dir state_ro
+          rm -rf state_ro
           { echo "### Sealed run"; echo '```'; cat calls.txt answers.txt cache_sha.txt; head -40 docs/RESULTS.md; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          mkdir -p final && cp -r "$RUN_DIR" final/ && cp -r results docs/RESULTS.md docs/RESULTS.pdf ollama.txt calls.txt answers.txt cache_sha.txt inputs_check.txt llm_cache.jsonl sealed_run_state.json SEALED_RUN_PROGRESS.md final/
+          mkdir -p final && cp -r "$RUN_DIR" final/ && cp -r results docs/RESULTS.md docs/RESULTS.pdf docs/BENCHMARK.md ollama.txt calls.txt answers.txt cache_sha.txt inputs_check.txt llm_cache.jsonl sealed_run_state.json SEALED_RUN_PROGRESS.md final/
           mkdir -p final/img && cp docs/img/results_*.png final/img/
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

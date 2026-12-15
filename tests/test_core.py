@@ -555,7 +555,18 @@ def test_results_report_verdicts(tmp_path):
     man = {"run_id": "t", "config": {"data": {"source": "synthetic"}, "run_type": "confirmatory", "backtest": {"primary_cutoff": 2015}},
            "llm_models_used": [{"model": "qwen2.5:7b-instruct"}, {"model": "llama3.1:8b"}]}
     (run / "manifest.json").write_text(json.dumps(man))
+    from make_results_report import BENCH_MARK
+
+    for d in ("docs", "docs2"):                 # the benchmark page gets the same numbers between its markers
+        (tmp_path / d).mkdir()
+        (tmp_path / d / "BENCHMARK.md").write_text(f"# page\n\n{BENCH_MARK[0]}\nold text\n{BENCH_MARK[1]}\n\n## next section\n")
     md = main(["--run", str(run), "--out", str(tmp_path / "res"), "--docs", str(tmp_path / "docs"), "--no-pdf"])
+    bench = (tmp_path / "docs/BENCHMARK.md").read_text()
+    assert bench.startswith("# page") and bench.rstrip().endswith("## next section") and "old text" not in bench
+    assert "DEMO, NOT A RESULT" in bench and "| Countries: new export products | 2015 |" in bench
+    assert "0.6700 | not run | not run | 0.7300 |" in bench            # A, B1 and B2 not in this toy run, B
+    assert "| **H1** B machine learning minus A classic | Countries: new export products | 200 | +0.0600 | +0.0500 to +0.0700 | 1e-08 | supported |" in bench
+    assert "| **H2** C Llama 3.1 8B minus B machine learning | Countries: new export products | - | - | - | - | missing from the run |" in bench
     h = pd.read_csv(tmp_path / "res/hypotheses.csv").set_index(["hypothesis", "method_b"])["verdict"]
     assert h[("H1", "B_ml")] == "supported"
     assert h[("H2", "C_qwen2.5-7b-instruct")].startswith("not supported (clear difference the other way)")
@@ -567,6 +578,48 @@ def test_results_report_verdicts(tmp_path):
     (run / "checks/known_answer_checks.csv").write_text("gate,group,method,what,measured,expected,passed,meaning\nG1 metric code,all,all,x,0,1,False,m\n")
     text = main(["--run", str(run), "--out", str(tmp_path / "res2"), "--docs", str(tmp_path / "docs2"), "--no-pdf"]).read_text()
     assert "NOT VALID" in text and "| Question |" not in text
+    bench = (tmp_path / "docs2/BENCHMARK.md").read_text()
+    assert "NOT VALID" in bench and "| Data group |" not in bench and "0.7300" not in bench
+
+
+def test_run_facts_count_only_the_bookkeeping(tmp_path):
+    """The 'sealed run in numbers' block of the benchmark page: counts of answers, jobs, hours, failed calls and the
+    speed per model and CPU, from a copy of the state branch. A page without the markers is left alone."""
+    import json
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+    import make_run_facts as F
+
+    st = tmp_path / "state"
+    (st / "answers/p1/qwen-0").mkdir(parents=True)
+    (st / "llm_cache.jsonl").write_text("".join(json.dumps({"key": f"k{i}", "model": "qwen2.5:7b-instruct", "text": "x"}) + "\n" for i in range(3)))
+    (st / "answers/p1/qwen-0/r1.jsonl").write_text(
+        "".join(json.dumps({"key": f"n{i}", "model": m, "text": "y"}) + "\n" for i, m in enumerate(["qwen2.5:7b-instruct", "llama3.1:8b"]))
+        + json.dumps({"key": "k0", "model": "qwen2.5:7b-instruct", "text": "x"}) + "\n")          # a repeat is counted once
+    log = [{"event": "start", "phase": "1", "restart": False, "started": ["qwen:0", "llama:0"]},
+           {"event": "start", "phase": "1", "restart": True, "started": ["qwen:0"]},
+           {"lane": "qwen:0", "exit_code": "124", "new_answers": 100, "ai_errors": 0, "seconds": "9000", "diag": {"cpu": "CPU X"}},
+           {"lane": "qwen:0", "exit_code": "124", "new_answers": 50, "ai_errors": 2, "seconds": "9000", "diag": {"cpu": "CPU X"}},
+           {"lane": "llama:0", "exit_code": "124", "new_answers": 90, "ai_errors": 5, "seconds": "18000"},
+           {"lane": "llama:0", "exit_code": "0", "new_answers": 10, "ai_errors": 0, "seconds": "3600"}]
+    (st / "state.json").write_text(json.dumps({"rounds": [{"shards_run": 17, "new_answers": 3}], "lanes": {"phase": "1", "log": log}}))
+    f = F.facts(st)
+    assert f["answers"] == 5 and f["by_model"] == {"llama3.1:8b": 1, "qwen2.5:7b-instruct": 4}
+    assert (f["round_jobs"], f["round_answers"], f["lane_jobs"], f["failed_calls"], f["restarted_lanes"]) == (17, 3, 4, 7, 1)
+    assert abs(f["lane_hours"] - 11.0) < 1e-9
+    text = "\n".join(F.block(f))
+    assert "in progress (phase 1)" in text and "| `qwen2.5:7b-instruct` | CPU X | 2 | 150 | 135 | 90 | 180 |" in text
+    assert "| `llama3.1:8b` | not recorded | 1 | 90 | 200 | 200 | 200 |" in text       # the job that ended early is not a speed
+    docs = tmp_path / "docs"
+    docs.mkdir()
+    (docs / "BENCHMARK.md").write_text("no markers here\n")
+    assert F.update(docs, F.block(f)) is False and (docs / "BENCHMARK.md").read_text() == "no markers here\n"
+    (docs / "BENCHMARK.md").write_text(f"a\n{F.MARK[0]}\nold\n{F.MARK[1]}\nz\n")
+    assert F.update(docs, F.block(f)) is True
+    page = (docs / "BENCHMARK.md").read_text()
+    assert page.startswith("a\n") and page.endswith("z\n") and "old" not in page and "| AI answers kept (one per task) | 5 (" in page
 
 
 # ---------- shard mode of the AI client (execution setting) ----------

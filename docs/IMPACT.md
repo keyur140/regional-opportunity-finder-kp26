@@ -38,7 +38,7 @@ This document is not part of the preregistration. The preregistration describes 
 
 | Who | What the tool gives them | Evidence today |
 |---|---|---|
-| Researchers | A fixed, open test: same places, labels, scores and seeds for every method | Exists now; 29 tests pass; reruns free |
+| Researchers | A fixed, open test: same places, labels, scores and seeds for every method | Exists now; 38 tests pass; reruns free |
 | Builders of AI advice tools | A design where the AI may only use numbers that code computed and a checker verified | The checker passes its known-answer checks (3 of 3). Effect on accuracy: not tested yet (H2, H3) |
 | Countries and policy teams | Ranked options with plain plans and traceable numbers | Countries, early years only: AUC 0.729 (B) and 0.671 (A) |
 | Indian states, districts, talukas | The same at local level | Exploratory run (1998 census as today): B minus A in AUC was +0.003 for districts, -0.001 for talukas and -0.031 for states; every 95% range includes zero. Tables are with the OSF project. Data ends in 2013 |

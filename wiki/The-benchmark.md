@@ -15,3 +15,5 @@ In short: a candidate is an activity where a place has RCA below 0.5 today. The 
 | C | language model re-ranks B's top 25 using checked numbers, names hidden |
 
 For Indian census data the 'today' year is a census year and the answer is the next census.
+
+Scores: exploratory scores by year are in section 7 of that page, the registered scores of every method go into section 8 when the sealed run ends, and measured speed (seconds per AI answer, run times, the sealed run in numbers) is in section 9.

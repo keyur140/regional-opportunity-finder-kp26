@@ -67,7 +67,7 @@ G1 metric code, G2 number checker, G3 planted signal, G4 shuffled answers, G5 fl
 
 ## 7. Scores so far (exploratory, countries, early years only)
 
-**Not the registered result.** Run `20261102T171906Z_real_7bd75ae9`, software 0.3.0, 222 or 223 countries per year. Every number below is copied from `results/exploratory_countries/`. Method C has not been run. "not run" means machine learning had too few past years to learn from.
+**Not the registered result.** Run `20261102T171906Z_real_7bd75ae9`, software 0.3.0, 222 or 223 countries per year. Every number below is copied from `results/exploratory_countries/`. Method C was not run in that run. "not run" means machine learning had too few past years to learn from.
 
 **AUC**
 
@@ -126,7 +126,60 @@ G1 metric code, G2 number checker, G3 planted signal, G4 shuffled answers, G5 fl
 
 Known-answer checks in that run: 43 of 43 passed (G6 not run, because method C was not run).
 
-## 8. How to add your own method
+## 8. Registered scores (the sealed run)
+
+<!-- registered-scores:start -->
+**No registered score exists yet.** The sealed run started on 15 December 2026 and is in progress (section 9.3; live table: https://github.com/keyur140/regional-opportunity-finder-kp26/tree/sealed-run-state). When it ends, `tools/make_results_report.py` fills this section from the run's tables: every method (R, A, B1, B2, B, and C with each language model), every tested data group, AUC, average precision and precision at 10, and every registered comparison with its 95% range.
+<!-- registered-scores:end -->
+
+## 9. Speed and cost (measured)
+
+Computing paid for so far: none. The runs use GitHub's free machines for public repositories (4 CPUs, 15 GB memory, no GPU), open-weight models run by Ollama, and open data.
+
+### 9.1 Speed test of the AI step, before the sealed run
+
+Run [49440786631](https://github.com/keyur140/regional-opportunity-finder-kp26/actions/runs/49440786631) on 15 December 2026: `tools/llm_cpu_bench.py`, 6 re-ranking tasks per model on invented numbers (no study data), Ollama 0.40.22, same prompt shape as the study (25 candidates).
+
+| Model (Ollama id) | CPU of the machine | Seconds per answer, 6 tasks | Median after the first task | Prompt tokens | Answer tokens |
+|---|---|---|---|---|---|
+| `qwen2.5:7b-instruct` (845dbda0ea48) | AMD EPYC 9V45, 4 CPUs | 70.7 to 78.3 | 72.5 | 2,300 | 129 |
+| `llama3.1:8b` (46e0c10c039e) | Intel Xeon 6975P-C, 4 CPUs | 86.5 to 93.2 | 87.2 | 1,944 | 108 |
+
+Each model was tested on one machine, so this table does not say which model or which CPU is faster.
+
+### 9.2 The pipeline without the AI step
+
+| What | Measured | Where |
+|---|---|---|
+| Download of the public data (trade and census tables) | 4 min 10 s | run [49266166431](https://github.com/keyur140/regional-opportunity-finder-kp26/actions/runs/49266166431), 14 December 2026, practice mode of the 3-month routine |
+| The study code on that data: countries and India, methods R, A, B1, B2, B, 43 known-answer checks | 30 min 20 s | same run |
+| Sealing the issue and writing the world report | 7 s | same run |
+| Whole job | 35 min 24 s | same run |
+| Download of every input of the sealed run and check of 15 files against the registered SHA-256 | 21 min 59 s | run [49443886167](https://github.com/keyur140/regional-opportunity-finder-kp26/actions/runs/49443886167), 15 December 2026 |
+
+### 9.3 The sealed run in numbers
+
+<!-- sealed-run-facts:start -->
+*The sealed run is in progress (phase 1). Numbers as of 2026-12-15 15:34 UTC, made by `tools/make_run_facts.py` from the bookkeeping in branch `sealed-run-state`. They describe the execution only; no result of the study is read.*
+
+| Fact | Value |
+|---|---|
+| AI answers kept (one per task) | 3,169 (`llama3.1:8b` 1,154; `qwen2.5:7b-instruct` 2,015) |
+| Jobs in round 1 (round mode) | 17 jobs, 1,031 answers |
+| Lane jobs ended so far | 13 |
+| Pipeline time of those lane jobs | 68.3 hours on 4-CPU machines without a GPU |
+| AI calls that failed and were asked again later | 824 |
+| Lanes started again by the watchdog or by hand (job lost by GitHub) | 0 |
+
+**Speed in the run** (lane jobs that used their whole time budget; the time includes the non-AI parts of the pipeline that every job repeats)
+
+| Model | CPU of the machine | Jobs | Answers | Seconds per answer: median job | fastest job | slowest job |
+|---|---|---|---|---|---|---|
+| `llama3.1:8b` | not recorded | 6 | 987 | 113 | 91 | 160 |
+| `qwen2.5:7b-instruct` | not recorded | 7 | 1,151 | 122 | 71 | 208 |
+<!-- sealed-run-facts:end -->
+
+## 10. How to add your own method
 
 1. Write a function that returns one score per candidate row (see `rof/methods/baselines.py`). Use only data up to the cutoff.
 2. Run `python -m rof run`. Your method is scored with the same places, labels, metrics and tests as the others.

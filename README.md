@@ -30,7 +30,7 @@ Licence: code AGPL-3.0-only, or a paid commercial licence (see `COMMERCIAL.md`);
 ![Docs licence](https://img.shields.io/badge/docs-CC%20BY%204.0-0ca30c)
 [![Preregistration](https://img.shields.io/badge/OSF%20preregistration-10.17605%2FOSF.IO%2FCSDQ5-2a9d8f)](https://doi.org/10.17605/OSF.IO/CSDQ5)
 ![Status](https://img.shields.io/badge/registered%20test-sealed%2C%20run%20once%20next-eb6834)
-![Tests](https://img.shields.io/badge/tests-29%20passing-0ca30c)
+[![Tests](https://github.com/keyur140/regional-opportunity-finder-kp26/actions/workflows/tests.yml/badge.svg)](https://github.com/keyur140/regional-opportunity-finder-kp26/actions/workflows/tests.yml)
 [![tests](https://github.com/keyur140/regional-opportunity-finder-kp26/actions/workflows/tests.yml/badge.svg)](https://github.com/keyur140/regional-opportunity-finder-kp26/actions/workflows/tests.yml)
 ![Known-answer checks](https://img.shields.io/badge/known--answer%20checks-43%20of%2043-0ca30c)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/keyur140/regional-opportunity-finder-kp26/badge)](https://scorecard.dev/viewer/?uri=github.com/keyur140/regional-opportunity-finder-kp26)
@@ -119,13 +119,14 @@ Every scorer must first pass tests where the right answer is already known. All 
 
 | Fact | Value |
 |---|---|
-| Working software | 6 methods, rolling history test, reports, web app; 29 automatic tests pass |
+| Working software | 6 methods, rolling history test, reports, web app; 38 automatic tests pass |
 | Known-answer checks on real data | 43 of 43 passed |
 | Real-data test so far | countries only, 'today' years 2002 to 2009 (exploratory) |
 | Machine learning against the classic formula (countries, 2007 to 2009) | mean AUC 0.729 against 0.671; difference +0.057 (95% range 0.046 to 0.068); 222 countries |
 | Top-10 suggestions that came true within 5 years | about 14 in 100 (B), 10 in 100 (A), 3 in 100 (random) |
-| AI method (C) on real data | not run yet |
-| Registered test years (2012, 2015; India 2005 to 2013) | sealed, not looked at |
+| AI method (C) on real data | running: the sealed run started on 15 December 2026 on GitHub's free machines ([progress](https://github.com/keyur140/regional-opportunity-finder-kp26/tree/sealed-run-state)) |
+| Speed of the AI step without a GPU (speed test, 4 CPUs) | 72.5 s per answer (Qwen2.5 7B), 87.2 s (Llama 3.1 8B); see [`docs/BENCHMARK.md`](docs/BENCHMARK.md), section 9 |
+| Registered test years (2012, 2015; India 2005 to 2013) | sealed; no result exists or has been looked at until the run ends |
 | Preregistration | registered on OSF, 14 December 2026: https://doi.org/10.17605/OSF.IO/CSDQ5 |
 
 **What it will not do:** promise success, replace local knowledge or politics, or hide weak results. If the AI method does not beat the baselines, that is reported in full.

@@ -18,6 +18,7 @@ Writes
   <out>/                         countries and employment by country (CC BY 4.0)
   <out>_india_nc/                Indian groups (CC BY-NC-SA 4.0, source SHRUG), if any
   <docs>/RESULTS.md, RESULTS.pdf, img/results_*.png
+  <docs>/BENCHMARK.md: the registered scores of every method as tables (between the page's markers)
 A run whose known-answer checks did not all pass is reported as NOT VALID, with no verdicts.
 """
 from __future__ import annotations
@@ -94,6 +95,64 @@ def hypotheses(comp: pd.DataFrame, groups: list[str], c_methods: list[str]) -> p
     cols = ["hypothesis", "group", "method_a", "method_b", "n_places", "mean_a", "mean_b", "mean_diff", "ci_low", "ci_high",
             "p_value", "p_holm", "verdict"]
     return pd.DataFrame(rows, columns=cols)
+
+
+BENCH_MARK = ("<!-- registered-scores:start -->", "<!-- registered-scores:end -->")
+BENCH_COLS = [("R_random", "R random"), ("A_density", "A relatedness"), ("B1_logit", "B1 logistic"),
+              ("B2_forest", "B2 forest"), ("B_ml", "B boosting")]
+BENCH_METRICS = [("auc", "AUC in the registered test year (0.5 = guessing, 1.0 = perfect)"),
+                 ("ap", "Average precision in the registered test year"),
+                 ("p_at_10", "Precision at 10 in the registered test year")]
+
+
+def benchmark_block(lb: pd.DataFrame, hyp: pd.DataFrame, primary: dict, c_methods: list[str], man: dict, ok: bool,
+                    real: bool, source: str, rtype: str) -> list[str]:
+    """The registered scores for docs/BENCHMARK.md: every method, every tested data group, three scores, and every
+    registered comparison. Every number is a copy from the run's tables."""
+    L = []
+    if not real:
+        L += [f"> **DEMO, NOT A RESULT** (run `{man['run_id']}`, data: {source}, type: {rtype}).", ""]
+    fin = str(man.get("finished_utc", "?"))[:16].replace("T", " ")
+    L += [f"Run `{man['run_id']}` · software {man.get('software_version', '?')} · finished {fin} UTC · "
+          "plan https://doi.org/10.17605/OSF.IO/CSDQ5. Every number below is a copy from `leaderboard_by_year.csv` and "
+          "`comparisons.csv` in `results/registered/` (Indian groups: `results/registered_india_nc/`, licence "
+          "CC BY-NC-SA 4.0). The same results in words and pictures: [RESULTS.md](RESULTS.md).", ""]
+    if not ok:
+        return L + ["**The known-answer checks did not all pass, so this run is NOT VALID and no score is listed** "
+                    "(plan, section 4.8).", ""]
+    cols = BENCH_COLS + [(m, SHORT.get(m, m)) for m in c_methods]
+    for metric, title in BENCH_METRICS:
+        L += [f"**{title}**", "", "| Data group | 'Today' year | " + " | ".join(n for _, n in cols) + " |",
+              "|---|---|" + "---|" * len(cols)]
+        for g, c in primary.items():
+            row = lb[(lb["group"] == g) & (lb["cutoff"] == c)].set_index("method")[metric]
+            cells = [f"{row[m]:.4f}" if m in row.index and pd.notna(row[m]) else "not run" for m, _ in cols]
+            L.append(f"| {GROUP.get(g, g)} | {c} | " + " | ".join(cells) + " |")
+        L.append("")
+    L += ["**Registered comparisons** (AUC, paired over places, 95% range from 10,000 resamples, Holm-corrected p)", "",
+          "| Hypothesis | Data group | Places | Difference | 95% range | Holm p | Answer by the registered rule |",
+          "|---|---|---|---|---|---|---|"]
+    for _, r in hyp.iterrows():
+        what = f"**{r['hypothesis']}** {SHORT.get(r['method_b'], r['method_b'])} minus {SHORT.get(r['method_a'], r['method_a'])}"
+        if pd.isna(r["mean_diff"]):
+            L.append(f"| {what} | {GROUP.get(r['group'], r['group'])} | - | - | - | - | {r['verdict']} |")
+        else:
+            L.append(f"| {what} | {GROUP.get(r['group'], r['group'])} | {int(r['n_places'])} | {r['mean_diff']:+.4f} | "
+                     f"{r['ci_low']:+.4f} to {r['ci_high']:+.4f} | {r['p_holm']:.2g} | {r['verdict']} |")
+    return L + [""]
+
+
+def update_block(path: Path, mark: tuple[str, str], lines: list[str]) -> bool:
+    """Replaces the text between two markers of a page; False when the page or its markers are missing."""
+    if not path.exists():
+        return False
+    s = path.read_text(encoding="utf-8")
+    if mark[0] not in s or mark[1] not in s:
+        return False
+    head, rest = s.split(mark[0], 1)
+    path.write_text(head + mark[0] + "\n" + "\n".join(lines).rstrip() + "\n" + mark[1] + rest.split(mark[1], 1)[1],
+                    encoding="utf-8")
+    return True
 
 
 def checks_ok(run: Path) -> tuple[bool, pd.DataFrame]:
@@ -218,6 +277,7 @@ def main(argv=None) -> Path:
     ap.add_argument("--out", default="results/registered")
     ap.add_argument("--docs", default="docs")
     ap.add_argument("--no-pdf", action="store_true")
+    ap.add_argument("--state-dir", help="a copy of branch sealed-run-state: also refreshes the run facts in BENCHMARK.md")
     a = ap.parse_args(argv)
     run = Path(a.run).resolve()
     out, docs = (ROOT / a.out), (ROOT / a.docs)
@@ -315,6 +375,13 @@ def main(argv=None) -> Path:
     L += ["", "Licence of this report: CC BY 4.0.", ""]
     md = docs / "RESULTS.md"
     md.write_text("\n".join(L), encoding="utf-8")
+    # the benchmark page gets the same registered numbers as tables (between its markers), and the run facts
+    if update_block(docs / "BENCHMARK.md", BENCH_MARK,
+                    benchmark_block(lb, hyp, primary, c_methods, man, ok, real, source, rtype)):
+        print("registered scores written into", docs / "BENCHMARK.md")
+    if a.state_dir:
+        import make_run_facts
+        make_run_facts.update(docs, make_run_facts.block(make_run_facts.facts(Path(a.state_dir))))
     if not a.no_pdf:
         from make_world_report import _pdf
         _pdf(docs, L, {"issue": ""}, False, name="RESULTS.pdf", title="Regional Opportunity Finder: results of the registered test")
