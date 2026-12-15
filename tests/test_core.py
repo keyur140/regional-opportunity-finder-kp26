@@ -731,8 +731,8 @@ def test_sealed_state_push_retries(tmp_path, monkeypatch):
     import subprocess
     S = _sealed_state_module()
     monkeypatch.setattr(S, "SLEEP", lambda s: None)
-    for k, v in {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.org", "GIT_COMMITTER_NAME": "t",
-                 "GIT_COMMITTER_EMAIL": "t@example.org"}.items():
+    for k, v in {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "none", "GIT_COMMITTER_NAME": "t",
+                 "GIT_COMMITTER_EMAIL": "none"}.items():
         monkeypatch.setenv(k, v)
     run = lambda *a, cwd=None: subprocess.run(a, cwd=cwd, check=True, capture_output=True)  # noqa: E731
     bare = tmp_path / "remote.git"
