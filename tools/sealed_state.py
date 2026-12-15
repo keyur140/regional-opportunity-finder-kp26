@@ -10,7 +10,8 @@
 The AI tasks of the run are split over parallel jobs ("shards", see rof/llm_client.py). Each round runs the shards
 that are not finished yet; a shard is finished when its run of the pipeline ended normally, because then every task
 it owns has an answer. Phase 1 answers the re-ranking tasks (both models); phase 2 the written plans (first model),
-whose prompts need the phase 1 answers. Then the final run reads all answers and makes the results.
+whose prompts need the phase 1 answers; phase 2 repeats until a round adds no new answer (a plan that fails the
+number check is asked again with a corrected prompt). Then the final run reads all answers and makes the results.
 
     python tools/sealed_state.py plan    --phase 1 [--only qwen:3,llama:1]        -> matrix JSON for the round
     python tools/sealed_state.py collect --phase 1 --round 2 --shards DIR --state DIR [--max-round 12]
@@ -72,6 +73,11 @@ def collect(phase: str, rnd: int, shards: Path, state: Path, max_round: int) -> 
             nxt = {"action": "run", "phase": phase, "round": rnd + 1, "only": ",".join(left)}
         elif phase == "1":
             nxt = {"action": "run", "phase": "2", "round": 1, "only": ""}
+        elif sum(int(s.get("new_answers", 0)) for s in rows) > 0 and rnd < max_round:
+            # a plan whose numbers fail the check is asked again with a corrected prompt, which only exists once the
+            # first answer is known: repeat phase 2 with every shard until a round adds no new answer
+            done = set()
+            nxt = {"action": "run", "phase": "2", "round": rnd + 1, "only": ""}
         else:
             nxt = {"action": "final"}
     st.setdefault("finished", {})[phase] = sorted(done)
