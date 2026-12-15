@@ -182,7 +182,7 @@ jobs:
       actions: read
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: 15   # GitHub allows 20 jobs at once per account, shared by all repositories: leave 5 for other work
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     name: shard ${{ matrix.name }}
     steps:
