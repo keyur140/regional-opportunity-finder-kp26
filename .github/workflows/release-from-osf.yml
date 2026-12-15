@@ -51,7 +51,10 @@ jobs:
         env:
           NODE: ${{ inputs.node }}
           FOLDER: ${{ inputs.folder }}
-        run: python tools/osf_release_files.py --node "$NODE" --folder "$FOLDER" --out dist | tee dist_check.txt
+        shell: bash
+        run: |
+          set -o pipefail
+          python tools/osf_release_files.py --node "$NODE" --folder "$FOLDER" --out osf_files --flat-out dist | tee dist_check.txt
       - name: Summary
         run: |
           { echo "### Files from OSF, checked"; echo '```'; cat dist_check.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

@@ -6,7 +6,7 @@
 # Note: Conducted independently; not an official Brunel University London project.
 # License: AGPL-3.0-only, or commercial licence (see COMMERCIAL.md). Docs and outputs: CC BY 4.0.
 """Downloads the files of one folder of a PUBLIC OSF registration and checks every SHA-256 twice:
-against the hash OSF stores for the file, and against the folder's own *SHA256SUMS*.txt list when there is one.
+against the hash OSF stores for the file, and against the deposit's own DEPOSIT_SHA256SUMS.txt list when there is one (every listed file must exist).
 Stops with an error on any difference. Used by the 'release-from-osf' workflow to attach OSF files to a GitHub release.
 
     python tools/osf_release_files.py --node csdq5 --folder 'Archive of OSF Storage/regional-opportunity-finder-v0.5.0-fbd0605' --out dist
@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import shutil
 import sys
 import urllib.request
 from pathlib import Path
@@ -63,6 +64,7 @@ def main(argv=None) -> int:
     ap.add_argument("--node", required=True)
     ap.add_argument("--folder")
     ap.add_argument("--out", default="dist")
+    ap.add_argument("--flat-out", help="also copy every file here with folders joined by '__' (for release assets)")
     ap.add_argument("--list", action="store_true")
     a = ap.parse_args(argv)
     top = root(a.node)
@@ -81,34 +83,53 @@ def main(argv=None) -> int:
             raise SystemExit(f"folder {a.folder!r} not found on OSF node {a.node} (missing part {part!r})")
         fol = hit
         here = listing(hit[0]["relationships"]["files"]["links"]["related"]["href"])
-    files = [x for x in here if x["attributes"]["kind"] == "file"]
+    files = []                                          # (relative path, OSF record), subfolders included
+
+    def walk(items, pre=""):
+        for x in items:
+            if x["attributes"]["kind"] == "file":
+                files.append((pre + x["attributes"]["name"], x))
+            else:
+                walk(listing(x["relationships"]["files"]["links"]["related"]["href"]), pre + x["attributes"]["name"] + "/")
+    walk(here)
     out = Path(a.out)
-    out.mkdir(parents=True, exist_ok=True)
     rows, bad = [], 0
-    for f in files:
-        name = f["attributes"]["name"]
-        p = out / name
+    for rel, f in files:
+        p = out / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
         with urllib.request.urlopen(urllib.request.Request(f["links"]["download"], headers=UA), timeout=600) as r, open(p, "wb") as w:
             while b := r.read(1 << 20):
                 w.write(b)
         got, osf = sha(p), ((f["attributes"].get("extra") or {}).get("hashes") or {}).get("sha256")
         ok = got == osf
         bad += not ok
-        rows.append((name, got, "ok" if ok else f"DIFFERENT (OSF says {osf})"))
-    lists = [p for p in out.glob("*SHA256SUMS*.txt")]
+        rows.append((rel, got, "ok" if ok else f"DIFFERENT (OSF says {osf})"))
+    # the deposit's own list: paths are relative to the folder that holds the list
+    lists = sorted(out.rglob("DEPOSIT_SHA256SUMS*.txt"))
+    listed = 0
     for lp in lists:
         for line in lp.read_text().splitlines():
             if not line.strip() or line.startswith("#"):
                 continue
             h, n = line.split(None, 1)
-            n = n.strip().lstrip("*").split("/")[-1]
-            if (out / n).exists() and sha(out / n) != h:
+            q = lp.parent / n.strip().lstrip("*")
+            if not q.exists():
                 bad += 1
-                rows.append((n, sha(out / n), f"DIFFERENT from {lp.name}"))
+                rows.append((str(q.relative_to(out)), h, f"MISSING (listed in {lp.name})"))
+                continue
+            listed += 1
+            if sha(q) != h:
+                bad += 1
+                rows.append((str(q.relative_to(out)), sha(q), f"DIFFERENT from {lp.name}"))
     for r in rows:
         print(f"{r[2]:>4}  {r[1]}  {r[0]}")
-    print(f"{len(files)} files from osf.io/{a.node}/ folder {a.folder}; checked against OSF hashes"
-          + (f" and {', '.join(p.name for p in lists)}" if lists else "") + f"; problems: {bad}")
+    print(f"{len(files)} files from osf.io/{a.node}/ folder {a.folder}; all checked against the SHA-256 OSF stores"
+          + (f"; {listed} also checked against {', '.join(p.name for p in lists)}" if lists else "") + f"; problems: {bad}")
+    if a.flat_out:                                      # GitHub release assets cannot have folders: a/b.txt -> a__b.txt
+        fo = Path(a.flat_out)
+        fo.mkdir(parents=True, exist_ok=True)
+        for rel, _ in files:
+            shutil.copy(out / rel, fo / rel.replace("/", "__"))
     return 1 if bad else 0
 
 
