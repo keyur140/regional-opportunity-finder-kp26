@@ -62,7 +62,7 @@
     },
     "qwen:5": {
      "state": "running",
-     "runs": 4,
+     "runs": 5,
      "fails": 0
     },
     "qwen:6": {
@@ -1362,6 +1362,30 @@
     "decision": "time budget used, 261 new answers: next job goes on",
     "next": [
      "llama:5"
+    ]
+   },
+   {
+    "utc": "2026-12-16T12:11:48+00:00",
+    "phase": "1",
+    "lane": "qwen:5",
+    "round": 5,
+    "exit_code": "124",
+    "new_answers": 195,
+    "ai_errors": 0,
+    "start_count": 9033,
+    "answers_before": 11215,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000839",
+    "run_id": "49737168671",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "min_avail_mb": 487,
+     "max_swap_used_mb": 3244
+    },
+    "decision": "time budget used, 195 new answers: next job goes on",
+    "next": [
+     "qwen:5"
     ]
    }
   ]
