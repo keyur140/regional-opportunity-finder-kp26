@@ -1865,6 +1865,16 @@
     "next": [
      "qwen:4"
     ]
+   },
+   {
+    "utc": "2026-12-16T20:16:49+00:00",
+    "event": "start",
+    "phase": "1",
+    "restart": true,
+    "started": [
+     "qwen:6",
+     "llama:4"
+    ]
    }
   ]
  }
