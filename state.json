@@ -91,8 +91,8 @@
      "fails": 0
     },
     "llama:2": {
-     "state": "running",
-     "runs": 6,
+     "state": "done",
+     "runs": 7,
      "fails": 0
     },
     "llama:3": {
@@ -2089,6 +2089,28 @@
     "next": [
      "qwen:2"
     ]
+   },
+   {
+    "utc": "2026-12-17T00:14:38+00:00",
+    "phase": "1",
+    "lane": "llama:2",
+    "round": 7,
+    "exit_code": "0",
+    "new_answers": 51,
+    "ai_errors": 0,
+    "start_count": 13860,
+    "answers_before": 15480,
+    "seconds": "15047",
+    "runner": "GitHub Actions 1000000904",
+    "run_id": "49890833431",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 571,
+     "max_swap_used_mb": 3294
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
    }
   ]
  }
