@@ -61,8 +61,8 @@
      "fails": 0
     },
     "qwen:5": {
-     "state": "running",
-     "runs": 7,
+     "state": "done",
+     "runs": 8,
      "fails": 0
     },
     "qwen:6": {
@@ -2253,6 +2253,28 @@
     "next": [
      "qwen:3"
     ]
+   },
+   {
+    "utc": "2026-12-17T03:18:38+00:00",
+    "phase": "1",
+    "lane": "qwen:5",
+    "round": 8,
+    "exit_code": "0",
+    "new_answers": 191,
+    "ai_errors": 0,
+    "start_count": 15079,
+    "answers_before": 16503,
+    "seconds": "15073",
+    "runner": "GitHub Actions 1000000922",
+    "run_id": "49927549476",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 206,
+     "max_swap_used_mb": 2549
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
    }
   ]
  }
