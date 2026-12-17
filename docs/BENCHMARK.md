@@ -160,23 +160,36 @@ Each model was tested on one machine, so this table does not say which model or 
 ### 9.3 The sealed run in numbers
 
 <!-- sealed-run-facts:start -->
-*The sealed run is in progress (phase 1). Numbers as of 2026-12-15 15:34 UTC, made by `tools/make_run_facts.py` from the bookkeeping in branch `sealed-run-state`. They describe the execution only; no result of the study is read.*
+*The sealed run is in progress (phase 1). Numbers as of 2026-12-17 13:01 UTC, made by `tools/make_run_facts.py` from the bookkeeping in branch `sealed-run-state`. They describe the execution only; no result of the study is read.*
 
 | Fact | Value |
 |---|---|
-| AI answers kept (one per task) | 3,169 (`llama3.1:8b` 1,154; `qwen2.5:7b-instruct` 2,015) |
+| AI answers kept (one per task) | 18,711 (`llama3.1:8b` 6,825; `qwen2.5:7b-instruct` 11,886) |
 | Jobs in round 1 (round mode) | 17 jobs, 1,031 answers |
-| Lane jobs ended so far | 13 |
-| Pipeline time of those lane jobs | 68.3 hours on 4-CPU machines without a GPU |
+| Lane jobs ended so far | 110 |
+| Pipeline time of those lane jobs | 556.4 hours on 4-CPU machines without a GPU |
 | AI calls that failed and were asked again later | 824 |
-| Lanes started again by the watchdog or by hand (job lost by GitHub) | 0 |
+| Lanes started again by the watchdog or by hand (job lost by GitHub) | 6 |
 
 **Speed in the run** (lane jobs that used their whole time budget; the time includes the non-AI parts of the pipeline that every job repeats)
 
 | Model | CPU of the machine | Jobs | Answers | Seconds per answer: median job | fastest job | slowest job |
 |---|---|---|---|---|---|---|
-| `llama3.1:8b` | not recorded | 6 | 987 | 113 | 91 | 160 |
-| `qwen2.5:7b-instruct` | not recorded | 7 | 1,151 | 122 | 71 | 208 |
+| `llama3.1:8b` | AMD EPYC 7763 64-Core Processor | 7 | 680 | 193 | 189 | 210 |
+| `llama3.1:8b` | AMD EPYC 9V45 96-Core Processor | 2 | 554 | 68 | 65 | 72 |
+| `llama3.1:8b` | AMD EPYC 9V74 80-Core Processor | 10 | 1,595 | 113 | 111 | 193 |
+| `llama3.1:8b` | INTEL(R) XEON(R) PLATINUM 8573C | 1 | 177 | 107 | 107 | 107 |
+| `llama3.1:8b` | Intel(R) Xeon(R) 6973P-C | 1 | 201 | 94 | 94 | 94 |
+| `llama3.1:8b` | Intel(R) Xeon(R) 6975P-C | 4 | 848 | 89 | 88 | 90 |
+| `llama3.1:8b` | not recorded | 12 | 2,097 | 112 | 70 | 191 |
+| `qwen2.5:7b-instruct` | AMD EPYC 7763 64-Core Processor | 16 | 1,440 | 208 | 205 | 228 |
+| `qwen2.5:7b-instruct` | AMD EPYC 9V45 96-Core Processor | 7 | 1,796 | 74 | 69 | 80 |
+| `qwen2.5:7b-instruct` | AMD EPYC 9V74 80-Core Processor | 11 | 1,659 | 124 | 120 | 144 |
+| `qwen2.5:7b-instruct` | INTEL(R) XEON(R) PLATINUM 8573C | 7 | 958 | 151 | 112 | 180 |
+| `qwen2.5:7b-instruct` | Intel(R) Xeon(R) 6973P-C | 6 | 1,178 | 96 | 91 | 103 |
+| `qwen2.5:7b-instruct` | Intel(R) Xeon(R) 6975P-C | 4 | 790 | 97 | 93 | 97 |
+| `qwen2.5:7b-instruct` | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 1 | 108 | 175 | 175 | 175 |
+| `qwen2.5:7b-instruct` | not recorded | 12 | 2,188 | 101 | 71 | 210 |
 <!-- sealed-run-facts:end -->
 
 ## 10. How to add your own method
