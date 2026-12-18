@@ -3,7 +3,7 @@
 Plan: https://doi.org/10.17605/OSF.IO/CSDQ5 · workflow `.github/workflows/sealed-run.yml` · bookkeeping `tools/sealed_state.py`.
 Answers: `llm_cache.jsonl` (round 1) and `answers/` (one file per lane job; one answer per AI task, sorted by key). The final run reads all of them.
 
-**Now:** phase 2 · **answers so far: 24,122** (llama3.1:8b: 6,825, qwen2.5:7b-instruct: 17,297) · updated 2026-12-18T18:48:07+00:00 UTC
+**Now:** phase 2 · **answers so far: 24,144** (llama3.1:8b: 6,825, qwen2.5:7b-instruct: 17,319) · updated 2026-12-18T18:51:59+00:00 UTC
 
 ## Lanes (at most 15 jobs at once)
 
@@ -32,7 +32,7 @@ Answers: `llm_cache.jsonl` (round 1) and `answers/` (one file per lane job; one 
 | 2 | qwen:5 | qwen2.5:7b-instruct | running | 3 | 293 | 2026-12-18T18:37:03+00:00 | full pass, but other lanes added answers meanwhile: one more pass |
 | 2 | qwen:6 | qwen2.5:7b-instruct | running | 3 | 265 | 2026-12-18T18:45:19+00:00 | full pass, but other lanes added answers meanwhile: one more pass |
 | 2 | qwen:7 | qwen2.5:7b-instruct | running | 2 | 267 | 2026-12-18T18:48:07+00:00 | full pass, but other lanes added answers meanwhile: one more pass |
-| 2 | qwen:8 | qwen2.5:7b-instruct | running | 2 | 265 | 2026-12-18T17:25:59+00:00 | full pass, but other lanes added answers meanwhile: one more pass |
+| 2 | qwen:8 | qwen2.5:7b-instruct | running | 3 | 277 | 2026-12-18T18:51:59+00:00 | full pass, but other lanes added answers meanwhile: one more pass |
 | 2 | qwen:9 | qwen2.5:7b-instruct | running | 2 | 243 | 2026-12-18T18:21:14+00:00 | full pass, but other lanes added answers meanwhile: one more pass |
 | 2 | qwen:10 | qwen2.5:7b-instruct | running | 1 | 206 | 2026-12-18T17:11:18+00:00 | time budget used, 206 new answers: next job goes on |
 | 2 | qwen:11 | qwen2.5:7b-instruct | running | 1 | 181 | 2026-12-18T17:13:56+00:00 | time budget used, 181 new answers: next job goes on |
