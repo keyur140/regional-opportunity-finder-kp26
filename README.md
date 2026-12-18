@@ -3,7 +3,7 @@
 Plan: https://doi.org/10.17605/OSF.IO/CSDQ5 · workflow `.github/workflows/sealed-run.yml` · bookkeeping `tools/sealed_state.py`.
 Answers: `llm_cache.jsonl` (round 1) and `answers/` (one file per lane job; one answer per AI task, sorted by key). The final run reads all of them.
 
-**Now:** phase 1 · **answers so far: 20,353** (llama3.1:8b: 6,825, qwen2.5:7b-instruct: 13,528) · updated 2026-12-18T01:25:24+00:00 UTC
+**Now:** phase 1 · **answers so far: 20,379** (llama3.1:8b: 6,825, qwen2.5:7b-instruct: 13,554) · updated 2026-12-18T04:04:45+00:00 UTC
 
 ## Lanes (at most 15 jobs at once)
 
