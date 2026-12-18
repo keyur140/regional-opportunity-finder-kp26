@@ -3,7 +3,7 @@
 Plan: https://doi.org/10.17605/OSF.IO/CSDQ5 · workflow `.github/workflows/sealed-run.yml` · bookkeeping `tools/sealed_state.py`.
 Answers: `llm_cache.jsonl` (round 1) and `answers/` (one file per lane job; one answer per AI task, sorted by key). The final run reads all of them.
 
-**Now:** phase 1 · **answers so far: 20,462** (llama3.1:8b: 6,825, qwen2.5:7b-instruct: 13,637) · updated 2026-12-18T09:23:40+00:00 UTC
+**Now:** phase 2 · **answers so far: 20,497** (llama3.1:8b: 6,825, qwen2.5:7b-instruct: 13,672) · updated 2026-12-18T11:53:22+00:00 UTC
 
 ## Lanes (at most 15 jobs at once)
 
@@ -15,7 +15,7 @@ Answers: `llm_cache.jsonl` (round 1) and `answers/` (one file per lane job; one 
 | 1 | qwen:3 | qwen2.5:7b-instruct | done | 11 | 1,443 | 2026-12-17T23:49:39+00:00 | done: full pass, every task of this lane has an answer |
 | 1 | qwen:4 | qwen2.5:7b-instruct | done | 11 | 1,436 | 2026-12-17T20:56:44+00:00 | done: full pass, every task of this lane has an answer |
 | 1 | qwen:5 | qwen2.5:7b-instruct | done | 8 | 1,459 | 2026-12-17T03:18:38+00:00 | done: full pass, every task of this lane has an answer |
-| 1 | qwen:6 | qwen2.5:7b-instruct | running | 8 | 1,203 | 2026-12-18T09:23:40+00:00 | time budget used, 83 new answers: next job goes on |
+| 1 | qwen:6 | qwen2.5:7b-instruct | done | 9 | 1,238 | 2026-12-18T11:53:22+00:00 | done: full pass, every task of this lane has an answer; every phase-1 lane is done: phase 2 (written plans) starts |
 | 1 | qwen:7 | qwen2.5:7b-instruct | done | 9 | 1,407 | 2026-12-17T16:11:59+00:00 | done: full pass, every task of this lane has an answer |
 | 1 | qwen:8 | qwen2.5:7b-instruct | done | 10 | 1,458 | 2026-12-18T01:25:24+00:00 | done: full pass, every task of this lane has an answer |
 | 1 | llama:0 | llama3.1:8b | done | 7 | 1,088 | 2026-12-17T02:56:32+00:00 | done: full pass, every task of this lane has an answer |
@@ -24,6 +24,21 @@ Answers: `llm_cache.jsonl` (round 1) and `answers/` (one file per lane job; one 
 | 1 | llama:3 | llama3.1:8b | done | 6 | 1,095 | 2026-12-16T17:03:21+00:00 | done: full pass, every task of this lane has an answer |
 | 1 | llama:4 | llama3.1:8b | done | 7 | 1,064 | 2026-12-17T07:47:29+00:00 | done: full pass, every task of this lane has an answer |
 | 1 | llama:5 | llama3.1:8b | done | 9 | 1,151 | 2026-12-17T10:43:39+00:00 | done: full pass, every task of this lane has an answer |
+| 2 | qwen:0 | qwen2.5:7b-instruct | running | 0 | 0 |  |  |
+| 2 | qwen:1 | qwen2.5:7b-instruct | running | 0 | 0 |  |  |
+| 2 | qwen:2 | qwen2.5:7b-instruct | running | 0 | 0 |  |  |
+| 2 | qwen:3 | qwen2.5:7b-instruct | running | 0 | 0 |  |  |
+| 2 | qwen:4 | qwen2.5:7b-instruct | running | 0 | 0 |  |  |
+| 2 | qwen:5 | qwen2.5:7b-instruct | running | 0 | 0 |  |  |
+| 2 | qwen:6 | qwen2.5:7b-instruct | running | 0 | 0 |  |  |
+| 2 | qwen:7 | qwen2.5:7b-instruct | running | 0 | 0 |  |  |
+| 2 | qwen:8 | qwen2.5:7b-instruct | running | 0 | 0 |  |  |
+| 2 | qwen:9 | qwen2.5:7b-instruct | running | 0 | 0 |  |  |
+| 2 | qwen:10 | qwen2.5:7b-instruct | running | 0 | 0 |  |  |
+| 2 | qwen:11 | qwen2.5:7b-instruct | running | 0 | 0 |  |  |
+| 2 | qwen:12 | qwen2.5:7b-instruct | running | 0 | 0 |  |  |
+| 2 | qwen:13 | qwen2.5:7b-instruct | running | 0 | 0 |  |  |
+| 2 | qwen:14 | qwen2.5:7b-instruct | running | 0 | 0 |  |  |
 
 ## Round mode (before lanes)
 
