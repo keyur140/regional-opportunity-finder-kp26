@@ -153,8 +153,8 @@
      "fails": 0
     },
     "qwen:8": {
-     "state": "running",
-     "runs": 9,
+     "state": "done",
+     "runs": 10,
      "fails": 0
     },
     "qwen:9": {
@@ -5946,6 +5946,28 @@
     "diag": {
      "cpu": "AMD EPYC 9V74 80-Core Processor",
      "min_avail_mb": 8558,
+     "max_swap_used_mb": 0
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
+   },
+   {
+    "utc": "2026-12-19T01:29:03+00:00",
+    "phase": "2",
+    "lane": "qwen:8",
+    "round": 10,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24532,
+    "answers_before": 24532,
+    "seconds": "3178",
+    "runner": "GitHub Actions 1000001373",
+    "run_id": "50416750691",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 8047,
      "max_swap_used_mb": 0
     },
     "decision": "done: full pass, every task of this lane has an answer",
