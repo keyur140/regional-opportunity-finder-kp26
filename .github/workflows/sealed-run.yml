@@ -439,7 +439,8 @@ jobs:
           rm -rf state_ro
           { echo "### Sealed run"; echo '```'; cat calls.txt answers.txt cache_sha.txt; head -40 docs/RESULTS.md; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           mkdir -p final && cp -r "$RUN_DIR" final/ && cp -r results docs/RESULTS.md docs/RESULTS.pdf docs/BENCHMARK.md ollama.txt calls.txt answers.txt cache_sha.txt inputs_check.txt llm_cache.jsonl sealed_run_state.json SEALED_RUN_PROGRESS.md final/
-          mkdir -p final/img && cp docs/img/results_*.png final/img/
+          # pictures exist only when every known-answer check passed (a run that is not valid gets no pictures)
+          mkdir -p final/img && { cp docs/img/results_*.png final/img/ 2>/dev/null || echo "no result pictures (known-answer checks not all passed)"; }
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sealed-run-final
