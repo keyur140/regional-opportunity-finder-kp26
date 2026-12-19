@@ -179,7 +179,7 @@
     },
     "qwen:13": {
      "state": "running",
-     "runs": 7,
+     "runs": 8,
      "fails": 0
     },
     "qwen:14": {
@@ -6019,6 +6019,30 @@
      "qwen:1",
      "qwen:8",
      "qwen:14"
+    ]
+   },
+   {
+    "utc": "2026-12-19T01:49:21+00:00",
+    "phase": "2",
+    "lane": "qwen:13",
+    "round": 8,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24532,
+    "answers_before": 24533,
+    "seconds": "2276",
+    "runner": "GitHub Actions 1000001399",
+    "run_id": "50421593973",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 8199,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:13"
     ]
    }
   ]
