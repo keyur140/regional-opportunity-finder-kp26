@@ -1,0 +1,6600 @@
+{
+ "inputs_run": "49443886167",
+ "code_commit": "df9a7073bbc3d0690986ffd9300c96706055e27e",
+ "finished": {
+  "1": []
+ },
+ "rounds": [
+  {
+   "phase": "1",
+   "round": 1,
+   "utc": "2026-12-15T09:22:05+00:00",
+   "shards_run": 17,
+   "finished_now": 0,
+   "new_answers": 1031,
+   "merge": "1031 answers (llama3.1:8b: 167, qwen2.5:7b-instruct: 864); SHA-256 8ac171dd5db4b25c534246e6e37541f22d708ba05d60826e656a89df9459a521",
+   "next": {
+    "action": "run",
+    "phase": "1",
+    "round": 2,
+    "only": "qwen:0,qwen:1,qwen:2,qwen:3,qwen:4,qwen:5,qwen:6,qwen:7,qwen:8,qwen:9,qwen:10,qwen:11,qwen:12,llama:0,llama:1,llama:2,llama:3,llama:4,llama:5,llama:6"
+   }
+  }
+ ],
+ "lanes": {
+  "layout": {
+   "1": {
+    "qwen": 9,
+    "llama": 6
+   },
+   "2": {
+    "qwen": 15
+   }
+  },
+  "phase": "final",
+  "since": "2026-12-15T09:22:15+00:00",
+  "lanes": {
+   "1": {
+    "qwen:0": {
+     "state": "done",
+     "runs": 9,
+     "fails": 0
+    },
+    "qwen:1": {
+     "state": "done",
+     "runs": 9,
+     "fails": 0
+    },
+    "qwen:2": {
+     "state": "done",
+     "runs": 9,
+     "fails": 0
+    },
+    "qwen:3": {
+     "state": "done",
+     "runs": 11,
+     "fails": 0
+    },
+    "qwen:4": {
+     "state": "done",
+     "runs": 11,
+     "fails": 0
+    },
+    "qwen:5": {
+     "state": "done",
+     "runs": 8,
+     "fails": 0
+    },
+    "qwen:6": {
+     "state": "done",
+     "runs": 9,
+     "fails": 0
+    },
+    "qwen:7": {
+     "state": "done",
+     "runs": 9,
+     "fails": 0
+    },
+    "qwen:8": {
+     "state": "done",
+     "runs": 10,
+     "fails": 0
+    },
+    "llama:0": {
+     "state": "done",
+     "runs": 7,
+     "fails": 0
+    },
+    "llama:1": {
+     "state": "done",
+     "runs": 7,
+     "fails": 0
+    },
+    "llama:2": {
+     "state": "done",
+     "runs": 7,
+     "fails": 0
+    },
+    "llama:3": {
+     "state": "done",
+     "runs": 6,
+     "fails": 0
+    },
+    "llama:4": {
+     "state": "done",
+     "runs": 7,
+     "fails": 0
+    },
+    "llama:5": {
+     "state": "done",
+     "runs": 9,
+     "fails": 0
+    }
+   },
+   "2": {
+    "qwen:0": {
+     "state": "done",
+     "runs": 10,
+     "fails": 0
+    },
+    "qwen:1": {
+     "state": "done",
+     "runs": 8,
+     "fails": 0
+    },
+    "qwen:2": {
+     "state": "done",
+     "runs": 10,
+     "fails": 0
+    },
+    "qwen:3": {
+     "state": "done",
+     "runs": 10,
+     "fails": 0
+    },
+    "qwen:4": {
+     "state": "done",
+     "runs": 10,
+     "fails": 0
+    },
+    "qwen:5": {
+     "state": "done",
+     "runs": 10,
+     "fails": 0
+    },
+    "qwen:6": {
+     "state": "done",
+     "runs": 11,
+     "fails": 0
+    },
+    "qwen:7": {
+     "state": "done",
+     "runs": 9,
+     "fails": 0
+    },
+    "qwen:8": {
+     "state": "done",
+     "runs": 11,
+     "fails": 0
+    },
+    "qwen:9": {
+     "state": "done",
+     "runs": 10,
+     "fails": 0
+    },
+    "qwen:10": {
+     "state": "done",
+     "runs": 10,
+     "fails": 0
+    },
+    "qwen:11": {
+     "state": "done",
+     "runs": 7,
+     "fails": 0
+    },
+    "qwen:12": {
+     "state": "done",
+     "runs": 10,
+     "fails": 0
+    },
+    "qwen:13": {
+     "state": "done",
+     "runs": 9,
+     "fails": 0
+    },
+    "qwen:14": {
+     "state": "done",
+     "runs": 8,
+     "fails": 0
+    }
+   }
+  },
+  "log": [
+   {
+    "utc": "2026-12-15T09:22:15+00:00",
+    "event": "start",
+    "phase": "1",
+    "restart": false,
+    "started": [
+     "qwen:0",
+     "qwen:1",
+     "qwen:2",
+     "qwen:3",
+     "qwen:4",
+     "qwen:5",
+     "qwen:6",
+     "qwen:7",
+     "qwen:8",
+     "llama:0",
+     "llama:1",
+     "llama:2",
+     "llama:3",
+     "llama:4",
+     "llama:5"
+    ]
+   },
+   {
+    "utc": "2026-12-15T14:40:01+00:00",
+    "phase": "1",
+    "lane": "qwen:5",
+    "round": 1,
+    "exit_code": "124",
+    "new_answers": 93,
+    "ai_errors": 0,
+    "start_count": 1031,
+    "answers_before": 1031,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000593",
+    "run_id": "49506949498",
+    "commit": "4e24dd13e63dd17c252a82c25ad8fa71d1f07fa7",
+    "decision": "time budget used, 93 new answers: next job goes on",
+    "next": [
+     "qwen:5"
+    ]
+   },
+   {
+    "utc": "2026-12-15T14:40:35+00:00",
+    "phase": "1",
+    "lane": "qwen:2",
+    "round": 1,
+    "exit_code": "124",
+    "new_answers": 252,
+    "ai_errors": 0,
+    "start_count": 1031,
+    "answers_before": 1124,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000590",
+    "run_id": "49506936265",
+    "commit": "4e24dd13e63dd17c252a82c25ad8fa71d1f07fa7",
+    "decision": "time budget used, 252 new answers: next job goes on",
+    "next": [
+     "qwen:2"
+    ]
+   },
+   {
+    "utc": "2026-12-15T14:40:41+00:00",
+    "phase": "1",
+    "lane": "qwen:3",
+    "round": 1,
+    "exit_code": "124",
+    "new_answers": 91,
+    "ai_errors": 0,
+    "start_count": 1031,
+    "answers_before": 1376,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000591",
+    "run_id": "49506940698",
+    "commit": "4e24dd13e63dd17c252a82c25ad8fa71d1f07fa7",
+    "decision": "time budget used, 91 new answers: next job goes on",
+    "next": [
+     "qwen:3"
+    ]
+   },
+   {
+    "utc": "2026-12-15T14:40:47+00:00",
+    "phase": "1",
+    "lane": "qwen:1",
+    "round": 1,
+    "exit_code": "124",
+    "new_answers": 173,
+    "ai_errors": 0,
+    "start_count": 1031,
+    "answers_before": 1467,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000589",
+    "run_id": "49506931999",
+    "commit": "4e24dd13e63dd17c252a82c25ad8fa71d1f07fa7",
+    "decision": "time budget used, 173 new answers: next job goes on",
+    "next": [
+     "qwen:1"
+    ]
+   },
+   {
+    "utc": "2026-12-15T14:40:54+00:00",
+    "phase": "1",
+    "lane": "qwen:0",
+    "round": 1,
+    "exit_code": "124",
+    "new_answers": 265,
+    "ai_errors": 0,
+    "start_count": 1031,
+    "answers_before": 1640,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000588",
+    "run_id": "49506927105",
+    "commit": "4e24dd13e63dd17c252a82c25ad8fa71d1f07fa7",
+    "decision": "time budget used, 265 new answers: next job goes on",
+    "next": [
+     "qwen:0"
+    ]
+   },
+   {
+    "utc": "2026-12-15T14:41:11+00:00",
+    "phase": "1",
+    "lane": "llama:1",
+    "round": 1,
+    "exit_code": "124",
+    "new_answers": 118,
+    "ai_errors": 0,
+    "start_count": 1031,
+    "answers_before": 1905,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000598",
+    "run_id": "49506970433",
+    "commit": "4e24dd13e63dd17c252a82c25ad8fa71d1f07fa7",
+    "decision": "time budget used, 118 new answers: next job goes on",
+    "next": [
+     "llama:1"
+    ]
+   },
+   {
+    "utc": "2026-12-15T14:41:27+00:00",
+    "phase": "1",
+    "lane": "qwen:7",
+    "round": 1,
+    "exit_code": "124",
+    "new_answers": 155,
+    "ai_errors": 0,
+    "start_count": 1031,
+    "answers_before": 2023,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000595",
+    "run_id": "49506957526",
+    "commit": "4e24dd13e63dd17c252a82c25ad8fa71d1f07fa7",
+    "decision": "time budget used, 155 new answers: next job goes on",
+    "next": [
+     "qwen:7"
+    ]
+   },
+   {
+    "utc": "2026-12-15T14:41:37+00:00",
+    "phase": "1",
+    "lane": "llama:2",
+    "round": 1,
+    "exit_code": "124",
+    "new_answers": 168,
+    "ai_errors": 0,
+    "start_count": 1031,
+    "answers_before": 2178,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000599",
+    "run_id": "49506974527",
+    "commit": "4e24dd13e63dd17c252a82c25ad8fa71d1f07fa7",
+    "decision": "time budget used, 168 new answers: next job goes on",
+    "next": [
+     "llama:2"
+    ]
+   },
+   {
+    "utc": "2026-12-15T14:41:53+00:00",
+    "phase": "1",
+    "lane": "qwen:4",
+    "round": 1,
+    "exit_code": "124",
+    "new_answers": 122,
+    "ai_errors": 0,
+    "start_count": 1031,
+    "answers_before": 2346,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000592",
+    "run_id": "49506945331",
+    "commit": "4e24dd13e63dd17c252a82c25ad8fa71d1f07fa7",
+    "decision": "time budget used, 122 new answers: next job goes on",
+    "next": [
+     "qwen:4"
+    ]
+   },
+   {
+    "utc": "2026-12-15T14:42:40+00:00",
+    "phase": "1",
+    "lane": "llama:3",
+    "round": 1,
+    "exit_code": "124",
+    "new_answers": 189,
+    "ai_errors": 0,
+    "start_count": 1031,
+    "answers_before": 2468,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000600",
+    "run_id": "49506979317",
+    "commit": "4e24dd13e63dd17c252a82c25ad8fa71d1f07fa7",
+    "decision": "time budget used, 189 new answers: next job goes on",
+    "next": [
+     "llama:3"
+    ]
+   },
+   {
+    "utc": "2026-12-15T14:42:55+00:00",
+    "phase": "1",
+    "lane": "llama:4",
+    "round": 1,
+    "exit_code": "124",
+    "new_answers": 168,
+    "ai_errors": 0,
+    "start_count": 1031,
+    "answers_before": 2657,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000601",
+    "run_id": "49506983501",
+    "commit": "4e24dd13e63dd17c252a82c25ad8fa71d1f07fa7",
+    "decision": "time budget used, 168 new answers: next job goes on",
+    "next": [
+     "llama:4"
+    ]
+   },
+   {
+    "utc": "2026-12-15T14:43:32+00:00",
+    "phase": "1",
+    "lane": "llama:0",
+    "round": 1,
+    "exit_code": "124",
+    "new_answers": 208,
+    "ai_errors": 824,
+    "start_count": 1031,
+    "answers_before": 2825,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000597",
+    "run_id": "49506966199",
+    "commit": "4e24dd13e63dd17c252a82c25ad8fa71d1f07fa7",
+    "decision": "time budget used, 208 new answers: next job goes on",
+    "next": [
+     "llama:0"
+    ]
+   },
+   {
+    "utc": "2026-12-15T14:45:55+00:00",
+    "phase": "1",
+    "lane": "llama:5",
+    "round": 1,
+    "exit_code": "124",
+    "new_answers": 136,
+    "ai_errors": 0,
+    "start_count": 1031,
+    "answers_before": 3033,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000602",
+    "run_id": "49506987984",
+    "commit": "4e24dd13e63dd17c252a82c25ad8fa71d1f07fa7",
+    "decision": "time budget used, 136 new answers: next job goes on",
+    "next": [
+     "llama:5"
+    ]
+   },
+   {
+    "utc": "2026-12-15T16:33:25+00:00",
+    "event": "start",
+    "phase": "1",
+    "restart": true,
+    "started": [
+     "qwen:8"
+    ]
+   },
+   {
+    "utc": "2026-12-15T17:21:06+00:00",
+    "event": "start",
+    "phase": "1",
+    "restart": true,
+    "started": [
+     "qwen:6"
+    ]
+   },
+   {
+    "utc": "2026-12-15T20:00:50+00:00",
+    "phase": "1",
+    "lane": "qwen:5",
+    "round": 2,
+    "exit_code": "124",
+    "new_answers": 266,
+    "ai_errors": 0,
+    "start_count": 3033,
+    "answers_before": 3292,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000640",
+    "run_id": "49565719350",
+    "commit": "3cc7a5da3a37ca8aa1a71a524b53cac3a18004a5",
+    "decision": "time budget used, 266 new answers: next job goes on",
+    "next": [
+     "qwen:5"
+    ]
+   },
+   {
+    "utc": "2026-12-15T20:01:05+00:00",
+    "phase": "1",
+    "lane": "qwen:2",
+    "round": 2,
+    "exit_code": "124",
+    "new_answers": 243,
+    "ai_errors": 0,
+    "start_count": 3169,
+    "answers_before": 3558,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000641",
+    "run_id": "49565844738",
+    "commit": "3cc7a5da3a37ca8aa1a71a524b53cac3a18004a5",
+    "decision": "time budget used, 243 new answers: next job goes on",
+    "next": [
+     "qwen:2"
+    ]
+   },
+   {
+    "utc": "2026-12-15T20:02:18+00:00",
+    "phase": "1",
+    "lane": "llama:1",
+    "round": 2,
+    "exit_code": "124",
+    "new_answers": 242,
+    "ai_errors": 0,
+    "start_count": 3169,
+    "answers_before": 3810,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000645",
+    "run_id": "49565975712",
+    "commit": "3cc7a5da3a37ca8aa1a71a524b53cac3a18004a5",
+    "decision": "time budget used, 242 new answers: next job goes on",
+    "next": [
+     "llama:1"
+    ]
+   },
+   {
+    "utc": "2026-12-15T20:02:32+00:00",
+    "phase": "1",
+    "lane": "qwen:0",
+    "round": 2,
+    "exit_code": "124",
+    "new_answers": 233,
+    "ai_errors": 0,
+    "start_count": 3169,
+    "answers_before": 4052,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000644",
+    "run_id": "49565913823",
+    "commit": "3cc7a5da3a37ca8aa1a71a524b53cac3a18004a5",
+    "decision": "time budget used, 233 new answers: next job goes on",
+    "next": [
+     "qwen:0"
+    ]
+   },
+   {
+    "utc": "2026-12-15T20:02:58+00:00",
+    "phase": "1",
+    "lane": "qwen:3",
+    "round": 2,
+    "exit_code": "124",
+    "new_answers": 205,
+    "ai_errors": 0,
+    "start_count": 3169,
+    "answers_before": 4285,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000642",
+    "run_id": "49565867609",
+    "commit": "3cc7a5da3a37ca8aa1a71a524b53cac3a18004a5",
+    "decision": "time budget used, 205 new answers: next job goes on",
+    "next": [
+     "qwen:3"
+    ]
+   },
+   {
+    "utc": "2026-12-15T20:04:23+00:00",
+    "phase": "1",
+    "lane": "llama:2",
+    "round": 2,
+    "exit_code": "124",
+    "new_answers": 199,
+    "ai_errors": 0,
+    "start_count": 3169,
+    "answers_before": 4496,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000647",
+    "run_id": "49566068650",
+    "commit": "3cc7a5da3a37ca8aa1a71a524b53cac3a18004a5",
+    "decision": "time budget used, 199 new answers: next job goes on",
+    "next": [
+     "llama:2"
+    ]
+   },
+   {
+    "utc": "2026-12-15T20:04:59+00:00",
+    "phase": "1",
+    "lane": "llama:3",
+    "round": 2,
+    "exit_code": "124",
+    "new_answers": 270,
+    "ai_errors": 0,
+    "start_count": 3169,
+    "answers_before": 4695,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000649",
+    "run_id": "49566290357",
+    "commit": "3cc7a5da3a37ca8aa1a71a524b53cac3a18004a5",
+    "decision": "time budget used, 270 new answers: next job goes on",
+    "next": [
+     "llama:3"
+    ]
+   },
+   {
+    "utc": "2026-12-15T20:05:04+00:00",
+    "phase": "1",
+    "lane": "qwen:4",
+    "round": 2,
+    "exit_code": "124",
+    "new_answers": 90,
+    "ai_errors": 0,
+    "start_count": 3169,
+    "answers_before": 4965,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000648",
+    "run_id": "49566126078",
+    "commit": "3cc7a5da3a37ca8aa1a71a524b53cac3a18004a5",
+    "decision": "time budget used, 90 new answers: next job goes on",
+    "next": [
+     "qwen:4"
+    ]
+   },
+   {
+    "utc": "2026-12-15T20:06:27+00:00",
+    "phase": "1",
+    "lane": "llama:4",
+    "round": 2,
+    "exit_code": "124",
+    "new_answers": 169,
+    "ai_errors": 0,
+    "start_count": 3169,
+    "answers_before": 5055,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000651",
+    "run_id": "49566345593",
+    "commit": "3cc7a5da3a37ca8aa1a71a524b53cac3a18004a5",
+    "decision": "time budget used, 169 new answers: next job goes on",
+    "next": [
+     "llama:4"
+    ]
+   },
+   {
+    "utc": "2026-12-15T20:11:08+00:00",
+    "phase": "1",
+    "lane": "llama:0",
+    "round": 2,
+    "exit_code": "124",
+    "new_answers": 99,
+    "ai_errors": 0,
+    "start_count": 3169,
+    "answers_before": 5224,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000652",
+    "run_id": "49566474429",
+    "commit": "3cc7a5da3a37ca8aa1a71a524b53cac3a18004a5",
+    "decision": "time budget used, 99 new answers: next job goes on",
+    "next": [
+     "llama:0"
+    ]
+   },
+   {
+    "utc": "2026-12-15T20:18:26+00:00",
+    "event": "start",
+    "phase": "1",
+    "restart": true,
+    "started": [
+     "qwen:1",
+     "qwen:7"
+    ]
+   },
+   {
+    "utc": "2026-12-15T20:38:26+00:00",
+    "phase": "1",
+    "lane": "llama:5",
+    "round": 2,
+    "exit_code": "124",
+    "new_answers": 131,
+    "ai_errors": 0,
+    "start_count": 3169,
+    "answers_before": 5348,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000653",
+    "run_id": "49566994673",
+    "commit": "3cc7a5da3a37ca8aa1a71a524b53cac3a18004a5",
+    "decision": "time budget used, 131 new answers: next job goes on",
+    "next": [
+     "llama:5"
+    ]
+   },
+   {
+    "utc": "2026-12-15T21:56:34+00:00",
+    "phase": "1",
+    "lane": "qwen:8",
+    "round": 1,
+    "exit_code": "124",
+    "new_answers": 154,
+    "ai_errors": 0,
+    "start_count": 3169,
+    "answers_before": 5943,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000673",
+    "run_id": "49590758403",
+    "commit": "9be427fae45057caf974a7b5076b53a55e544383",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 241,
+     "max_swap_used_mb": 1854
+    },
+    "decision": "time budget used, 154 new answers: next job goes on",
+    "next": [
+     "qwen:8"
+    ]
+   },
+   {
+    "utc": "2026-12-15T22:58:26+00:00",
+    "phase": "1",
+    "lane": "qwen:6",
+    "round": 1,
+    "exit_code": "124",
+    "new_answers": 91,
+    "ai_errors": 0,
+    "start_count": 3197,
+    "answers_before": 6295,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000705",
+    "run_id": "49601204197",
+    "commit": "9be427fae45057caf974a7b5076b53a55e544383",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 593,
+     "max_swap_used_mb": 2068
+    },
+    "decision": "time budget used, 91 new answers: next job goes on",
+    "next": [
+     "qwen:6"
+    ]
+   },
+   {
+    "utc": "2026-12-16T01:22:43+00:00",
+    "phase": "1",
+    "lane": "qwen:5",
+    "round": 3,
+    "exit_code": "124",
+    "new_answers": 194,
+    "ai_errors": 0,
+    "start_count": 5224,
+    "answers_before": 7088,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000719",
+    "run_id": "49634253122",
+    "commit": "35020644451958432f888e100029f6a3481eec0a",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6973P-C",
+     "min_avail_mb": 501,
+     "max_swap_used_mb": 2474
+    },
+    "decision": "time budget used, 194 new answers: next job goes on",
+    "next": [
+     "qwen:5"
+    ]
+   },
+   {
+    "utc": "2026-12-16T01:25:25+00:00",
+    "phase": "1",
+    "lane": "qwen:2",
+    "round": 3,
+    "exit_code": "124",
+    "new_answers": 92,
+    "ai_errors": 0,
+    "start_count": 5224,
+    "answers_before": 7104,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000737",
+    "run_id": "49634293516",
+    "commit": "35020644451958432f888e100029f6a3481eec0a",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 622,
+     "max_swap_used_mb": 2525
+    },
+    "decision": "time budget used, 92 new answers: next job goes on",
+    "next": [
+     "qwen:2"
+    ]
+   },
+   {
+    "utc": "2026-12-16T01:27:32+00:00",
+    "phase": "1",
+    "lane": "llama:1",
+    "round": 3,
+    "exit_code": "124",
+    "new_answers": 100,
+    "ai_errors": 0,
+    "start_count": 5323,
+    "answers_before": 7109,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000740",
+    "run_id": "49634539645",
+    "commit": "35020644451958432f888e100029f6a3481eec0a",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 543,
+     "max_swap_used_mb": 2787
+    },
+    "decision": "time budget used, 100 new answers: next job goes on",
+    "next": [
+     "llama:1"
+    ]
+   },
+   {
+    "utc": "2026-12-16T01:28:05+00:00",
+    "phase": "1",
+    "lane": "qwen:0",
+    "round": 3,
+    "exit_code": "124",
+    "new_answers": 89,
+    "ai_errors": 0,
+    "start_count": 5323,
+    "answers_before": 7132,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000743",
+    "run_id": "49634586171",
+    "commit": "35020644451958432f888e100029f6a3481eec0a",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 311,
+     "max_swap_used_mb": 2578
+    },
+    "decision": "time budget used, 89 new answers: next job goes on",
+    "next": [
+     "qwen:0"
+    ]
+   },
+   {
+    "utc": "2026-12-16T01:28:31+00:00",
+    "phase": "1",
+    "lane": "llama:2",
+    "round": 3,
+    "exit_code": "124",
+    "new_answers": 97,
+    "ai_errors": 0,
+    "start_count": 5323,
+    "answers_before": 7136,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000746",
+    "run_id": "49634958578",
+    "commit": "35020644451958432f888e100029f6a3481eec0a",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 154,
+     "max_swap_used_mb": 2254
+    },
+    "decision": "time budget used, 97 new answers: next job goes on",
+    "next": [
+     "llama:2"
+    ]
+   },
+   {
+    "utc": "2026-12-16T01:28:38+00:00",
+    "phase": "1",
+    "lane": "qwen:3",
+    "round": 3,
+    "exit_code": "124",
+    "new_answers": 91,
+    "ai_errors": 0,
+    "start_count": 5323,
+    "answers_before": 7150,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000745",
+    "run_id": "49634671883",
+    "commit": "35020644451958432f888e100029f6a3481eec0a",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 584,
+     "max_swap_used_mb": 2064
+    },
+    "decision": "time budget used, 91 new answers: next job goes on",
+    "next": [
+     "qwen:3"
+    ]
+   },
+   {
+    "utc": "2026-12-16T01:31:03+00:00",
+    "phase": "1",
+    "lane": "qwen:4",
+    "round": 3,
+    "exit_code": "124",
+    "new_answers": 92,
+    "ai_errors": 0,
+    "start_count": 5323,
+    "answers_before": 7155,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000750",
+    "run_id": "49635095358",
+    "commit": "35020644451958432f888e100029f6a3481eec0a",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 561,
+     "max_swap_used_mb": 2184
+    },
+    "decision": "time budget used, 92 new answers: next job goes on",
+    "next": [
+     "qwen:4"
+    ]
+   },
+   {
+    "utc": "2026-12-16T01:31:28+00:00",
+    "phase": "1",
+    "lane": "llama:3",
+    "round": 3,
+    "exit_code": "124",
+    "new_answers": 167,
+    "ai_errors": 0,
+    "start_count": 5323,
+    "answers_before": 7159,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000749",
+    "run_id": "49635089486",
+    "commit": "35020644451958432f888e100029f6a3481eec0a",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 481,
+     "max_swap_used_mb": 2455
+    },
+    "decision": "time budget used, 167 new answers: next job goes on",
+    "next": [
+     "llama:3"
+    ]
+   },
+   {
+    "utc": "2026-12-16T01:35:29+00:00",
+    "phase": "1",
+    "lane": "llama:4",
+    "round": 3,
+    "exit_code": "124",
+    "new_answers": 99,
+    "ai_errors": 0,
+    "start_count": 5323,
+    "answers_before": 7167,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000752",
+    "run_id": "49635386775",
+    "commit": "35020644451958432f888e100029f6a3481eec0a",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 550,
+     "max_swap_used_mb": 2582
+    },
+    "decision": "time budget used, 99 new answers: next job goes on",
+    "next": [
+     "llama:4"
+    ]
+   },
+   {
+    "utc": "2026-12-16T01:37:59+00:00",
+    "phase": "1",
+    "lane": "llama:0",
+    "round": 3,
+    "exit_code": "124",
+    "new_answers": 99,
+    "ai_errors": 0,
+    "start_count": 5333,
+    "answers_before": 7184,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000756",
+    "run_id": "49636353197",
+    "commit": "35020644451958432f888e100029f6a3481eec0a",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 184,
+     "max_swap_used_mb": 2245
+    },
+    "decision": "time budget used, 99 new answers: next job goes on",
+    "next": [
+     "llama:0"
+    ]
+   },
+   {
+    "utc": "2026-12-16T01:42:35+00:00",
+    "phase": "1",
+    "lane": "qwen:7",
+    "round": 2,
+    "exit_code": "124",
+    "new_answers": 273,
+    "ai_errors": 0,
+    "start_count": 5339,
+    "answers_before": 7196,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000765",
+    "run_id": "49637846564",
+    "commit": "35020644451958432f888e100029f6a3481eec0a",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 194,
+     "max_swap_used_mb": 2411
+    },
+    "decision": "time budget used, 273 new answers: next job goes on",
+    "next": [
+     "qwen:7"
+    ]
+   },
+   {
+    "utc": "2026-12-16T01:43:08+00:00",
+    "phase": "1",
+    "lane": "qwen:1",
+    "round": 2,
+    "exit_code": "124",
+    "new_answers": 157,
+    "ai_errors": 0,
+    "start_count": 5344,
+    "answers_before": 7209,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000763",
+    "run_id": "49637842319",
+    "commit": "35020644451958432f888e100029f6a3481eec0a",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 250,
+     "max_swap_used_mb": 2154
+    },
+    "decision": "time budget used, 157 new answers: next job goes on",
+    "next": [
+     "qwen:1"
+    ]
+   },
+   {
+    "utc": "2026-12-16T02:13:49+00:00",
+    "phase": "1",
+    "lane": "llama:5",
+    "round": 3,
+    "exit_code": "124",
+    "new_answers": 98,
+    "ai_errors": 0,
+    "start_count": 5575,
+    "answers_before": 7292,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000785",
+    "run_id": "49641875291",
+    "commit": "35020644451958432f888e100029f6a3481eec0a",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 578,
+     "max_swap_used_mb": 2444
+    },
+    "decision": "time budget used, 98 new answers: next job goes on",
+    "next": [
+     "llama:5"
+    ]
+   },
+   {
+    "utc": "2026-12-16T06:11:53+00:00",
+    "phase": "1",
+    "lane": "qwen:8",
+    "round": 2,
+    "exit_code": "124",
+    "new_answers": 199,
+    "ai_errors": 0,
+    "start_count": 6960,
+    "answers_before": 8728,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000794",
+    "run_id": "49657336317",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6973P-C",
+     "min_avail_mb": 193,
+     "max_swap_used_mb": 2021
+    },
+    "decision": "time budget used, 199 new answers: next job goes on",
+    "next": [
+     "qwen:8"
+    ]
+   },
+   {
+    "utc": "2026-12-16T06:20:01+00:00",
+    "phase": "1",
+    "lane": "qwen:6",
+    "round": 2,
+    "exit_code": "124",
+    "new_answers": 91,
+    "ai_errors": 0,
+    "start_count": 6981,
+    "answers_before": 8797,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000795",
+    "run_id": "49668862519",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 552,
+     "max_swap_used_mb": 2470
+    },
+    "decision": "time budget used, 91 new answers: next job goes on",
+    "next": [
+     "qwen:6"
+    ]
+   },
+   {
+    "utc": "2026-12-16T06:42:12+00:00",
+    "phase": "1",
+    "lane": "qwen:5",
+    "round": 4,
+    "exit_code": "124",
+    "new_answers": 156,
+    "ai_errors": 0,
+    "start_count": 7109,
+    "answers_before": 8928,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000798",
+    "run_id": "49692197514",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+     "min_avail_mb": 558,
+     "max_swap_used_mb": 2234
+    },
+    "decision": "time budget used, 156 new answers: next job goes on",
+    "next": [
+     "qwen:5"
+    ]
+   },
+   {
+    "utc": "2026-12-16T06:46:56+00:00",
+    "phase": "1",
+    "lane": "qwen:2",
+    "round": 4,
+    "exit_code": "124",
+    "new_answers": 131,
+    "ai_errors": 0,
+    "start_count": 7167,
+    "answers_before": 8984,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000807",
+    "run_id": "49692604348",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 556,
+     "max_swap_used_mb": 2576
+    },
+    "decision": "time budget used, 131 new answers: next job goes on",
+    "next": [
+     "qwen:2"
+    ]
+   },
+   {
+    "utc": "2026-12-16T06:49:48+00:00",
+    "phase": "1",
+    "lane": "llama:1",
+    "round": 4,
+    "exit_code": "124",
+    "new_answers": 167,
+    "ai_errors": 0,
+    "start_count": 7167,
+    "answers_before": 8999,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000811",
+    "run_id": "49692910173",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 568,
+     "max_swap_used_mb": 2876
+    },
+    "decision": "time budget used, 167 new answers: next job goes on",
+    "next": [
+     "llama:1"
+    ]
+   },
+   {
+    "utc": "2026-12-16T06:53:43+00:00",
+    "phase": "1",
+    "lane": "qwen:0",
+    "round": 4,
+    "exit_code": "124",
+    "new_answers": 267,
+    "ai_errors": 0,
+    "start_count": 7189,
+    "answers_before": 9007,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000812",
+    "run_id": "49692987629",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 567,
+     "max_swap_used_mb": 2340
+    },
+    "decision": "time budget used, 267 new answers: next job goes on",
+    "next": [
+     "qwen:0"
+    ]
+   },
+   {
+    "utc": "2026-12-16T07:00:11+00:00",
+    "phase": "1",
+    "lane": "llama:2",
+    "round": 4,
+    "exit_code": "124",
+    "new_answers": 214,
+    "ai_errors": 0,
+    "start_count": 7223,
+    "answers_before": 9052,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000813",
+    "run_id": "49693048603",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "min_avail_mb": 473,
+     "max_swap_used_mb": 3538
+    },
+    "decision": "time budget used, 214 new answers: next job goes on",
+    "next": [
+     "llama:2"
+    ]
+   },
+   {
+    "utc": "2026-12-16T07:01:10+00:00",
+    "phase": "1",
+    "lane": "qwen:4",
+    "round": 4,
+    "exit_code": "124",
+    "new_answers": 90,
+    "ai_errors": 0,
+    "start_count": 7223,
+    "answers_before": 9062,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000815",
+    "run_id": "49693429946",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 618,
+     "max_swap_used_mb": 2374
+    },
+    "decision": "time budget used, 90 new answers: next job goes on",
+    "next": [
+     "qwen:4"
+    ]
+   },
+   {
+    "utc": "2026-12-16T07:01:41+00:00",
+    "phase": "1",
+    "lane": "qwen:3",
+    "round": 4,
+    "exit_code": "124",
+    "new_answers": 116,
+    "ai_errors": 0,
+    "start_count": 7223,
+    "answers_before": 9067,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000814",
+    "run_id": "49693064725",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+     "min_avail_mb": 231,
+     "max_swap_used_mb": 2081
+    },
+    "decision": "time budget used, 116 new answers: next job goes on",
+    "next": [
+     "qwen:3"
+    ]
+   },
+   {
+    "utc": "2026-12-16T07:32:19+00:00",
+    "phase": "1",
+    "lane": "llama:3",
+    "round": 4,
+    "exit_code": "124",
+    "new_answers": 293,
+    "ai_errors": 0,
+    "start_count": 7323,
+    "answers_before": 9195,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000816",
+    "run_id": "49693491036",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 490,
+     "max_swap_used_mb": 2492
+    },
+    "decision": "time budget used, 293 new answers: next job goes on",
+    "next": [
+     "llama:3"
+    ]
+   },
+   {
+    "utc": "2026-12-16T09:38:16+00:00",
+    "phase": "1",
+    "lane": "llama:4",
+    "round": 4,
+    "exit_code": "124",
+    "new_answers": 168,
+    "ai_errors": 0,
+    "start_count": 8017,
+    "answers_before": 10142,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000819",
+    "run_id": "49694081200",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 205,
+     "max_swap_used_mb": 2293
+    },
+    "decision": "time budget used, 168 new answers: next job goes on",
+    "next": [
+     "llama:4"
+    ]
+   },
+   {
+    "utc": "2026-12-16T09:39:21+00:00",
+    "phase": "1",
+    "lane": "llama:0",
+    "round": 4,
+    "exit_code": "124",
+    "new_answers": 166,
+    "ai_errors": 0,
+    "start_count": 8017,
+    "answers_before": 10150,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000821",
+    "run_id": "49694449752",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 581,
+     "max_swap_used_mb": 2939
+    },
+    "decision": "time budget used, 166 new answers: next job goes on",
+    "next": [
+     "llama:0"
+    ]
+   },
+   {
+    "utc": "2026-12-16T10:59:23+00:00",
+    "phase": "1",
+    "lane": "qwen:7",
+    "round": 3,
+    "exit_code": "124",
+    "new_answers": 92,
+    "ai_errors": 0,
+    "start_count": 8538,
+    "answers_before": 10722,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000823",
+    "run_id": "49695125793",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 567,
+     "max_swap_used_mb": 2099
+    },
+    "decision": "time budget used, 92 new answers: next job goes on",
+    "next": [
+     "qwen:7"
+    ]
+   },
+   {
+    "utc": "2026-12-16T11:30:20+00:00",
+    "phase": "1",
+    "lane": "qwen:1",
+    "round": 3,
+    "exit_code": "124",
+    "new_answers": 197,
+    "ai_errors": 0,
+    "start_count": 8759,
+    "answers_before": 10926,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000824",
+    "run_id": "49695203015",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6973P-C",
+     "min_avail_mb": 565,
+     "max_swap_used_mb": 2321
+    },
+    "decision": "time budget used, 197 new answers: next job goes on",
+    "next": [
+     "qwen:1"
+    ]
+   },
+   {
+    "utc": "2026-12-16T12:08:46+00:00",
+    "phase": "1",
+    "lane": "qwen:8",
+    "round": 3,
+    "exit_code": "124",
+    "new_answers": 91,
+    "ai_errors": 0,
+    "start_count": 9007,
+    "answers_before": 11195,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000835",
+    "run_id": "49732735411",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 638,
+     "max_swap_used_mb": 2536
+    },
+    "decision": "time budget used, 91 new answers: next job goes on",
+    "next": [
+     "qwen:8"
+    ]
+   },
+   {
+    "utc": "2026-12-16T12:08:54+00:00",
+    "phase": "1",
+    "lane": "llama:5",
+    "round": 4,
+    "exit_code": "124",
+    "new_answers": 261,
+    "ai_errors": 0,
+    "start_count": 9020,
+    "answers_before": 11200,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000831",
+    "run_id": "49699640398",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 217,
+     "max_swap_used_mb": 2389
+    },
+    "decision": "time budget used, 261 new answers: next job goes on",
+    "next": [
+     "llama:5"
+    ]
+   },
+   {
+    "utc": "2026-12-16T12:11:48+00:00",
+    "phase": "1",
+    "lane": "qwen:5",
+    "round": 5,
+    "exit_code": "124",
+    "new_answers": 195,
+    "ai_errors": 0,
+    "start_count": 9033,
+    "answers_before": 11215,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000839",
+    "run_id": "49737168671",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "min_avail_mb": 487,
+     "max_swap_used_mb": 3244
+    },
+    "decision": "time budget used, 195 new answers: next job goes on",
+    "next": [
+     "qwen:5"
+    ]
+   },
+   {
+    "utc": "2026-12-16T12:20:37+00:00",
+    "phase": "1",
+    "lane": "qwen:2",
+    "round": 5,
+    "exit_code": "124",
+    "new_answers": 154,
+    "ai_errors": 0,
+    "start_count": 9101,
+    "answers_before": 11267,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000840",
+    "run_id": "49737858786",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 604,
+     "max_swap_used_mb": 2573
+    },
+    "decision": "time budget used, 154 new answers: next job goes on",
+    "next": [
+     "qwen:2"
+    ]
+   },
+   {
+    "utc": "2026-12-16T12:21:34+00:00",
+    "phase": "1",
+    "lane": "llama:1",
+    "round": 5,
+    "exit_code": "124",
+    "new_answers": 212,
+    "ai_errors": 0,
+    "start_count": 9101,
+    "answers_before": 11274,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000841",
+    "run_id": "49738269030",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "min_avail_mb": 429,
+     "max_swap_used_mb": 4010
+    },
+    "decision": "time budget used, 212 new answers: next job goes on",
+    "next": [
+     "llama:1"
+    ]
+   },
+   {
+    "utc": "2026-12-16T12:23:11+00:00",
+    "phase": "1",
+    "lane": "qwen:0",
+    "round": 5,
+    "exit_code": "124",
+    "new_answers": 197,
+    "ai_errors": 0,
+    "start_count": 9101,
+    "answers_before": 11290,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000844",
+    "run_id": "49738837454",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6973P-C",
+     "min_avail_mb": 584,
+     "max_swap_used_mb": 2363
+    },
+    "decision": "time budget used, 197 new answers: next job goes on",
+    "next": [
+     "qwen:0"
+    ]
+   },
+   {
+    "utc": "2026-12-16T12:28:22+00:00",
+    "phase": "1",
+    "lane": "llama:2",
+    "round": 5,
+    "exit_code": "124",
+    "new_answers": 210,
+    "ai_errors": 0,
+    "start_count": 9101,
+    "answers_before": 11315,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000846",
+    "run_id": "49739745593",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "min_avail_mb": 499,
+     "max_swap_used_mb": 3947
+    },
+    "decision": "time budget used, 210 new answers: next job goes on",
+    "next": [
+     "llama:2"
+    ]
+   },
+   {
+    "utc": "2026-12-16T12:51:24+00:00",
+    "phase": "1",
+    "lane": "qwen:4",
+    "round": 5,
+    "exit_code": "124",
+    "new_answers": 169,
+    "ai_errors": 0,
+    "start_count": 9253,
+    "answers_before": 11418,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000848",
+    "run_id": "49739909097",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+     "min_avail_mb": 568,
+     "max_swap_used_mb": 2307
+    },
+    "decision": "time budget used, 169 new answers: next job goes on",
+    "next": [
+     "qwen:4"
+    ]
+   },
+   {
+    "utc": "2026-12-16T14:31:23+00:00",
+    "phase": "1",
+    "lane": "llama:3",
+    "round": 5,
+    "exit_code": "124",
+    "new_answers": 157,
+    "ai_errors": 0,
+    "start_count": 9972,
+    "answers_before": 12003,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000850",
+    "run_id": "49744653500",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 174,
+     "max_swap_used_mb": 2975
+    },
+    "decision": "time budget used, 157 new answers: next job goes on",
+    "next": [
+     "llama:3"
+    ]
+   },
+   {
+    "utc": "2026-12-16T14:37:19+00:00",
+    "phase": "1",
+    "lane": "qwen:3",
+    "round": 5,
+    "exit_code": "124",
+    "new_answers": 90,
+    "ai_errors": 0,
+    "start_count": 9996,
+    "answers_before": 12037,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000849",
+    "run_id": "49739988340",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 526,
+     "max_swap_used_mb": 2465
+    },
+    "decision": "time budget used, 90 new answers: next job goes on",
+    "next": [
+     "qwen:3"
+    ]
+   },
+   {
+    "utc": "2026-12-16T14:58:20+00:00",
+    "phase": "1",
+    "lane": "llama:4",
+    "round": 5,
+    "exit_code": "124",
+    "new_answers": 201,
+    "ai_errors": 0,
+    "start_count": 10158,
+    "answers_before": 12144,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000852",
+    "run_id": "49766014120",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6973P-C",
+     "min_avail_mb": 215,
+     "max_swap_used_mb": 2758
+    },
+    "decision": "time budget used, 201 new answers: next job goes on",
+    "next": [
+     "llama:4"
+    ]
+   },
+   {
+    "utc": "2026-12-16T16:48:52+00:00",
+    "phase": "1",
+    "lane": "llama:0",
+    "round": 5,
+    "exit_code": "124",
+    "new_answers": 98,
+    "ai_errors": 0,
+    "start_count": 10949,
+    "answers_before": 12782,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000855",
+    "run_id": "49766206270",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 536,
+     "max_swap_used_mb": 2447
+    },
+    "decision": "time budget used, 98 new answers: next job goes on",
+    "next": [
+     "llama:0"
+    ]
+   },
+   {
+    "utc": "2026-12-16T17:03:21+00:00",
+    "phase": "1",
+    "lane": "llama:3",
+    "round": 6,
+    "exit_code": "0",
+    "new_answers": 19,
+    "ai_errors": 0,
+    "start_count": 12247,
+    "answers_before": 12852,
+    "seconds": "6309",
+    "runner": "GitHub Actions 1000000875",
+    "run_id": "49820606109",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+     "min_avail_mb": 1042,
+     "max_swap_used_mb": 0
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
+   },
+   {
+    "utc": "2026-12-16T17:04:04+00:00",
+    "phase": "1",
+    "lane": "qwen:7",
+    "round": 4,
+    "exit_code": "124",
+    "new_answers": 152,
+    "ai_errors": 0,
+    "start_count": 11065,
+    "answers_before": 12852,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000858",
+    "run_id": "49780770048",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 535,
+     "max_swap_used_mb": 1924
+    },
+    "decision": "time budget used, 152 new answers: next job goes on",
+    "next": [
+     "qwen:7"
+    ]
+   },
+   {
+    "utc": "2026-12-16T17:22:18+00:00",
+    "phase": "1",
+    "lane": "qwen:1",
+    "round": 4,
+    "exit_code": "124",
+    "new_answers": 148,
+    "ai_errors": 0,
+    "start_count": 11182,
+    "answers_before": 12962,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000860",
+    "run_id": "49786341121",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 572,
+     "max_swap_used_mb": 2239
+    },
+    "decision": "time budget used, 148 new answers: next job goes on",
+    "next": [
+     "qwen:1"
+    ]
+   },
+   {
+    "utc": "2026-12-16T17:40:28+00:00",
+    "phase": "1",
+    "lane": "qwen:8",
+    "round": 4,
+    "exit_code": "124",
+    "new_answers": 154,
+    "ai_errors": 0,
+    "start_count": 11312,
+    "answers_before": 13074,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000866",
+    "run_id": "49793056284",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 197,
+     "max_swap_used_mb": 1839
+    },
+    "decision": "time budget used, 154 new answers: next job goes on",
+    "next": [
+     "qwen:8"
+    ]
+   },
+   {
+    "utc": "2026-12-16T17:42:14+00:00",
+    "phase": "1",
+    "lane": "qwen:5",
+    "round": 6,
+    "exit_code": "124",
+    "new_answers": 168,
+    "ai_errors": 0,
+    "start_count": 11312,
+    "answers_before": 13093,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000868",
+    "run_id": "49793601763",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+     "min_avail_mb": 550,
+     "max_swap_used_mb": 2643
+    },
+    "decision": "time budget used, 168 new answers: next job goes on",
+    "next": [
+     "qwen:5"
+    ]
+   },
+   {
+    "utc": "2026-12-16T17:42:58+00:00",
+    "phase": "1",
+    "lane": "llama:5",
+    "round": 5,
+    "exit_code": "124",
+    "new_answers": 168,
+    "ai_errors": 0,
+    "start_count": 11315,
+    "answers_before": 13112,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000867",
+    "run_id": "49793083142",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 545,
+     "max_swap_used_mb": 2942
+    },
+    "decision": "time budget used, 168 new answers: next job goes on",
+    "next": [
+     "llama:5"
+    ]
+   },
+   {
+    "utc": "2026-12-16T17:45:41+00:00",
+    "phase": "1",
+    "lane": "qwen:2",
+    "round": 6,
+    "exit_code": "124",
+    "new_answers": 208,
+    "ai_errors": 0,
+    "start_count": 11335,
+    "answers_before": 13130,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000869",
+    "run_id": "49795210858",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6973P-C",
+     "min_avail_mb": 468,
+     "max_swap_used_mb": 2264
+    },
+    "decision": "time budget used, 208 new answers: next job goes on",
+    "next": [
+     "qwen:2"
+    ]
+   },
+   {
+    "utc": "2026-12-16T17:47:05+00:00",
+    "phase": "1",
+    "lane": "llama:1",
+    "round": 6,
+    "exit_code": "124",
+    "new_answers": 177,
+    "ai_errors": 0,
+    "start_count": 11335,
+    "answers_before": 13140,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000870",
+    "run_id": "49795386647",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+     "min_avail_mb": 207,
+     "max_swap_used_mb": 2525
+    },
+    "decision": "time budget used, 177 new answers: next job goes on",
+    "next": [
+     "llama:1"
+    ]
+   },
+   {
+    "utc": "2026-12-16T18:10:03+00:00",
+    "phase": "1",
+    "lane": "qwen:0",
+    "round": 6,
+    "exit_code": "124",
+    "new_answers": 88,
+    "ai_errors": 0,
+    "start_count": 11436,
+    "answers_before": 13239,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000871",
+    "run_id": "49795681933",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 608,
+     "max_swap_used_mb": 2295
+    },
+    "decision": "time budget used, 88 new answers: next job goes on",
+    "next": [
+     "qwen:0"
+    ]
+   },
+   {
+    "utc": "2026-12-16T19:57:32+00:00",
+    "phase": "1",
+    "lane": "llama:2",
+    "round": 6,
+    "exit_code": "124",
+    "new_answers": 165,
+    "ai_errors": 0,
+    "start_count": 12042,
+    "answers_before": 13840,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000873",
+    "run_id": "49796621081",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 475,
+     "max_swap_used_mb": 2785
+    },
+    "decision": "time budget used, 165 new answers: next job goes on",
+    "next": [
+     "llama:2"
+    ]
+   },
+   {
+    "utc": "2026-12-16T20:16:39+00:00",
+    "phase": "1",
+    "lane": "qwen:4",
+    "round": 6,
+    "exit_code": "124",
+    "new_answers": 183,
+    "ai_errors": 0,
+    "start_count": 12153,
+    "answers_before": 13967,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000874",
+    "run_id": "49800842224",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6973P-C",
+     "min_avail_mb": 563,
+     "max_swap_used_mb": 2556
+    },
+    "decision": "time budget used, 183 new answers: next job goes on",
+    "next": [
+     "qwen:4"
+    ]
+   },
+   {
+    "utc": "2026-12-16T20:16:49+00:00",
+    "event": "start",
+    "phase": "1",
+    "restart": true,
+    "started": [
+     "qwen:6",
+     "llama:4"
+    ]
+   },
+   {
+    "utc": "2026-12-16T21:39:59+00:00",
+    "phase": "1",
+    "lane": "qwen:3",
+    "round": 6,
+    "exit_code": "124",
+    "new_answers": 153,
+    "ai_errors": 0,
+    "start_count": 12611,
+    "answers_before": 14492,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000876",
+    "run_id": "49821875634",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 568,
+     "max_swap_used_mb": 2294
+    },
+    "decision": "time budget used, 153 new answers: next job goes on",
+    "next": [
+     "qwen:3"
+    ]
+   },
+   {
+    "utc": "2026-12-16T21:41:23+00:00",
+    "phase": "1",
+    "lane": "llama:1",
+    "round": 7,
+    "exit_code": "0",
+    "new_answers": 120,
+    "ai_errors": 0,
+    "start_count": 13449,
+    "answers_before": 14510,
+    "seconds": "10100",
+    "runner": "GitHub Actions 1000000900",
+    "run_id": "49863486223",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 170,
+     "max_swap_used_mb": 3165
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
+   },
+   {
+    "utc": "2026-12-16T22:24:41+00:00",
+    "phase": "1",
+    "lane": "llama:0",
+    "round": 6,
+    "exit_code": "124",
+    "new_answers": 212,
+    "ai_errors": 0,
+    "start_count": 12913,
+    "answers_before": 14778,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000879",
+    "run_id": "49850922344",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "min_avail_mb": 485,
+     "max_swap_used_mb": 3511
+    },
+    "decision": "time budget used, 212 new answers: next job goes on",
+    "next": [
+     "llama:0"
+    ]
+   },
+   {
+    "utc": "2026-12-16T22:38:37+00:00",
+    "phase": "1",
+    "lane": "qwen:7",
+    "round": 5,
+    "exit_code": "124",
+    "new_answers": 88,
+    "ai_errors": 0,
+    "start_count": 12980,
+    "answers_before": 14857,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000883",
+    "run_id": "49854182601",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 552,
+     "max_swap_used_mb": 2281
+    },
+    "decision": "time budget used, 88 new answers: next job goes on",
+    "next": [
+     "qwen:7"
+    ]
+   },
+   {
+    "utc": "2026-12-16T22:58:53+00:00",
+    "phase": "1",
+    "lane": "qwen:1",
+    "round": 5,
+    "exit_code": "124",
+    "new_answers": 91,
+    "ai_errors": 0,
+    "start_count": 13120,
+    "answers_before": 14989,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000889",
+    "run_id": "49858221243",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 631,
+     "max_swap_used_mb": 2119
+    },
+    "decision": "time budget used, 91 new answers: next job goes on",
+    "next": [
+     "qwen:1"
+    ]
+   },
+   {
+    "utc": "2026-12-16T23:00:53+00:00",
+    "phase": "1",
+    "lane": "qwen:8",
+    "round": 5,
+    "exit_code": "124",
+    "new_answers": 251,
+    "ai_errors": 0,
+    "start_count": 13140,
+    "answers_before": 15019,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000891",
+    "run_id": "49862088982",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 339,
+     "max_swap_used_mb": 2648
+    },
+    "decision": "time budget used, 251 new answers: next job goes on",
+    "next": [
+     "qwen:8"
+    ]
+   },
+   {
+    "utc": "2026-12-16T23:03:45+00:00",
+    "phase": "1",
+    "lane": "llama:5",
+    "round": 6,
+    "exit_code": "124",
+    "new_answers": 169,
+    "ai_errors": 0,
+    "start_count": 13148,
+    "answers_before": 15050,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000895",
+    "run_id": "49862612112",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 460,
+     "max_swap_used_mb": 2500
+    },
+    "decision": "time budget used, 169 new answers: next job goes on",
+    "next": [
+     "llama:5"
+    ]
+   },
+   {
+    "utc": "2026-12-16T23:04:11+00:00",
+    "phase": "1",
+    "lane": "qwen:5",
+    "round": 7,
+    "exit_code": "124",
+    "new_answers": 196,
+    "ai_errors": 0,
+    "start_count": 13148,
+    "answers_before": 15064,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000893",
+    "run_id": "49862461713",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "min_avail_mb": 504,
+     "max_swap_used_mb": 3287
+    },
+    "decision": "time budget used, 196 new answers: next job goes on",
+    "next": [
+     "qwen:5"
+    ]
+   },
+   {
+    "utc": "2026-12-16T23:42:44+00:00",
+    "phase": "1",
+    "lane": "qwen:2",
+    "round": 7,
+    "exit_code": "124",
+    "new_answers": 204,
+    "ai_errors": 0,
+    "start_count": 13306,
+    "answers_before": 15282,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000899",
+    "run_id": "49863194013",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "min_avail_mb": 513,
+     "max_swap_used_mb": 3109
+    },
+    "decision": "time budget used, 204 new answers: next job goes on",
+    "next": [
+     "qwen:2"
+    ]
+   },
+   {
+    "utc": "2026-12-17T00:14:38+00:00",
+    "phase": "1",
+    "lane": "llama:2",
+    "round": 7,
+    "exit_code": "0",
+    "new_answers": 51,
+    "ai_errors": 0,
+    "start_count": 13860,
+    "answers_before": 15480,
+    "seconds": "15047",
+    "runner": "GitHub Actions 1000000904",
+    "run_id": "49890833431",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 571,
+     "max_swap_used_mb": 3294
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
+   },
+   {
+    "utc": "2026-12-17T01:12:08+00:00",
+    "phase": "1",
+    "lane": "qwen:0",
+    "round": 7,
+    "exit_code": "124",
+    "new_answers": 125,
+    "ai_errors": 0,
+    "start_count": 13840,
+    "answers_before": 15862,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000901",
+    "run_id": "49868291766",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+     "min_avail_mb": 613,
+     "max_swap_used_mb": 2373
+    },
+    "decision": "time budget used, 125 new answers: next job goes on",
+    "next": [
+     "qwen:0"
+    ]
+   },
+   {
+    "utc": "2026-12-17T01:35:22+00:00",
+    "phase": "1",
+    "lane": "qwen:4",
+    "round": 7,
+    "exit_code": "124",
+    "new_answers": 152,
+    "ai_errors": 0,
+    "start_count": 13977,
+    "answers_before": 15986,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000906",
+    "run_id": "49894849706",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 235,
+     "max_swap_used_mb": 2460
+    },
+    "decision": "time budget used, 152 new answers: next job goes on",
+    "next": [
+     "qwen:4"
+    ]
+   },
+   {
+    "utc": "2026-12-17T02:14:59+00:00",
+    "phase": "1",
+    "lane": "qwen:6",
+    "round": 3,
+    "exit_code": "124",
+    "new_answers": 245,
+    "ai_errors": 0,
+    "start_count": 14207,
+    "answers_before": 16203,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000908",
+    "run_id": "49894882144",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 599,
+     "max_swap_used_mb": 2090
+    },
+    "decision": "time budget used, 245 new answers: next job goes on",
+    "next": [
+     "qwen:6"
+    ]
+   },
+   {
+    "utc": "2026-12-17T02:56:32+00:00",
+    "phase": "1",
+    "lane": "llama:0",
+    "round": 7,
+    "exit_code": "0",
+    "new_answers": 206,
+    "ai_errors": 0,
+    "start_count": 14857,
+    "answers_before": 16405,
+    "seconds": "15536",
+    "runner": "GitHub Actions 1000000915",
+    "run_id": "49920328711",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 266,
+     "max_swap_used_mb": 3575
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
+   },
+   {
+    "utc": "2026-12-17T02:58:25+00:00",
+    "phase": "1",
+    "lane": "llama:4",
+    "round": 6,
+    "exit_code": "124",
+    "new_answers": 170,
+    "ai_errors": 0,
+    "start_count": 14510,
+    "answers_before": 16414,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000909",
+    "run_id": "49894887096",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 531,
+     "max_swap_used_mb": 2879
+    },
+    "decision": "time budget used, 170 new answers: next job goes on",
+    "next": [
+     "llama:4"
+    ]
+   },
+   {
+    "utc": "2026-12-17T02:59:48+00:00",
+    "phase": "1",
+    "lane": "qwen:3",
+    "round": 7,
+    "exit_code": "124",
+    "new_answers": 91,
+    "ai_errors": 0,
+    "start_count": 14522,
+    "answers_before": 16423,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000910",
+    "run_id": "49911569381",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 204,
+     "max_swap_used_mb": 2359
+    },
+    "decision": "time budget used, 91 new answers: next job goes on",
+    "next": [
+     "qwen:3"
+    ]
+   },
+   {
+    "utc": "2026-12-17T03:18:38+00:00",
+    "phase": "1",
+    "lane": "qwen:5",
+    "round": 8,
+    "exit_code": "0",
+    "new_answers": 191,
+    "ai_errors": 0,
+    "start_count": 15079,
+    "answers_before": 16503,
+    "seconds": "15073",
+    "runner": "GitHub Actions 1000000922",
+    "run_id": "49927549476",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 206,
+     "max_swap_used_mb": 2549
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
+   },
+   {
+    "utc": "2026-12-17T03:56:36+00:00",
+    "phase": "1",
+    "lane": "qwen:7",
+    "round": 6,
+    "exit_code": "124",
+    "new_answers": 256,
+    "ai_errors": 0,
+    "start_count": 14887,
+    "answers_before": 16660,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000916",
+    "run_id": "49922940461",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 212,
+     "max_swap_used_mb": 2363
+    },
+    "decision": "time budget used, 256 new answers: next job goes on",
+    "next": [
+     "qwen:7"
+    ]
+   },
+   {
+    "utc": "2026-12-17T04:19:32+00:00",
+    "phase": "1",
+    "lane": "qwen:1",
+    "round": 6,
+    "exit_code": "124",
+    "new_answers": 108,
+    "ai_errors": 0,
+    "start_count": 15073,
+    "answers_before": 16751,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000919",
+    "run_id": "49926581187",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+     "min_avail_mb": 499,
+     "max_swap_used_mb": 2382
+    },
+    "decision": "time budget used, 108 new answers: next job goes on",
+    "next": [
+     "qwen:1"
+    ]
+   },
+   {
+    "utc": "2026-12-17T04:19:46+00:00",
+    "phase": "1",
+    "lane": "qwen:8",
+    "round": 6,
+    "exit_code": "124",
+    "new_answers": 119,
+    "ai_errors": 0,
+    "start_count": 15073,
+    "answers_before": 16758,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000920",
+    "run_id": "49926940983",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+     "min_avail_mb": 541,
+     "max_swap_used_mb": 2382
+    },
+    "decision": "time budget used, 119 new answers: next job goes on",
+    "next": [
+     "qwen:8"
+    ]
+   },
+   {
+    "utc": "2026-12-17T04:21:24+00:00",
+    "phase": "1",
+    "lane": "llama:5",
+    "round": 7,
+    "exit_code": "124",
+    "new_answers": 97,
+    "ai_errors": 0,
+    "start_count": 15079,
+    "answers_before": 16777,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000921",
+    "run_id": "49927469924",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 560,
+     "max_swap_used_mb": 2520
+    },
+    "decision": "time budget used, 97 new answers: next job goes on",
+    "next": [
+     "llama:5"
+    ]
+   },
+   {
+    "utc": "2026-12-17T06:31:03+00:00",
+    "phase": "1",
+    "lane": "qwen:2",
+    "round": 8,
+    "exit_code": "124",
+    "new_answers": 105,
+    "ai_errors": 0,
+    "start_count": 15868,
+    "answers_before": 17365,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000936",
+    "run_id": "49934247238",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+     "min_avail_mb": 510,
+     "max_swap_used_mb": 2479
+    },
+    "decision": "time budget used, 105 new answers: next job goes on",
+    "next": [
+     "qwen:2"
+    ]
+   },
+   {
+    "utc": "2026-12-17T07:33:06+00:00",
+    "phase": "1",
+    "lane": "qwen:0",
+    "round": 8,
+    "exit_code": "124",
+    "new_answers": 83,
+    "ai_errors": 0,
+    "start_count": 16234,
+    "answers_before": 17645,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000939",
+    "run_id": "49948450180",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 636,
+     "max_swap_used_mb": 2841
+    },
+    "decision": "time budget used, 83 new answers: next job goes on",
+    "next": [
+     "qwen:0"
+    ]
+   },
+   {
+    "utc": "2026-12-17T07:47:29+00:00",
+    "phase": "1",
+    "lane": "llama:4",
+    "round": 7,
+    "exit_code": "0",
+    "new_answers": 89,
+    "ai_errors": 0,
+    "start_count": 16445,
+    "answers_before": 17734,
+    "seconds": "17058",
+    "runner": "GitHub Actions 1000000944",
+    "run_id": "49963694394",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+     "min_avail_mb": 190,
+     "max_swap_used_mb": 3911
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
+   },
+   {
+    "utc": "2026-12-17T08:00:22+00:00",
+    "phase": "1",
+    "lane": "qwen:4",
+    "round": 8,
+    "exit_code": "124",
+    "new_answers": 153,
+    "ai_errors": 0,
+    "start_count": 16378,
+    "answers_before": 17754,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000941",
+    "run_id": "49951917633",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 597,
+     "max_swap_used_mb": 2347
+    },
+    "decision": "time budget used, 153 new answers: next job goes on",
+    "next": [
+     "qwen:4"
+    ]
+   },
+   {
+    "utc": "2026-12-17T08:03:43+00:00",
+    "phase": "1",
+    "lane": "qwen:2",
+    "round": 9,
+    "exit_code": "0",
+    "new_answers": 19,
+    "ai_errors": 0,
+    "start_count": 17370,
+    "answers_before": 17797,
+    "seconds": "5332",
+    "runner": "GitHub Actions 1000000960",
+    "run_id": "49992646881",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 1511,
+     "max_swap_used_mb": 0
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
+   },
+   {
+    "utc": "2026-12-17T08:15:56+00:00",
+    "phase": "1",
+    "lane": "qwen:6",
+    "round": 4,
+    "exit_code": "124",
+    "new_answers": 195,
+    "ai_errors": 0,
+    "start_count": 16428,
+    "answers_before": 17818,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000942",
+    "run_id": "49957645060",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "min_avail_mb": 702,
+     "max_swap_used_mb": 3736
+    },
+    "decision": "time budget used, 195 new answers: next job goes on",
+    "next": [
+     "qwen:6"
+    ]
+   },
+   {
+    "utc": "2026-12-17T08:36:55+00:00",
+    "phase": "1",
+    "lane": "qwen:3",
+    "round": 8,
+    "exit_code": "124",
+    "new_answers": 90,
+    "ai_errors": 0,
+    "start_count": 16518,
+    "answers_before": 17888,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000945",
+    "run_id": "49963867013",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 572,
+     "max_swap_used_mb": 2402
+    },
+    "decision": "time budget used, 90 new answers: next job goes on",
+    "next": [
+     "qwen:3"
+    ]
+   },
+   {
+    "utc": "2026-12-17T09:14:46+00:00",
+    "phase": "1",
+    "lane": "qwen:7",
+    "round": 7,
+    "exit_code": "124",
+    "new_answers": 151,
+    "ai_errors": 0,
+    "start_count": 16678,
+    "answers_before": 18038,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000948",
+    "run_id": "49971683900",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 573,
+     "max_swap_used_mb": 2165
+    },
+    "decision": "time budget used, 151 new answers: next job goes on",
+    "next": [
+     "qwen:7"
+    ]
+   },
+   {
+    "utc": "2026-12-17T09:17:43+00:00",
+    "phase": "1",
+    "lane": "qwen:0",
+    "round": 9,
+    "exit_code": "0",
+    "new_answers": 28,
+    "ai_errors": 0,
+    "start_count": 17654,
+    "answers_before": 18057,
+    "seconds": "6042",
+    "runner": "GitHub Actions 1000000963",
+    "run_id": "50001722538",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+     "min_avail_mb": 867,
+     "max_swap_used_mb": 251
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
+   },
+   {
+    "utc": "2026-12-17T09:37:45+00:00",
+    "phase": "1",
+    "lane": "qwen:1",
+    "round": 7,
+    "exit_code": "124",
+    "new_answers": 268,
+    "ai_errors": 0,
+    "start_count": 16788,
+    "answers_before": 18129,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000951",
+    "run_id": "49974771766",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 627,
+     "max_swap_used_mb": 2443
+    },
+    "decision": "time budget used, 268 new answers: next job goes on",
+    "next": [
+     "qwen:1"
+    ]
+   },
+   {
+    "utc": "2026-12-17T09:38:34+00:00",
+    "phase": "1",
+    "lane": "qwen:8",
+    "round": 7,
+    "exit_code": "124",
+    "new_answers": 236,
+    "ai_errors": 0,
+    "start_count": 16796,
+    "answers_before": 18141,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000952",
+    "run_id": "49974802252",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 562,
+     "max_swap_used_mb": 2274
+    },
+    "decision": "time budget used, 236 new answers: next job goes on",
+    "next": [
+     "qwen:8"
+    ]
+   },
+   {
+    "utc": "2026-12-17T09:39:34+00:00",
+    "phase": "1",
+    "lane": "llama:5",
+    "round": 8,
+    "exit_code": "124",
+    "new_answers": 90,
+    "ai_errors": 0,
+    "start_count": 16796,
+    "answers_before": 18152,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000953",
+    "run_id": "49975025283",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 312,
+     "max_swap_used_mb": 3221
+    },
+    "decision": "time budget used, 90 new answers: next job goes on",
+    "next": [
+     "llama:5"
+    ]
+   },
+   {
+    "utc": "2026-12-17T10:43:39+00:00",
+    "phase": "1",
+    "lane": "llama:5",
+    "round": 9,
+    "exit_code": "0",
+    "new_answers": 1,
+    "ai_errors": 0,
+    "start_count": 18179,
+    "answers_before": 18340,
+    "seconds": "3641",
+    "runner": "GitHub Actions 1000000977",
+    "run_id": "50022796069",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+     "min_avail_mb": 5330,
+     "max_swap_used_mb": 0
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
+   },
+   {
+    "utc": "2026-12-17T13:19:08+00:00",
+    "phase": "1",
+    "lane": "qwen:4",
+    "round": 9,
+    "exit_code": "124",
+    "new_answers": 154,
+    "ai_errors": 0,
+    "start_count": 17817,
+    "answers_before": 18756,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000965",
+    "run_id": "50005793143",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 570,
+     "max_swap_used_mb": 2239
+    },
+    "decision": "time budget used, 154 new answers: next job goes on",
+    "next": [
+     "qwen:4"
+    ]
+   },
+   {
+    "utc": "2026-12-17T13:36:45+00:00",
+    "phase": "1",
+    "lane": "qwen:6",
+    "round": 5,
+    "exit_code": "124",
+    "new_answers": 105,
+    "ai_errors": 0,
+    "start_count": 17841,
+    "answers_before": 18810,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000966",
+    "run_id": "50008328553",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+     "min_avail_mb": 656,
+     "max_swap_used_mb": 2557
+    },
+    "decision": "time budget used, 105 new answers: next job goes on",
+    "next": [
+     "qwen:6"
+    ]
+   },
+   {
+    "utc": "2026-12-17T13:54:54+00:00",
+    "phase": "1",
+    "lane": "qwen:3",
+    "round": 9,
+    "exit_code": "124",
+    "new_answers": 190,
+    "ai_errors": 0,
+    "start_count": 17895,
+    "answers_before": 18857,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000969",
+    "run_id": "50011847318",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6973P-C",
+     "min_avail_mb": 652,
+     "max_swap_used_mb": 2418
+    },
+    "decision": "time budget used, 190 new answers: next job goes on",
+    "next": [
+     "qwen:3"
+    ]
+   },
+   {
+    "utc": "2026-12-17T14:36:40+00:00",
+    "phase": "1",
+    "lane": "qwen:7",
+    "round": 8,
+    "exit_code": "124",
+    "new_answers": 195,
+    "ai_errors": 0,
+    "start_count": 18070,
+    "answers_before": 18963,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000974",
+    "run_id": "50018377787",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "min_avail_mb": 275,
+     "max_swap_used_mb": 3711
+    },
+    "decision": "time budget used, 195 new answers: next job goes on",
+    "next": [
+     "qwen:7"
+    ]
+   },
+   {
+    "utc": "2026-12-17T14:56:39+00:00",
+    "phase": "1",
+    "lane": "qwen:8",
+    "round": 8,
+    "exit_code": "124",
+    "new_answers": 90,
+    "ai_errors": 0,
+    "start_count": 18168,
+    "answers_before": 19031,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000000976",
+    "run_id": "50022622592",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 261,
+     "max_swap_used_mb": 2052
+    },
+    "decision": "time budget used, 90 new answers: next job goes on",
+    "next": [
+     "qwen:8"
+    ]
+   },
+   {
+    "utc": "2026-12-17T14:56:57+00:00",
+    "phase": "1",
+    "lane": "qwen:1",
+    "round": 8,
+    "exit_code": "124",
+    "new_answers": 119,
+    "ai_errors": 0,
+    "start_count": 18173,
+    "answers_before": 19035,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000000975",
+    "run_id": "50022487823",
+    "commit": "734576018016e26a0cb423236ac310e334622b25",
+    "diag": {
+     "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+     "min_avail_mb": 644,
+     "max_swap_used_mb": 2433
+    },
+    "decision": "time budget used, 119 new answers: next job goes on",
+    "next": [
+     "qwen:1"
+    ]
+   },
+   {
+    "utc": "2026-12-17T16:11:59+00:00",
+    "phase": "1",
+    "lane": "qwen:7",
+    "round": 9,
+    "exit_code": "0",
+    "new_answers": 45,
+    "ai_errors": 0,
+    "start_count": 19031,
+    "answers_before": 19307,
+    "seconds": "5056",
+    "runner": "GitHub Actions 1000001018",
+    "run_id": "50077702411",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 630,
+     "max_swap_used_mb": 1112
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
+   },
+   {
+    "utc": "2026-12-17T18:38:23+00:00",
+    "phase": "1",
+    "lane": "qwen:4",
+    "round": 10,
+    "exit_code": "124",
+    "new_answers": 151,
+    "ai_errors": 0,
+    "start_count": 18810,
+    "answers_before": 19768,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000001002",
+    "run_id": "50062230946",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 559,
+     "max_swap_used_mb": 2521
+    },
+    "decision": "time budget used, 151 new answers: next job goes on",
+    "next": [
+     "qwen:4"
+    ]
+   },
+   {
+    "utc": "2026-12-17T18:55:13+00:00",
+    "phase": "1",
+    "lane": "qwen:6",
+    "round": 6,
+    "exit_code": "124",
+    "new_answers": 249,
+    "ai_errors": 0,
+    "start_count": 18815,
+    "answers_before": 19829,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000001004",
+    "run_id": "50065603576",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 570,
+     "max_swap_used_mb": 2320
+    },
+    "decision": "time budget used, 249 new answers: next job goes on",
+    "next": [
+     "qwen:6"
+    ]
+   },
+   {
+    "utc": "2026-12-17T19:13:11+00:00",
+    "phase": "1",
+    "lane": "qwen:3",
+    "round": 10,
+    "exit_code": "124",
+    "new_answers": 248,
+    "ai_errors": 0,
+    "start_count": 18866,
+    "answers_before": 19878,
+    "seconds": "18900",
+    "runner": "GitHub Actions 1000001007",
+    "run_id": "50069119017",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 524,
+     "max_swap_used_mb": 2191
+    },
+    "decision": "time budget used, 248 new answers: next job goes on",
+    "next": [
+     "qwen:3"
+    ]
+   },
+   {
+    "utc": "2026-12-17T20:07:23+00:00",
+    "phase": "1",
+    "lane": "qwen:1",
+    "round": 9,
+    "exit_code": "0",
+    "new_answers": 221,
+    "ai_errors": 0,
+    "start_count": 19073,
+    "answers_before": 20014,
+    "seconds": "18391",
+    "runner": "GitHub Actions 1000001020",
+    "run_id": "50081907994",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 153,
+     "max_swap_used_mb": 2694
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
+   },
+   {
+    "utc": "2026-12-17T20:16:34+00:00",
+    "phase": "1",
+    "lane": "qwen:8",
+    "round": 9,
+    "exit_code": "124",
+    "new_answers": 89,
+    "ai_errors": 0,
+    "start_count": 19073,
+    "answers_before": 20018,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000001019",
+    "run_id": "50081850276",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 580,
+     "max_swap_used_mb": 2288
+    },
+    "decision": "time budget used, 89 new answers: next job goes on",
+    "next": [
+     "qwen:8"
+    ]
+   },
+   {
+    "utc": "2026-12-17T20:56:44+00:00",
+    "phase": "1",
+    "lane": "qwen:4",
+    "round": 11,
+    "exit_code": "0",
+    "new_answers": 80,
+    "ai_errors": 0,
+    "start_count": 19823,
+    "answers_before": 20078,
+    "seconds": "8096",
+    "runner": "GitHub Actions 1000001031",
+    "run_id": "50128436393",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 515,
+     "max_swap_used_mb": 499
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
+   },
+   {
+    "utc": "2026-12-17T23:49:39+00:00",
+    "phase": "1",
+    "lane": "qwen:3",
+    "round": 11,
+    "exit_code": "0",
+    "new_answers": 78,
+    "ai_errors": 0,
+    "start_count": 19889,
+    "answers_before": 20270,
+    "seconds": "16362",
+    "runner": "GitHub Actions 1000001041",
+    "run_id": "50135416402",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+     "min_avail_mb": 374,
+     "max_swap_used_mb": 619
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
+   },
+   {
+    "utc": "2026-12-18T00:14:07+00:00",
+    "phase": "1",
+    "lane": "qwen:6",
+    "round": 7,
+    "exit_code": "124",
+    "new_answers": 144,
+    "ai_errors": 0,
+    "start_count": 19858,
+    "answers_before": 20290,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000001033",
+    "run_id": "50131779123",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 592,
+     "max_swap_used_mb": 2624
+    },
+    "decision": "time budget used, 144 new answers: next job goes on",
+    "next": [
+     "qwen:6"
+    ]
+   },
+   {
+    "utc": "2026-12-18T01:25:24+00:00",
+    "phase": "1",
+    "lane": "qwen:8",
+    "round": 10,
+    "exit_code": "0",
+    "new_answers": 75,
+    "ai_errors": 0,
+    "start_count": 20039,
+    "answers_before": 20352,
+    "seconds": "18350",
+    "runner": "GitHub Actions 1000001047",
+    "run_id": "50148029467",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 831,
+     "max_swap_used_mb": 895
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
+   },
+   {
+    "utc": "2026-12-18T04:04:45+00:00",
+    "event": "start",
+    "phase": "1",
+    "restart": true,
+    "started": [
+     "qwen:6"
+    ]
+   },
+   {
+    "utc": "2026-12-18T09:23:40+00:00",
+    "phase": "1",
+    "lane": "qwen:6",
+    "round": 8,
+    "exit_code": "124",
+    "new_answers": 83,
+    "ai_errors": 0,
+    "start_count": 20379,
+    "answers_before": 20458,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000001128",
+    "run_id": "50221919988",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 621,
+     "max_swap_used_mb": 2642
+    },
+    "decision": "time budget used, 83 new answers: next job goes on",
+    "next": [
+     "qwen:6"
+    ]
+   },
+   {
+    "utc": "2026-12-18T11:53:22+00:00",
+    "phase": "1",
+    "lane": "qwen:6",
+    "round": 9,
+    "exit_code": "0",
+    "new_answers": 35,
+    "ai_errors": 0,
+    "start_count": 20462,
+    "answers_before": 20495,
+    "seconds": "8744",
+    "runner": "GitHub Actions 1000001143",
+    "run_id": "50265738979",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+     "min_avail_mb": 741,
+     "max_swap_used_mb": 431
+    },
+    "decision": "done: full pass, every task of this lane has an answer; every phase-1 lane is done: phase 2 (written plans) starts",
+    "next": [
+     "qwen:0",
+     "qwen:1",
+     "qwen:2",
+     "qwen:3",
+     "qwen:4",
+     "qwen:5",
+     "qwen:6",
+     "qwen:7",
+     "qwen:8",
+     "qwen:9",
+     "qwen:10",
+     "qwen:11",
+     "qwen:12",
+     "qwen:13",
+     "qwen:14"
+    ]
+   },
+   {
+    "utc": "2026-12-18T14:37:44+00:00",
+    "phase": "2",
+    "lane": "qwen:0",
+    "round": 1,
+    "exit_code": "0",
+    "new_answers": 188,
+    "ai_errors": 0,
+    "start_count": 20497,
+    "answers_before": 22117,
+    "seconds": "9581",
+    "runner": "GitHub Actions 1000001155",
+    "run_id": "50289757682",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 736,
+     "max_swap_used_mb": 2405
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:0"
+    ]
+   },
+   {
+    "utc": "2026-12-18T14:46:28+00:00",
+    "phase": "2",
+    "lane": "qwen:5",
+    "round": 1,
+    "exit_code": "0",
+    "new_answers": 227,
+    "ai_errors": 0,
+    "start_count": 20497,
+    "answers_before": 22306,
+    "seconds": "10157",
+    "runner": "GitHub Actions 1000001160",
+    "run_id": "50289775782",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 656,
+     "max_swap_used_mb": 3358
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:5"
+    ]
+   },
+   {
+    "utc": "2026-12-18T15:15:55+00:00",
+    "phase": "2",
+    "lane": "qwen:12",
+    "round": 1,
+    "exit_code": "0",
+    "new_answers": 179,
+    "ai_errors": 0,
+    "start_count": 20497,
+    "answers_before": 22581,
+    "seconds": "11923",
+    "runner": "GitHub Actions 1000001167",
+    "run_id": "50289802116",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 665,
+     "max_swap_used_mb": 1891
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:12"
+    ]
+   },
+   {
+    "utc": "2026-12-18T15:25:38+00:00",
+    "phase": "2",
+    "lane": "qwen:3",
+    "round": 1,
+    "exit_code": "0",
+    "new_answers": 188,
+    "ai_errors": 0,
+    "start_count": 20497,
+    "answers_before": 22828,
+    "seconds": "12486",
+    "runner": "GitHub Actions 1000001158",
+    "run_id": "50289768740",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 595,
+     "max_swap_used_mb": 2071
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:3"
+    ]
+   },
+   {
+    "utc": "2026-12-18T15:31:21+00:00",
+    "phase": "2",
+    "lane": "qwen:6",
+    "round": 1,
+    "exit_code": "0",
+    "new_answers": 193,
+    "ai_errors": 0,
+    "start_count": 20497,
+    "answers_before": 22837,
+    "seconds": "12849",
+    "runner": "GitHub Actions 1000001161",
+    "run_id": "50289779430",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 745,
+     "max_swap_used_mb": 933
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:6"
+    ]
+   },
+   {
+    "utc": "2026-12-18T15:37:33+00:00",
+    "phase": "2",
+    "lane": "qwen:2",
+    "round": 1,
+    "exit_code": "0",
+    "new_answers": 174,
+    "ai_errors": 0,
+    "start_count": 20497,
+    "answers_before": 22903,
+    "seconds": "13118",
+    "runner": "GitHub Actions 1000001157",
+    "run_id": "50289764928",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "min_avail_mb": 753,
+     "max_swap_used_mb": 2169
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:2"
+    ]
+   },
+   {
+    "utc": "2026-12-18T15:41:17+00:00",
+    "phase": "2",
+    "lane": "qwen:4",
+    "round": 1,
+    "exit_code": "0",
+    "new_answers": 179,
+    "ai_errors": 0,
+    "start_count": 20497,
+    "answers_before": 22991,
+    "seconds": "13455",
+    "runner": "GitHub Actions 1000001159",
+    "run_id": "50289772122",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "min_avail_mb": 795,
+     "max_swap_used_mb": 2964
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:4"
+    ]
+   },
+   {
+    "utc": "2026-12-18T15:50:04+00:00",
+    "phase": "2",
+    "lane": "qwen:9",
+    "round": 1,
+    "exit_code": "0",
+    "new_answers": 181,
+    "ai_errors": 0,
+    "start_count": 20497,
+    "answers_before": 23047,
+    "seconds": "13898",
+    "runner": "GitHub Actions 1000001164",
+    "run_id": "50289790199",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "min_avail_mb": 618,
+     "max_swap_used_mb": 1571
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:9"
+    ]
+   },
+   {
+    "utc": "2026-12-18T15:50:54+00:00",
+    "phase": "2",
+    "lane": "qwen:8",
+    "round": 1,
+    "exit_code": "0",
+    "new_answers": 216,
+    "ai_errors": 0,
+    "start_count": 20497,
+    "answers_before": 23064,
+    "seconds": "13975",
+    "runner": "GitHub Actions 1000001163",
+    "run_id": "50289786735",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 643,
+     "max_swap_used_mb": 3366
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:8"
+    ]
+   },
+   {
+    "utc": "2026-12-18T16:00:10+00:00",
+    "phase": "2",
+    "lane": "qwen:0",
+    "round": 2,
+    "exit_code": "0",
+    "new_answers": 29,
+    "ai_errors": 0,
+    "start_count": 22306,
+    "answers_before": 23143,
+    "seconds": "4470",
+    "runner": "GitHub Actions 1000001199",
+    "run_id": "50317343310",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "min_avail_mb": 3258,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:0"
+    ]
+   },
+   {
+    "utc": "2026-12-18T16:10:10+00:00",
+    "phase": "2",
+    "lane": "qwen:7",
+    "round": 1,
+    "exit_code": "0",
+    "new_answers": 207,
+    "ai_errors": 0,
+    "start_count": 20497,
+    "answers_before": 23192,
+    "seconds": "15108",
+    "runner": "GitHub Actions 1000001162",
+    "run_id": "50289782902",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "min_avail_mb": 788,
+     "max_swap_used_mb": 4281
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:7"
+    ]
+   },
+   {
+    "utc": "2026-12-18T16:12:18+00:00",
+    "phase": "2",
+    "lane": "qwen:5",
+    "round": 2,
+    "exit_code": "0",
+    "new_answers": 29,
+    "ai_errors": 0,
+    "start_count": 22320,
+    "answers_before": 23224,
+    "seconds": "4892",
+    "runner": "GitHub Actions 1000001200",
+    "run_id": "50318939459",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 4067,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:5"
+    ]
+   },
+   {
+    "utc": "2026-12-18T16:48:35+00:00",
+    "phase": "2",
+    "lane": "qwen:1",
+    "round": 1,
+    "exit_code": "0",
+    "new_answers": 197,
+    "ai_errors": 0,
+    "start_count": 20497,
+    "answers_before": 23384,
+    "seconds": "17525",
+    "runner": "GitHub Actions 1000001156",
+    "run_id": "50289761369",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 693,
+     "max_swap_used_mb": 1991
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:1"
+    ]
+   },
+   {
+    "utc": "2026-12-18T17:07:59+00:00",
+    "phase": "2",
+    "lane": "qwen:14",
+    "round": 1,
+    "exit_code": "0",
+    "new_answers": 206,
+    "ai_errors": 0,
+    "start_count": 20497,
+    "answers_before": 23514,
+    "seconds": "17149",
+    "runner": "GitHub Actions 1000001169",
+    "run_id": "50289808997",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 804,
+     "max_swap_used_mb": 2957
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:14"
+    ]
+   },
+   {
+    "utc": "2026-12-18T17:11:18+00:00",
+    "phase": "2",
+    "lane": "qwen:10",
+    "round": 1,
+    "exit_code": "124",
+    "new_answers": 206,
+    "ai_errors": 0,
+    "start_count": 20497,
+    "answers_before": 23535,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000001165",
+    "run_id": "50289794210",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 685,
+     "max_swap_used_mb": 1777
+    },
+    "decision": "time budget used, 206 new answers: next job goes on",
+    "next": [
+     "qwen:10"
+    ]
+   },
+   {
+    "utc": "2026-12-18T17:13:56+00:00",
+    "phase": "2",
+    "lane": "qwen:11",
+    "round": 1,
+    "exit_code": "124",
+    "new_answers": 181,
+    "ai_errors": 0,
+    "start_count": 20497,
+    "answers_before": 23591,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000001166",
+    "run_id": "50289798064",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+     "min_avail_mb": 684,
+     "max_swap_used_mb": 1350
+    },
+    "decision": "time budget used, 181 new answers: next job goes on",
+    "next": [
+     "qwen:11"
+    ]
+   },
+   {
+    "utc": "2026-12-18T17:20:07+00:00",
+    "phase": "2",
+    "lane": "qwen:13",
+    "round": 1,
+    "exit_code": "124",
+    "new_answers": 210,
+    "ai_errors": 0,
+    "start_count": 20497,
+    "answers_before": 23621,
+    "seconds": "18901",
+    "runner": "GitHub Actions 1000001168",
+    "run_id": "50289805735",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 744,
+     "max_swap_used_mb": 2763
+    },
+    "decision": "time budget used, 210 new answers: next job goes on",
+    "next": [
+     "qwen:13"
+    ]
+   },
+   {
+    "utc": "2026-12-18T17:25:59+00:00",
+    "phase": "2",
+    "lane": "qwen:8",
+    "round": 2,
+    "exit_code": "0",
+    "new_answers": 49,
+    "ai_errors": 0,
+    "start_count": 23225,
+    "answers_before": 23663,
+    "seconds": "4341",
+    "runner": "GitHub Actions 1000001225",
+    "run_id": "50331146760",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 3155,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:8"
+    ]
+   },
+   {
+    "utc": "2026-12-18T17:32:19+00:00",
+    "phase": "2",
+    "lane": "qwen:2",
+    "round": 2,
+    "exit_code": "0",
+    "new_answers": 51,
+    "ai_errors": 0,
+    "start_count": 23077,
+    "answers_before": 23714,
+    "seconds": "5745",
+    "runner": "GitHub Actions 1000001221",
+    "run_id": "50328590802",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "min_avail_mb": 3784,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:2"
+    ]
+   },
+   {
+    "utc": "2026-12-18T17:46:57+00:00",
+    "phase": "2",
+    "lane": "qwen:12",
+    "round": 2,
+    "exit_code": "0",
+    "new_answers": 63,
+    "ai_errors": 0,
+    "start_count": 22837,
+    "answers_before": 23806,
+    "seconds": "8275",
+    "runner": "GitHub Actions 1000001208",
+    "run_id": "50324446439",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 2692,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:12"
+    ]
+   },
+   {
+    "utc": "2026-12-18T17:55:00+00:00",
+    "phase": "2",
+    "lane": "qwen:6",
+    "round": 2,
+    "exit_code": "0",
+    "new_answers": 59,
+    "ai_errors": 0,
+    "start_count": 23047,
+    "answers_before": 23850,
+    "seconds": "7741",
+    "runner": "GitHub Actions 1000001213",
+    "run_id": "50327400719",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 2509,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:6"
+    ]
+   },
+   {
+    "utc": "2026-12-18T17:55:12+00:00",
+    "phase": "2",
+    "lane": "qwen:0",
+    "round": 3,
+    "exit_code": "0",
+    "new_answers": 23,
+    "ai_errors": 0,
+    "start_count": 23257,
+    "answers_before": 23857,
+    "seconds": "5851",
+    "runner": "GitHub Actions 1000001228",
+    "run_id": "50332873477",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+     "min_avail_mb": 3524,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:0"
+    ]
+   },
+   {
+    "utc": "2026-12-18T18:05:34+00:00",
+    "phase": "2",
+    "lane": "qwen:3",
+    "round": 2,
+    "exit_code": "0",
+    "new_answers": 63,
+    "ai_errors": 0,
+    "start_count": 22995,
+    "answers_before": 23899,
+    "seconds": "8642",
+    "runner": "GitHub Actions 1000001211",
+    "run_id": "50326306615",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 2328,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:3"
+    ]
+   },
+   {
+    "utc": "2026-12-18T18:11:32+00:00",
+    "phase": "2",
+    "lane": "qwen:4",
+    "round": 2,
+    "exit_code": "0",
+    "new_answers": 54,
+    "ai_errors": 0,
+    "start_count": 23077,
+    "answers_before": 23902,
+    "seconds": "8262",
+    "runner": "GitHub Actions 1000001222",
+    "run_id": "50329298825",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+     "min_avail_mb": 3382,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:4"
+    ]
+   },
+   {
+    "utc": "2026-12-18T18:21:14+00:00",
+    "phase": "2",
+    "lane": "qwen:9",
+    "round": 2,
+    "exit_code": "0",
+    "new_answers": 62,
+    "ai_errors": 0,
+    "start_count": 23176,
+    "answers_before": 23952,
+    "seconds": "8290",
+    "runner": "GitHub Actions 1000001224",
+    "run_id": "50330983212",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 2306,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:9"
+    ]
+   },
+   {
+    "utc": "2026-12-18T18:37:03+00:00",
+    "phase": "2",
+    "lane": "qwen:5",
+    "round": 3,
+    "exit_code": "0",
+    "new_answers": 37,
+    "ai_errors": 0,
+    "start_count": 23546,
+    "answers_before": 24005,
+    "seconds": "5068",
+    "runner": "GitHub Actions 1000001234",
+    "run_id": "50335183909",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 3997,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:5"
+    ]
+   },
+   {
+    "utc": "2026-12-18T18:45:19+00:00",
+    "phase": "2",
+    "lane": "qwen:6",
+    "round": 3,
+    "exit_code": "0",
+    "new_answers": 13,
+    "ai_errors": 0,
+    "start_count": 23868,
+    "answers_before": 24102,
+    "seconds": "2712",
+    "runner": "GitHub Actions 1000001250",
+    "run_id": "50354630217",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 4705,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:6"
+    ]
+   },
+   {
+    "utc": "2026-12-18T18:48:07+00:00",
+    "phase": "2",
+    "lane": "qwen:7",
+    "round": 2,
+    "exit_code": "0",
+    "new_answers": 60,
+    "ai_errors": 0,
+    "start_count": 23305,
+    "answers_before": 24110,
+    "seconds": "8095",
+    "runner": "GitHub Actions 1000001229",
+    "run_id": "50334782505",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 2467,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:7"
+    ]
+   },
+   {
+    "utc": "2026-12-18T18:51:59+00:00",
+    "phase": "2",
+    "lane": "qwen:8",
+    "round": 3,
+    "exit_code": "0",
+    "new_answers": 12,
+    "ai_errors": 0,
+    "start_count": 23820,
+    "answers_before": 24141,
+    "seconds": "3737",
+    "runner": "GitHub Actions 1000001244",
+    "run_id": "50349265579",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 3965,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:8"
+    ]
+   },
+   {
+    "utc": "2026-12-18T18:53:18+00:00",
+    "phase": "2",
+    "lane": "qwen:2",
+    "round": 3,
+    "exit_code": "0",
+    "new_answers": 12,
+    "ai_errors": 0,
+    "start_count": 23820,
+    "answers_before": 24154,
+    "seconds": "3673",
+    "runner": "GitHub Actions 1000001247",
+    "run_id": "50350446338",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 5626,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:2"
+    ]
+   },
+   {
+    "utc": "2026-12-18T18:55:45+00:00",
+    "phase": "2",
+    "lane": "qwen:13",
+    "round": 2,
+    "exit_code": "0",
+    "new_answers": 62,
+    "ai_errors": 0,
+    "start_count": 23742,
+    "answers_before": 24156,
+    "seconds": "4696",
+    "runner": "GitHub Actions 1000001242",
+    "run_id": "50348143990",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 3020,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:13"
+    ]
+   },
+   {
+    "utc": "2026-12-18T19:03:16+00:00",
+    "phase": "2",
+    "lane": "qwen:14",
+    "round": 2,
+    "exit_code": "0",
+    "new_answers": 64,
+    "ai_errors": 0,
+    "start_count": 23621,
+    "answers_before": 24223,
+    "seconds": "6258",
+    "runner": "GitHub Actions 1000001237",
+    "run_id": "50345841496",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 3030,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:14"
+    ]
+   },
+   {
+    "utc": "2026-12-18T19:10:34+00:00",
+    "phase": "2",
+    "lane": "qwen:4",
+    "round": 3,
+    "exit_code": "0",
+    "new_answers": 9,
+    "ai_errors": 0,
+    "start_count": 23966,
+    "answers_before": 24262,
+    "seconds": "2764",
+    "runner": "GitHub Actions 1000001256",
+    "run_id": "50357672349",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 4754,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:4"
+    ]
+   },
+   {
+    "utc": "2026-12-18T19:15:30+00:00",
+    "phase": "2",
+    "lane": "qwen:3",
+    "round": 3,
+    "exit_code": "0",
+    "new_answers": 12,
+    "ai_errors": 0,
+    "start_count": 23940,
+    "answers_before": 24270,
+    "seconds": "3425",
+    "runner": "GitHub Actions 1000001254",
+    "run_id": "50356571233",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "min_avail_mb": 4043,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:3"
+    ]
+   },
+   {
+    "utc": "2026-12-18T19:23:39+00:00",
+    "phase": "2",
+    "lane": "qwen:12",
+    "round": 3,
+    "exit_code": "0",
+    "new_answers": 19,
+    "ai_errors": 0,
+    "start_count": 23868,
+    "answers_before": 24310,
+    "seconds": "5100",
+    "runner": "GitHub Actions 1000001248",
+    "run_id": "50353163943",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+     "min_avail_mb": 4019,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:12"
+    ]
+   },
+   {
+    "utc": "2026-12-18T19:25:52+00:00",
+    "phase": "2",
+    "lane": "qwen:0",
+    "round": 4,
+    "exit_code": "0",
+    "new_answers": 13,
+    "ai_errors": 0,
+    "start_count": 23902,
+    "answers_before": 24330,
+    "seconds": "4607",
+    "runner": "GitHub Actions 1000001252",
+    "run_id": "50354668431",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 5708,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:0"
+    ]
+   },
+   {
+    "utc": "2026-12-18T19:39:53+00:00",
+    "phase": "2",
+    "lane": "qwen:9",
+    "round": 3,
+    "exit_code": "0",
+    "new_answers": 15,
+    "ai_errors": 0,
+    "start_count": 24131,
+    "answers_before": 24377,
+    "seconds": "2984",
+    "runner": "GitHub Actions 1000001258",
+    "run_id": "50359471524",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 4261,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:9"
+    ]
+   },
+   {
+    "utc": "2026-12-18T19:40:37+00:00",
+    "phase": "2",
+    "lane": "qwen:5",
+    "round": 4,
+    "exit_code": "0",
+    "new_answers": 4,
+    "ai_errors": 0,
+    "start_count": 24183,
+    "answers_before": 24390,
+    "seconds": "2593",
+    "runner": "GitHub Actions 1000001261",
+    "run_id": "50362394257",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 4210,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:5"
+    ]
+   },
+   {
+    "utc": "2026-12-18T19:44:11+00:00",
+    "phase": "2",
+    "lane": "qwen:8",
+    "round": 4,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24245,
+    "answers_before": 24393,
+    "seconds": "2225",
+    "runner": "GitHub Actions 1000001265",
+    "run_id": "50365092730",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 8267,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:8"
+    ]
+   },
+   {
+    "utc": "2026-12-18T19:45:17+00:00",
+    "phase": "2",
+    "lane": "qwen:10",
+    "round": 2,
+    "exit_code": "0",
+    "new_answers": 65,
+    "ai_errors": 0,
+    "start_count": 23663,
+    "answers_before": 24409,
+    "seconds": "8428",
+    "runner": "GitHub Actions 1000001239",
+    "run_id": "50346467263",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 2474,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:10"
+    ]
+   },
+   {
+    "utc": "2026-12-18T19:52:22+00:00",
+    "phase": "2",
+    "lane": "qwen:1",
+    "round": 2,
+    "exit_code": "0",
+    "new_answers": 68,
+    "ai_errors": 0,
+    "start_count": 23621,
+    "answers_before": 24426,
+    "seconds": "9296",
+    "runner": "GitHub Actions 1000001236",
+    "run_id": "50342167266",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+     "min_avail_mb": 3088,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:1"
+    ]
+   },
+   {
+    "utc": "2026-12-18T19:58:47+00:00",
+    "phase": "2",
+    "lane": "qwen:6",
+    "round": 4,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24198,
+    "answers_before": 24436,
+    "seconds": "3656",
+    "runner": "GitHub Actions 1000001262",
+    "run_id": "50363891162",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+     "min_avail_mb": 9143,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:6"
+    ]
+   },
+   {
+    "utc": "2026-12-18T19:59:56+00:00",
+    "phase": "2",
+    "lane": "qwen:7",
+    "round": 3,
+    "exit_code": "0",
+    "new_answers": 11,
+    "ai_errors": 0,
+    "start_count": 24223,
+    "answers_before": 24436,
+    "seconds": "3608",
+    "runner": "GitHub Actions 1000001263",
+    "run_id": "50364400206",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 4822,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:7"
+    ]
+   },
+   {
+    "utc": "2026-12-18T20:03:00+00:00",
+    "phase": "2",
+    "lane": "qwen:10",
+    "round": 3,
+    "exit_code": null,
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": null,
+    "answers_before": 24447,
+    "seconds": "",
+    "runner": "GitHub Actions 1000001288",
+    "run_id": "50374689733",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor"
+    },
+    "decision": "job failed (exit code none): trying again",
+    "next": [
+     "qwen:10"
+    ]
+   },
+   {
+    "utc": "2026-12-18T20:03:36+00:00",
+    "phase": "2",
+    "lane": "qwen:8",
+    "round": 5,
+    "exit_code": null,
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": null,
+    "answers_before": 24447,
+    "seconds": "",
+    "runner": "GitHub Actions 1000001287",
+    "run_id": "50374493170",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor"
+    },
+    "decision": "job failed (exit code none): trying again",
+    "next": [
+     "qwen:8"
+    ]
+   },
+   {
+    "utc": "2026-12-18T20:11:04+00:00",
+    "phase": "2",
+    "lane": "qwen:3",
+    "round": 4,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24362,
+    "answers_before": 24463,
+    "seconds": "2125",
+    "runner": "GitHub Actions 1000001274",
+    "run_id": "50369351696",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 9366,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:3"
+    ]
+   },
+   {
+    "utc": "2026-12-18T20:19:01+00:00",
+    "phase": "2",
+    "lane": "qwen:14",
+    "round": 3,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24343,
+    "answers_before": 24463,
+    "seconds": "3061",
+    "runner": "GitHub Actions 1000001270",
+    "run_id": "50367123313",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 8987,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:14"
+    ]
+   },
+   {
+    "utc": "2026-12-18T20:24:04+00:00",
+    "phase": "2",
+    "lane": "qwen:2",
+    "round": 4,
+    "exit_code": "0",
+    "new_answers": 5,
+    "ai_errors": 0,
+    "start_count": 24270,
+    "answers_before": 24463,
+    "seconds": "4123",
+    "runner": "GitHub Actions 1000001267",
+    "run_id": "50365330149",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 4351,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:2"
+    ]
+   },
+   {
+    "utc": "2026-12-18T20:24:08+00:00",
+    "phase": "2",
+    "lane": "qwen:0",
+    "round": 5,
+    "exit_code": "0",
+    "new_answers": 1,
+    "ai_errors": 0,
+    "start_count": 24410,
+    "answers_before": 24468,
+    "seconds": "2242",
+    "runner": "GitHub Actions 1000001281",
+    "run_id": "50371230569",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 6449,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:0"
+    ]
+   },
+   {
+    "utc": "2026-12-18T20:27:12+00:00",
+    "phase": "2",
+    "lane": "qwen:13",
+    "round": 3,
+    "exit_code": "0",
+    "new_answers": 2,
+    "ai_errors": 0,
+    "start_count": 24310,
+    "answers_before": 24469,
+    "seconds": "3972",
+    "runner": "GitHub Actions 1000001269",
+    "run_id": "50365772294",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 4463,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:13"
+    ]
+   },
+   {
+    "utc": "2026-12-18T20:28:36+00:00",
+    "phase": "2",
+    "lane": "qwen:11",
+    "round": 2,
+    "exit_code": "0",
+    "new_answers": 91,
+    "ai_errors": 0,
+    "start_count": 23714,
+    "answers_before": 24471,
+    "seconds": "10718",
+    "runner": "GitHub Actions 1000001240",
+    "run_id": "50346971180",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 1802,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:11"
+    ]
+   },
+   {
+    "utc": "2026-12-18T20:35:52+00:00",
+    "phase": "2",
+    "lane": "qwen:12",
+    "round": 4,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24393,
+    "answers_before": 24487,
+    "seconds": "3072",
+    "runner": "GitHub Actions 1000001278",
+    "run_id": "50370841032",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 9058,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:12"
+    ]
+   },
+   {
+    "utc": "2026-12-18T20:40:28+00:00",
+    "phase": "2",
+    "lane": "qwen:4",
+    "round": 4,
+    "exit_code": "0",
+    "new_answers": 7,
+    "ai_errors": 0,
+    "start_count": 24343,
+    "answers_before": 24487,
+    "seconds": "4286",
+    "runner": "GitHub Actions 1000001271",
+    "run_id": "50368426125",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 4269,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:4"
+    ]
+   },
+   {
+    "utc": "2026-12-18T20:43:04+00:00",
+    "phase": "2",
+    "lane": "qwen:9",
+    "round": 4,
+    "exit_code": "0",
+    "new_answers": 1,
+    "ai_errors": 0,
+    "start_count": 24410,
+    "answers_before": 24493,
+    "seconds": "3239",
+    "runner": "GitHub Actions 1000001284",
+    "run_id": "50373726458",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 8103,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:9"
+    ]
+   },
+   {
+    "utc": "2026-12-18T20:46:01+00:00",
+    "phase": "2",
+    "lane": "qwen:6",
+    "round": 5,
+    "exit_code": "0",
+    "new_answers": 1,
+    "ai_errors": 0,
+    "start_count": 24447,
+    "answers_before": 24494,
+    "seconds": "2287",
+    "runner": "GitHub Actions 1000001290",
+    "run_id": "50376994924",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 8137,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:6"
+    ]
+   },
+   {
+    "utc": "2026-12-18T20:53:42+00:00",
+    "phase": "2",
+    "lane": "qwen:1",
+    "round": 3,
+    "exit_code": "0",
+    "new_answers": 1,
+    "ai_errors": 0,
+    "start_count": 24447,
+    "answers_before": 24495,
+    "seconds": "2735",
+    "runner": "GitHub Actions 1000001289",
+    "run_id": "50375920358",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "min_avail_mb": 4325,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:1"
+    ]
+   },
+   {
+    "utc": "2026-12-18T21:00:05+00:00",
+    "phase": "2",
+    "lane": "qwen:5",
+    "round": 5,
+    "exit_code": "0",
+    "new_answers": 1,
+    "ai_errors": 0,
+    "start_count": 24436,
+    "answers_before": 24496,
+    "seconds": "3838",
+    "runner": "GitHub Actions 1000001285",
+    "run_id": "50373861790",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+     "min_avail_mb": 8990,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:5"
+    ]
+   },
+   {
+    "utc": "2026-12-18T21:15:20+00:00",
+    "phase": "2",
+    "lane": "qwen:3",
+    "round": 5,
+    "exit_code": "0",
+    "new_answers": 1,
+    "ai_errors": 0,
+    "start_count": 24486,
+    "answers_before": 24497,
+    "seconds": "2730",
+    "runner": "GitHub Actions 1000001294",
+    "run_id": "50378958775",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "min_avail_mb": 4642,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:3"
+    ]
+   },
+   {
+    "utc": "2026-12-18T21:16:05+00:00",
+    "phase": "2",
+    "lane": "qwen:8",
+    "round": 6,
+    "exit_code": "0",
+    "new_answers": 2,
+    "ai_errors": 0,
+    "start_count": 24486,
+    "answers_before": 24498,
+    "seconds": "2803",
+    "runner": "GitHub Actions 1000001293",
+    "run_id": "50377891859",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "min_avail_mb": 4201,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:8"
+    ]
+   },
+   {
+    "utc": "2026-12-18T21:20:47+00:00",
+    "phase": "2",
+    "lane": "qwen:7",
+    "round": 4,
+    "exit_code": "0",
+    "new_answers": 2,
+    "ai_errors": 0,
+    "start_count": 24463,
+    "answers_before": 24500,
+    "seconds": "3949",
+    "runner": "GitHub Actions 1000001291",
+    "run_id": "50377173030",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 5982,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:7"
+    ]
+   },
+   {
+    "utc": "2026-12-18T21:25:06+00:00",
+    "phase": "2",
+    "lane": "qwen:2",
+    "round": 5,
+    "exit_code": "0",
+    "new_answers": 1,
+    "ai_errors": 0,
+    "start_count": 24487,
+    "answers_before": 24502,
+    "seconds": "3145",
+    "runner": "GitHub Actions 1000001296",
+    "run_id": "50381206162",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 8957,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:2"
+    ]
+   },
+   {
+    "utc": "2026-12-18T21:29:06+00:00",
+    "phase": "2",
+    "lane": "qwen:13",
+    "round": 4,
+    "exit_code": "0",
+    "new_answers": 1,
+    "ai_errors": 0,
+    "start_count": 24494,
+    "answers_before": 24503,
+    "seconds": "2712",
+    "runner": "GitHub Actions 1000001298",
+    "run_id": "50381738847",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "min_avail_mb": 4290,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:13"
+    ]
+   },
+   {
+    "utc": "2026-12-18T21:29:48+00:00",
+    "phase": "2",
+    "lane": "qwen:10",
+    "round": 4,
+    "exit_code": "0",
+    "new_answers": 2,
+    "ai_errors": 0,
+    "start_count": 24463,
+    "answers_before": 24504,
+    "seconds": "4062",
+    "runner": "GitHub Actions 1000001292",
+    "run_id": "50377708987",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 4677,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:10"
+    ]
+   },
+   {
+    "utc": "2026-12-18T21:35:47+00:00",
+    "phase": "2",
+    "lane": "qwen:6",
+    "round": 6,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24496,
+    "answers_before": 24506,
+    "seconds": "2222",
+    "runner": "GitHub Actions 1000001303",
+    "run_id": "50384953640",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 8322,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:6"
+    ]
+   },
+   {
+    "utc": "2026-12-18T21:36:16+00:00",
+    "phase": "2",
+    "lane": "qwen:14",
+    "round": 4,
+    "exit_code": "0",
+    "new_answers": 1,
+    "ai_errors": 0,
+    "start_count": 24487,
+    "answers_before": 24506,
+    "seconds": "3787",
+    "runner": "GitHub Actions 1000001295",
+    "run_id": "50380335357",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+     "min_avail_mb": 9014,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:14"
+    ]
+   },
+   {
+    "utc": "2026-12-18T21:39:47+00:00",
+    "phase": "2",
+    "lane": "qwen:11",
+    "round": 3,
+    "exit_code": "0",
+    "new_answers": 4,
+    "ai_errors": 0,
+    "start_count": 24495,
+    "answers_before": 24507,
+    "seconds": "2987",
+    "runner": "GitHub Actions 1000001299",
+    "run_id": "50381973517",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "min_avail_mb": 8779,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:11"
+    ]
+   },
+   {
+    "utc": "2026-12-18T21:45:28+00:00",
+    "phase": "2",
+    "lane": "qwen:0",
+    "round": 6,
+    "exit_code": "0",
+    "new_answers": 2,
+    "ai_errors": 0,
+    "start_count": 24487,
+    "answers_before": 24511,
+    "seconds": "3956",
+    "runner": "GitHub Actions 1000001297",
+    "run_id": "50381217950",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 5298,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:0"
+    ]
+   },
+   {
+    "utc": "2026-12-18T21:54:41+00:00",
+    "phase": "2",
+    "lane": "qwen:4",
+    "round": 5,
+    "exit_code": "0",
+    "new_answers": 2,
+    "ai_errors": 0,
+    "start_count": 24495,
+    "answers_before": 24513,
+    "seconds": "3757",
+    "runner": "GitHub Actions 1000001301",
+    "run_id": "50384006965",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+     "min_avail_mb": 4979,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:4"
+    ]
+   },
+   {
+    "utc": "2026-12-18T21:57:18+00:00",
+    "phase": "2",
+    "lane": "qwen:12",
+    "round": 5,
+    "exit_code": "0",
+    "new_answers": 3,
+    "ai_errors": 0,
+    "start_count": 24495,
+    "answers_before": 24515,
+    "seconds": "4088",
+    "runner": "GitHub Actions 1000001300",
+    "run_id": "50383234101",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 5938,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:12"
+    ]
+   },
+   {
+    "utc": "2026-12-18T22:02:40+00:00",
+    "phase": "2",
+    "lane": "qwen:1",
+    "round": 4,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24500,
+    "answers_before": 24518,
+    "seconds": "2630",
+    "runner": "GitHub Actions 1000001305",
+    "run_id": "50386252151",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "min_avail_mb": 8060,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:1"
+    ]
+   },
+   {
+    "utc": "2026-12-18T22:04:45+00:00",
+    "phase": "2",
+    "lane": "qwen:9",
+    "round": 5,
+    "exit_code": "0",
+    "new_answers": 3,
+    "ai_errors": 0,
+    "start_count": 24496,
+    "answers_before": 24518,
+    "seconds": "4002",
+    "runner": "GitHub Actions 1000001302",
+    "run_id": "50384447027",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 4658,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:9"
+    ]
+   },
+   {
+    "utc": "2026-12-18T22:09:44+00:00",
+    "phase": "2",
+    "lane": "qwen:3",
+    "round": 6,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24506,
+    "answers_before": 24521,
+    "seconds": "2262",
+    "runner": "GitHub Actions 1000001310",
+    "run_id": "50389918273",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 8002,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:3"
+    ]
+   },
+   {
+    "utc": "2026-12-18T22:18:09+00:00",
+    "phase": "2",
+    "lane": "qwen:5",
+    "round": 6,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24503,
+    "answers_before": 24521,
+    "seconds": "3103",
+    "runner": "GitHub Actions 1000001309",
+    "run_id": "50387290543",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 9042,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:5"
+    ]
+   },
+   {
+    "utc": "2026-12-18T22:21:20+00:00",
+    "phase": "2",
+    "lane": "qwen:8",
+    "round": 7,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24507,
+    "answers_before": 24521,
+    "seconds": "2672",
+    "runner": "GitHub Actions 1000001313",
+    "run_id": "50390045581",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "min_avail_mb": 8647,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:8"
+    ]
+   },
+   {
+    "utc": "2026-12-18T22:24:59+00:00",
+    "phase": "2",
+    "lane": "qwen:10",
+    "round": 5,
+    "exit_code": "0",
+    "new_answers": 4,
+    "ai_errors": 0,
+    "start_count": 24511,
+    "answers_before": 24521,
+    "seconds": "2476",
+    "runner": "GitHub Actions 1000001320",
+    "run_id": "50392308246",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 4472,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:10"
+    ]
+   },
+   {
+    "utc": "2026-12-18T22:34:55+00:00",
+    "phase": "2",
+    "lane": "qwen:6",
+    "round": 7,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24513,
+    "answers_before": 24525,
+    "seconds": "2631",
+    "runner": "GitHub Actions 1000001324",
+    "run_id": "50393302437",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "min_avail_mb": 7995,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:6"
+    ]
+   },
+   {
+    "utc": "2026-12-18T22:37:06+00:00",
+    "phase": "2",
+    "lane": "qwen:13",
+    "round": 5,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24511,
+    "answers_before": 24525,
+    "seconds": "3236",
+    "runner": "GitHub Actions 1000001319",
+    "run_id": "50392200635",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 8097,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:13"
+    ]
+   },
+   {
+    "utc": "2026-12-18T22:38:38+00:00",
+    "phase": "2",
+    "lane": "qwen:11",
+    "round": 4,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24518,
+    "answers_before": 24525,
+    "seconds": "2245",
+    "runner": "GitHub Actions 1000001326",
+    "run_id": "50393936774",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 8098,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:11"
+    ]
+   },
+   {
+    "utc": "2026-12-18T22:41:56+00:00",
+    "phase": "2",
+    "lane": "qwen:2",
+    "round": 6,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24511,
+    "answers_before": 24525,
+    "seconds": "3548",
+    "runner": "GitHub Actions 1000001316",
+    "run_id": "50391565681",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+     "min_avail_mb": 8078,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:2"
+    ]
+   },
+   {
+    "utc": "2026-12-18T22:43:30+00:00",
+    "phase": "2",
+    "lane": "qwen:7",
+    "round": 5,
+    "exit_code": "0",
+    "new_answers": 2,
+    "ai_errors": 0,
+    "start_count": 24506,
+    "answers_before": 24525,
+    "seconds": "4049",
+    "runner": "GitHub Actions 1000001314",
+    "run_id": "50390841564",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 4286,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:7"
+    ]
+   },
+   {
+    "utc": "2026-12-18T22:43:58+00:00",
+    "phase": "2",
+    "lane": "qwen:4",
+    "round": 6,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24521,
+    "answers_before": 24527,
+    "seconds": "2168",
+    "runner": "GitHub Actions 1000001328",
+    "run_id": "50396364624",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 9370,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:4"
+    ]
+   },
+   {
+    "utc": "2026-12-18T22:48:46+00:00",
+    "phase": "2",
+    "lane": "qwen:14",
+    "round": 5,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24521,
+    "answers_before": 24527,
+    "seconds": "2493",
+    "runner": "GitHub Actions 1000001325",
+    "run_id": "50393382484",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 9662,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:14"
+    ]
+   },
+   {
+    "utc": "2026-12-18T22:52:58+00:00",
+    "phase": "2",
+    "lane": "qwen:12",
+    "round": 6,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24521,
+    "answers_before": 24527,
+    "seconds": "2384",
+    "runner": "GitHub Actions 1000001329",
+    "run_id": "50396779517",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 9036,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:12"
+    ]
+   },
+   {
+    "utc": "2026-12-18T23:03:07+00:00",
+    "phase": "2",
+    "lane": "qwen:9",
+    "round": 6,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24521,
+    "answers_before": 24527,
+    "seconds": "2292",
+    "runner": "GitHub Actions 1000001331",
+    "run_id": "50398007350",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 8262,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:9"
+    ]
+   },
+   {
+    "utc": "2026-12-18T23:08:43+00:00",
+    "phase": "2",
+    "lane": "qwen:3",
+    "round": 7,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24525,
+    "answers_before": 24527,
+    "seconds": "2405",
+    "runner": "GitHub Actions 1000001332",
+    "run_id": "50398841087",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 9060,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:3"
+    ]
+   },
+   {
+    "utc": "2026-12-18T23:09:40+00:00",
+    "phase": "2",
+    "lane": "qwen:0",
+    "round": 7,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24521,
+    "answers_before": 24527,
+    "seconds": "3815",
+    "runner": "GitHub Actions 1000001327",
+    "run_id": "50394869957",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 8198,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:0"
+    ]
+   },
+   {
+    "utc": "2026-12-18T23:17:46+00:00",
+    "phase": "2",
+    "lane": "qwen:10",
+    "round": 6,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24525,
+    "answers_before": 24527,
+    "seconds": "2149",
+    "runner": "GitHub Actions 1000001335",
+    "run_id": "50401243299",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 9445,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:10"
+    ]
+   },
+   {
+    "utc": "2026-12-18T23:27:59+00:00",
+    "phase": "2",
+    "lane": "qwen:1",
+    "round": 5,
+    "exit_code": "0",
+    "new_answers": 2,
+    "ai_errors": 0,
+    "start_count": 24521,
+    "answers_before": 24527,
+    "seconds": "4022",
+    "runner": "GitHub Actions 1000001330",
+    "run_id": "50397666356",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 5029,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:1"
+    ]
+   },
+   {
+    "utc": "2026-12-18T23:31:26+00:00",
+    "phase": "2",
+    "lane": "qwen:6",
+    "round": 8,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24527,
+    "answers_before": 24529,
+    "seconds": "2666",
+    "runner": "GitHub Actions 1000001336",
+    "run_id": "50402772690",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "min_avail_mb": 8545,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:6"
+    ]
+   },
+   {
+    "utc": "2026-12-18T23:32:49+00:00",
+    "phase": "2",
+    "lane": "qwen:8",
+    "round": 8,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24525,
+    "answers_before": 24529,
+    "seconds": "3049",
+    "runner": "GitHub Actions 1000001334",
+    "run_id": "50400678702",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 8973,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:8"
+    ]
+   },
+   {
+    "utc": "2026-12-18T23:33:58+00:00",
+    "phase": "2",
+    "lane": "qwen:11",
+    "round": 5,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24527,
+    "answers_before": 24529,
+    "seconds": "2640",
+    "runner": "GitHub Actions 1000001338",
+    "run_id": "50403323676",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "min_avail_mb": 8214,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:11"
+    ]
+   },
+   {
+    "utc": "2026-12-18T23:35:15+00:00",
+    "phase": "2",
+    "lane": "qwen:5",
+    "round": 7,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24525,
+    "answers_before": 24529,
+    "seconds": "3408",
+    "runner": "GitHub Actions 1000001333",
+    "run_id": "50400182088",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+     "min_avail_mb": 9102,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:5"
+    ]
+   },
+   {
+    "utc": "2026-12-18T23:37:36+00:00",
+    "phase": "2",
+    "lane": "qwen:13",
+    "round": 6,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24527,
+    "answers_before": 24529,
+    "seconds": "2999",
+    "runner": "GitHub Actions 1000001337",
+    "run_id": "50403103040",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6973P-C",
+     "min_avail_mb": 8952,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:13"
+    ]
+   },
+   {
+    "utc": "2026-12-18T23:38:45+00:00",
+    "phase": "2",
+    "lane": "qwen:2",
+    "round": 7,
+    "exit_code": "0",
+    "new_answers": 1,
+    "ai_errors": 0,
+    "start_count": 24527,
+    "answers_before": 24529,
+    "seconds": "2696",
+    "runner": "GitHub Actions 1000001339",
+    "run_id": "50403816404",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "min_avail_mb": 8031,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:2"
+    ]
+   },
+   {
+    "utc": "2026-12-18T23:54:14+00:00",
+    "phase": "2",
+    "lane": "qwen:4",
+    "round": 7,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24527,
+    "answers_before": 24530,
+    "seconds": "2694",
+    "runner": "GitHub Actions 1000001341",
+    "run_id": "50404122164",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "min_avail_mb": 8556,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:4"
+    ]
+   },
+   {
+    "utc": "2026-12-18T23:58:59+00:00",
+    "phase": "2",
+    "lane": "qwen:7",
+    "round": 6,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24527,
+    "answers_before": 24530,
+    "seconds": "3751",
+    "runner": "GitHub Actions 1000001340",
+    "run_id": "50404055491",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 9012,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:7"
+    ]
+   },
+   {
+    "utc": "2026-12-19T00:03:40+00:00",
+    "phase": "2",
+    "lane": "qwen:12",
+    "round": 7,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24527,
+    "answers_before": 24530,
+    "seconds": "3031",
+    "runner": "GitHub Actions 1000001345",
+    "run_id": "50405448842",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 8944,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:12"
+    ]
+   },
+   {
+    "utc": "2026-12-19T00:12:12+00:00",
+    "phase": "2",
+    "lane": "qwen:9",
+    "round": 7,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24527,
+    "answers_before": 24530,
+    "seconds": "3426",
+    "runner": "GitHub Actions 1000001346",
+    "run_id": "50406920399",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+     "min_avail_mb": 8975,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:9"
+    ]
+   },
+   {
+    "utc": "2026-12-19T00:12:28+00:00",
+    "phase": "2",
+    "lane": "qwen:10",
+    "round": 7,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24529,
+    "answers_before": 24530,
+    "seconds": "2173",
+    "runner": "GitHub Actions 1000001351",
+    "run_id": "50409035783",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 9742,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:10"
+    ]
+   },
+   {
+    "utc": "2026-12-19T00:16:02+00:00",
+    "phase": "2",
+    "lane": "qwen:8",
+    "round": 9,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24530,
+    "answers_before": 24530,
+    "seconds": "2124",
+    "runner": "GitHub Actions 1000001356",
+    "run_id": "50411114831",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 9727,
+     "max_swap_used_mb": 0
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
+   },
+   {
+    "utc": "2026-12-19T00:16:09+00:00",
+    "phase": "2",
+    "lane": "qwen:14",
+    "round": 6,
+    "exit_code": "0",
+    "new_answers": 1,
+    "ai_errors": 0,
+    "start_count": 24527,
+    "answers_before": 24530,
+    "seconds": "3881",
+    "runner": "GitHub Actions 1000001342",
+    "run_id": "50404832911",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 9089,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:14",
+     "qwen:8"
+    ]
+   },
+   {
+    "utc": "2026-12-19T00:24:05+00:00",
+    "phase": "2",
+    "lane": "qwen:1",
+    "round": 6,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24530,
+    "answers_before": 24531,
+    "seconds": "2655",
+    "runner": "GitHub Actions 1000001352",
+    "run_id": "50410449463",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "min_avail_mb": 8153,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:1"
+    ]
+   },
+   {
+    "utc": "2026-12-19T00:31:30+00:00",
+    "phase": "2",
+    "lane": "qwen:11",
+    "round": 6,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24530,
+    "answers_before": 24531,
+    "seconds": "2932",
+    "runner": "GitHub Actions 1000001357",
+    "run_id": "50411268319",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6973P-C",
+     "min_avail_mb": 8287,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:11"
+    ]
+   },
+   {
+    "utc": "2026-12-19T00:32:08+00:00",
+    "phase": "2",
+    "lane": "qwen:3",
+    "round": 8,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24529,
+    "answers_before": 24531,
+    "seconds": "3573",
+    "runner": "GitHub Actions 1000001348",
+    "run_id": "50407746833",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+     "min_avail_mb": 8348,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:3"
+    ]
+   },
+   {
+    "utc": "2026-12-19T00:32:13+00:00",
+    "phase": "2",
+    "lane": "qwen:0",
+    "round": 8,
+    "exit_code": "0",
+    "new_answers": 1,
+    "ai_errors": 0,
+    "start_count": 24529,
+    "answers_before": 24531,
+    "seconds": "3285",
+    "runner": "GitHub Actions 1000001350",
+    "run_id": "50407884890",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 8232,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:0"
+    ]
+   },
+   {
+    "utc": "2026-12-19T00:37:52+00:00",
+    "phase": "2",
+    "lane": "qwen:5",
+    "round": 8,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24530,
+    "answers_before": 24532,
+    "seconds": "2376",
+    "runner": "GitHub Actions 1000001359",
+    "run_id": "50411445289",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 8778,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:5"
+    ]
+   },
+   {
+    "utc": "2026-12-19T00:44:52+00:00",
+    "phase": "2",
+    "lane": "qwen:6",
+    "round": 9,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24530,
+    "answers_before": 24532,
+    "seconds": "3873",
+    "runner": "GitHub Actions 1000001355",
+    "run_id": "50410918059",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 8274,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:6"
+    ]
+   },
+   {
+    "utc": "2026-12-19T00:55:19+00:00",
+    "phase": "2",
+    "lane": "qwen:13",
+    "round": 7,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24530,
+    "answers_before": 24532,
+    "seconds": "3122",
+    "runner": "GitHub Actions 1000001360",
+    "run_id": "50411755519",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 9124,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:13"
+    ]
+   },
+   {
+    "utc": "2026-12-19T01:01:06+00:00",
+    "phase": "2",
+    "lane": "qwen:4",
+    "round": 8,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24530,
+    "answers_before": 24532,
+    "seconds": "3098",
+    "runner": "GitHub Actions 1000001363",
+    "run_id": "50413933034",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 9069,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:4"
+    ]
+   },
+   {
+    "utc": "2026-12-19T01:05:06+00:00",
+    "phase": "2",
+    "lane": "qwen:2",
+    "round": 8,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24530,
+    "answers_before": 24532,
+    "seconds": "3602",
+    "runner": "GitHub Actions 1000001361",
+    "run_id": "50411900994",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+     "min_avail_mb": 8171,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:2"
+    ]
+   },
+   {
+    "utc": "2026-12-19T01:07:08+00:00",
+    "phase": "2",
+    "lane": "qwen:12",
+    "round": 8,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24530,
+    "answers_before": 24532,
+    "seconds": "3058",
+    "runner": "GitHub Actions 1000001365",
+    "run_id": "50415136122",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 8802,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:12"
+    ]
+   },
+   {
+    "utc": "2026-12-19T01:11:06+00:00",
+    "phase": "2",
+    "lane": "qwen:7",
+    "round": 7,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24530,
+    "answers_before": 24532,
+    "seconds": "3430",
+    "runner": "GitHub Actions 1000001364",
+    "run_id": "50414516220",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+     "min_avail_mb": 9115,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:7"
+    ]
+   },
+   {
+    "utc": "2026-12-19T01:11:29+00:00",
+    "phase": "2",
+    "lane": "qwen:10",
+    "round": 8,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24531,
+    "answers_before": 24532,
+    "seconds": "3101",
+    "runner": "GitHub Actions 1000001368",
+    "run_id": "50416272301",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+     "min_avail_mb": 8831,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:10"
+    ]
+   },
+   {
+    "utc": "2026-12-19T01:21:46+00:00",
+    "phase": "2",
+    "lane": "qwen:9",
+    "round": 8,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24531,
+    "answers_before": 24532,
+    "seconds": "3758",
+    "runner": "GitHub Actions 1000001367",
+    "run_id": "50416240663",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 9093,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:9"
+    ]
+   },
+   {
+    "utc": "2026-12-19T01:27:59+00:00",
+    "phase": "2",
+    "lane": "qwen:14",
+    "round": 7,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24532,
+    "answers_before": 24532,
+    "seconds": "3143",
+    "runner": "GitHub Actions 1000001374",
+    "run_id": "50416748111",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 8558,
+     "max_swap_used_mb": 0
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
+   },
+   {
+    "utc": "2026-12-19T01:29:03+00:00",
+    "phase": "2",
+    "lane": "qwen:8",
+    "round": 10,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24532,
+    "answers_before": 24532,
+    "seconds": "3178",
+    "runner": "GitHub Actions 1000001373",
+    "run_id": "50416750691",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 8047,
+     "max_swap_used_mb": 0
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
+   },
+   {
+    "utc": "2026-12-19T01:32:05+00:00",
+    "phase": "2",
+    "lane": "qwen:1",
+    "round": 7,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24532,
+    "answers_before": 24532,
+    "seconds": "3105",
+    "runner": "GitHub Actions 1000001380",
+    "run_id": "50417743451",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 9080,
+     "max_swap_used_mb": 0
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
+   },
+   {
+    "utc": "2026-12-19T01:47:31+00:00",
+    "phase": "2",
+    "lane": "qwen:11",
+    "round": 7,
+    "exit_code": "0",
+    "new_answers": 1,
+    "ai_errors": 0,
+    "start_count": 24532,
+    "answers_before": 24532,
+    "seconds": "3958",
+    "runner": "GitHub Actions 1000001382",
+    "run_id": "50418681720",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 4497,
+     "max_swap_used_mb": 0
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": [
+     "qwen:1",
+     "qwen:8",
+     "qwen:14"
+    ]
+   },
+   {
+    "utc": "2026-12-19T01:49:21+00:00",
+    "phase": "2",
+    "lane": "qwen:13",
+    "round": 8,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24532,
+    "answers_before": 24533,
+    "seconds": "2276",
+    "runner": "GitHub Actions 1000001399",
+    "run_id": "50421593973",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 8199,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:13"
+    ]
+   },
+   {
+    "utc": "2026-12-19T01:57:21+00:00",
+    "phase": "2",
+    "lane": "qwen:3",
+    "round": 9,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24532,
+    "answers_before": 24533,
+    "seconds": "3944",
+    "runner": "GitHub Actions 1000001389",
+    "run_id": "50418762480",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 8313,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:3"
+    ]
+   },
+   {
+    "utc": "2026-12-19T02:00:04+00:00",
+    "phase": "2",
+    "lane": "qwen:5",
+    "round": 9,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24532,
+    "answers_before": 24533,
+    "seconds": "3157",
+    "runner": "GitHub Actions 1000001394",
+    "run_id": "50419457924",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 8343,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:5"
+    ]
+   },
+   {
+    "utc": "2026-12-19T02:00:39+00:00",
+    "phase": "2",
+    "lane": "qwen:0",
+    "round": 9,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24532,
+    "answers_before": 24533,
+    "seconds": "3688",
+    "runner": "GitHub Actions 1000001391",
+    "run_id": "50418772803",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 9034,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:0"
+    ]
+   },
+   {
+    "utc": "2026-12-19T02:04:51+00:00",
+    "phase": "2",
+    "lane": "qwen:4",
+    "round": 9,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24532,
+    "answers_before": 24533,
+    "seconds": "2993",
+    "runner": "GitHub Actions 1000001400",
+    "run_id": "50422267774",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 8427,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:4"
+    ]
+   },
+   {
+    "utc": "2026-12-19T02:09:23+00:00",
+    "phase": "2",
+    "lane": "qwen:6",
+    "round": 10,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24532,
+    "answers_before": 24533,
+    "seconds": "3481",
+    "runner": "GitHub Actions 1000001398",
+    "run_id": "50420331910",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+     "min_avail_mb": 8182,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:6"
+    ]
+   },
+   {
+    "utc": "2026-12-19T02:17:26+00:00",
+    "phase": "2",
+    "lane": "qwen:10",
+    "round": 9,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24532,
+    "answers_before": 24533,
+    "seconds": "2587",
+    "runner": "GitHub Actions 1000001408",
+    "run_id": "50423506551",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "min_avail_mb": 8005,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:10"
+    ]
+   },
+   {
+    "utc": "2026-12-19T02:17:42+00:00",
+    "phase": "2",
+    "lane": "qwen:7",
+    "round": 8,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24532,
+    "answers_before": 24533,
+    "seconds": "3073",
+    "runner": "GitHub Actions 1000001407",
+    "run_id": "50423459482",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 9069,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:7"
+    ]
+   },
+   {
+    "utc": "2026-12-19T02:18:40+00:00",
+    "phase": "2",
+    "lane": "qwen:2",
+    "round": 9,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24532,
+    "answers_before": 24533,
+    "seconds": "3787",
+    "runner": "GitHub Actions 1000001404",
+    "run_id": "50422745173",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 8813,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:2"
+    ]
+   },
+   {
+    "utc": "2026-12-19T02:24:40+00:00",
+    "phase": "2",
+    "lane": "qwen:12",
+    "round": 9,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24532,
+    "answers_before": 24533,
+    "seconds": "3609",
+    "runner": "GitHub Actions 1000001406",
+    "run_id": "50422993694",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+     "min_avail_mb": 8147,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:12"
+    ]
+   },
+   {
+    "utc": "2026-12-19T02:33:44+00:00",
+    "phase": "2",
+    "lane": "qwen:1",
+    "round": 8,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24533,
+    "answers_before": 24533,
+    "seconds": "2480",
+    "runner": "GitHub Actions 1000001413",
+    "run_id": "50427510249",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6973P-C",
+     "min_avail_mb": 9092,
+     "max_swap_used_mb": 0
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
+   },
+   {
+    "utc": "2026-12-19T02:40:07+00:00",
+    "phase": "2",
+    "lane": "qwen:9",
+    "round": 9,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24532,
+    "answers_before": 24533,
+    "seconds": "3511",
+    "runner": "GitHub Actions 1000001410",
+    "run_id": "50424692927",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+     "min_avail_mb": 8127,
+     "max_swap_used_mb": 0
+    },
+    "decision": "full pass, but other lanes added answers meanwhile: one more pass",
+    "next": [
+     "qwen:9"
+    ]
+   },
+   {
+    "utc": "2026-12-19T02:45:08+00:00",
+    "phase": "2",
+    "lane": "qwen:8",
+    "round": 11,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24533,
+    "answers_before": 24533,
+    "seconds": "3044",
+    "runner": "GitHub Actions 1000001414",
+    "run_id": "50427512443",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 8961,
+     "max_swap_used_mb": 0
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
+   },
+   {
+    "utc": "2026-12-19T02:52:34+00:00",
+    "phase": "2",
+    "lane": "qwen:0",
+    "round": 10,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24533,
+    "answers_before": 24533,
+    "seconds": "2374",
+    "runner": "GitHub Actions 1000001419",
+    "run_id": "50428857131",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V45 96-Core Processor",
+     "min_avail_mb": 9078,
+     "max_swap_used_mb": 0
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
+   },
+   {
+    "utc": "2026-12-19T02:54:48+00:00",
+    "phase": "2",
+    "lane": "qwen:13",
+    "round": 9,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24533,
+    "answers_before": 24533,
+    "seconds": "3044",
+    "runner": "GitHub Actions 1000001416",
+    "run_id": "50427700030",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 8813,
+     "max_swap_used_mb": 0
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
+   },
+   {
+    "utc": "2026-12-19T02:57:33+00:00",
+    "phase": "2",
+    "lane": "qwen:5",
+    "round": 10,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24533,
+    "answers_before": 24533,
+    "seconds": "2917",
+    "runner": "GitHub Actions 1000001418",
+    "run_id": "50428787890",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+     "min_avail_mb": 8168,
+     "max_swap_used_mb": 0
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
+   },
+   {
+    "utc": "2026-12-19T03:06:12+00:00",
+    "phase": "2",
+    "lane": "qwen:3",
+    "round": 10,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24533,
+    "answers_before": 24533,
+    "seconds": "3733",
+    "runner": "GitHub Actions 1000001417",
+    "run_id": "50428518804",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 9029,
+     "max_swap_used_mb": 0
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
+   },
+   {
+    "utc": "2026-12-19T03:07:03+00:00",
+    "phase": "2",
+    "lane": "qwen:14",
+    "round": 8,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24533,
+    "answers_before": 24533,
+    "seconds": "3882",
+    "runner": "GitHub Actions 1000001415",
+    "run_id": "50427514960",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "min_avail_mb": 8316,
+     "max_swap_used_mb": 0
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
+   },
+   {
+    "utc": "2026-12-19T03:11:45+00:00",
+    "phase": "2",
+    "lane": "qwen:7",
+    "round": 9,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24533,
+    "answers_before": 24533,
+    "seconds": "2549",
+    "runner": "GitHub Actions 1000001425",
+    "run_id": "50430693701",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6973P-C",
+     "min_avail_mb": 8060,
+     "max_swap_used_mb": 0
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
+   },
+   {
+    "utc": "2026-12-19T03:13:37+00:00",
+    "phase": "2",
+    "lane": "qwen:4",
+    "round": 10,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24533,
+    "answers_before": 24533,
+    "seconds": "3116",
+    "runner": "GitHub Actions 1000001422",
+    "run_id": "50429317135",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 8831,
+     "max_swap_used_mb": 0
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
+   },
+   {
+    "utc": "2026-12-19T03:14:10+00:00",
+    "phase": "2",
+    "lane": "qwen:6",
+    "round": 11,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24533,
+    "answers_before": 24533,
+    "seconds": "3051",
+    "runner": "GitHub Actions 1000001423",
+    "run_id": "50429798285",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "min_avail_mb": 8975,
+     "max_swap_used_mb": 0
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
+   },
+   {
+    "utc": "2026-12-19T03:20:07+00:00",
+    "phase": "2",
+    "lane": "qwen:10",
+    "round": 10,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24533,
+    "answers_before": 24533,
+    "seconds": "3361",
+    "runner": "GitHub Actions 1000001424",
+    "run_id": "50430665661",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+     "min_avail_mb": 8871,
+     "max_swap_used_mb": 0
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
+   },
+   {
+    "utc": "2026-12-19T03:26:15+00:00",
+    "phase": "2",
+    "lane": "qwen:12",
+    "round": 10,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24533,
+    "answers_before": 24533,
+    "seconds": "2642",
+    "runner": "GitHub Actions 1000001427",
+    "run_id": "50431424142",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "min_avail_mb": 8058,
+     "max_swap_used_mb": 0
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
+   },
+   {
+    "utc": "2026-12-19T03:26:35+00:00",
+    "phase": "2",
+    "lane": "qwen:2",
+    "round": 10,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24533,
+    "answers_before": 24533,
+    "seconds": "2651",
+    "runner": "GitHub Actions 1000001426",
+    "run_id": "50430796356",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "min_avail_mb": 7782,
+     "max_swap_used_mb": 0
+    },
+    "decision": "done: full pass, every task of this lane has an answer",
+    "next": []
+   },
+   {
+    "utc": "2026-12-19T03:54:17+00:00",
+    "phase": "2",
+    "lane": "qwen:9",
+    "round": 10,
+    "exit_code": "0",
+    "new_answers": 0,
+    "ai_errors": 0,
+    "start_count": 24533,
+    "answers_before": 24533,
+    "seconds": "2526",
+    "runner": "GitHub Actions 1000001431",
+    "run_id": "50432990039",
+    "commit": "e738bbf031e8c92b314c8aa180c667532d4127cb",
+    "diag": {
+     "cpu": "Intel(R) Xeon(R) 6973P-C",
+     "min_avail_mb": 8135,
+     "max_swap_used_mb": 0
+    },
+    "decision": "done: full pass, every task of this lane has an answer; every phase-2 lane is done: the final run starts",
+    "next": [
+     "final"
+    ]
+   }
+  ]
+ }
+}
