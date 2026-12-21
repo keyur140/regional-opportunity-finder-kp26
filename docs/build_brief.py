@@ -259,7 +259,7 @@ s += [p("8. The software", H1),
 # ---------------- 9 impact ----------------
 s += [p("9. Impact: facts only", H1), img("key_numbers.png"),
       tbl([["Fact", "Value"],
-           ["Working software", "6 methods, rolling history test, reports, web app; 39 automatic tests pass"],
+           ["Working software", "6 methods, rolling history test, reports, web app; 40 automatic tests pass"],
            ["Known-answer checks on real data", "43 of 43 passed"],
            ["Real-data test so far", "Exploratory only. Countries: 'today' years 2002 to 2009. India: census years 1990 and 1998"],
            ["Countries, 2007 to 2009: machine learning (B) against the classic formula (A)", "Mean AUC 0.729 against 0.671. Difference +0.057 (95% range 0.046 to 0.068), 222 countries"],

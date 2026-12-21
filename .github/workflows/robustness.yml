@@ -1,0 +1,249 @@
+# Regional Opportunity Finder: the robustness checks (registered plan doi:10.17605/OSF.IO/CSDQ5, section 4.5).
+# Author: KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent). ORCID 0009-0008-5261-043X.
+#
+#   stage prepare  no AI. One job for each check and data group (tools/robustness.py prepare): reads the prepared data of
+#                  the registered run (branch sealed-run-result, SHA-256 checked), scores methods A and B, runs the
+#                  known-answer checks and writes down the AI tasks. The files go to branch robustness-state, folder work/.
+#                  Then it starts round 1 of the answers.
+#   stage answers  the two AI models. Each round shares the open tasks between at most 15 jobs (GitHub allows 20 per
+#                  account; the author keeps 5 free), each with one of the two registered models run by Ollama on CPU,
+#                  same versions and settings as in the registered test. Every 20 minutes a job adds its answers to the
+#                  branch, so little is lost when GitHub loses a machine. When a round ends and tasks are open, it starts
+#                  the next round. A file STOP in the branch ends this.
+#
+# The report (docs/ROBUSTNESS.md) is made from the branch with tools/robustness.py report.
+name: robustness
+run-name: "robustness ${{ inputs.stage }}${{ inputs.stage == 'answers' && format(' round {0}', inputs.round) || '' }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: "prepare (no AI, then starts the answers) or answers (one round of the two AI models)"
+        required: true
+        default: answers
+        type: choice
+        options: [prepare, answers]
+      round:
+        description: "answers: number of this round"
+        required: false
+        default: "1"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: robustness
+  cancel-in-progress: false
+
+env:
+  OLLAMA_VERSION: "0.40.22"
+  STATE_BRANCH: robustness-state
+
+jobs:
+  parts:
+    if: ${{ inputs.stage == 'prepare' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      list: ${{ steps.l.outputs.list }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: The parts (check and data group)
+        id: l
+        run: echo "list=$(python tools/robustness.py prepare --list)" | tee -a "$GITHUB_OUTPUT"
+
+  prepare:
+    needs: parts
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      max-parallel: 15
+      matrix:
+        part: ${{ fromJSON(needs.parts.outputs.list) }}
+    name: "prepare ${{ matrix.part }}"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: Data of the registered run
+        run: git clone -q --depth 1 --branch sealed-run-result "https://github.com/${GITHUB_REPOSITORY}.git" run-files
+      - name: Scores of A and B, known-answer checks, AI tasks
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          set -o pipefail
+          lscpu | grep -E "Model name|^CPU\(s\)"
+          python tools/robustness.py prepare --run-files run-files --out work --only "$PART" | tee facts.txt
+          cat facts.txt >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: part-${{ strategy.job-index }}
+          path: work
+          if-no-files-found: error
+
+  keep:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      actions: write
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: Prepared files to branch robustness-state, then round 1 of the answers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eo pipefail
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -p 'part-*' -D parts
+          mkdir work && cp -rn parts/*/. work/
+          python tools/robustness.py keep --work work --repo "$GITHUB_REPOSITORY" | tee -a "$GITHUB_STEP_SUMMARY"
+          gh workflow run robustness.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f stage=answers -f round=1
+
+  plan:
+    if: ${{ inputs.stage == 'answers' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+      left: ${{ steps.p.outputs.left }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: Open tasks and the jobs of this round
+        id: p
+        run: |
+          set -eo pipefail
+          git clone -q --depth 1 --branch "$STATE_BRANCH" "https://github.com/${GITHUB_REPOSITORY}.git" state
+          python tools/robustness.py plan --state state > plan.json
+          python - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json
+          p = json.load(open("plan.json"))
+          print(f"{p['answered']} of {p['tasks']} AI tasks answered, {p['left']} open, {len(p['matrix']['include'])} jobs in this round\n")
+          print("\n".join(f"- {k}: {v}" for k, v in p["parts"].items()))
+          PY
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          p = json.load(open("plan.json"))
+          print("left=" + ("0" if p["stopped"] else str(p["left"])))
+          print("matrix=" + json.dumps(p["matrix"]))
+          PY
+
+  answer:
+    needs: plan
+    if: ${{ needs.plan.outputs.left != '0' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      max-parallel: 15
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: "${{ matrix.short }} ${{ matrix.share }}"
+    env:
+      MODEL: ${{ matrix.model }}
+      SHORT: ${{ matrix.short }}
+      SHARE: ${{ matrix.share }}
+      JOB_NAME: r${{ inputs.round }}-${{ matrix.short }}-${{ matrix.i }}
+    steps:
+      - name: Job start time (the AI step stops in time for the closing steps)
+        run: echo "JOB_START=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: Ollama and the model (pinned version and model id)
+        run: |
+          set -o pipefail
+          lscpu | grep -E "Model name|^CPU\(s\)"
+          curl -fsSL https://ollama.com/install.sh | sh 2>&1 | tail -2
+          for i in $(seq 1 30); do curl -s http://127.0.0.1:11434/api/tags > /dev/null && break; sleep 2; done
+          ollama pull "$MODEL" 2>&1 | tail -1
+          ollama --version; ollama list
+          want=$([ "$SHORT" = qwen ] && echo 845dbda0ea48 || echo 46e0c10c039e)
+          ollama --version | grep -q "$OLLAMA_VERSION" || { echo "Ollama version differs from the pinned one"; exit 1; }
+          ollama list | grep -q "$want" || { echo "model id differs from the pinned one ($want)"; exit 1; }
+      - name: Tasks and answers so far
+        run: git clone -q --depth 1 --branch "$STATE_BRANCH" "https://github.com/${GITHUB_REPOSITORY}.git" state
+      - name: Answer this job's share (time budget)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          keep() { python tools/robustness.py save --new new.jsonl --name "$JOB_NAME" --repo "$GITHUB_REPOSITORY"; }
+          ( while sleep 1200; do keep > save.log 2>&1; done ) &
+          saver=$!
+          # lower priority for the AI server, so that it never starves GitHub's own runner program
+          for p in $(pgrep -f ollama || true); do sudo renice -n 10 -p "$p" > /dev/null 2>&1; echo 500 | sudo tee "/proc/$p/oom_score_adj" > /dev/null 2>&1; done
+          left=$(( (JOB_START + 335 * 60 - $(date +%s)) / 60 ))      # the job may run 355 min; 20 stay for the closing steps
+          nice -n 10 python tools/robustness.py answer --state state --model "$MODEL" --share "$SHARE" --new new.jsonl --minutes "$left" | tee result.txt
+          kill "$saver" 2>/dev/null
+          tail -1 result.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the answers
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/robustness.py save --new new.jsonl --name "$JOB_NAME" --repo "$GITHUB_REPOSITORY"
+
+  next:
+    needs: [plan, answer]
+    if: ${{ always() && !cancelled() && needs.plan.outputs.left != '0' && needs.plan.outputs.left != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: Start the next round when tasks are open and this round made progress
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ needs.plan.outputs.left }}
+          ROUND: ${{ inputs.round }}
+        run: |
+          set -eo pipefail
+          git clone -q --depth 1 --branch "$STATE_BRANCH" "https://github.com/${GITHUB_REPOSITORY}.git" state
+          python tools/robustness.py plan --state state > plan.json
+          left=$(python -c "import json; print(json.load(open('plan.json'))['left'])")
+          echo "open before this round: $BEFORE, open now: $left" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ -e state/STOP ]; then echo "STOP file found: no new round"; exit 0; fi
+          if [ "$left" = 0 ]; then echo "every task has an answer"; exit 0; fi
+          if [ "$left" -ge "$BEFORE" ]; then echo "no progress in this round: stopped, please look"; exit 1; fi
+          if [ "$ROUND" -ge 15 ]; then echo "15 rounds used: stopped, please look"; exit 1; fi
+          gh workflow run robustness.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f stage=answers -f round="$((ROUND + 1))"

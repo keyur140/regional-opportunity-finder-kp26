@@ -971,3 +971,119 @@ def test_sealed_lost_lanes_and_early_stop(tmp_path, monkeypatch):
         assert stop.value.code == 75 and len((tmp_path / "errors.jsonl").read_text().splitlines()) == 5
     finally:
         L.LLMClient._ask = original
+
+
+# ---------- robustness checks, plan 4.5 (tools/robustness.py, tools/robustness_report.py)
+def test_robustness_checks_change_one_setting_and_match_the_study_code(tmp_path, monkeypatch):
+    """Each check changes only the setting that the plan names. The tool gives the study code's own scores for methods
+    A, B and C (answers saved first, scored later). Every AI task goes to one job. A changed prepared file is noticed."""
+    import copy
+    import hashlib
+    import json
+    import subprocess
+    from pathlib import Path
+
+    import yaml
+
+    from rof import llm_client as L
+    from rof.backtest import run_group
+    from tests.mock_ollama import reply
+
+    root = Path(__file__).resolve().parents[1]
+    monkeypatch.syspath_prepend(str(root / "tools"))
+    import robustness as T
+    import robustness_report as Rep
+
+    plain = yaml.safe_load((root / "config_confirmatory.yaml").read_text())
+    plain["backtest"]["extra_baselines"] = False               # B1 and B2 are not part of section 4.5
+    assert T.settings("registered") == plain
+    for check, part, key, value in [("year_2012", "backtest", "primary_cutoff", 2012), ("candidate_0.25", "features", "candidate_max_rca", 0.25),
+                                    ("horizon_3", "backtest", "horizon", 3)]:
+        want = copy.deepcopy(plain)
+        assert want[part][key] != value
+        want[part][key] = value
+        assert T.settings(check) == want
+    assert len(T.jobs()) == 14 and not any(g in T.CENSUS for c, g in T.jobs() if c in ("year_2012", "horizon_3"))
+
+    # a small stand-in for the folder of the registered run: made-up data, two groups
+    df = generate(seed=3, years=(1990, 2020), n_products=4, n_industries=16, n_capabilities=10)
+    df = df[df["outcome"] == "employment"]
+    some = {lv: set(sorted(set(df[df["place_level"] == lv]["place_id"]))[:12]) for lv in ("country", "state")}
+    sets = {"employment_country": df[df["place_id"].isin(some["country"]) & (df["place_level"] == "country") & (df["year"] >= 2008)],
+            "employment_state": df[df["place_id"].isin(some["state"]) & (df["place_level"] == "state") & df["year"].isin([1990, 1998, 2005, 2013])]}
+    run = tmp_path / "files" / "20260101T000000Z_real_test"
+    for d in ("data", "checks"):
+        (run / d).mkdir(parents=True)
+    for g, x in sets.items():
+        x.to_csv(run / "data" / f"prepared_{g}.csv", index=False)
+    (run / "checks/known_answer_checks.csv").write_text("gate,group,method,what,measured,expected,passed,meaning\n" + "".join(
+        f"G6 AI known answer,probe,{m},x,1.0,>= 0.8,True,m\n" for m in ("C_qwen2.5-7b-instruct", "C_llama3.1-8b")))
+    (run / "SHA256SUMS.txt").write_text("".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(run)}\n" for p in run.rglob("*.csv")))
+    monkeypatch.setattr(T, "YEARLY", ["employment_country"])
+    monkeypatch.setattr(T, "CENSUS", ["employment_state"])
+    work = tmp_path / "work"
+    facts = {(c, g): T.prepare(c, g, tmp_path / "files", work) for c, g in T.jobs()}
+    assert len(facts) == 6 and facts["year_2012", "employment_country"]["main_year"] == 2012
+    assert facts["horizon_3", "employment_country"]["horizon"] == 3 and facts["registered", "employment_state"]["horizon"] == 8
+    assert facts["candidate_0.25", "employment_state"]["candidates"] < facts["registered", "employment_state"]["candidates"]
+
+    # the scores of A and B are those of the study code itself
+    study, _ = run_group("employment_state", GroupData(sets["employment_state"], plain["features"]), plain, {}, tmp_path, T.Notes())
+    study = study[study["is_primary"]].drop(columns="is_primary").reset_index(drop=True)
+    mine = pd.read_csv(work / "registered/employment_state/per_place.csv").drop(columns="is_primary")
+    pd.testing.assert_frame_equal(mine, study, check_dtype=False, rtol=0, atol=1e-12)
+
+    # the state branch: prepared files in, every task answered by exactly one job, nothing replaced afterwards
+    for k, v in {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "none", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "none"}.items():
+        monkeypatch.setenv(k, v)
+    git = lambda *a, cwd=None: subprocess.run(["git", *a], cwd=cwd, check=True, capture_output=True)  # noqa: E731
+    bare, seed = tmp_path / "remote.git", tmp_path / "seed"
+    git("init", "-q", "--bare", str(bare))
+    git("init", "-q", "-b", T.BRANCH, str(seed))
+    git("commit", "-q", "--allow-empty", "-m", "start", cwd=seed)
+    git("push", "-q", str(bare), f"HEAD:{T.BRANCH}", cwd=seed)
+    n = T.keep(work, str(bare))["tasks"]
+    assert n == sum(f["ai_tasks"] for f in facts.values()) == sum(2 * f["places"] for f in facts.values() if f["check"] in T.AI_CHECKS)
+    state = tmp_path / "state"
+    git("clone", "-q", "--branch", T.BRANCH, str(bare), str(state))
+    asked = []
+    monkeypatch.setattr(L.LLMClient, "_ask", lambda self, system, user, json_mode: (asked.append((self.model, user)), reply(system, user, json_mode))[1])
+    monkeypatch.delenv("ROF_LLM_SHARD", raising=False)
+    monkeypatch.setenv("ROF_LLM_CACHE", "")                    # so that the value set by answer() ends with this test
+    jobs = T.plan(state)["matrix"]["include"]
+    assert 1 < len(jobs) <= T.MAX_JOBS and {j["model"] for j in jobs} == set(T.SHORT)
+    for j in jobs:
+        new = tmp_path / f"{j['short']}-{j['i']}.jsonl"
+        assert T.answer(state, j["model"], j["share"], new, 5)["failed"] == 0
+        left = T.save(new, f"r1-{j['short']}-{j['i']}", str(bare))["left"]
+    assert left == 0 and len(asked) == n
+    with pytest.raises(SystemExit):
+        T.keep(work, str(bare))
+    git("pull", "-q", cwd=state)
+    assert f"{n} of {n}" in (state / "README.md").read_text()
+
+    # the report scores the saved answers exactly like the study code that asks the model itself
+    (tmp_path / "docs").mkdir()
+    text = Rep.write(state / "work", state / "answers", tmp_path / "res", tmp_path / "docs", pdf=False).read_text()
+    assert Rep.WAITING not in text.split("## Answers side by side")[1] and "KEYUR SHAILESHKUMAR PATEL" in text
+    cfg = T.settings("candidate_0.25")
+
+    class Direct:
+        def chat(self, system, user, json_mode=False):
+            return reply(system, user, json_mode)
+
+    study, _ = run_group("employment_state", T.MainYear(sets["employment_state"], cfg["features"]), cfg,
+                         {m: Direct() for m in T.SHORT}, tmp_path, T.Notes())
+    want = study.groupby("method")[["auc", "ap", "p_at_10"]].mean()
+    got = pd.read_csv(tmp_path / "res_india_nc/scores.csv")
+    got = got[(got["check"] == "candidate_0.25")].set_index("method")[["auc", "ap", "p_at_10"]]
+    assert len(want) == 5
+    pd.testing.assert_frame_equal(got.sort_index(), want.sort_index(), rtol=0, atol=1e-12)
+    c = pd.read_csv(tmp_path / "res/comparisons.csv")
+    assert set(c["check"]) == {"year_2012", "candidate_0.25", "horizon_3"} and set(c["group"]) == {"employment_country"}
+
+    with open(state / "work/registered/employment_state/per_place.csv", "a") as f:
+        f.write("x\n")
+    with pytest.raises(SystemExit):
+        T.verify(state / "work")
+    L.LLMClient._cache = None

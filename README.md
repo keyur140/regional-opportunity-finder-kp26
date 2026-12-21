@@ -95,7 +95,7 @@ Every country, state and village asks the same question: *what new business or i
 | AI models (method C) | Qwen2.5 7B Instruct and Llama 3.1 8B, open weights, run locally with Ollama, temperature 0, seed 20261028 |
 | Checks before any result is read | 6 known-answer gates (G1 to G6); a failed gate marks the test "uninformative", nothing is swapped |
 | Status | done, 19 December 2026, with `config_confirmatory.yaml` |
-| Changes after registration | listed in the deviations log in `OSF_REGISTRATION.md` (3 so far: a code fix so each group uses its registered main year; the run on GitHub's free machines in parallel jobs; the final step ran twice) |
+| Changes after registration | listed in the deviations log in `OSF_REGISTRATION.md` (4 so far: a code fix so each group uses its registered main year; the run on GitHub's free machines in parallel jobs; the final step ran twice; the robustness checks are computed after the results were known) |
 
 ## Results of the registered test (19 December 2026)
 
@@ -135,7 +135,7 @@ Every scorer must first pass tests where the right answer is already known. All 
 
 | Fact | Value |
 |---|---|
-| Working software | 6 methods, rolling history test, reports, web app; 39 automatic tests pass |
+| Working software | 6 methods, rolling history test, reports, web app; 40 automatic tests pass |
 | Known-answer checks on real data | 43 of 43 passed (early years); 76 of 78 passed (registered test) |
 | Machine learning against the classic formula (country exports, registered test, 'today' = 2015) | mean AUC 0.756 against 0.691; difference +0.065 (95% range 0.053 to 0.077); 225 countries |
 | Top-10 suggestions that came true within 5 years (country exports, registered test) | about 16 in 100 (B), 14 in 100 (C, both AI models), 9 in 100 (A), 1 in 100 (random) |
@@ -177,7 +177,7 @@ Or by hand:
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python -m pytest -q tests                              # 25 checks (maths, leakage, AI paths, safety, self-tuning, run history, known-answer checks, authorship, release metadata, full run)
+python -m pytest -q tests                              # 40 tests (maths, leakage, AI paths, safety, self-tuning, known-answer checks, authorship, release files, reports, full run)
 python -m rof run                                      # full study on DEMO data
 python -m rof verify                                   # re-check every SHA-256
 streamlit run app/streamlit_app.py                     # opens the web app in your browser

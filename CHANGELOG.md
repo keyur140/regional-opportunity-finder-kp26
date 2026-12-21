@@ -8,6 +8,7 @@
 - New: `tools/recheck_results.py` (second calculation of the registered comparisons), `docs/SEALED_RUN_NOTES.md`, workflow `sealed-run-files`.
 - `OSF_REGISTRATION.md` deviation 3; `ISSUES.md` 18 to 20.
 - The watchdog of the sealed run no longer starts by itself.
+- New: robustness checks of plan section 4.5 (`tools/robustness.py`, `tools/robustness_report.py`, workflow `robustness`, one more test, 40 in total). They call the study code and change no study file. `OSF_REGISTRATION.md` deviation 4.
 
 ## 0.5.0 (2026-12-14)
 - Plan FINAL v0.5 for OSF submission: every [CONFIRM] item fixed by the author (India main test census 2005 to 2013; ILOSTAT country employment added as a tested group; DGCI&S state exports for forward lists only; safety lists fixed; section 4.9 kept).
