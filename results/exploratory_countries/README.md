@@ -5,7 +5,7 @@
 *Conducted independently; not an official Brunel University London project.*
 Licence: CC BY 4.0. Source data: CEPII BACI (own licence).
 
-> **Not the registered result.** These tables come from the exploratory run `20261102T171906Z_real_7bd75ae9` (software 0.3.0), made before registration on early 'today' years only (2002 to 2009). The registered test years (2012 and 2015) are sealed.
+> **Not the registered result.** These tables come from the exploratory run `20261102T171906Z_real_7bd75ae9` (software 0.3.0), made before registration on early 'today' years only (2002 to 2009). The registered test years (2012 and 2015) were sealed at that time; their results are in `results/registered/`.
 
 | File | What it holds |
 |---|---|

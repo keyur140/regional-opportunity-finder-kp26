@@ -13,7 +13,7 @@ Affiliations: 1) MSc Artificial Intelligence student, Department of Computer Sci
 [![Preregistration](https://img.shields.io/badge/OSF%20preregistration-10.17605%2FOSF.IO%2FCSDQ5-2a9d8f)](https://doi.org/10.17605/OSF.IO/CSDQ5)
 ![Version](https://img.shields.io/badge/version-0.5.0-2a78d6)
 [![Tests](https://github.com/keyur140/regional-opportunity-finder-kp26/actions/workflows/tests.yml/badge.svg)](https://github.com/keyur140/regional-opportunity-finder-kp26/actions/workflows/tests.yml)
-![Registered test](https://img.shields.io/badge/registered%20test-sealed%2C%20run%20once%20next-eb6834)
+[![Registered test](https://img.shields.io/badge/registered%20test-done%2C%20December%202026-0ca30c)](https://github.com/keyur140/regional-opportunity-finder-kp26/blob/main/docs/RESULTS.md)
 
 **In easy words:** the tool reads free public data, finds what each place is already good at, and ranks the new products and industries it is most likely to grow next. Code computes every number; the AI may only use numbers that code computed.
 
@@ -27,15 +27,15 @@ flowchart LR
     F --> G["Sealed with SHA-256"]
 ```
 
-## Status (facts, 14 December 2026)
+## Status (facts, 21 December 2026)
 
 | What | Value |
 |---|---|
-| Software | version 0.5.0, 38 automatic tests pass |
+| Software | version 0.5.0, 39 automatic tests pass |
 | Preregistration | registered and public on OSF: https://doi.org/10.17605/OSF.IO/CSDQ5 |
-| Registered test years | sealed; not run yet |
-| Real-data results so far | exploratory only (countries, early years) |
-| AI method (C) on real data | not run yet |
+| Registered test | done: run on 15 to 19 December 2026 ([results](https://github.com/keyur140/regional-opportunity-finder-kp26/blob/main/docs/RESULTS.md)) |
+| Answers of the registered test | 25 comparisons: 4 supported, 13 not supported, 6 uninformative, 2 not testable. See [[Results so far]] |
+| AI method (C) on real data | done in the registered test; it did not beat machine learning in any data group that could be judged |
 
 ## Pages
 

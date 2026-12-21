@@ -1,0 +1,11 @@
+hypothesis,group,method_a,method_b,n_places,mean_a,mean_b,mean_diff,ci_low,ci_high,p_value,p_holm,gate_status,verdict
+H1,employment_country,A_density,B_ml,2,,,,,,,1.0,B_ml: uninformative (failed: G3 planted signal),uninformative (a known-answer check failed)
+H2,employment_country,B_ml,C_llama3.1-8b,2,,,,,,,1.0,B_ml: uninformative (failed: G3 planted signal),uninformative (a known-answer check failed)
+H2,employment_country,B_ml,C_qwen2.5-7b-instruct,2,,,,,,,1.0,B_ml: uninformative (failed: G3 planted signal),uninformative (a known-answer check failed)
+H3,employment_country,A_density,C_llama3.1-8b,2,,,,,,,1.0,passed,not tested (too few places with a score)
+H3,employment_country,A_density,C_qwen2.5-7b-instruct,2,,,,,,,1.0,passed,not tested (too few places with a score)
+H1,exports_country,A_density,B_ml,225,0.6905974206165175,0.7555508528109757,0.0649534321944583,0.0526934369671247,0.0770951885523829,1.0774026696167907e-20,2.478026140118619e-19,passed,supported
+H2,exports_country,B_ml,C_llama3.1-8b,225,0.7555508528109757,0.7554409520398373,-0.0001099007711385,-0.0002769816265122,4.303916656414337e-05,0.1816142077851696,1.0,passed,not supported (no clear difference)
+H2,exports_country,B_ml,C_qwen2.5-7b-instruct,225,0.7555508528109757,0.7553988689008722,-0.0001519839101035,-0.0003315557676634,1.8966923809904623e-05,0.102038005093786,1.0,passed,not supported (no clear difference)
+H3,exports_country,A_density,C_llama3.1-8b,225,0.6905974206165175,0.7554409520398373,0.0648435314233197,0.0525841390393062,0.076969492605511,1.2571143958812608e-20,2.7656516709387734e-19,passed,supported
+H3,exports_country,A_density,C_qwen2.5-7b-instruct,225,0.6905974206165175,0.7553988689008722,0.0648014482843547,0.0525579661493407,0.0769313058551972,1.2692824501377891e-20,2.7656516709387734e-19,passed,supported

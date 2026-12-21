@@ -17,5 +17,6 @@
 ![Known-answer checks](https://raw.githubusercontent.com/keyur140/regional-opportunity-finder-kp26/main/docs/img/known_answer_checks.png)
 
 - Exploratory run on real data: 43 of 43 checks passed (G6 was not run because the AI method was not run).
+- Registered run: 76 of 78 checks passed. G3 failed for machine learning (B) in two data groups: countries by jobs (measured 0.769, needed 0.794) and Indian states (measured 0.755, needed 0.797). The tests of B in those two groups are labelled "uninformative". The AI check G6 passed 16 of 16.
 - If a check fails in the registered run, the method is still run and reported in full, labelled "uninformative". It is not swapped for another model.
 - Code: `rof/checks.py`. Results of each run: `checks/known_answer_checks.md`.

@@ -108,8 +108,40 @@ BENCH_METRICS = [("auc", "AUC in the registered test year (0.5 = guessing, 1.0 =
                  ("p_at_10", "Precision at 10 in the registered test year")]
 
 
+def signed(x: float, digits: int = 3) -> str:
+    """+0.065, -0.022, and 0.000 without a sign when the value rounds to zero."""
+    t = f"{x:+.{digits}f}"
+    return t[1:] if float(t) == 0 else t
+
+
+def places_scored(res: pd.DataFrame, primary: dict) -> dict:
+    """(group, metric) -> number of places that have this score in the registered test year. A place without any
+    activity that came true (or with nothing else) has no AUC and no average precision (plan, section 4.1)."""
+    out = {}
+    if "method" not in res:
+        return out
+    for g, c in primary.items():
+        d = res[(res["group"] == g) & (res["cutoff"] == c) & (res["method"] == "A_density")]
+        for m in [x for x in ("auc", "ap", "p_at_10") if x in d]:
+            out[(g, m)] = int(d[m].notna().sum())
+    return out
+
+
+def list_length_note(res: pd.DataFrame, primary: dict, top_n: int) -> str:
+    """How long the scored lists are next to the top part that the AI re-orders (median over places, main test year)."""
+    if not {"method", "n", "auc"} <= set(res.columns):
+        return ""
+    parts = []
+    for g, c in primary.items():
+        d = res[(res["group"] == g) & (res["cutoff"] == c) & (res["method"] == "B_ml") & res["auc"].notna()]
+        if len(d) >= MIN_PLACES:
+            parts.append(f"{GROUP.get(g, g)}: {d['n'].median():,.0f}")
+    return (f"- The AI re-orders only the top {top_n} of each place's list. Typical number of candidates per place (median): "
+            + "; ".join(parts) + ". In a long list the AUC can hardly move, so there the hits in the top 10 say more about the AI." if parts else "")
+
+
 def benchmark_block(lb: pd.DataFrame, hyp: pd.DataFrame, primary: dict, c_methods: list[str], man: dict, ok: bool,
-                    real: bool, source: str, rtype: str) -> list[str]:
+                    real: bool, source: str, rtype: str, scored: dict) -> list[str]:
     """The registered scores for docs/BENCHMARK.md: every method, every tested data group, three scores, and every
     registered comparison. Every number is a copy from the run's tables."""
     L = []
@@ -125,12 +157,12 @@ def benchmark_block(lb: pd.DataFrame, hyp: pd.DataFrame, primary: dict, c_method
                     "(plan, section 4.8).", ""]
     cols = BENCH_COLS + [(m, SHORT.get(m, m)) for m in c_methods]
     for metric, title in BENCH_METRICS:
-        L += [f"**{title}**", "", "| Data group | 'Today' year | " + " | ".join(n for _, n in cols) + " |",
-              "|---|---|" + "---|" * len(cols)]
+        L += [f"**{title}**", "", "| Data group | 'Today' year | Places with a score | " + " | ".join(n for _, n in cols) + " |",
+              "|---|---|---|" + "---|" * len(cols)]
         for g, c in primary.items():
             row = lb[(lb["group"] == g) & (lb["cutoff"] == c)].set_index("method")[metric]
             cells = [f"{row[m]:.4f}" if m in row.index and pd.notna(row[m]) else "not run" for m, _ in cols]
-            L.append(f"| {GROUP.get(g, g)} | {c} | " + " | ".join(cells) + " |")
+            L.append(f"| {GROUP.get(g, g)} | {c} | {scored.get((g, metric), '-')} | " + " | ".join(cells) + " |")
         L.append("")
     L += ["**Registered comparisons** (AUC, paired over places, 95% range from 10,000 resamples, Holm-corrected p)", "",
           "| Hypothesis | Data group | Places | Difference | 95% range | Holm p | Answer by the registered rule |",
@@ -138,10 +170,11 @@ def benchmark_block(lb: pd.DataFrame, hyp: pd.DataFrame, primary: dict, c_method
     for _, r in hyp.iterrows():
         what = f"**{r['hypothesis']}** {SHORT.get(r['method_b'], r['method_b'])} minus {SHORT.get(r['method_a'], r['method_a'])}"
         if pd.isna(r["mean_diff"]):
-            L.append(f"| {what} | {GROUP.get(r['group'], r['group'])} | - | - | - | - | {r['verdict']} |")
+            n = "-" if pd.isna(r["n_places"]) else int(r["n_places"])
+            L.append(f"| {what} | {GROUP.get(r['group'], r['group'])} | {n} | - | - | - | {r['verdict']} |")
         else:
-            L.append(f"| {what} | {GROUP.get(r['group'], r['group'])} | {int(r['n_places'])} | {r['mean_diff']:+.4f} | "
-                     f"{r['ci_low']:+.4f} to {r['ci_high']:+.4f} | {r['p_holm']:.2g} | {r['verdict']} |")
+            L.append(f"| {what} | {GROUP.get(r['group'], r['group'])} | {int(r['n_places'])} | {signed(r['mean_diff'], 4)} | "
+                     f"{signed(r['ci_low'], 4)} to {signed(r['ci_high'], 4)} | {r['p_holm']:.2g} | {r['verdict']} |")
     return L + [""]
 
 
@@ -184,7 +217,7 @@ def fig_hypotheses(h: pd.DataFrame, out: Path):
         c = COL.get(r["method_b"], INK)
         ax.plot([r["ci_low"], r["ci_high"]], [y, y], color=c, lw=2, solid_capstyle="round")
         ax.plot(r["mean_diff"], y, "o", color=c, ms=8, mec="white", mew=2)
-        ax.text(max(r["ci_high"], 0) + 0.004, y, f"{r['mean_diff']:+.3f}  {r['verdict'].split(' (')[0]}", va="center",
+        ax.text(max(r["ci_high"], 0) + 0.004, y, f"{signed(r['mean_diff'])}  {r['verdict'].split(' (')[0]}", va="center",
                 fontsize=8.5, color=INK)
     ax.axvline(0, color=MUTED, lw=1, ls="--")
     ax.set_yticks(range(len(h)))
@@ -202,30 +235,37 @@ def fig_hypotheses(h: pd.DataFrame, out: Path):
     plt.close(fig)
 
 
-def fig_scores(comp: pd.DataFrame, lb: pd.DataFrame, primary: dict, out: Path):
+def fig_scores(comp: pd.DataFrame, lb: pd.DataFrame, primary: dict, scored: dict, out: Path):
     groups = list(primary)
     fig, axes = plt.subplots(len(groups), 1, figsize=(9, 1.0 + 1.55 * len(groups)), dpi=150, squeeze=False)
     for ax, g in zip(axes[:, 0], groups):
         d = lb[(lb["group"] == g) & (lb["cutoff"] == primary[g])].dropna(subset=["auc"])
         d = d.set_index("method").reindex([m for m in COL if m in set(d["method"])]).reset_index()
-        ax.barh(range(len(d)), d["auc"], color=[COL[m] for m in d["method"]], height=0.62, edgecolor="white", linewidth=2)
+        ax.barh(range(len(d)), d["auc"] - 0.5, left=0.5, color=[COL[m] for m in d["method"]], height=0.62, edgecolor="white", linewidth=2)
         for i, (m, v) in enumerate(zip(d["method"], d["auc"])):
-            ax.text(v + 0.006, i, f"{v:.3f}", va="center", fontsize=8.5, color=INK)
+            ax.text(max(v, 0.5) + 0.006, i, f"{v:.3f}", va="center", fontsize=8.5, color=INK)
         ax.set_yticks(range(len(d)))
         ax.set_yticklabels([SHORT[m] for m in d["method"]], fontsize=8.5, color=INK)
         ax.invert_yaxis()
         ax.axvline(0.5, color=MUTED, lw=1, ls="--")
         ax.set_xlim(0.4, 1.0)
-        ax.set_title(f"{GROUP.get(g, g)} · 'today' = {primary[g]}", loc="left", fontsize=10, color=INK)
+        n = scored.get((g, "auc"))
+        few = " (too few to test)" if n is not None and n < MIN_PLACES else ""
+        ax.set_title(f"{GROUP.get(g, g)} · 'today' = {primary[g]}" + (f" · {n:,} places{few}" if n is not None else ""),
+                     loc="left", fontsize=10, color=INK)
         _style(ax)
-    axes[-1, 0].set_xlabel("Score (AUC): 0.5 = guessing (dashed line), 1.0 = perfect", fontsize=9, color=MUTED)
+    axes[-1, 0].set_xlabel("Score (AUC). Bars start at 0.5 = guessing (dashed line); 1.0 = perfect", fontsize=9, color=MUTED)
     fig.tight_layout()
     fig.savefig(out)
     plt.close(fig)
 
 
-def fig_years(lb: pd.DataFrame, group: str, out: Path):
+def fig_years(lb: pd.DataFrame, years: pd.DataFrame, group: str, out: Path):
     d = lb[lb["group"] == group].dropna(subset=["auc"])
+    y = years[years["group"] == group].set_index("cutoff")
+    d = d[d["cutoff"].map(lambda c: c not in y.index or y.loc[c, "places_with_score"] >= MIN_PLACES)]
+    short = y[(y["horizon"] < y["horizon"].max()) & y.index.isin(d["cutoff"])]["horizon"] if len(y) else y.get("horizon", pd.Series(dtype=int))
+    later = "checked 5 years later" + (f"; from {short.index.min()} on, 4 to {short.min()} years later" if len(short) else "")
     fig, ax = plt.subplots(figsize=(9, 4.6), dpi=150)
     for m in COL:
         s = d[d["method"] == m].sort_values("cutoff")
@@ -240,7 +280,7 @@ def fig_years(lb: pd.DataFrame, group: str, out: Path):
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=5, frameon=False, fontsize=8.5)
     ax.axhline(0.5, color=MUTED, lw=1, ls="--")
     ax.set_ylabel("Score (AUC)", fontsize=9, color=MUTED)
-    ax.set_xlabel("'Today' year in the history test (checked 5 years later)", fontsize=9, color=MUTED)
+    ax.set_xlabel(f"'Today' year in the history test ({later})", fontsize=9, color=MUTED)
     ax.set_title(f"{GROUP.get(group, group)}: score by year", loc="left", fontsize=12, color=INK)
     _style(ax)
     ax.grid(axis="y", color=GRID, lw=0.6)
@@ -255,22 +295,106 @@ def fig_years(lb: pd.DataFrame, group: str, out: Path):
 def easy(r) -> str:
     a, b = SHORT.get(r["method_a"], r["method_a"]), SHORT.get(r["method_b"], r["method_b"])
     return (f"{b} scored {r['mean_b']:.3f} and {a} scored {r['mean_a']:.3f} over {int(r['n_places'])} places "
-            f"(difference {r['mean_diff']:+.3f}, 95% range {r['ci_low']:+.3f} to {r['ci_high']:+.3f}, Holm p = {r['p_holm']:.3g}).")
+            f"(difference {signed(r['mean_diff'])}, 95% range {signed(r['ci_low'])} to {signed(r['ci_high'])}, Holm p = {r['p_holm']:.3g}).")
 
 
-def write_tables(out: Path, comp, lb, hyp, ksum, run_id: str, india: bool):
+ANSWERS = [("supported", "**Supported** in"), ("not supported (clear difference the other way)", "Clear difference the other way in"),
+           ("not supported (no clear difference)", "No clear difference in"),
+           ("uninformative (a known-answer check failed)", "Uninformative (a known-answer check failed) in"),
+           ("not tested (too few places with a score)", "Not testable (too few places with a score) in"),
+           ("missing from the run", "Missing from the run in")]
+
+
+def plain_answers(hyp: pd.DataFrame) -> list[str]:
+    """One line per hypothesis: the data groups under each answer. Both AI models are named only where they differ."""
+    L = []
+    for h, (_, _, question) in HYP.items():
+        d = hyp[hyp["hypothesis"] == h]
+        parts = []
+        for v, words in ANSWERS:
+            names = []
+            for g, x in d[d["verdict"] == v].groupby("group", sort=False):
+                only = "" if len(x) == (d["group"] == g).sum() else " (only " + ", ".join(SHORT.get(m, m) for m in x["method_b"]) + ")"
+                names.append(GROUP.get(g, g) + only)
+            if names:
+                parts.append(f"{words}: {'; '.join(names)}.")
+        L.append(f"- **{h}: {question}?** " + " ".join(parts))
+    return L
+
+
+def secondary_table(comp: pd.DataFrame, hyp: pd.DataFrame) -> list[str]:
+    """Differences in the secondary scores (plan 4.3) next to the main one; a star marks Holm p < 0.05 in that family."""
+    cols = [("primary", "auc"), ("primary", "ap"), ("primary", "p_at_10"), ("pooled_all_cutoffs", "auc")]
+    key = comp.set_index(["analysis", "metric", "group", "method_a", "method_b"])
+    L = ["| Comparison | Data group | AUC (main test) | Average precision | Hits in the top 10 | AUC, all test years together | Label |",
+         "|---|---|---|---|---|---|---|"]
+    for _, r in hyp.iterrows():
+        cells = []
+        for a, m in cols:
+            k = (a, m, r["group"], r["method_a"], r["method_b"])
+            x = key.loc[k] if k in key.index else None
+            cells.append("-" if x is None or pd.isna(x["mean_diff"]) else signed(x["mean_diff"]) + ("*" if x["p_holm"] < 0.05 else ""))
+        label = "uninformative" if str(r["verdict"]).startswith("uninformative") else ""
+        L.append(f"| {SHORT.get(r['method_b'], r['method_b'])} minus {SHORT.get(r['method_a'], r['method_a'])} | "
+                 f"{GROUP.get(r['group'], r['group'])} | " + " | ".join(cells) + f" | {label} |")
+    return L
+
+
+def ai_facts(run: Path) -> list[str]:
+    """How many AI rankings were valid in the history test (plan 3.3) and how many AI plans passed the number checker (4.3)."""
+    L = []
+    n = bad = 0
+    for f in sorted((run / "backtest").glob("llm_rerank_audit_*.jsonl")):
+        for line in f.read_text(encoding="utf-8").splitlines():
+            n += 1
+            bad += json.loads(line).get("status") != "ok"
+    if n:
+        L.append(f"- **AI rankings in the history test:** {n:,} asked for (one per place and model), {n - bad:,} valid. "
+                 + (f"In the other {bad:,}, method B's order was used." if bad else "Method B's order was never needed as a replacement."))
+    p = run / "reports" / "plan_audit.csv"
+    if p.exists():
+        a = pd.read_csv(p, low_memory=False)
+        good, failed = a[a["status"] == "llm_checked"], a[a["status"] == "template (number check failed)"]
+        asked = len(good) + len(failed)
+        if asked:
+            first = int((good["attempt"] == 1).sum())
+            L.append(f"- **AI-written plans** (forward-looking lists; descriptive, plan section 4.3): of {asked:,} plans the AI wrote, "
+                     f"{len(good):,} ({100 * len(good) / asked:.1f}%) passed the number checker, {first:,} at the first try and "
+                     f"{len(good) - first:,} at the second. The other {len(failed):,} used a number that is not in the facts twice, so the "
+                     "report shows the plan made from the template instead.")
+    return L
+
+
+MIN_PLACES = 5      # rof/stats.py makes no test below this; no yearly score is drawn below it either
+
+
+def places_by_year(res: pd.DataFrame) -> pd.DataFrame:
+    """For each group and 'today' year: places, places with a score (AUC), candidates, and candidates that came true."""
+    need = {"horizon", "method", "n", "positives", "auc"}
+    if not need <= set(res.columns):
+        return pd.DataFrame(columns=["group", "cutoff", "horizon", "places", "places_with_score", "candidates", "came_true"])
+    d = res[res["method"] == "A_density"]
+    return d.groupby(["group", "cutoff"], as_index=False).agg(
+        horizon=("horizon", "first"), places=("n", "size"), places_with_score=("auc", "count"), candidates=("n", "sum"),
+        came_true=("positives", "sum"))
+
+
+def write_tables(out: Path, comp, lb, hyp, ksum, years, run_id: str, india: bool):
     out.mkdir(parents=True, exist_ok=True)
     keep = (lambda g: is_india(g)) if india else (lambda g: not is_india(g))
     files = {"hypotheses.csv": hyp[hyp["group"].map(keep)], "comparisons.csv": comp[comp["group"].map(keep)],
-             "leaderboard_by_year.csv": lb[lb["group"].map(keep)], "known_answer_checks_summary.csv": ksum}
+             "leaderboard_by_year.csv": lb[lb["group"].map(keep)],
+             "places_by_year.csv": years[years["group"].map(keep)], "known_answer_checks_summary.csv": ksum}
     for n, df in files.items():
         df.to_csv(out / n, index=False)
     lic = ("CC BY-NC-SA 4.0 (non-commercial). Source data: Economic Census of India via SHRUG v2." if india else
            "CC BY 4.0. Source data: CEPII BACI (Etalab 2.0) and ILOSTAT (CC BY 4.0).")
     lines = [f"# Registered test results{' (Indian groups)' if india else ''}", "", f"**Author:** {AUTHOR}", "",
              f"Licence: {lic}", "",
-             f"Copied unchanged from run `{run_id}` (only rows for these groups). Verdict rule from the plan (doi:10.17605/OSF.IO/CSDQ5, "
-             "section 1.2): supported only if Holm-adjusted p < 0.05 and the difference is positive.", "",
+             f"Copied unchanged from run `{run_id}` (only rows for these groups); `places_by_year.csv` is counted from its per-place "
+             "scores. A yearly score that rests on only a few places says little. Verdict rule from the plan (doi:10.17605/OSF.IO/CSDQ5, "
+             "section 1.2): supported only if Holm-adjusted p < 0.05 and the difference is positive. \"Uninformative\" (section 4.8): a "
+             "method in the pair failed a known-answer check in that data group. In words: `docs/RESULTS.md`.", "",
              "| File | SHA-256 |", "|---|---|"]
     lines += [f"| `{n}` | `{sha(out / n)}` |" for n in files]
     (out / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -299,7 +423,7 @@ def main(argv=None) -> Path:
     rtype = cfg.get("run_type", "?")
     bt = cfg.get("backtest") or {}
     tested = sorted(set(comp.loc[comp["analysis"] == "primary", "group"]))
-    res = pd.read_csv(run / "backtest" / "results_per_place.csv", usecols=lambda c: c in {"group", "cutoff", "is_primary"})
+    res = pd.read_csv(run / "backtest" / "results_per_place.csv", usecols=lambda c: c in {"group", "cutoff", "horizon", "is_primary", "method", "n", "positives", "auc", "ap", "p_at_10"}, low_memory=False)
     if "is_primary" in res:
         pr = res[res["is_primary"].astype(str).str.lower() == "true"].drop_duplicates("group")
         primary = {g: int(c) for g, c in zip(pr["group"], pr["cutoff"]) if g in tested}
@@ -310,19 +434,24 @@ def main(argv=None) -> Path:
                        {"C_" + (m["model"] if isinstance(m, dict) else str(m)).replace(":", "-")
                         for m in (man.get("llm_models_used") or [])})
     hyp = hypotheses(comp, tested, c_methods)
-    write_tables(out, comp, lb, hyp, ksum, run_id, india=False)
+    scored = places_scored(res, primary)
+    years = places_by_year(res)
+    list_note = list_length_note(res, primary, int(bt.get("llm_top_k", 25)))
+    write_tables(out, comp, lb, hyp, ksum, years, run_id, india=False)
     if any(is_india(g) for g in tested):
-        write_tables(out.parent / (out.name + "_india_nc"), comp, lb, hyp, ksum, run_id, india=True)
+        write_tables(out.parent / (out.name + "_india_nc"), comp, lb, hyp, ksum, years, run_id, india=True)
 
     real = source == "real" and rtype == "confirmatory"
     figs = []
     if ok:
         fig_hypotheses(hyp, img / "results_hypotheses.png")
-        fig_scores(comp, lb, primary, img / "results_scores.png")
-        figs += [("results_hypotheses.png", "Each registered hypothesis: the difference in score with its 95% range."),
+        fig_scores(comp, lb, primary, scored, img / "results_scores.png")
+        none = int(hyp["mean_diff"].isna().sum())
+        figs += [("results_hypotheses.png", "Each registered hypothesis: the difference in score with its 95% range."
+                  + (f" {none} comparisons have no number and are not drawn (too few places with a score)." if none else "")),
                  ("results_scores.png", "Score of every method in the registered test year, per data group.")]
-        for g in [x for x in ["exports_country", "employment_country"] if x in tested]:
-            fig_years(lb, g, img / f"results_years_{g}.png")
+        for g in [x for x in ["exports_country", "employment_country"] if x in tested and scored.get((x, "auc"), MIN_PLACES) >= MIN_PLACES]:
+            fig_years(lb, years, g, img / f"results_years_{g}.png")
             figs.append((f"results_years_{g}.png", f"{GROUP[g]}: score of every method for each 'today' year."))
 
     L = ["# Results of the registered test", ""]
@@ -333,7 +462,7 @@ def main(argv=None) -> Path:
           "**Use of AI assistance:** An AI assistant (Claude, by Anthropic) helped write code and text. The research idea, "
           "the study design and every key decision were made by the author.", "",
           f"**Plan:** registered on OSF before this run: https://doi.org/10.17605/OSF.IO/CSDQ5  ",
-          f"**Run:** `{run_id}` · software {man.get('software_version', '?')} · finished {man.get('finished_utc', '?')} UTC  ",
+          f"**Run:** `{run_id}` · software {man.get('software_version', '?')} · finished {str(man.get('finished_utc', '?'))[:16].replace('T', ' ')} UTC  ",
           f"**Config SHA-256:** `{man.get('config_sha256', '?')}`  ",
           f"**AI models used:** {', '.join(m['model'] if isinstance(m, dict) else str(m) for m in (man.get('llm_models_used') or [])) or 'none'}", ""]
     L += ["## In one minute", ""]
@@ -359,8 +488,9 @@ def main(argv=None) -> Path:
             num = ("no number" if pd.isna(r["mean_b"]) else
                    f"{SHORT[r['method_b']].split(' ')[0]} {r['mean_b']:.3f}, {SHORT[r['method_a']].split(' ')[0]} {r['mean_a']:.3f}")
             L.append(f"| **{r['hypothesis']}** {q} | {GROUP.get(r['group'], r['group'])} | **{r['verdict']}** | {num} |")
+        L += ["", "**The same answers per question**", ""] + plain_answers(hyp)
         L += ["", "Score (AUC): 0.5 means guessing, 1.0 means perfect. It says how well a method put the activities that "
-              "really grew in the next five years above those that did not.", ""]
+              "really grew later (five years later; in the 2013 census for the Indian groups) above those that did not.", ""]
     L += ["## Known-answer checks (run before any result was read)", "", "| Check | Ran | Passed |", "|---|---|---|"]
     L += [f"| {r['gate']} | {int(r['checks'])} | {int(r['passed'])} |" for _, r in ksum.iterrows()]
     L.append("")
@@ -377,12 +507,21 @@ def main(argv=None) -> Path:
         L += ["## Every registered comparison in words", ""]
         L += [f"- **{r['hypothesis']}, {GROUP.get(r['group'], r['group'])}:** {easy(r)} **{r['verdict'].capitalize()}.**"
               for _, r in hyp.dropna(subset=["mean_diff"]).iterrows()]
+        L += ["", "## Secondary scores", "",
+              "Differences in the other scores the plan names (section 4.3). They do not change the answers above. A star means a "
+              "Holm p below 0.05 within that score's own family of tests. The AI ran in one test year per data group, so its "
+              "last column repeats the main test.", ""] + secondary_table(comp, hyp)
+        facts = ai_facts(run)
+        if facts:
+            L += ["", "## The AI's answers", ""] + facts
         L += ["", "## What this does and does not mean", "",
               "- A hypothesis that is not supported is a real result. It is reported in full, as the plan requires.",
+              "- Method C starts from method B's order and only re-ranks each place's top 25. So a win of C over A does not show "
+              "that the AI adds anything to B; that question is H2.",
+              *([list_note] if list_note else []),
               "- These are tests on the past (the history test). They show how well each method would have worked; "
               "they do not promise what happens next.",
-              "- Secondary scores (average precision, hits in top 10), pooled years and robustness checks are in "
-              "`comparisons.csv`; they do not change the answers above.",
+              "- Every number of the main and secondary tests, with its 95% range, is in `comparisons.csv`.",
               "- Indian results use census data with a non-commercial licence; their tables are in a separate folder "
               "(`results/registered_india_nc/`).", ""]
     L += ["## Files and fingerprints", "", "| File | SHA-256 |", "|---|---|"]
@@ -395,7 +534,7 @@ def main(argv=None) -> Path:
     md.write_text("\n".join(L), encoding="utf-8")
     # the benchmark page gets the same registered numbers as tables (between its markers), and the run facts
     if update_block(docs / "BENCHMARK.md", BENCH_MARK,
-                    benchmark_block(lb, hyp, primary, c_methods, man, ok, real, source, rtype)):
+                    benchmark_block(lb, hyp, primary, c_methods, man, ok, real, source, rtype, scored)):
         print("registered scores written into", docs / "BENCHMARK.md")
     if a.state_dir:
         import make_run_facts

@@ -13,10 +13,10 @@ Qwen2.5 7B Instruct and Llama 3.1 8B. Both are open-weight and run locally with 
 So it cannot use what it remembers about what happened after the 'today' year. It sees anonymous codes and computed numbers only.
 
 **Has the registered test been run?**
-Not yet (14 December 2026). The plan is registered; the sealed years are run once.
+Yes. It finished on 19 December 2026. Of 25 registered comparisons, 4 were supported, 13 were not, 6 are uninformative and 2 could not be tested. See [[Results so far]] and the [full report](https://github.com/keyur140/regional-opportunity-finder-kp26/blob/main/docs/RESULTS.md).
 
-**What if the AI method does not beat the simpler methods?**
-That is reported in full.
+**Did the AI method beat the simpler methods?**
+It did not beat machine learning in any data group that could be judged. It beat the classic formula for country exports, and was below it for Indian districts and talukas. This is reported in full.
 
 **Can I use it commercially?**
 Code: AGPL-3.0-only, or a commercial licence from the author. Outputs made from the Indian census data (SHRUG) are non-commercial under any licence. See [[Licence and commercial use]].

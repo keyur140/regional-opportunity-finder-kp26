@@ -44,20 +44,21 @@ Places grow into things that are close to what they already do well. A place tha
 
 ### 1.5 What is known today (facts)
 
-![Key numbers so far.](img/key_numbers.png)
+![The registered test in eight numbers.](img/key_numbers.png)
 
 | Fact | Value | Source file |
 |---|---|---|
-| Study registered on OSF | no | `OSF_REGISTRATION.md` |
-| Real-data test done so far | exploratory, countries, early years (2007 to 2009 pooled), 222 countries | `results/exploratory_countries/` |
-| Machine learning (B) against the classic formula (A), AUC | 0.7286 against 0.6714; difference +0.0572, 95% range 0.0463 to 0.0684 | `comparisons.csv` |
-| Top-10 hit rate, B / A / random | 0.144 / 0.095 / about 0.025 | `comparisons.csv` |
-| Known-answer checks in that run | 43 of 43 passed | `known_answer_checks_summary.csv` |
-| Registered test years (2012, 2015; India 2005 to 2013) | sealed, not looked at | `OSF_REGISTRATION.md` |
-| Language-model method (C) on real data | not run yet | `ISSUES.md` #8 |
+| Study registered on OSF | yes, 14 December 2026: https://doi.org/10.17605/OSF.IO/CSDQ5 | `OSF_REGISTRATION.md` |
+| Registered test | done, 19 December 2026: 25 comparisons, 4 supported, 13 not supported, 6 uninformative, 2 not testable | `docs/RESULTS.md` |
+| Machine learning (B) against the classic formula (A), country exports, registered test, AUC | 0.756 against 0.691; difference +0.065, 95% range 0.053 to 0.077 | `results/registered/comparisons.csv` |
+| The AI (C) against machine learning (B) | not better in any data group that could be judged; lower for Indian districts and talukas | `docs/RESULTS.md` |
+| Earlier practice test | exploratory, countries, early years (2007 to 2009 pooled), 222 countries | `results/exploratory_countries/` |
+| Machine learning (B) against the classic formula (A) in that practice test, AUC | 0.7286 against 0.6714; difference +0.0572, 95% range 0.0463 to 0.0684 | `comparisons.csv` |
+| Top-10 hit rate in that practice test, B / A / random | 0.144 / 0.095 / about 0.025 | `comparisons.csv` |
+| Known-answer checks | 43 of 43 passed (practice test); 76 of 78 passed (registered test) | `known_answer_checks_summary.csv` |
 | Live issues counted | 0. One practice issue exists | `docs/LIVE_PROTOCOL.md` |
 
-AUC is a score from 0.5 (guessing) to 1 (perfect ranking). "Exploratory" means: done before the plan was registered, on early years only, to find mistakes. It is not the final result.
+AUC is a score from 0.5 (guessing) to 1 (perfect ranking). "Exploratory" means: done before the plan was registered, on early years only, to find mistakes. The final result is the registered test.
 
 ### 1.6 What this tool cannot do
 

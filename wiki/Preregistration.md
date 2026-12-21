@@ -41,4 +41,4 @@ One exploratory run on early years only: countries 2002 to 2009, India 1990 and 
 
 ## Changes after registration
 
-Every change is listed in the deviations log in [`OSF_REGISTRATION.md`](https://github.com/keyur140/regional-opportunity-finder-kp26/blob/main/OSF_REGISTRATION.md). So far 1: a code fix, made before any sealed result was computed, so that each group is tested at its registered main year.
+Every change is listed in the deviations log in [`OSF_REGISTRATION.md`](https://github.com/keyur140/regional-opportunity-finder-kp26/blob/main/OSF_REGISTRATION.md). So far 3: a code fix, made before any sealed result was computed, so that each group is tested at its registered main year; the run on GitHub's free machines in parallel jobs; and the final step, which ran twice because the files of its first run were lost.

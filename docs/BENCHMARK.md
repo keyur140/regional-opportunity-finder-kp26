@@ -25,8 +25,9 @@ Licence of this document: CC BY 4.0. The binding text is the preregistration (`p
 
 | Group | Source | Places | Activities | In this repository |
 |---|---|---|---|---|
-| `exports_country` | CEPII BACI, HS92, 2000 to latest year | about 220 countries | HS 4-digit products | exploratory tables: yes |
-| `employment_state`, `_district`, `_taluka` | Economic Census of India via SHRUG v2 | 2011 borders | 90 SHRIC industry groups | no (source is CC BY-NC-SA; kept with the OSF project) |
+| `exports_country` | CEPII BACI, HS92, 2000 to latest year | about 220 countries | HS 4-digit products | exploratory and registered tables |
+| `employment_country` | ILOSTAT, 2008 to 2020 | 35 countries | 89 ISIC Rev.4 divisions | registered tables |
+| `employment_state`, `_district`, `_taluka` | Economic Census of India via SHRUG v2 | 2011 borders | 90 SHRIC industry groups | registered tables in `results/registered_india_nc/` (CC BY-NC-SA 4.0, as the source); exploratory tables are with the OSF files |
 
 ## 3. Methods to beat
 
@@ -59,7 +60,7 @@ No look-ahead: B is trained only on earlier cutoffs whose outcome window ended o
 | H2 | AUC(C) > AUC(B), each language model separately | same |
 | H3 | AUC(C) > AUC(A), each language model separately | same |
 
-Robustness, not confirmatory: primary year 2012; candidate threshold 0.25; horizon 3.
+Robustness, not confirmatory: primary year 2012; candidate threshold 0.25; horizon 3. Not done yet: the study code of the registered run does not compute them.
 
 ## 6. Validity gates (run inside every run, before results are read)
 
@@ -129,7 +130,67 @@ Known-answer checks in that run: 43 of 43 passed (G6 not run, because method C w
 ## 8. Registered scores (the sealed run)
 
 <!-- registered-scores:start -->
-**No registered score exists yet.** The sealed run started on 15 December 2026 and is in progress (section 9.3; live table: https://github.com/keyur140/regional-opportunity-finder-kp26/tree/sealed-run-state). When it ends, `tools/make_results_report.py` fills this section from the run's tables: every method (R, A, B1, B2, B, and C with each language model), every tested data group, AUC, average precision and precision at 10, and every registered comparison with its 95% range.
+Run `20261219T060431Z_real_7d8cc83b` · software 0.5.0 · finished 2026-12-19 07:32 UTC · plan https://doi.org/10.17605/OSF.IO/CSDQ5. Every number below is a copy from `leaderboard_by_year.csv` and `comparisons.csv` in `results/registered/` (Indian groups: `results/registered_india_nc/`, licence CC BY-NC-SA 4.0). The same results in words and pictures: [RESULTS.md](RESULTS.md).
+
+**AUC in the registered test year (0.5 = guessing, 1.0 = perfect)**
+
+| Data group | 'Today' year | Places with a score | R random | A relatedness | B1 logistic | B2 forest | B boosting | C Llama 3.1 8B | C Qwen2.5 7B |
+|---|---|---|---|---|---|---|---|---|---|
+| Countries: new industries by jobs (ILOSTAT) | 2015 | 2 | 0.5486 | 0.7562 | 0.6171 | 0.6176 | 0.4652 | 0.7729 | 0.7690 |
+| Indian districts: new industries by jobs (census) | 2005 | 626 | 0.4877 | 0.6610 | 0.6512 | 0.6546 | 0.6556 | 0.6334 | 0.6308 |
+| Indian states: new industries by jobs (census) | 2005 | 34 | 0.5759 | 0.5606 | 0.6580 | 0.6516 | 0.6511 | 0.6291 | 0.6479 |
+| Indian talukas: new industries by jobs (census) | 2005 | 5801 | 0.4985 | 0.6751 | 0.6659 | 0.6845 | 0.6832 | 0.6674 | 0.6650 |
+| Countries: new export products | 2015 | 225 | 0.5034 | 0.6906 | 0.7171 | 0.7477 | 0.7556 | 0.7554 | 0.7554 |
+
+**Average precision in the registered test year**
+
+| Data group | 'Today' year | Places with a score | R random | A relatedness | B1 logistic | B2 forest | B boosting | C Llama 3.1 8B | C Qwen2.5 7B |
+|---|---|---|---|---|---|---|---|---|---|
+| Countries: new industries by jobs (ILOSTAT) | 2015 | 2 | 0.0964 | 0.2083 | 0.0769 | 0.0778 | 0.0607 | 0.1214 | 0.1250 |
+| Indian districts: new industries by jobs (census) | 2005 | 626 | 0.1920 | 0.3092 | 0.2875 | 0.3092 | 0.3059 | 0.2761 | 0.2654 |
+| Indian states: new industries by jobs (census) | 2005 | 34 | 0.2677 | 0.2300 | 0.3370 | 0.3173 | 0.3317 | 0.3982 | 0.3322 |
+| Indian talukas: new industries by jobs (census) | 2005 | 5801 | 0.1757 | 0.3078 | 0.3059 | 0.3246 | 0.3213 | 0.2872 | 0.2823 |
+| Countries: new export products | 2015 | 225 | 0.0275 | 0.0722 | 0.1027 | 0.1128 | 0.1157 | 0.1105 | 0.1102 |
+
+**Precision at 10 in the registered test year**
+
+| Data group | 'Today' year | Places with a score | R random | A relatedness | B1 logistic | B2 forest | B boosting | C Llama 3.1 8B | C Qwen2.5 7B |
+|---|---|---|---|---|---|---|---|---|---|
+| Countries: new industries by jobs (ILOSTAT) | 2015 | 35 | 0.0029 | 0.0029 | 0.0000 | 0.0029 | 0.0000 | 0.0057 | 0.0029 |
+| Indian districts: new industries by jobs (census) | 2005 | 628 | 0.1255 | 0.2269 | 0.2140 | 0.2223 | 0.2186 | 0.1869 | 0.1896 |
+| Indian states: new industries by jobs (census) | 2005 | 35 | 0.1371 | 0.1429 | 0.1571 | 0.1714 | 0.1571 | 0.1600 | 0.1571 |
+| Indian talukas: new industries by jobs (census) | 2005 | 5881 | 0.1189 | 0.2353 | 0.2337 | 0.2425 | 0.2397 | 0.2136 | 0.2078 |
+| Countries: new export products | 2015 | 226 | 0.0142 | 0.0934 | 0.1296 | 0.1496 | 0.1566 | 0.1403 | 0.1416 |
+
+**Registered comparisons** (AUC, paired over places, 95% range from 10,000 resamples, Holm-corrected p)
+
+| Hypothesis | Data group | Places | Difference | 95% range | Holm p | Answer by the registered rule |
+|---|---|---|---|---|---|---|
+| **H1** B machine learning minus A classic | Countries: new industries by jobs (ILOSTAT) | 2 | - | - | - | uninformative (a known-answer check failed) |
+| **H2** C Llama 3.1 8B minus B machine learning | Countries: new industries by jobs (ILOSTAT) | 2 | - | - | - | uninformative (a known-answer check failed) |
+| **H2** C Qwen2.5 7B minus B machine learning | Countries: new industries by jobs (ILOSTAT) | 2 | - | - | - | uninformative (a known-answer check failed) |
+| **H3** C Llama 3.1 8B minus A classic | Countries: new industries by jobs (ILOSTAT) | 2 | - | - | - | not tested (too few places with a score) |
+| **H3** C Qwen2.5 7B minus A classic | Countries: new industries by jobs (ILOSTAT) | 2 | - | - | - | not tested (too few places with a score) |
+| **H1** B machine learning minus A classic | Indian districts: new industries by jobs (census) | 626 | -0.0054 | -0.0168 to +0.0059 | 1 | not supported (no clear difference) |
+| **H2** C Llama 3.1 8B minus B machine learning | Indian districts: new industries by jobs (census) | 626 | -0.0222 | -0.0293 to -0.0149 | 3.9e-10 | not supported (clear difference the other way) |
+| **H2** C Qwen2.5 7B minus B machine learning | Indian districts: new industries by jobs (census) | 626 | -0.0248 | -0.0321 to -0.0177 | 1.1e-11 | not supported (clear difference the other way) |
+| **H3** C Llama 3.1 8B minus A classic | Indian districts: new industries by jobs (census) | 626 | -0.0276 | -0.0394 to -0.0161 | 1.7e-05 | not supported (clear difference the other way) |
+| **H3** C Qwen2.5 7B minus A classic | Indian districts: new industries by jobs (census) | 626 | -0.0302 | -0.0424 to -0.0184 | 2.9e-06 | not supported (clear difference the other way) |
+| **H1** B machine learning minus A classic | Indian states: new industries by jobs (census) | 34 | +0.0904 | +0.0099 to +0.1712 | 0.56 | uninformative (a known-answer check failed) |
+| **H2** C Llama 3.1 8B minus B machine learning | Indian states: new industries by jobs (census) | 34 | -0.0219 | -0.0792 to +0.0317 | 1 | uninformative (a known-answer check failed) |
+| **H2** C Qwen2.5 7B minus B machine learning | Indian states: new industries by jobs (census) | 34 | -0.0032 | -0.0464 to +0.0397 | 1 | uninformative (a known-answer check failed) |
+| **H3** C Llama 3.1 8B minus A classic | Indian states: new industries by jobs (census) | 34 | +0.0685 | -0.0254 to +0.1627 | 1 | not supported (no clear difference) |
+| **H3** C Qwen2.5 7B minus A classic | Indian states: new industries by jobs (census) | 34 | +0.0872 | -0.0060 to +0.1802 | 0.97 | not supported (no clear difference) |
+| **H1** B machine learning minus A classic | Indian talukas: new industries by jobs (census) | 5801 | +0.0081 | +0.0057 to +0.0106 | 6.5e-09 | supported |
+| **H2** C Llama 3.1 8B minus B machine learning | Indian talukas: new industries by jobs (census) | 5801 | -0.0158 | -0.0173 to -0.0144 | 2.9e-97 | not supported (clear difference the other way) |
+| **H2** C Qwen2.5 7B minus B machine learning | Indian talukas: new industries by jobs (census) | 5801 | -0.0182 | -0.0197 to -0.0167 | 1e-132 | not supported (clear difference the other way) |
+| **H3** C Llama 3.1 8B minus A classic | Indian talukas: new industries by jobs (census) | 5801 | -0.0077 | -0.0103 to -0.0051 | 1.3e-12 | not supported (clear difference the other way) |
+| **H3** C Qwen2.5 7B minus A classic | Indian talukas: new industries by jobs (census) | 5801 | -0.0101 | -0.0127 to -0.0074 | 2.8e-19 | not supported (clear difference the other way) |
+| **H1** B machine learning minus A classic | Countries: new export products | 225 | +0.0650 | +0.0527 to +0.0771 | 2.5e-19 | supported |
+| **H2** C Llama 3.1 8B minus B machine learning | Countries: new export products | 225 | -0.0001 | -0.0003 to 0.0000 | 1 | not supported (no clear difference) |
+| **H2** C Qwen2.5 7B minus B machine learning | Countries: new export products | 225 | -0.0002 | -0.0003 to 0.0000 | 1 | not supported (no clear difference) |
+| **H3** C Llama 3.1 8B minus A classic | Countries: new export products | 225 | +0.0648 | +0.0526 to +0.0770 | 2.8e-19 | supported |
+| **H3** C Qwen2.5 7B minus A classic | Countries: new export products | 225 | +0.0648 | +0.0526 to +0.0769 | 2.8e-19 | supported |
 <!-- registered-scores:end -->
 
 ## 9. Speed and cost (measured)
@@ -160,16 +221,16 @@ Each model was tested on one machine, so this table does not say which model or 
 ### 9.3 The sealed run in numbers
 
 <!-- sealed-run-facts:start -->
-*The sealed run is in progress (phase 1). Numbers as of 2026-12-17 13:01 UTC, made by `tools/make_run_facts.py` from the bookkeeping in branch `sealed-run-state`. They describe the execution only; no result of the study is read.*
+*The sealed run is finished. Numbers as of 2026-12-21 23:31 UTC, made by `tools/make_run_facts.py` from the bookkeeping in branch `sealed-run-state`. They describe the execution only; no result of the study is read.*
 
 | Fact | Value |
 |---|---|
-| AI answers kept (one per task) | 18,711 (`llama3.1:8b` 6,825; `qwen2.5:7b-instruct` 11,886) |
+| AI answers kept (one per task) | 24,533 (`llama3.1:8b` 6,825; `qwen2.5:7b-instruct` 17,708) |
 | Jobs in round 1 (round mode) | 17 jobs, 1,031 answers |
-| Lane jobs ended so far | 110 |
-| Pipeline time of those lane jobs | 556.4 hours on 4-CPU machines without a GPU |
+| Lane jobs ended so far | 271 |
+| Pipeline time of those lane jobs | 828.9 hours on 4-CPU machines without a GPU |
 | AI calls that failed and were asked again later | 824 |
-| Lanes started again by the watchdog or by hand (job lost by GitHub) | 6 |
+| Lanes started again by the watchdog or by hand (job lost by GitHub) | 7 |
 
 **Speed in the run** (lane jobs that used their whole time budget; the time includes the non-AI parts of the pipeline that every job repeats)
 
@@ -182,13 +243,13 @@ Each model was tested on one machine, so this table does not say which model or 
 | `llama3.1:8b` | Intel(R) Xeon(R) 6973P-C | 1 | 201 | 94 | 94 | 94 |
 | `llama3.1:8b` | Intel(R) Xeon(R) 6975P-C | 4 | 848 | 89 | 88 | 90 |
 | `llama3.1:8b` | not recorded | 12 | 2,097 | 112 | 70 | 191 |
-| `qwen2.5:7b-instruct` | AMD EPYC 7763 64-Core Processor | 16 | 1,440 | 208 | 205 | 228 |
-| `qwen2.5:7b-instruct` | AMD EPYC 9V45 96-Core Processor | 7 | 1,796 | 74 | 69 | 80 |
-| `qwen2.5:7b-instruct` | AMD EPYC 9V74 80-Core Processor | 11 | 1,659 | 124 | 120 | 144 |
-| `qwen2.5:7b-instruct` | INTEL(R) XEON(R) PLATINUM 8573C | 7 | 958 | 151 | 112 | 180 |
-| `qwen2.5:7b-instruct` | Intel(R) Xeon(R) 6973P-C | 6 | 1,178 | 96 | 91 | 103 |
-| `qwen2.5:7b-instruct` | Intel(R) Xeon(R) 6975P-C | 4 | 790 | 97 | 93 | 97 |
-| `qwen2.5:7b-instruct` | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 1 | 108 | 175 | 175 | 175 |
+| `qwen2.5:7b-instruct` | AMD EPYC 7763 64-Core Processor | 21 | 2,118 | 208 | 90 | 228 |
+| `qwen2.5:7b-instruct` | AMD EPYC 9V45 96-Core Processor | 9 | 2,293 | 75 | 69 | 80 |
+| `qwen2.5:7b-instruct` | AMD EPYC 9V74 80-Core Processor | 14 | 2,108 | 124 | 120 | 144 |
+| `qwen2.5:7b-instruct` | INTEL(R) XEON(R) PLATINUM 8573C | 9 | 1,258 | 151 | 104 | 180 |
+| `qwen2.5:7b-instruct` | Intel(R) Xeon(R) 6973P-C | 7 | 1,368 | 96 | 91 | 103 |
+| `qwen2.5:7b-instruct` | Intel(R) Xeon(R) 6975P-C | 5 | 985 | 97 | 93 | 97 |
+| `qwen2.5:7b-instruct` | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 2 | 213 | 178 | 175 | 180 |
 | `qwen2.5:7b-instruct` | not recorded | 12 | 2,188 | 101 | 71 | 210 |
 <!-- sealed-run-facts:end -->
 

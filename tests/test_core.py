@@ -531,7 +531,7 @@ def test_census_group_main_year_is_2005_and_in_confirmatory_family():
 # ---------- results report (registered verdict rule) ----------
 def test_results_report_verdicts(tmp_path):
     """The verdict rule of plan 1.2 (Holm p < 0.05 AND positive difference), missing comparisons listed, and a run
-    with a failed known-answer check is reported as NOT VALID."""
+    whose metric code fails its known-answer check is reported as NOT VALID."""
     import json
     import sys
     from pathlib import Path
@@ -550,7 +550,8 @@ def test_results_report_verdicts(tmp_path):
     (run / "backtest/leaderboard_by_year.csv").write_text(
         "group,cutoff,method,auc,ap,p_at_10\n" + "\n".join(f"exports_country,2015,{m},{v},0.1,0.1" for m, v in
                                                           [("A_density", 0.67), ("B_ml", 0.73), ("C_qwen2.5-7b-instruct", 0.70)]) + "\n")
-    (run / "backtest/results_per_place.csv").write_text("group,cutoff,is_primary\nexports_country,2015,True\n")
+    (run / "backtest/results_per_place.csv").write_text("group,cutoff,is_primary,method,place_id,n,auc,ap,p_at_10\n" + "\n".join(
+        f"exports_country,2015,True,{m},P{i},{900 + i},{'' if i == 6 else 0.7},{'' if i == 6 else 0.1},0.1" for m in ("A_density", "B_ml") for i in range(7)) + "\n")
     (run / "checks/known_answer_checks.csv").write_text("gate,group,method,what,measured,expected,passed,meaning\nG1 metric code,all,all,x,1,1,True,m\n")
     man = {"run_id": "t", "config": {"data": {"source": "synthetic"}, "run_type": "confirmatory", "backtest": {"primary_cutoff": 2015}},
            "llm_models_used": [{"model": "qwen2.5:7b-instruct"}, {"model": "llama3.1:8b"}]}
@@ -563,7 +564,7 @@ def test_results_report_verdicts(tmp_path):
     md = main(["--run", str(run), "--out", str(tmp_path / "res"), "--docs", str(tmp_path / "docs"), "--no-pdf"])
     bench = (tmp_path / "docs/BENCHMARK.md").read_text()
     assert bench.startswith("# page") and bench.rstrip().endswith("## next section") and "old text" not in bench
-    assert "DEMO, NOT A RESULT" in bench and "| Countries: new export products | 2015 |" in bench
+    assert "DEMO, NOT A RESULT" in bench and "| Countries: new export products | 2015 | 6 |" in bench       # 6 of 7 places have an AUC
     assert "0.6700 | not run | not run | 0.7300 |" in bench            # A, B1 and B2 not in this toy run, B
     assert "| **H1** B machine learning minus A classic | Countries: new export products | 200 | +0.0600 | +0.0500 to +0.0700 | 1e-08 | supported |" in bench
     assert "| **H2** C Llama 3.1 8B minus B machine learning | Countries: new export products | - | - | - | - | missing from the run |" in bench
@@ -574,6 +575,10 @@ def test_results_report_verdicts(tmp_path):
     assert h[("H2", "C_llama3.1-8b")] == "missing from the run"          # never dropped silently
     text = md.read_text()
     assert "DEMO, NOT A RESULT" in text and "KEYUR SHAILESHKUMAR PATEL" in text
+    assert "**H1: Machine learning beats the classic formula?** **Supported** in: Countries: new export products." in text
+    assert "Clear difference the other way in: Countries: new export products (only C Qwen2.5 7B)." in text      # Llama is missing here
+    assert "| B machine learning minus A classic | Countries: new export products | +0.060* | - | - | - |  |" in text
+    assert "only the top 25" in text and "Countries: new export products: 902." in text                         # median list length
     # plan 4.8: a failed check of one method in one group labels only the tests of that method there, numbers stay
     good = (run / "checks/known_answer_checks.csv").read_text()
     comp_ok = (run / "backtest/comparisons.csv").read_text()
@@ -592,6 +597,41 @@ def test_results_report_verdicts(tmp_path):
     assert "NOT VALID" in text and "| Question |" not in text
     bench = (tmp_path / "docs2/BENCHMARK.md").read_text()
     assert "NOT VALID" in bench and "| Data group |" not in bench and "0.7300" not in bench
+
+
+def test_recheck_agrees_and_finds_a_wrong_table(tmp_path, capsys):
+    """tools/recheck_results.py: agrees with a table made by the study's own statistics, and reports a changed number,
+    a changed place count and a changed answer."""
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+    from recheck_results import main
+
+    from rof.stats import paired_compare
+
+    rng = np.random.default_rng(5)
+    a = rng.uniform(0.5, 0.8, 60)
+    scores = {"A_density": a, "B_ml": a + rng.normal(0.05, 0.03, 60), "C_x": a + rng.normal(0.0, 0.03, 60)}
+    per_place = pd.DataFrame([{"group": "g", "is_primary": True, "method": m, "place_id": f"P{i}", "auc": v}
+                              for m, vals in scores.items() for i, v in enumerate(vals)])
+    rows = []
+    for x, y in [("A_density", "B_ml"), ("B_ml", "C_x"), ("A_density", "C_x")]:
+        rows.append({"analysis": "primary", "metric": "auc", "group": "g", "method_a": x, "method_b": y,
+                     **paired_compare(scores[x], scores[y], n_boot=4000, seed=3)})
+    comp = pd.DataFrame(rows)
+    comp["p_holm"] = holm(comp["p_value"].tolist())
+    run = tmp_path / "run/backtest"
+    run.mkdir(parents=True)
+    per_place.to_csv(run / "results_per_place.csv", index=False)
+    comp.to_csv(run / "comparisons.csv", index=False)
+    assert main(["--run", str(tmp_path / "run")]) == 0
+    assert "All 3 registered comparisons agree" in capsys.readouterr().out
+    for col, value, words in [("mean_diff", 0.9, "difference"), ("n_places", 59, "places"), ("p_holm", 0.5, "another answer")]:
+        bad = comp.copy()
+        bad.loc[0, col] = value
+        bad.to_csv(run / "comparisons.csv", index=False)
+        assert main(["--run", str(tmp_path / "run")]) == 1 and words in capsys.readouterr().out
 
 
 def test_run_facts_count_only_the_bookkeeping(tmp_path):

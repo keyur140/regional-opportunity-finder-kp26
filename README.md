@@ -29,10 +29,9 @@ Licence: code AGPL-3.0-only, or a paid commercial licence (see `COMMERCIAL.md`);
 ![Earlier versions](https://img.shields.io/badge/v0.1%20to%20v0.3-MIT-0ca30c)
 ![Docs licence](https://img.shields.io/badge/docs-CC%20BY%204.0-0ca30c)
 [![Preregistration](https://img.shields.io/badge/OSF%20preregistration-10.17605%2FOSF.IO%2FCSDQ5-2a9d8f)](https://doi.org/10.17605/OSF.IO/CSDQ5)
-![Status](https://img.shields.io/badge/registered%20test-sealed%2C%20run%20once%20next-eb6834)
+[![Registered test](https://img.shields.io/badge/registered%20test-done%2C%20December%202026-0ca30c)](docs/RESULTS.md)
 [![Tests](https://github.com/keyur140/regional-opportunity-finder-kp26/actions/workflows/tests.yml/badge.svg)](https://github.com/keyur140/regional-opportunity-finder-kp26/actions/workflows/tests.yml)
-[![tests](https://github.com/keyur140/regional-opportunity-finder-kp26/actions/workflows/tests.yml/badge.svg)](https://github.com/keyur140/regional-opportunity-finder-kp26/actions/workflows/tests.yml)
-![Known-answer checks](https://img.shields.io/badge/known--answer%20checks-43%20of%2043-0ca30c)
+![Known-answer checks](https://img.shields.io/badge/known--answer%20checks-76%20of%2078%20in%20the%20registered%20run-2a78d6)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/keyur140/regional-opportunity-finder-kp26/badge)](https://scorecard.dev/viewer/?uri=github.com/keyur140/regional-opportunity-finder-kp26)
 ![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5261--043X-a6ce39)
 
@@ -53,7 +52,8 @@ timeline
     Nov 2026 : Known-answer checks (v0.3) : Exploratory run on early years only
     Dec 2026 : KP26 Research Lab, AGPL (v0.4) : GitHub
     14 Dec 2026 : OSF registration (doi 10.17605/OSF.IO/CSDQ5)
-    Next : Sealed test years 2012 and 2015, India 2005 to 2013, run once
+    15 to 19 Dec 2026 : Registered test run on GitHub : 4 of 25 comparisons supported
+    Next : Robustness checks : Results on OSF
 ```
 
 ---
@@ -64,7 +64,7 @@ timeline
 
 Every country, state and village asks the same question: *what new business or industry can we grow here?* This tool reads free public data, finds what each place is already good at, and ranks the new products and industries it is most likely to succeed in next. For each one it writes a plain-language plan: why it fits, how big the world market is, the first steps, and how reliable the suggestion is. **The AI never invents numbers.** Exact code computes every number, a number checker rejects any AI sentence that contains a number not found in the data, and every fact carries a SHA-256 fingerprint.
 
-![The project in eight numbers. Exploratory.](docs/img/key_numbers.png)
+![The registered test in eight numbers.](docs/img/key_numbers.png)
 
 ## In easy words
 
@@ -94,14 +94,30 @@ Every country, state and village asks the same question: *what new business or i
 | Groups tested | country exports, country jobs, Indian states, districts, talukas (5 groups) |
 | AI models (method C) | Qwen2.5 7B Instruct and Llama 3.1 8B, open weights, run locally with Ollama, temperature 0, seed 20261028 |
 | Checks before any result is read | 6 known-answer gates (G1 to G6); a failed gate marks the test "uninformative", nothing is swapped |
-| Status | sealed; run once next with `config_confirmatory.yaml` |
-| Changes after registration | listed in the deviations log in `OSF_REGISTRATION.md` (1 so far: a code fix so each group uses its registered main year) |
+| Status | done, 19 December 2026, with `config_confirmatory.yaml` |
+| Changes after registration | listed in the deviations log in `OSF_REGISTRATION.md` (3 so far: a code fix so each group uses its registered main year; the run on GitHub's free machines in parallel jobs; the final step ran twice) |
+
+## Results of the registered test (19 December 2026)
+
+**25 registered comparisons: 4 supported, 13 not supported, 6 uninformative, 2 not testable.** Full report: [`docs/RESULTS.md`](docs/RESULTS.md) ([PDF](docs/RESULTS.pdf)). Tables: [`results/registered/`](results/registered/) and, for India (CC BY-NC-SA 4.0), [`results/registered_india_nc/`](results/registered_india_nc/).
+
+| Question | Countries: new export products | Indian talukas: jobs | Indian districts: jobs | Indian states: jobs | Countries: jobs |
+|---|---|---|---|---|---|
+| **H1** Machine learning (B) beats the classic formula (A) | **supported**: 0.756 against 0.691 | **supported**: 0.683 against 0.675 | not supported: 0.656 against 0.661 | uninformative | uninformative |
+| **H2** The AI (C) beats machine learning (B) | not supported: 0.755 against 0.756 | not supported, the AI is clearly lower: 0.665 (Qwen) and 0.667 (Llama) against 0.683 | not supported, the AI is clearly lower: 0.631 and 0.633 against 0.656 | uninformative | uninformative |
+| **H3** The AI (C) beats the classic formula (A) | **supported**: 0.755 against 0.691 | not supported, the AI is clearly lower: 0.665 and 0.667 against 0.675 | not supported, the AI is clearly lower: 0.631 and 0.633 against 0.661 | not supported: 0.648 and 0.629 against 0.561, no clear difference | not testable: only 2 countries have a score |
+
+- The numbers are mean AUC per place: 0.5 is guessing, 1.0 is perfect. H2 and H3 are tested for each AI model separately.
+- **Uninformative:** machine learning failed one known-answer check in that data group, so by the plan (section 4.8) its tests there are reported but give no answer. 76 of 78 checks passed.
+- The AI starts from machine learning's order and re-ranks only the top 25. Its win over the classic formula for exports (H3) comes with no gain over machine learning (H2).
+
+![Score of every method in the registered test year, per data group.](docs/img/results_scores.png)
 
 ## First signs (exploratory, early years only)
 
-> **Not the registered result.** Before registration, the study was run once on early years only, to prove the pipeline and the checks work on real data. The registered test years are still sealed. Tables: [`results/exploratory_countries/`](results/exploratory_countries/).
+> **Not the registered result.** Before registration, the study was run once on early years only, to prove the pipeline and the checks work on real data. The registered test came later (section above). Tables: [`results/exploratory_countries/`](results/exploratory_countries/).
 
-For countries, in the 'today' years 2007 to 2009, machine learning (method B) scored a mean AUC of 0.729 against 0.671 for the classic relatedness formula (method A), over the same 222 countries. Both were far above guessing (0.5). The AI method (C) has not been run yet.
+For countries, in the 'today' years 2007 to 2009, machine learning (method B) scored a mean AUC of 0.729 against 0.671 for the classic relatedness formula (method A), over the same 222 countries. Both were far above guessing (0.5). The AI method (C) was not part of this run.
 
 ![Countries: AUC of each method for each 'today' year, 2002 to 2009. Exploratory.](docs/img/countries_auc_by_year.png)
 
@@ -111,7 +127,7 @@ For countries, in the 'today' years 2007 to 2009, machine learning (method B) sc
 
 ![How the history test works: the method sees data only up to its today year.](docs/img/history_test.png)
 
-Every scorer must first pass tests where the right answer is already known. All 43 passed.
+Every scorer must first pass tests where the right answer is already known. All 43 passed in this run.
 
 ![Known-answer checks: 43 of 43 passed.](docs/img/known_answer_checks.png)
 
@@ -119,17 +135,16 @@ Every scorer must first pass tests where the right answer is already known. All 
 
 | Fact | Value |
 |---|---|
-| Working software | 6 methods, rolling history test, reports, web app; 38 automatic tests pass |
-| Known-answer checks on real data | 43 of 43 passed |
-| Real-data test so far | countries only, 'today' years 2002 to 2009 (exploratory) |
-| Machine learning against the classic formula (countries, 2007 to 2009) | mean AUC 0.729 against 0.671; difference +0.057 (95% range 0.046 to 0.068); 222 countries |
-| Top-10 suggestions that came true within 5 years | about 14 in 100 (B), 10 in 100 (A), 3 in 100 (random) |
-| AI method (C) on real data | running: the sealed run started on 15 December 2026 on GitHub's free machines ([progress](https://github.com/keyur140/regional-opportunity-finder-kp26/tree/sealed-run-state)) |
+| Working software | 6 methods, rolling history test, reports, web app; 39 automatic tests pass |
+| Known-answer checks on real data | 43 of 43 passed (early years); 76 of 78 passed (registered test) |
+| Machine learning against the classic formula (country exports, registered test, 'today' = 2015) | mean AUC 0.756 against 0.691; difference +0.065 (95% range 0.053 to 0.077); 225 countries |
+| Top-10 suggestions that came true within 5 years (country exports, registered test) | about 16 in 100 (B), 14 in 100 (C, both AI models), 9 in 100 (A), 1 in 100 (random) |
+| AI method (C) on real data | done in the registered test; it did not beat machine learning in any data group that could be judged |
 | Speed of the AI step without a GPU (speed test, 4 CPUs) | 72.5 s per answer (Qwen2.5 7B), 87.2 s (Llama 3.1 8B); see [`docs/BENCHMARK.md`](docs/BENCHMARK.md), section 9 |
-| Registered test years (2012, 2015; India 2005 to 2013) | sealed; no result exists or has been looked at until the run ends |
+| Registered test | done, 19 December 2026: 4 of 25 comparisons supported ([report](docs/RESULTS.md)) |
 | Preregistration | registered on OSF, 14 December 2026: https://doi.org/10.17605/OSF.IO/CSDQ5 |
 
-**What it will not do:** promise success, replace local knowledge or politics, or hide weak results. If the AI method does not beat the baselines, that is reported in full.
+**What it will not do:** promise success, replace local knowledge or politics, or hide weak results. The AI method did not beat machine learning in any data group that could be judged; that is reported in full.
 
 Exact benchmark definition: [`docs/BENCHMARK.md`](docs/BENCHMARK.md). Full impact page: [`docs/IMPACT.md`](docs/IMPACT.md) and `docs/impact-easy-language.pdf`. Problems found so far: [`ISSUES.md`](ISSUES.md).
 

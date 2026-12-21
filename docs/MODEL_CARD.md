@@ -15,8 +15,8 @@ Licence of this document: CC BY 4.0.
 | Language models for C | `qwen2.5:7b-instruct`, `llama3.1:8b` through Ollama, temperature 0, seed 20261028; exact weights digest saved in each run manifest |
 | What C may see | computed features only, names replaced by anonymous codes, candidates in random order |
 | Seeds | master 20261028; `PYTHONHASHSEED=0` |
-| Scores so far | `docs/BENCHMARK.md`, section 7 (exploratory, countries, early years) |
-| Not yet measured | any score on the sealed years; any real-data score for method C; calibration of the chance values |
+| Scores | `docs/BENCHMARK.md`, section 8 (registered test) and section 7 (exploratory, countries, early years); in words: `docs/RESULTS.md` |
+| Not yet measured | the robustness checks of the plan (section 4.5); calibration of the chance values |
 | Known limits | new strengths are rare, so most single suggestions do not come true; India data ends in 2013; trade data lags about 1 to 2 years; scores describe ranking, not causes |
 | Safety | weapons, ammunition and explosives are never shown as recommendations but are logged; risky legal goods carry a warning; scores are never altered (`docs/SAFETY.md`) |
 | Not for | deciding alone where public money goes; planning harm; getting around trade controls |

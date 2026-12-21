@@ -1,0 +1,10 @@
+group,cutoff,horizon,places,places_with_score,candidates,came_true
+employment_district,1990,8,553,539,28635,2716
+employment_district,1998,7,630,625,33981,4130
+employment_district,2005,8,628,626,31191,3893
+employment_state,1990,8,32,32,1255,153
+employment_state,1998,7,35,32,1427,157
+employment_state,2005,8,35,34,1236,117
+employment_taluka,1990,8,4914,4776,313861,23510
+employment_taluka,1998,7,5791,5721,381500,40786
+employment_taluka,2005,8,5881,5801,362668,42011

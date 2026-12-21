@@ -94,25 +94,38 @@ def ledger() -> list[dict]:
 
 def track_record() -> dict:
     """History-test scores copied from the result tables in the repository: the registered test when its tables
-    exist (results/registered/), and the exploratory early-years run. Nothing is computed here except rounding."""
+    exist (results/registered/ and, for India, results/registered_india_nc/), and the exploratory early-years run.
+    Nothing is computed here except rounding. Yearly scores that rest on fewer than 5 places are left out."""
     out = {"registration": None, "registered": None, "exploratory": None}
     rj = ROOT / "live" / "REGISTERED.json"
     if rj.exists():
         out["registration"] = json.loads(rj.read_text(encoding="utf-8"))
-    for key, folder in (("registered", "registered"), ("exploratory", "exploratory_countries")):
-        lb = ROOT / "results" / folder / "leaderboard_by_year.csv"
-        if not lb.exists():
+
+    def table(folders, name):
+        found = [ROOT / "results" / f / name for f in folders if (ROOT / "results" / f / name).exists()]
+        return pd.concat([pd.read_csv(p) for p in found], ignore_index=True) if found else None
+
+    for key, folders in (("registered", ("registered", "registered_india_nc")), ("exploratory", ("exploratory_countries",))):
+        d = table(folders, "leaderboard_by_year.csv")
+        if d is None:
             continue
-        d = pd.read_csv(lb)
         d = d[d["method"].isin(["R_random", "A_density", "B_ml"]) | d["method"].str.startswith("C_")]
-        rec = {"by_year": [[r.group, int(r.cutoff), r.method, _num(r.auc, 3), _num(r.p_at_10, 3)] for r in d.itertuples()], "tests": []}
-        cp = ROOT / "results" / folder / "comparisons.csv"
-        if cp.exists():
-            c = pd.read_csv(cp)
+        years = table(folders, "places_by_year.csv")
+        few = set() if years is None else {(r.group, r.cutoff) for r in years.itertuples() if r.places_with_score < 5}
+        rec = {"by_year": [[r.group, int(r.cutoff), r.method, _num(r.auc, 3), _num(r.p_at_10, 3)]
+                           for r in d.itertuples() if (r.group, r.cutoff) not in few],
+               "few": sorted({g for g, _ in few}), "tests": [], "answers": []}
+        c = table(folders, "comparisons.csv")
+        if c is not None:
             c = c[c["metric"] == "auc"]
             rec["tests"] = [[r.analysis, r.group, r.method_a, r.method_b, int(r.n_places), _num(r.mean_a, 3), _num(r.mean_b, 3),
                              _num(r.mean_diff, 3), _num(r.ci_low, 3), _num(r.ci_high, 3), _num(r.p_holm, 4), _txt(getattr(r, "gate_status", None))]
                             for r in c.itertuples()]
+        h = table(folders, "hypotheses.csv")
+        if h is not None:
+            rec["answers"] = [[r.hypothesis, r.group, r.method_a, r.method_b, _num(r.n_places, 0), _num(r.mean_a, 3), _num(r.mean_b, 3),
+                               _num(r.mean_diff, 3), _num(r.ci_low, 3), _num(r.ci_high, 3), _num(r.p_holm, 4), r.verdict]
+                              for r in h.itertuples()]
         out[key] = rec
     return out
 

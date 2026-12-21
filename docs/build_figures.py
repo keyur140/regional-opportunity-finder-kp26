@@ -7,7 +7,9 @@
 # License: AGPL-3.0-only, or commercial licence (see COMMERCIAL.md). Docs and outputs: CC BY 4.0.
 """Draws the README figures from the saved result tables:  python docs/build_figures.py
 
-Every number in the figures is read from results/exploratory_countries/*.csv. Nothing is typed in by hand.
+Every number in the figures is read from the tables in results/ (exploratory_countries, registered and
+registered_india_nc). Nothing is typed in by hand. The pictures of the registered test itself (docs/img/results_*.png)
+are drawn by tools/make_results_report.py.
 """
 from pathlib import Path
 
@@ -16,6 +18,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
+import registered_facts  # noqa: E402  (docs/registered_facts.py, next to this file)
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "results" / "exploratory_countries"
@@ -143,18 +146,19 @@ def topk_by_year():
 
 
 def key_numbers():
-    c = pd.read_csv(SRC / "comparisons.csv").set_index("metric")
-    k = pd.read_csv(SRC / "known_answer_checks_summary.csv")
-    d = pd.read_csv(SRC / "leaderboard_by_year.csv")
+    f = registered_facts.load()
+    ex = "exports_country"
+    b, c = f["hyp"].loc[("H1", ex, "B_ml")], f["hyp"].loc[("H2", ex, "C_llama3.1-8b")]
+    n = f["answers"]
     tiles = [
-        (f"{c.loc['auc'].mean_b:.3f}", "AUC, machine learning (B)", "countries, 2007 to 2009", "#f47230"),
-        (f"{c.loc['auc'].mean_a:.3f}", "AUC, classic formula (A)", "same countries and years", "#257de0"),
-        (f"+{c.loc['auc'].mean_diff:.3f}", "B minus A", f"95% range {c.loc['auc'].ci_low:.3f} to {c.loc['auc'].ci_high:.3f}", "#00b894"),
-        (f"{int(c.loc['auc'].n_places)}", "countries compared", "CEPII BACI trade data", "#6a4ce2"),
-        (f"{int(k.passed.sum())} of {int(k.checks.sum())}", "known-answer checks passed", "before any result was read", "#008a17"),
-        (f"{d.cutoff.nunique()}", "'today' years tested", f"{d.cutoff.min()} to {d.cutoff.max()}, early years only", "#f2a600"),
-        ("0", "sealed test years looked at", "2012, 2015; India 2005 to 2013", "#ee7fac"),
-        ("not run", "AI method (C) on real data", "runs in the registered test", "#9a9a9a"),
+        (f"{b.mean_b:.3f}", "AUC, machine learning (B)", "country exports, 'today' = 2015", "#f47230"),
+        (f"{b.mean_a:.3f}", "AUC, classic formula (A)", "same countries and year", "#257de0"),
+        (f"{b.mean_diff:+.3f}", "B minus A", f"95% range {b.ci_low:.3f} to {b.ci_high:.3f}", "#00b894"),
+        (f"{int(b.n_places)}", "countries compared", "CEPII BACI trade data", "#6a4ce2"),
+        (f"{n['supported']} of {f['tests']}", "registered comparisons supported", f"{n['not supported']} not, {n['uninformative']} uninformative, {n['not testable']} not testable", "#ee7fac"),
+        (f"{f['checks'][0]} of {f['checks'][1]}", "known-answer checks passed", f"{f['checks'][1] - f['checks'][0]} failed, both for method B", "#008a17"),
+        (f"{c.mean_b:.3f}", "AUC, AI method (C)", "country exports, same year", "#f2a600"),
+        (f"{f['ai_better']} of {f['ai_judged']}", "data groups: AI beat method B", "groups that could be judged", "#9a9a9a"),
     ]
     fig, axes = plt.subplots(2, 4, figsize=(11.5, 4.6))
     for ax, (big, label, small, col) in zip(axes.ravel(), tiles):
@@ -164,8 +168,8 @@ def key_numbers():
         ax.text(0.1, 0.62, big, transform=ax.transAxes, fontsize=20, weight="bold", color=INK, va="center")
         ax.text(0.1, 0.33, label, transform=ax.transAxes, fontsize=8.6, color=INK, va="center")
         ax.text(0.1, 0.15, small, transform=ax.transAxes, fontsize=7.6, color=MUTED, va="center")
-    fig.suptitle("The project in eight numbers", x=0.03, ha="left", fontsize=14, weight="bold")
-    fig.text(0.03, 0.9, NOTE, color=MUTED, fontsize=9.5)
+    fig.suptitle("The registered test in eight numbers", x=0.03, ha="left", fontsize=14, weight="bold")
+    fig.text(0.03, 0.9, "Finished 19 December 2026. AUC: 0.5 = guessing, 1.0 = perfect. Past data; not a promise for the future.", color=MUTED, fontsize=9.5)
     fig.subplots_adjust(left=0.03, right=0.98, top=0.84, bottom=0.03, wspace=0.06, hspace=0.08)
     fig.savefig(OUT / "key_numbers.png", facecolor="white")
     plt.close(fig)
@@ -176,11 +180,11 @@ def history_test():
     ax.set_xlim(1999, 2025.5)
     ax.set_ylim(0, 4.2)
     ax.set_axis_off()
-    rows = [(2007, "exploratory (done)", "#257de0"), (2012, "sealed: second registered year", "#9a9a9a"), (2015, "sealed: main registered test", "#9a9a9a")]
-    for i, (t, note, col) in enumerate(rows):
+    rows = [(2007, "early year, used before registration"), (2012, "sealed until registration"), (2015, "sealed until registration: main test")]
+    for i, (t, note) in enumerate(rows):
         y = 3.2 - i * 1.15
-        ax.add_patch(plt.Rectangle((2000, y), t - 2000, 0.5, facecolor="#cfe2f9" if col != "#9a9a9a" else "#e3e3e3", edgecolor="white"))
-        ax.add_patch(plt.Rectangle((t, y), 5, 0.5, facecolor="#fbd9c8" if col != "#9a9a9a" else "#efefef", edgecolor="white", hatch="//" if col == "#9a9a9a" else None))
+        ax.add_patch(plt.Rectangle((2000, y), t - 2000, 0.5, facecolor="#cfe2f9", edgecolor="white"))
+        ax.add_patch(plt.Rectangle((t, y), 5, 0.5, facecolor="#fbd9c8", edgecolor="white"))
         ax.plot([t, t], [y - 0.08, y + 0.58], color=INK, linewidth=1.6)
         ax.text(2000.3, y + 0.25, "data the method may see", fontsize=9, va="center", color=INK)
         ax.text(t + 0.3, y + 0.25, "checked 5 years later", fontsize=9, va="center", color=INK)

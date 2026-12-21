@@ -2,6 +2,13 @@
 
 **Author:** KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID 0009-0008-5261-043X
 
+## Results of the registered test (2026-12-21, study code unchanged)
+- `docs/RESULTS.md` and PDF, `results/registered/`, `results/registered_india_nc/`, `docs/BENCHMARK.md` section 8: the registered test of 19 December 2026. 25 comparisons: 4 supported, 13 not supported, 6 uninformative, 2 not testable.
+- `tools/make_results_report.py` follows plan section 4.8 for failed known-answer checks; adds the answers per question, the secondary scores, and how many AI answers were valid.
+- New: `tools/recheck_results.py` (second calculation of the registered comparisons), `docs/SEALED_RUN_NOTES.md`, workflow `sealed-run-files`.
+- `OSF_REGISTRATION.md` deviation 3; `ISSUES.md` 18 to 20.
+- The watchdog of the sealed run no longer starts by itself.
+
 ## 0.5.0 (2026-12-14)
 - Plan FINAL v0.5 for OSF submission: every [CONFIRM] item fixed by the author (India main test census 2005 to 2013; ILOSTAT country employment added as a tested group; DGCI&S state exports for forward lists only; safety lists fixed; section 4.9 kept).
 - New loaders `rof/data/ilostat.py` (ISIC Rev.4 2-digit, balanced panel 2008 to 2020, 35 countries) and `rof/data/dgcis.py` (exports by state of origin, HS4, financial years from 2017-18). `tools/fetch_data.py` downloads both.

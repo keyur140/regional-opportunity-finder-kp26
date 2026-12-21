@@ -2,13 +2,12 @@
 # Author: KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent). ORCID 0009-0008-5261-043X.
 #
 # GitHub sometimes loses the machine of a lane job before the job's closing steps run. Then nothing starts the lane's
-# next job. Twice an hour this workflow looks for lanes that are marked running in branch sealed-run-state but have
+# next job. This workflow looks for lanes that are marked running in branch sealed-run-state but have
 # no job on GitHub, and starts them again (stage "run" with only=restart:<lanes>). It never touches answers or results.
 name: sealed-run-watchdog
 
+# The run ended on 19 December 2026, so the schedule (twice an hour) is off; it can still be started by hand.
 on:
-  schedule:
-    - cron: "7,37 * * * *"
   workflow_dispatch:
 
 permissions:

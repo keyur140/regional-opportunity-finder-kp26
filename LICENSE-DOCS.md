@@ -11,7 +11,9 @@ You may share and adapt them for any purpose, as long as you give appropriate cr
 the README), link to the licence and say if you made changes.
 
 **Exception:** tables and reports built from SHRUG (Indian Economic Census) data carry CC BY-NC-SA 4.0,
-because the source data does. They are not in this repository; they are kept with the OSF project.
+because the source data does. In this repository these are: `results/registered_india_nc/`, the Indian rows and pictures
+in `docs/RESULTS.md`, `docs/RESULTS.pdf` and `docs/BENCHMARK.md`, and the India lists in `live/`. The files of the sealed run on
+branch `sealed-run-result` follow the same rule.
 
 Source data keep their own licences (CEPII BACI, SHRUG); see `docs/DATA_SOURCES.md` and `NOTICE.md`.
 The code has its own licence: see `LICENSE` and `COMMERCIAL.md`.
