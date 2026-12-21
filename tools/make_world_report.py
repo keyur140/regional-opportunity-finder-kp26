@@ -370,6 +370,8 @@ def _pdf(out: Path, lines: list, man: dict, practice: bool, name: str = "WORLD_R
         t = t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("⚠", "(!)")
         t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
         t = re.sub(r"`(.+?)`", r"<font face='Courier' size='7'>\1</font>", t)
+        t = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", rf"<link href='\2' color='{BLUE}'>\1</link>", t)      # web links can be clicked
+        t = re.sub(r"\[([^\]]+)\]\([^)\s]+\)", r"\1", t)                                                   # links to files: the name only
         return re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<i>\1</i>", t)
 
     story, rows = [], []
@@ -405,7 +407,9 @@ def _pdf(out: Path, lines: list, man: dict, practice: bool, name: str = "WORLD_R
         if m:
             p = out / m.group(1)
             iw, ih = ImageReader(str(p)).getSize()
-            story.extend([Image(str(p), width=165 * mm, height=165 * mm * ih / iw), Spacer(1, 6)])
+            pic, gap = Image(str(p), width=165 * mm, height=165 * mm * ih / iw), Spacer(1, 6)
+            pic.keepWithNext = gap.keepWithNext = 1         # a picture stays with the caption under it
+            story.extend([pic, gap])
         elif ln.startswith("# "):
             story.append(Paragraph(inline(ln[2:]), H1))
         elif ln.startswith("## "):
@@ -418,7 +422,8 @@ def _pdf(out: Path, lines: list, man: dict, practice: bool, name: str = "WORLD_R
             story.append(Table([[Paragraph(inline(ln[2:]), B)]], colWidths=[170 * mm], style=TableStyle([("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#fff4d6"))])))
         elif ln.strip():
             story.append(Paragraph(inline(ln).replace("  ", "<br/>"), B))
-        else:
+        elif not (story and (getattr(story[-1], "style", None) in (H1, H2, H3) or getattr(story[-1], "keepWithNext", 0))):
+            # no extra gap after a heading or a picture: they stay with the text under them
             story.append(Spacer(1, 4))
     flush()
     doc = SimpleDocTemplate(str(out / name), pagesize=A4, leftMargin=20 * mm, rightMargin=20 * mm, topMargin=16 * mm, bottomMargin=16 * mm,
