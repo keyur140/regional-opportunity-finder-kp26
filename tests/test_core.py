@@ -574,7 +574,19 @@ def test_results_report_verdicts(tmp_path):
     assert h[("H2", "C_llama3.1-8b")] == "missing from the run"          # never dropped silently
     text = md.read_text()
     assert "DEMO, NOT A RESULT" in text and "KEYUR SHAILESHKUMAR PATEL" in text
-    # a failed known-answer check makes the run not valid: no verdict table
+    # plan 4.8: a failed check of one method in one group labels only the tests of that method there, numbers stay
+    good = (run / "checks/known_answer_checks.csv").read_text()
+    comp_ok = (run / "backtest/comparisons.csv").read_text()
+    (run / "checks/known_answer_checks.csv").write_text(good + "G3 planted signal,exports_country,B_ml,x,0.76,>= 0.79,False,m\n")
+    (run / "backtest/comparisons.csv").write_text("\n".join(
+        l.replace(",passed", ",B_ml: uninformative (failed: G3 planted signal)") if "B_ml" in l else l for l in comp_ok.splitlines()) + "\n")
+    text = main(["--run", str(run), "--out", str(tmp_path / "res3"), "--docs", str(tmp_path / "docs3"), "--no-pdf"]).read_text()
+    v = pd.read_csv(tmp_path / "res3/hypotheses.csv").set_index(["hypothesis", "method_b"])["verdict"]
+    assert v[("H1", "B_ml")].startswith("uninformative") and v[("H2", "C_qwen2.5-7b-instruct")].startswith("uninformative")
+    assert v[("H3", "C_qwen2.5-7b-instruct")] == "not supported (no clear difference)"
+    assert "NOT VALID" not in text and "needed >= 0.79" in text and "0.730" in text
+    (run / "backtest/comparisons.csv").write_text(comp_ok)
+    # a failed check of the metric code (G1) affects every method: the run is not valid, no verdict table
     (run / "checks/known_answer_checks.csv").write_text("gate,group,method,what,measured,expected,passed,meaning\nG1 metric code,all,all,x,0,1,False,m\n")
     text = main(["--run", str(run), "--out", str(tmp_path / "res2"), "--docs", str(tmp_path / "docs2"), "--no-pdf"]).read_text()
     assert "NOT VALID" in text and "| Question |" not in text

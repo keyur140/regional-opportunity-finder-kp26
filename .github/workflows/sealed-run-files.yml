@@ -1,0 +1,47 @@
+# Regional Opportunity Finder: keeps the big files of the final sealed run (see sealed-run.yml).
+# Author: KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent). ORCID 0009-0008-5261-043X.
+#
+# Files over 95 MB do not fit in a git branch as they are. This copies them, compressed with gzip, from the run's
+# artifact (kept 90 days) to branch sealed-run-result, with the SHA-256 of the original and of the compressed file.
+name: sealed-run-files
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "GitHub run id of the final stage"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  files:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Big files, compressed, to branch sealed-run-result
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          set -euo pipefail
+          gh run download "$RUN_ID" -R "$REPO" -n sealed-run-final -D final
+          git clone -q --depth 1 --branch sealed-run-result "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" res
+          cd res
+          grep -q "run ${RUN_ID} " <(git log -1 --format='%s ') || { echo "the branch holds another run"; exit 1; }
+          mkdir -p big_files
+          printf 'file\tsha256_original\tsha256_gzip\tbytes_original\n' > big_files/BIG_FILES.tsv
+          while read -r f; do
+            gz="big_files/$(basename "$f").gz"
+            gzip -9 -n -c "../final/$f" > "$gz"
+            printf '%s\t%s\t%s\t%s\n' "$f" "$(sha256sum < "../final/$f" | cut -d' ' -f1)" "$(sha256sum < "$gz" | cut -d' ' -f1)" "$(stat -c %s "../final/$f")" | tee -a big_files/BIG_FILES.tsv
+          done < too_big.txt
+          ls -l big_files
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add big_files && git commit -q -m "Sealed run: big files of run ${RUN_ID}, compressed" && git push -q origin HEAD:sealed-run-result

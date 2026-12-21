@@ -19,7 +19,8 @@ Writes
   <out>_india_nc/                Indian groups (CC BY-NC-SA 4.0, source SHRUG), if any
   <docs>/RESULTS.md, RESULTS.pdf, img/results_*.png
   <docs>/BENCHMARK.md: the registered scores of every method as tables (between the page's markers)
-A run whose known-answer checks did not all pass is reported as NOT VALID, with no verdicts.
+Failed known-answer checks follow plan section 4.8: the tests of the affected method in that data group are reported in
+full but labelled "uninformative". Only a failure that affects every method (G1, metric code) makes the whole run NOT VALID.
 """
 from __future__ import annotations
 
@@ -67,8 +68,10 @@ def sha(p: Path) -> str:
 
 
 def verdict(row) -> str:
+    if str(row.get("gate_status", "passed")) != "passed":       # plan 4.8: reported in full, but labelled
+        return "uninformative (a known-answer check failed)"
     if pd.isna(row["p_holm"]) or pd.isna(row["mean_diff"]):
-        return "not tested"
+        return "not tested (too few places with a score)"
     if row["p_holm"] < 0.05 and row["mean_diff"] > 0:
         return "supported"
     if row["p_holm"] < 0.05 and row["mean_diff"] < 0:
@@ -93,7 +96,7 @@ def hypotheses(comp: pd.DataFrame, groups: list[str], c_methods: list[str]) -> p
                         d = {"group": g, "method_a": ma, "method_b": mb, "hypothesis": h, "verdict": "missing from the run"}
                     rows.append(d)
     cols = ["hypothesis", "group", "method_a", "method_b", "n_places", "mean_a", "mean_b", "mean_diff", "ci_low", "ci_high",
-            "p_value", "p_holm", "verdict"]
+            "p_value", "p_holm", "gate_status", "verdict"]
     return pd.DataFrame(rows, columns=cols)
 
 
@@ -118,7 +121,7 @@ def benchmark_block(lb: pd.DataFrame, hyp: pd.DataFrame, primary: dict, c_method
           "`comparisons.csv` in `results/registered/` (Indian groups: `results/registered_india_nc/`, licence "
           "CC BY-NC-SA 4.0). The same results in words and pictures: [RESULTS.md](RESULTS.md).", ""]
     if not ok:
-        return L + ["**The known-answer checks did not all pass, so this run is NOT VALID and no score is listed** "
+        return L + ["**A known-answer check that affects every method failed, so this run is NOT VALID and no score is listed** "
                     "(plan, section 4.8).", ""]
     cols = BENCH_COLS + [(m, SHORT.get(m, m)) for m in c_methods]
     for metric, title in BENCH_METRICS:
@@ -155,11 +158,13 @@ def update_block(path: Path, mark: tuple[str, str], lines: list[str]) -> bool:
     return True
 
 
-def checks_ok(run: Path) -> tuple[bool, pd.DataFrame]:
+def checks_ok(run: Path) -> tuple[bool, pd.DataFrame, pd.DataFrame]:
+    """(False when a failed check affects every method, counts per gate, the failed checks)"""
     k = pd.read_csv(run / "checks" / "known_answer_checks.csv")
     k["passed"] = k["passed"].astype(str).str.lower() == "true"
     s = k.groupby("gate", sort=False)["passed"].agg(checks="size", passed="sum").reset_index()
-    return bool(k["passed"].all()), s
+    failed = k[~k["passed"]]
+    return not bool((failed["method"] == "all").any()), s, failed
 
 
 # ---------- pictures ----------
@@ -277,6 +282,7 @@ def main(argv=None) -> Path:
     ap.add_argument("--out", default="results/registered")
     ap.add_argument("--docs", default="docs")
     ap.add_argument("--no-pdf", action="store_true")
+    ap.add_argument("--notes", help="a Markdown file with facts about the execution, copied into the report")
     ap.add_argument("--state-dir", help="a copy of branch sealed-run-state: also refreshes the run facts in BENCHMARK.md")
     a = ap.parse_args(argv)
     run = Path(a.run).resolve()
@@ -287,7 +293,7 @@ def main(argv=None) -> Path:
     cfg = man.get("config", {})
     comp = pd.read_csv(run / "backtest" / "comparisons.csv")
     lb = pd.read_csv(run / "backtest" / "leaderboard_by_year.csv")
-    ok, ksum = checks_ok(run)
+    ok, ksum, failed = checks_ok(run)
     run_id = man["run_id"]
     source = (cfg.get("data") or {}).get("source", "?")
     rtype = cfg.get("run_type", "?")
@@ -332,14 +338,19 @@ def main(argv=None) -> Path:
           f"**AI models used:** {', '.join(m['model'] if isinstance(m, dict) else str(m) for m in (man.get('llm_models_used') or [])) or 'none'}", ""]
     L += ["## In one minute", ""]
     if not ok:
-        L += ["**The known-answer checks did not all pass, so this run is NOT VALID.** By the plan (section 4.8) no hypothesis "
+        L += ["**A known-answer check that affects every method failed, so this run is NOT VALID.** By the plan (section 4.8) no hypothesis "
               "is judged from it. The failed checks are listed below.", ""]
     else:
         n_sup = int((hyp["verdict"] == "supported").sum())
         n_miss = int((hyp["verdict"] == "missing from the run").sum())
+        n_unin = int(hyp["verdict"].str.startswith("uninformative").sum())
+        n_unt = int(hyp["verdict"].str.startswith("not tested").sum())
         L += [f"The study asked three questions for each data group. Out of {len(hyp)} registered comparisons, "
-              f"**{n_sup} were supported** and **{len(hyp) - n_sup - n_miss} were not**, using the rule fixed before the run."
-              + (f" **{n_miss} are missing from the run** (listed, not hidden)." if n_miss else ""), "",
+              f"**{n_sup} were supported** and **{len(hyp) - n_sup - n_miss - n_unin - n_unt} were not**, using the rule fixed before the run."
+              + (f" **{n_miss} are missing from the run** (listed, not hidden)." if n_miss else "")
+              + (f" **{n_unin} are uninformative**: a method in the pair failed a known-answer check in that data group, so its "
+                 "numbers are shown but give no answer (plan, section 4.8)." if n_unin else "")
+              + (f" **{n_unt} could not be tested**: too few places have a score." if n_unt else ""), "",
               "| Question | Data group | Answer | In numbers |", "|---|---|---|---|"]
         for _, r in hyp.iterrows():
             q = HYP[r["hypothesis"]][2]
@@ -353,6 +364,13 @@ def main(argv=None) -> Path:
     L += ["## Known-answer checks (run before any result was read)", "", "| Check | Ran | Passed |", "|---|---|---|"]
     L += [f"| {r['gate']} | {int(r['checks'])} | {int(r['passed'])} |" for _, r in ksum.iterrows()]
     L.append("")
+    if len(failed):
+        L += ["**Failed checks:**", ""]
+        L += [f"- {r['gate']}, {GROUP.get(r['group'], r['group'])}, {SHORT.get(r['method'], r['method'])}: {r['what']}: measured "
+              f"{r['measured']}, needed {r['expected']}." for _, r in failed.iterrows()]
+        L.append("")
+    if a.notes:
+        L += ["## How the run was executed", "", Path(a.notes).read_text(encoding="utf-8").strip(), ""]
     if ok:
         L += ["## Pictures", ""]
         L += [f"![{t}](img/{f})\n\n*{t}*\n" for f, t in figs]
@@ -372,7 +390,7 @@ def main(argv=None) -> Path:
               "SHA256SUMS.txt"]:
         if (run / f).exists():
             L.append(f"| run `{f}` | `{sha(run / f)}` |")
-    L += ["", "Licence of this report: CC BY 4.0.", ""]
+    L += ["", "Licence of this report: CC BY 4.0; numbers and pictures of the Indian groups: CC BY-NC-SA 4.0 (source: SHRUG v2).", ""]
     md = docs / "RESULTS.md"
     md.write_text("\n".join(L), encoding="utf-8")
     # the benchmark page gets the same registered numbers as tables (between its markers), and the run facts
