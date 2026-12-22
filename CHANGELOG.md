@@ -11,7 +11,7 @@
 - `tools/make_osf_deposit.py --results` collects the files for the results record on OSF (with a test).
 - New: `tools/recheck_from_data.py` calculates the whole history test a second time, from the data tables up, without the study's code (tested inside the full-run test). Everything agrees with the registered run: 626,324 candidates, the scores per place of all 7 methods, and what the AI models saw and answered.
 - Wrong descriptions in the registered run's own files, found by that calculation, are written in `docs/RESULTS.md` and `docs/DATA_CARD.md`; no number changes. `ISSUES.md` 28.
-- The live page, the world report and the web app show the official customs code (HS) next to each product name and count by code, because several products share one short name (`tools/display_names.py`, one more test). The world report of practice issue 2026-Q4 was made again. `ISSUES.md` 29.
+- The live page, the world report and the web app show the official product names and customs codes (HS) and count by code. Before, they showed a short name that several products share and that can cover only a part of a customs group (`tools/display_names.py`, one more test; names from CEPII in `live/names/`). A button on the live page opens the names of everything in a group. New table of all 1,241 groups: `docs/PRODUCT_NAMES.md`. The world report of practice issue 2026-Q4 was made again. `ISSUES.md` 29.
 - The web app opens every level of the registered run, also Indian districts and talukas (one more test). `ISSUES.md` 30.
 - The "most common" list of the live page follows the chosen level (countries, Indian states, districts, talukas).
 - 47 tests in total.
@@ -26,7 +26,7 @@
 - `LICENSE` holds the official AGPL-3.0 text with the author's copyright lines; the terms for documents and data are in `LICENSE-DOCS.md`, as before. No licence changed.
 - New: `CODE_OF_CONDUCT.md`, templates for issues and pull requests.
 - Terms of the Indian state export data (DGCI&S) are named on every licence and data page.
-- Branch `sealed-run-result` has one commit now: its older versions and two download archives still held the table of Indian state exports, which DGCI&S does not allow others to publish. All other files are the same (SHA-256 checked). `ISSUES.md` 22.
+- The history of branch `sealed-run-result` starts on 22 December 2026: its older versions and two download archives still held the table of Indian state exports, which DGCI&S does not allow others to publish, so they were erased. All other files are the same (SHA-256 checked). `ISSUES.md` 22.
 
 ## Results of the registered test (2026-12-21, study code unchanged)
 - `docs/RESULTS.md` and PDF, `results/registered/`, `results/registered_india_nc/`, `docs/BENCHMARK.md` section 8: the registered test of 19 December 2026. 25 comparisons: 4 supported, 13 not supported, 6 uninformative, 2 not testable.

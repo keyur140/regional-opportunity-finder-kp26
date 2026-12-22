@@ -35,6 +35,7 @@ from rof.authorship import AI_ASSISTANCE, AUTHOR_NAME, AUTHOR_NOTE, AUTHOR_ORCID
 from rof.reports import label as method_name  # noqa: E402
 
 BLUE, ORANGE, AQUA, YELLOW, MAGENTA, GREEN, VIOLET = "#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2"
+NAMES = "https://github.com/keyur140/regional-opportunity-finder-kp26/blob/main/docs/PRODUCT_NAMES.md"
 CONT_COL = dict(zip(["Africa", "Asia", "Europe", "North America", "Oceania", "South America"], [BLUE, ORANGE, AQUA, YELLOW, MAGENTA, GREEN]))
 INK, MUTED = "#1f1f1f", "#5f6670"
 
@@ -82,13 +83,13 @@ def _pct(v):
     return "" if pd.isna(v) else f"{100 * v:.1f}%"
 
 
-def _top3_table(opp, stg, name_col="Place"):
+def _top3_table(opp, stg, name_col="Place", longest=50):
     """One row per place: its three highest-ranked opportunities and its largest strength."""
     rows = []
-    s1 = {r.place_id: product(r.activity_name, r.activity_id, 38) for r in stg[stg["rank"] == 1].itertuples()} if stg is not None else {}
+    s1 = {r.place_id: product(r.activity_name, r.activity_id, longest) for r in stg[stg["rank"] == 1].itertuples()} if stg is not None else {}
     for pid, g in opp[opp["rank"] <= 3].sort_values(["place_name", "rank"]).groupby("place_id", sort=False):
         g = g.sort_values("rank")
-        cells = [f"{product(r.activity_name, r.activity_id, 38)}: {_pct(r.ml_prob)}" + (" ⚠" if r.safety_level == 2 else "") for r in g.itertuples()]
+        cells = [f"{product(r.activity_name, r.activity_id, longest)}: {_pct(r.ml_prob)}" + (" ⚠" if r.safety_level == 2 else "") for r in g.itertuples()]
         cells += [""] * (3 - len(cells))
         rows.append((g.place_name.iloc[0], *cells, s1.get(pid, "")))
     rows.sort(key=lambda r: str(r[0]))
@@ -120,7 +121,8 @@ def main() -> int:
     n_act = opp.activity_id.nunique()
     warn = opp[opp.safety_level == 2]
 
-    common = [(product(name, i, 34), n) for name, i, n in most_common(top3, 12)]
+    most = most_common(top3, 12)
+    common = [(product(name, i, 46), n) for name, i, n in most]
     _barh([k for k, _ in common], [n for _, n in common], BLUE, "Most common top-3 opportunities, all countries",
           f"Number of countries (of {n_c}) where the product is ranked 1 to 3. HS: official customs code. Trade data up to {year}.",
           "countries", out / "img" / "world_common_top3.png")
@@ -132,7 +134,7 @@ def main() -> int:
           "median chance, %", out / "img" / "continent_top1_chance.png", "{:.1f}%")
 
     best = opp.sort_values("ml_prob", ascending=False).head(12)
-    _barh([f"{r.place_name}: {product(r.activity_name, r.activity_id, 24)}" for r in best.itertuples()], [100 * v for v in best.ml_prob],
+    _barh([f"{r.place_name}: {product(r.activity_name, r.activity_id, 40)}" for r in best.itertuples()], [100 * v for v in best.ml_prob],
           [CONT_COL.get(c, VIOLET) for c in best.continent], "Highest estimated chances in this issue",
           f"Country and activity pairs with the highest model chance of becoming a new strength in {hz} years.",
           "chance, %", out / "img" / "highest_chances.png", "{:.1f}%",
@@ -172,9 +174,9 @@ def main() -> int:
     w("## In one minute")
     w("")
     w(f"- **What this is.** For each of {n_c} countries, a list of the 10 export products it is most likely to become strong in within {hz} years, that it is not strong in today.")
-    w(f"- **Where the numbers come from.** Public trade data up to {year} (CEPII BACI), {n_act:,} different products appear in the lists. A computer model learned from past years which new strengths appeared.")
+    w(f"- **Where the numbers come from.** Public trade data up to {year} (CEPII BACI). {n_act:,} different products (groups of the official customs list) appear in the lists. A computer model learned from past years which new strengths appeared.")
     w(f"- **How sure the model is.** For a country's rank-1 opportunity the model's chance is between {_pct(top1.ml_prob.min())} and {_pct(top1.ml_prob.max())}; the middle country is at {_pct(top1.ml_prob.median())}. So most single suggestions are more likely not to happen than to happen. The list is useful as a short list to study, not as a prediction of one thing.")
-    w(f"- **Most frequent suggestion.** \"{common[0][0]}\" is in the top 3 of {common[0][1]} countries. HS is the official customs code of a product.")
+    w(f"- **Most frequent suggestion.** \"{product(*most[0][:2])}\" is in the top 3 of {most[0][2]} countries. HS is the official customs code.")
     w(f"- **Warnings.** {len(warn)} of the {len(opp):,} listed rows are risky legal goods and carry a warning. Weapons, ammunition and explosives are never listed as opportunities; a place that already exports them can show them under 'largest strength' and 'builds on'.")
     w("- **What it is not.** It is not investment advice, and it does not know about politics, prices, laws or local skills that are not in the trade data.")
     w("")
@@ -213,7 +215,7 @@ def main() -> int:
     w("## How to read one row: a worked example")
     w("")
     w(_md_table(pd.DataFrame([
-        ("Place", ex.place_name), ("Rank", int(ex["rank"])), ("Opportunity", f"{product(ex.activity_name, ex.activity_id)}: short name and official customs code"),
+        ("Place", ex.place_name), ("Rank", int(ex["rank"])), ("Opportunity", f"{product(ex.activity_name, ex.activity_id)}: official name and customs code"),
         ("Chance", f"{_pct(ex.ml_prob)}: out of 100 cases that look like this one in past data, about {round(100 * ex.ml_prob)} became a new strength within {hz} years"),
         ("Relatedness", f"{ex.density:.2f} on a scale from 0 to 1: how close the product is to what the place is already strong in"),
         ("Strength in the newest year", f"{ex.rca_now:.2f} in {year}: 1 means the same share as in world trade. A place counts as strong when its average over the last three years is 1 or more, and as a candidate when this average is below 0.5"),
@@ -291,7 +293,7 @@ def main() -> int:
                 sf = ind / "states_strengths.csv"
                 w("Every state and union territory, with its three highest-ranked opportunities.")
                 w("")
-                w(_md_table(_top3_table(o, pd.read_csv(sf) if sf.exists() else None, "State")))
+                w(_md_table(_top3_table(o, pd.read_csv(sf) if sf.exists() else None, "State", 200)))
                 w("")
         w(f"For India the lists are about **industries by number of workers**, not exports. They use the Economic Census of India (year {iy}) through SHRUG. "
           "They look ahead to the next census, 7 to 8 years later, so some of what they list may have happened already. Districts and talukas (sub-districts) are in the CSV files of this issue and on the live page. The source has no village-level table. "
@@ -302,7 +304,8 @@ def main() -> int:
     w("- The model only sees trade or employment tables. It does not see laws, prices, wages, ports, power supply, skills or politics.")
     w("- A chance is learned from the past. If the world changes in a new way, past patterns can fail.")
     w(f"- Trade data arrive late: this issue uses data up to {year}.")
-    w("- Product names are short: the first words of the customs description. Several products share one short name, so the official customs code (HS, 4 digits) stands next to it. \"Copper (HS 7404)\", for example, is copper scrap. Look the code up to see exactly what is meant. Under \"Builds on\" only the short names are known.")
+    w("- A product here is a group of the official customs list (HS 1992, 4 digits). One group can hold several products. The tables then show all their names when they are short. If not, they show the first words of each, such as \"Rangefinders; Surveying equipment (HS 9015)\", and the words that stand in every name, such as \"Meat: of bovine animals, frozen (HS 0202)\". \"…\" stands where a name was shortened. "
+      f"The full official names of every group are in the [table of product names]({NAMES}). Under \"Builds on\" only short names are known: the first words of the first product in a group.")
     w("- Names of Indian industries are copied from the data source (SHRUG) as they are, also with its spelling mistakes (\"Pipline transport\").")
     w("- Trade through another country (re-exports) can make a small place look strong in a product it does not make.")
     if practice:
@@ -325,7 +328,7 @@ def main() -> int:
         ("Strong / strength", "On average over the last three years (India: in the census year), the activity has at least as big a share in the place as in the world (India: as in all of India). RCA of 1 or more."),
         ("Largest strength", "Among the products a country is strong in, the one with the highest export value; for Indian states, the industry with the most workers."),
         ("RCA", "Revealed comparative advantage: the activity's share in the place divided by its share in the world."),
-        ("HS code", "The official customs code of a product, the same in every country."),
+        ("HS code", f"The official customs code of a group of products, the same in every country. All groups: [table of product names]({NAMES})."),
         ("Opportunity", "An activity the place is not strong in today, ranked by its chance."),
         ("Chance", f"The model's estimate that the activity becomes a strength within {hz} years (India: by the next census, 7 to 8 years later)."),
         ("Relatedness", "How close an activity is to the place's present strengths, from 0 to 1."),
@@ -347,7 +350,7 @@ def main() -> int:
     w(f"*{AI_ASSISTANCE}*")
     (out / "WORLD_REPORT.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 
-    _pdf(out, L, man, practice)
+    _pdf(out, L, man, practice, widths={"Most common product": [130, 40], "Activity": [85, 55, 30], 6: [30, 24, 56, 16, 21, 23]})
     files = sorted(p for p in out.rglob("*") if p.is_file() and p.name != "REPORT_SHA256SUMS.txt")
     (out / "REPORT_SHA256SUMS.txt").write_text(
         "".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(out).as_posix()}\n" for p in files), encoding="utf-8")
@@ -384,7 +387,8 @@ def _pdf(out: Path, lines: list, man: dict, practice: bool, name: str = "WORLD_R
     def flush():
         if rows:
             n = len(rows[0])
-            wd = [w * mm for w in {2: [45, 125], 5: [30, 37, 37, 37, 29], **(widths or {})}.get(n, [170 / n] * n)]      # by number of columns
+            known = {2: [45, 125], 5: [30, 37, 37, 37, 29], **(widths or {})}       # by the first heading or the number of columns
+            wd = [w * mm for w in known.get(rows[0][0], known.get(n, [170 / n] * n))]
             t = Table([[Paragraph(inline(c), C) for c in r] for r in rows], colWidths=wd, repeatRows=1)
             t.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#e8f1fc")), ("GRID", (0, 0), (-1, -1), 0.3, colors.HexColor("#c9ced6")), ("VALIGN", (0, 0), (-1, -1), "TOP")]))
             story.extend([t, Spacer(1, 6)])

@@ -23,7 +23,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 
-from display_names import continent as continent_name, most_common, place as place_name, product  # noqa: E402
+from display_names import continent as continent_name, every_name, most_common, place as place_name, product, products  # noqa: E402
 from rof.authorship import AI_ASSISTANCE, AUTHOR_NOTE, AUTHOR_ORCID, AUTHOR_WITH_LAB, LAB_EMAIL, LAB_NAME, LAB_NOTE  # noqa: E402
 from rof.chat import answer, build_facts, find_places  # noqa: E402
 from rof.llm_client import LLMClient  # noqa: E402
@@ -41,8 +41,10 @@ def load_run(run_dir: str):
     o, s = pd.read_csv(d / "forecast/opportunities.csv", low_memory=False), pd.read_csv(d / "forecast/strengths.csv", low_memory=False)
     o["place_name"] = o["place_name"].map(place_name)
     o["continent"] = [continent_name(i, c) for i, c in zip(o["place_id"], o["continent"])]
-    for t in (o, s):                     # the short name and the official customs code
-        t["activity_name"] = [product(n, i) for n, i in zip(t["activity_name"], t["activity_id"])]
+    o["in_group"] = [every_name(products(n, i)) if g == "exports_country" else "" for n, i, g in zip(o["activity_name"], o["activity_id"], o["group"])]
+    for t in (o, s):                     # trade of countries: official names, shortened for charts and tables; other sources: their own names
+        t["activity_name"] = [product(n, i, 70) if g == "exports_country" else product(n, i, official_names=False)
+                              for n, i, g in zip(t["activity_name"], t["activity_id"], t["group"])]
     return (o, s,
             pd.read_csv(d / "backtest/results_per_place.csv"), pd.read_csv(d / "backtest/comparisons.csv"),
             json.loads((d / "manifest.json").read_text()))
@@ -108,6 +110,7 @@ g_str = strengths[strengths["group"] == group]
 prof = g_str.groupby("place_id").agg(eci=("eci", "first"), diversity=("diversity", "first"), total=("total_value", "first")).reset_index()
 first = g_opps[g_opps["rank"] == 1][["place_id", "place_name", "continent", "activity_name", "ml_prob"]]
 prof = prof.merge(first, on="place_id", how="left")
+named = (g_opps["in_group"] != "").any()                                   # trade of countries: the official names are known
 
 with tabs[0]:
     c1, c2, c3 = st.columns(3)
@@ -132,7 +135,8 @@ with tabs[0]:
     common = pd.DataFrame([(n, p) for n, _, p in most_common(g_opps[g_opps["rank"] <= 3], 15)], columns=["activity", "places"])
     st.plotly_chart(px.bar(common, x="places", y="activity", orientation="h", labels={"activity": ""}), width="stretch")
     if outcome == "exports":
-        st.caption("Number of places where the product is ranked 1 to 3. HS is the official customs code: several products share one short name.")
+        st.caption("Number of places where the product is ranked 1 to 3. HS is the official customs code of a group of products."
+                   + (" The table under \"Opportunities\" shows the official names of everything in a group." if named else ""))
 
 with tabs[1]:
     sub = g_opps if place is None else g_opps[g_opps["place_id"] == place]
@@ -142,17 +146,23 @@ with tabs[1]:
     if "safety_level" not in sub:
         sub["safety_level"], sub["safety_warning"] = 3, ""
     sub["warning"] = sub.apply(lambda r: f"⚠ {r['safety_warning']}" if r["safety_level"] == 2 else "", axis=1)
-    show = sub[["place_name", "rank", "activity_name", "warning", "ml_prob", "density", "growth_pct_per_year", "pci", "related_strengths", "fact_sha256"]].copy()
+    show = sub[["place_name", "rank", "activity_name", "warning", "ml_prob", "density", "growth_pct_per_year", "pci", "related_strengths",
+                *(["in_group"] if named else []), "fact_sha256"]].copy()
     show["ml_prob"] = (show["ml_prob"] * 100).round(1)
     show = show.rename(columns={"place_name": "place", "activity_name": "opportunity", "ml_prob": "chance %", "density": "relatedness",
                                 "growth_pct_per_year": "growth of the activity %/yr", "pci": "complexity", "related_strengths": "builds on",
-                                "fact_sha256": "fingerprint"})
+                                "in_group": "official names of everything in the group", "fact_sha256": "fingerprint"})
     if place is not None:
         st.plotly_chart(px.bar(show.sort_values("rank", ascending=False), x="chance %", y="opportunity", orientation="h",
                                hover_data=["relatedness", "growth of the activity %/yr"], labels={"opportunity": ""}), width="stretch")
+        if sub["method_used"].astype(str).str.startswith("C_").any():
+            st.caption("An AI model set the order of the first places, so the chances are not in falling order.")
         st.plotly_chart(px.scatter(show, x="relatedness", y="complexity", size=show["chance %"].fillna(1).clip(lower=1), text="rank",
-                                   hover_name="opportunity", title="Fit (relatedness) vs. complexity"), width="stretch")
+                                   hover_name="opportunity", title="Fit (relatedness) vs. complexity. The number is the rank").update_traces(textposition="top center"),
+                        width="stretch")
     st.dataframe(show, width="stretch", hide_index=True)
+    if named:
+        st.caption("Under \"builds on\" only short names are known: the first words of the first product in a group.")
     st.download_button("Download this table (CSV)", show.to_csv(index=False), file_name=f"opportunities_{group}.csv")
     xlog = RUNS / run_id / "forecast/safety_exclusions_log.csv"
     if xlog.exists():

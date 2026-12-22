@@ -41,7 +41,7 @@ FILES = ["prereg/OSF_preregistration.md", "docs/GUIDE.pdf", "docs/impact-easy-la
          "config_confirmatory.yaml", "safety/safety_policy.yaml", "docs/DATA_SOURCES.md", "OSF_REGISTRATION.md"]
 
 REPORTS = ["docs/RESULTS.pdf", "docs/ROBUSTNESS.pdf", "docs/DATA_BREAKS.pdf", "docs/GUIDE.pdf", "docs/Project_Brief.pdf",
-           "docs/impact-easy-language.pdf", "OSF_REGISTRATION.md", "REPRODUCE.md", "CITATION.cff", "LICENSE", "LICENSE-DOCS.md", "NOTICE.md"]
+           "docs/impact-easy-language.pdf", "docs/PRODUCT_NAMES.md", "OSF_REGISTRATION.md", "REPRODUCE.md", "CITATION.cff", "LICENSE", "LICENSE-DOCS.md", "NOTICE.md"]
 TABLES = ["registered", "robustness", "data_breaks"]                                    # each also with _india_nc
 LEFT_OUT = ["*/forecast", "*/reports", "RESULTS.md", "RESULTS.pdf", "BENCHMARK.md", "results"]     # of branch sealed-run-result
 

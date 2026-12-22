@@ -1317,19 +1317,44 @@ def test_osf_results_deposit(tmp_path):
 
 # ---------- what people see: names, counts, the app
 def test_names_carry_the_customs_code_and_are_counted_by_code():
-    """Several products share one short name ("Copper" is five products): the code is shown and counts go by code."""
+    """Readers see the official names of a customs group and its code, and counts go by code ("Copper" is several groups)."""
+    import hashlib
     import sys
     from pathlib import Path
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-    from display_names import code, continent, most_common, place, product
+    root = Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(root / "tools"))
+    import display_names as D
 
-    assert product("Copper", "HS7404") == "Copper (HS 7404)" and code("HS0101") == "HS 0101" and product("Precious stones", "HS7103", longest=9) == "Precious… (HS 7103)"
-    assert product("Dairy", "S12") == "Dairy" and code("S12") == ""                    # Indian industries have no customs code
-    assert place("Sudan (...2011)") == "Sudan" and place("C\u00c3\u00b4te d'Ivoire") == "C\u00f4te d'Ivoire" and place("Brazil") == "Brazil"
-    assert continent("PCN", "Unknown") == "Oceania" and continent("BRA", "South America") == "South America"
+    assert hashlib.sha256(D.OFFICIAL.read_bytes()).hexdigest() == "51bcc9e8946b5efb0a7c7e9756c42e72c35861f32a7a7059e2d768a0f2f61166"
+    p = D.product
+    assert p("Copper", "HS7404") == "Copper: waste and scrap (HS 7404)" and D.code("HS0101") == "HS 0101"
+    assert p("Rangefinders", "HS9015") == "Rangefinders; Surveying equipment (HS 9015)"                        # the short name covers only a part
+    assert p("Rubber", "HS4011") == "Rubber: new pneumatic tyres (HS 4011)"                                    # words that hold for the whole group
+    assert p("Meat", "HS0202") == "Meat: of bovine animals, frozen (HS 0202)"                                  # also words that stand elsewhere in every name
+    assert "powered" not in p("Clocks", "HS9105")                                                              # "other than battery, accumulator or mains powered"
+    assert p("Vehicles", "HS8703") == "Vehicles (HS 8703)"                                                     # one product never stands for the others
+    assert p("Cereals", "HS1006").startswith("Cereals: rice in the husk") and p("Cereals", "HS1006", longest=60) == "Cereals (HS 1006)"
+    assert p("Ethylene polymers", "HS3915", longest=50) == "Ethylene polymers; \u2026: waste, parings and scrap (HS 3915)"
+    assert p("Sheep", "HS0104", longest=9) == "Sheep\u2026 (HS 0104)"
+    assert p("Coffee, Indian state exports", "HS0901") == "Coffee, Indian state exports (HS 0901)"             # another source with names of its own
+    assert p("Molybdenum ores and concentrates", "HS2613") == "Molybdenum ores and concentrates: roasted; other than roasted (HS 2613)"
+    assert p("Molybdenum ores and concentrates", "HS2613", official_names=False) == "Molybdenum ores and concentrates (HS 2613)"
+    assert p("Dairy", "S12") == "Dairy" and D.code("S12") == ""                                                # Indian industries have no customs code
+    groups = {h: g for h, g in D.official().items() if h != "9999"}
+    assert len(groups) == 1241
+    for h, g in groups.items():
+        name = D.short_name(g)
+        assert D.products(name, "HS" + h) == g and D.title(name, "HS" + h).startswith(g[0].split(":")[0].strip())
+        assert all(a in t for a in D.also(g) for t in g)
+        assert len(D.title(name, "HS" + h, 60)) <= 60 and all(t.partition(":")[2].strip().replace(":", ",").startswith(D.shared(g).replace(":", ",")) for t in g)
+    table = (root / "docs/PRODUCT_NAMES.md").read_text(encoding="utf-8")
+    assert all(f"| {h} | {D.short_name(g)} | " in table and all(b.strip() in table for t in g for b in t.split(":", 1)) for h, g in groups.items())
+
+    assert D.place("Sudan (...2011)") == "Sudan" and D.place("C\u00c3\u00b4te d'Ivoire") == "C\u00f4te d'Ivoire" and D.place("Brazil") == "Brazil"
+    assert D.continent("PCN", "Unknown") == "Oceania" and D.continent("BRA", "South America") == "South America"
     rows = pd.DataFrame({"place_id": ["A", "B", "C", "C", "D", "E"], "activity_id": ["HS7404", "HS7404", "HS7402", "HS0701", "HS0701", "HS0701"],
                          "activity_name": ["Copper", "Copper", "Copper", "Potatoes", "Potatoes", "Potatoes"]})
-    assert most_common(rows, 3) == [("Potatoes", "HS0701", 3), ("Copper", "HS7404", 2), ("Copper", "HS7402", 1)]
+    assert D.most_common(rows, 3) == [("Potatoes", "HS0701", 3), ("Copper", "HS7404", 2), ("Copper", "HS7402", 1)]
 
 
 def test_app_opens_every_level_and_place(tmp_path):
@@ -1347,8 +1372,8 @@ def test_app_opens_every_level_and_place(tmp_path):
         t = pd.read_csv(run / name)                                    # the demo has no districts and talukas: use its states again
         states = t[t["group"] == "employment_state"]
         pd.concat([t[t["group"] != "exports_state"], *(states.assign(group=f"employment_{lv}") for lv in ("district", "taluka"))]).to_csv(run / name, index=False)
-    for name in ["app/streamlit_app.py", "tools/display_names.py"]:
-        (tmp_path / name).parent.mkdir()
+    for name in ["app/streamlit_app.py", "tools/display_names.py", "live/names/product_codes_HS92_V202601.csv"]:
+        (tmp_path / name).parent.mkdir(parents=True)
         shutil.copy(root / name, tmp_path / name)
     app = AppTest.from_file(str(tmp_path / "app/streamlit_app.py"), default_timeout=120).run()
     look, seen = app.sidebar.radio[0], []

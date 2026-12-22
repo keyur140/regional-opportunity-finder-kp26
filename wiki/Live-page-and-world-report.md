@@ -23,7 +23,7 @@ Every 3 months a GitHub workflow checks the public data. Only when the data chan
 |---|---|
 | Easy view (default) | Top 10 per place as cards. Fixed words: *more likely than not* (50 in 100 or more), *possible* (20 to 49), *less likely* (5 to 19), *unlikely* (under 5). |
 | Expert view | Every number: chance, relatedness, world growth, what it builds on, row fingerprints. |
-| Product names | Short name and official customs code, for example "Copper HS 7404" (copper scrap). Several products share one short name, so every count goes by the code. |
+| Product names | The official names and the customs code, for example "Copper: waste and scrap HS 7404". A code can stand for several products: the button "What is in this group" shows all of them, and [this table](https://github.com/keyur140/regional-opportunity-finder-kp26/blob/main/docs/PRODUCT_NAMES.md) lists every group. The sealed files hold a short name and the code; every count goes by the code. |
 | Track record | Registration (DOI), the answers of the registered test (done on 19 December 2026), history test scores by year, and how many counted issues have been scored. Misses are shown like hits. |
 | Ledger | One row per sealed issue: practice or counted, data year, number of places, status, SHA-256 seal. |
 

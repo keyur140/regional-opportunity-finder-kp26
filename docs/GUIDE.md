@@ -34,7 +34,7 @@ Places grow into things that are close to what they already do well. A place tha
 | Column | Meaning in easy words |
 |---|---|
 | Rank | 1 is the activity with the highest chance for this place |
-| HS number | The official customs code of an export product. Names are short, and several products share one: "Copper" with code HS 7404 is copper scrap |
+| HS number | The official customs code of a group of export products. A group holds one product or several; the button "What is in this group" shows their official names. All 1,241 groups: [PRODUCT_NAMES.md](PRODUCT_NAMES.md) |
 | Chance | Out of 100 past cases that looked like this one, how many became a new strength within 5 years (India lists: by the next census, 7 to 8 years later) |
 | Relatedness | From 0 to 1. How close the activity is to what the place is strong in today |
 | World growth per year | How fast the world market for it has been growing or shrinking. Lists for Indian places: growth in all of India |

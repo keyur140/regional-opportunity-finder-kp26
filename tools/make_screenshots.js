@@ -12,8 +12,8 @@
 // Web app (uses the newest run in outputs/runs: the demo run of this package, so every picture shows the DEMO banner):
 //     streamlit run app/streamlit_app.py --server.headless true --server.port 8765
 //     node tools/make_screenshots.js app docs/img
-// The world map is loaded from cdn.plot.ly. If that address is blocked, unpack the npm package plotly.js (version 3) and
-// give its folder with the same map files as a third value: node tools/make_screenshots.js app docs/img package/dist/topojson
+// The world map is loaded from cdn.plot.ly. If that address is blocked, unpack the npm package plotly.js, version 3.1.0,
+// and give its folder of map files as a third value: node tools/make_screenshots.js app docs/img package/dist/topojson
 //
 // Live page (build it first, then it is opened from a small local web server):
 //     python tools/build_site.py --issue-dir live/practice/2026-Q4 --out site

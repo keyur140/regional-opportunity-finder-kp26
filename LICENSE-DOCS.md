@@ -19,5 +19,7 @@ the same rule.
 **Indian state exports:** the forward-looking lists and state reports of group `exports_state` (branch `sealed-run-result`) are made
 from data of DGCI&S, Government of India, which keeps the copyright. Use them for non-commercial purposes only, with credit to DGCI&S.
 
+**Product names:** the official names in `live/names/` and `docs/PRODUCT_NAMES.md` come from CEPII BACI, version 202601: Etalab Open Licence 2.0, credit to CEPII.
+
 Source data keep their own licences (CEPII BACI, SHRUG, ILOSTAT, DGCI&S); see `docs/DATA_SOURCES.md` and `NOTICE.md`.
 The code has its own licence: see `LICENSE` and `COMMERCIAL.md`.

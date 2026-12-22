@@ -24,7 +24,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from display_names import code, most_common, place
+from display_names import by_first_words, code, every_name, most_common, official, place, products, title
 
 ROOT = Path(__file__).resolve().parents[1]
 LEVELS = [("country", "countries/opportunities.csv", "countries/strengths.csv"),
@@ -41,6 +41,12 @@ def _txt(v):
     return None if v is None or (isinstance(v, float) and math.isnan(v)) else str(v)
 
 
+def _in_group(r) -> int:
+    """How many products the customs group holds, when the name on the page does not show all their names (else 0)."""
+    group = products(r.activity_name, r.activity_id)
+    return len(group) if group and title(r.activity_name, r.activity_id, 120) != every_name(group) else 0
+
+
 def place_records(opp: pd.DataFrame, stg: pd.DataFrame) -> dict:
     out = {}
     top_strengths = {k: g.sort_values("rank").head(8) for k, g in stg.groupby("place_id")}
@@ -49,10 +55,10 @@ def place_records(opp: pd.DataFrame, stg: pd.DataFrame) -> dict:
         first = g.iloc[0]
         out[pid] = {
             "n": place(first.place_name), "y": int(first.data_year), "m": _txt(first.method_used),
-            "o": [[int(r["rank"]), r.activity_name, _num(r.ml_prob, 4), _num(r.density, 4), _num(r.growth_pct_per_year, 1),
+            "o": [[int(r["rank"]), title(r.activity_name, r.activity_id, 120), _num(r.ml_prob, 4), _num(r.density, 4), _num(r.growth_pct_per_year, 1),
                    _num(r.pci, 2), int(r.safety_level), _txt(r.safety_warning), _txt(r.safety_source), _txt(r.related_strengths),
-                   r.fact_sha256, code(r.activity_id)] for _, r in g.iterrows()],
-            "s": [[r.activity_name, _num(r.rca, 2), code(r.activity_id)] for _, r in top_strengths.get(pid, pd.DataFrame()).iterrows()],
+                   r.fact_sha256, code(r.activity_id), _in_group(r)] for _, r in g.iterrows()],
+            "s": [[title(r.activity_name, r.activity_id, 60), _num(r.rca, 2), code(r.activity_id)] for _, r in top_strengths.get(pid, pd.DataFrame()).iterrows()],
         }
     return out
 
@@ -154,7 +160,7 @@ def main() -> int:
             (out / "data" / f"{key}.json").write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         for pid, r in sorted(recs.items(), key=lambda kv: kv[1]["n"]):
             index.append([pid, r["n"], level[0], chunk_of[pid]])
-        common[level] = [[name, n, code(i)] for name, i, n in most_common(opp[opp["rank"] <= 3], 8)]
+        common[level] = [[title(name, i, 100), n, code(i)] for name, i, n in most_common(opp[opp["rank"] <= 3], 8)]
     meta = {"issue": man["issue"], "kind": man["kind"], "practice": man["kind"].startswith("PRACTICE"), "root": root,
             "run": man["made_from_run"], "software": man["software_version"], "method": man["method_used"],
             "groups": man["groups"], "common": common, "horizon": man["horizon_years"],
@@ -164,6 +170,8 @@ def main() -> int:
 
         shutil.copytree(issue_dir / "report", out / "report", dirs_exist_ok=True)
     (out / "data" / "index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    names = {f"HS {h}": list(by_first_words(g).items()) for h, g in official().items()}                  # read only when a reader opens a group
+    (out / "data" / "products.json").write_text(json.dumps(names, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (out / "data" / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "data" / "ledger.json").write_text(json.dumps(ledger(), ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "data" / "track.json").write_text(json.dumps(track_record(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

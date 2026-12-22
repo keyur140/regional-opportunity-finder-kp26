@@ -15,11 +15,12 @@ Affiliations: 1) MSc Artificial Intelligence student, Department of Computer Sci
 | Code, versions 0.1.0 to 0.3.0 | MIT, forever |
 | Documents, reports, figures, data outputs | CC BY 4.0 |
 | Tables and reports built from SHRUG (India) data | CC BY-NC-SA 4.0 |
+| Product names of CEPII BACI, version 202601 (`live/names/`, unchanged file; shown in `docs/PRODUCT_NAMES.md`, on the live page and in the app) | Etalab Open Licence 2.0, credit to CEPII |
 | Forward-looking lists and reports for Indian state exports (group `exports_state`, only on branch `sealed-run-result`) | made from DGCI&S data: non-commercial use with credit to DGCI&S only |
 
 ## Third-party data and software (not included; downloaded by the user)
 
-- **CEPII BACI** world trade data (Gaulier & Zignago 2010). Own licence and terms: see CEPII.
+- **CEPII BACI** world trade data (Gaulier & Zignago 2010). Etalab Open Licence 2.0, credit to CEPII.
 - **SHRUG v2** (Development Data Lab; Asher, Lunt, Matsuura & Novosad 2021), Economic Census of India. CC BY-NC-SA 4.0.
 - **ILOSTAT** (International Labour Organization), employment by economic activity, indicator EMP_TEMP_SEX_EC2_NB_A. CC BY 4.0.
 - **DGCI&S** (Directorate General of Commercial Intelligence and Statistics, Kolkata), exports by state of origin. DGCI&S keeps the copyright. Its [data policy](https://ftddp.dgciskol.gov.in/dgcis/resources/pdfs/Data_dissemination_policy.pdf) allows others to show only small parts, with credit and for non-commercial purposes; more needs its written permission. So the data table is not published here: download it from DGCI&S yourself (`python -m rof.data.dgcis download`). Used for forward lists only, never in a test.

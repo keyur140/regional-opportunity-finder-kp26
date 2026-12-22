@@ -12,6 +12,7 @@ Check each source's own licence and terms before use, and record the download da
 - Unzip into `data/raw/baci/`. You should see `BACI_HS92_Y2000_V*.csv` ... and `country_codes_V*.csv`, `product_codes_HS92_V*.csv`.
 - The loader adds up exports to each country × HS 4-digit product × year. Values are converted from thousand USD to USD.
 - Releases run about 1 to 2 years behind, so the latest year is usually 2023 or 2024.
+- Product names: the loader keeps a short name for each HS 4-digit group (the first words of its first product). The official names of everything in a group are in `docs/PRODUCT_NAMES.md`, made from the file in `live/names/` (Etalab Open Licence 2.0).
 
 ## 2. India: states, districts and talukas: Economic Census via SHRUG (automatic loader)
 

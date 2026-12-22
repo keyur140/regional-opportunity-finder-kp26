@@ -350,8 +350,8 @@ tests/          automatic checks
 prereg/         OSF preregistration (methods only; registered as doi:10.17605/OSF.IO/CSDQ5)
 safety/         safety policy (three levels; fingerprinted in every run)
 docs/           GUIDE.md (the guide for everyone), RESULTS.md (the registered test), ROBUSTNESS.md,
-                DATA_BREAKS.md (jumps in the source data), BENCHMARK.md, data sources, data card, model card,
-                safety policy guide, impact PDF, project brief
+                DATA_BREAKS.md (jumps in the source data), BENCHMARK.md, PRODUCT_NAMES.md (what each customs
+                code stands for), data sources, data card, model card, safety policy guide, impact PDF, project brief
 data/templates/ CSV template for Indian state and employment data
 config.yaml     every setting, with the demo data (config_confirmatory.yaml: the registered settings;
                 config_exploratory.yaml: the first look at early years)
@@ -361,13 +361,15 @@ REPRODUCE.md    exact steps, seeds, models and fingerprints to check every resul
 SHA256SUMS.txt  SHA-256 of every file in this package
 tools/          make_release.py (refreshes the files above); fetch_data.py, check_sources.py, make_issue.py,
                 make_world_report.py, build_site.py + site_template.html (3-month routine and live page);
-                display_names.py (product names with their customs code, on every page and in the app);
+                display_names.py (official product names and customs codes for the pages and the app;
+                makes docs/PRODUCT_NAMES.md);
                 sealed_*.py, make_results_report.py (registered run and its report); recheck_from_data.py,
                 recheck_results.py (second calculation of the registered test, from the data up);
                 robustness.py, robustness_report.py (plan section 4.5); data_breaks.py (jumps in the source data);
                 plan_units.py (wrong units in the AI-written plans); make_osf_deposit.py, osf_upload.py (OSF);
                 make_screenshots.js (the pictures of the app and the live page)
-live/           sealed issues: practice/ (never scored), issues/ (counted, after registration), sources.json
+live/           sealed issues: practice/ (never scored), issues/ (counted, after registration), sources.json;
+                names/ (official product names, from CEPII BACI)
 results/        result tables: registered test, robustness checks and jumps in the source data (Indian groups in
                 their own non-commercial folders), and the exploratory run; the figures are drawn from these
 AUTHORS.yaml, CHANGELOG.md, ISSUES.md, RESPONSIBLE_USE.md, OSF_REGISTRATION.md, CONTRIBUTING.md,
