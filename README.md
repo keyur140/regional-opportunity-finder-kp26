@@ -98,7 +98,7 @@ An error in one source was found after the registered test: in the ILOSTAT table
 | AI models (method C) | Qwen2.5 7B Instruct and Llama 3.1 8B, open weights, run locally with Ollama, temperature 0, seed 20261028 |
 | Checks before any result is read | 6 known-answer gates (G1 to G6); a failed gate marks the test "uninformative", nothing is swapped |
 | Status | done, 19 December 2026, with `config_confirmatory.yaml` |
-| Changes after registration | listed in the deviations log in `OSF_REGISTRATION.md` (7 so far: a code fix so each group uses its registered main year; the run on GitHub's free machines in parallel jobs; the final step ran twice; the robustness checks are computed after the results were known; the 3-month routine labels a group whose method failed a check instead of stopping; one robustness check is not used because of an error in the source data; a sealed live forecast also holds the scores of every candidate, and each one gets its own OSF registration) |
+| Changes after registration | listed in the deviations log in `OSF_REGISTRATION.md` (8 so far: a code fix so each group uses its registered main year; the run on GitHub's free machines in parallel jobs; the final step ran twice; the robustness checks are computed after the results were known; the 3-month routine labels a group whose method failed a check instead of stopping; one robustness check is not used because of an error in the source data; a sealed live forecast also holds the scores of every candidate, and each one gets its own OSF registration; the files of the practice run became public on 22 December 2026, not with the registration) |
 
 ## Results of the registered test (19 December 2026)
 
@@ -145,9 +145,9 @@ Would the answers be the same if one choice of the study had been different? The
 
 ## First signs (exploratory, early years only)
 
-> **Not the registered result.** Before registration, the study was run once on early years only, to prove the pipeline and the checks work on real data. The registered test came later (section above). Tables: [`results/exploratory_countries/`](results/exploratory_countries/).
+> **Not the registered result.** Before registration, the study was run once on early years only, to prove the pipeline and the checks work on real data. The registered test came later (section above). Tables: [`results/exploratory_countries/`](results/exploratory_countries/) and, for India (CC BY-NC-SA 4.0), [`results/exploratory_india_nc/`](results/exploratory_india_nc/).
 
-For countries, in the 'today' years 2007 to 2009, machine learning (method B) scored a mean AUC of 0.729 against 0.671 for the classic relatedness formula (method A), over the same 222 countries. Both were far above guessing (0.5). The AI method (C) was not part of this run.
+For countries, in the 'today' years 2007 to 2009, machine learning (method B) scored a mean AUC of 0.729 against 0.671 for the classic relatedness formula (method A), over the same 222 countries. Both were far above guessing (0.5). For Indian places, the 'today' year 1998 showed no clear difference in AUC between the two: districts 0.618 for machine learning against 0.615 for the formula, talukas 0.664 against 0.664, states 0.527 against 0.558. The AI method (C) was not part of this run.
 
 ![Countries: AUC of each method for each 'today' year, 2002 to 2009. Exploratory.](docs/img/countries_auc_by_year.png)
 
@@ -165,7 +165,7 @@ Every scorer must first pass tests where the right answer is already known. All 
 
 | Fact | Value |
 |---|---|
-| Working software | 6 methods, rolling history test, reports, web app; 49 automatic tests pass |
+| Working software | 6 methods, rolling history test, reports, web app; 51 automatic tests pass |
 | Known-answer checks on real data | 43 of 43 passed (early years); 76 of 78 passed (registered test) |
 | Machine learning against the classic formula (country exports, registered test, 'today' = 2015) | mean AUC 0.756 against 0.691; difference +0.065 (95% range 0.053 to 0.077); 225 countries |
 | Top-10 suggestions that came true within 5 years (country exports, registered test) | about 16 in 100 (B), 14 in 100 (C, both AI models), 9 in 100 (A), 1 in 100 (random) |
@@ -208,7 +208,7 @@ Or by hand:
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python -m pytest -q tests                              # 49 tests (maths, leakage, AI paths, safety, self-tuning, known-answer checks, authorship, release files, reports, web app, full run)
+python -m pytest -q tests                              # 51 tests (maths, leakage, AI paths, safety, self-tuning, known-answer checks, authorship, release files, reports, web app, full run)
 python -m rof run                                      # full study on DEMO data
 python -m rof verify                                   # re-check every SHA-256
 streamlit run app/streamlit_app.py                     # opens the web app in your browser
@@ -266,7 +266,7 @@ A method that fails is still reported, marked "uninformative", and never quietly
 
 ## Exploratory run before registration
 
-`python -m rof run --config config_exploratory.yaml` runs the whole study on real data but tests only early years (countries: 'today' years 2002 to 2009; India census: 1990 and 1998, with the 2013 census removed). The outcome years of the registered tests stayed unseen until the registered run of December 2026. Every report carries an EXPLORATORY banner. See prereg section 2.2.
+`python -m rof run --config config_exploratory.yaml` runs the whole study on real data but tests only early years (countries: 'today' years 2002 to 2009; India census: 1990 and 1998, with the 2013 census removed). The outcome years of the registered tests stayed unseen until the registered run of December 2026. Every report carries an EXPLORATORY banner. See prereg section 2.2. All files of that run are on branch [`exploratory-run`](https://github.com/keyur140/regional-opportunity-finder-kp26/tree/exploratory-run), and `tools/recheck_exploratory.py` compares them with the registered plan and the registered run ([`REPRODUCE.md`](REPRODUCE.md), step 4).
 
 ## How the project gets more accurate, safely
 
@@ -305,7 +305,7 @@ Every 3 months a workflow checks the public data sources. Only when the data cha
 | Places | 226 countries, 35 Indian states, 628 districts, 5,881 talukas (no village data exists in the source) |
 | Data year | countries 2024; India 2005 census |
 | World report | [`WORLD_REPORT.md`](live/practice/2026-Q4/report/WORLD_REPORT.md) · [`WORLD_REPORT.pdf`](live/practice/2026-Q4/report/WORLD_REPORT.pdf) |
-| Where each forecast is kept | every counted issue: its folder in `live/issues/`, its own GitHub release (Zenodo gives it a DOI) and its own registration on OSF, written as the plan for checking that forecast. The practice issue: [OSF](https://osf.io/csdq5/) (with the study plan) and [release v0.5.0](https://github.com/keyur140/regional-opportunity-finder-kp26/releases/tag/v0.5.0) |
+| Where each forecast is kept | every counted issue: its folder in `live/issues/`, its own GitHub release (Zenodo gives it a DOI) and its own registration on OSF with all its files, written as the plan for checking that forecast. The seal also gets an independent time stamp ([OpenTimestamps](https://opentimestamps.org)). The practice issue: [OSF](https://osf.io/csdq5/) (with the study plan) and [release v0.5.0](https://github.com/keyur140/regional-opportunity-finder-kp26/releases/tag/v0.5.0) |
 | Live page link | <https://keyur140.github.io/regional-opportunity-finder-kp26/> (served by GitHub Pages from branch `gh-pages`) |
 | Live page views | **Easy** (plain words: more likely than not, possible, less likely, unlikely) and **Expert** (every number and fingerprint) |
 | Track record | on the page: registration status, the answer to every registered question, scores by year, and the score of every counted issue, good or bad |
@@ -368,6 +368,7 @@ tools/          make_release.py (refreshes the files above); fetch_data.py, chec
                 makes docs/PRODUCT_NAMES.md);
                 sealed_*.py, make_results_report.py (registered run and its report); recheck_from_data.py,
                 recheck_results.py (second calculation of the registered test, from the data up);
+                recheck_exploratory.py (the practice run against the plan and the registered run);
                 robustness.py, robustness_report.py (plan section 4.5); data_breaks.py (jumps in the source data);
                 plan_units.py (wrong units in the AI-written plans); make_osf_deposit.py, osf_upload.py (OSF);
                 make_screenshots.js (the pictures of the app and the live page)
@@ -381,7 +382,7 @@ CODE_OF_CONDUCT.md, SECURITY.md, wiki/ (pages for the GitHub wiki)
 COMMERCIAL.md   the paid licence option
 ```
 
-Other branches: `sealed-run-result` (all files of the registered run), `sealed-run-state` (every AI answer of that run), `robustness-state` (work files of the robustness checks), `gh-pages` (the live page).
+Other branches: `sealed-run-result` (all files of the registered run), `sealed-run-state` (every AI answer of that run), `robustness-state` (work files of the robustness checks), `exploratory-run` (all files of the practice run before registration), `gh-pages` (the live page).
 
 ## Licence
 

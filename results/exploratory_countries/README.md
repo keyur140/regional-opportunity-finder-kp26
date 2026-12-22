@@ -13,6 +13,6 @@ Licence: CC BY 4.0. Source data: CEPII BACI (own licence).
 | `comparisons.csv` | Paired comparison of method B (machine learning) with method A (classic relatedness), with 95% range and p-values |
 | `known_answer_checks_summary.csv` | How many known-answer checks ran and passed, by check type (whole run) |
 
-The rows are copied unchanged from the run's own files (country group only). The full run, with its manifest and SHA-256 sums, is kept with the OSF project. India tables are not here because their source data (SHRUG) is non-commercial.
+The rows are copied unchanged from the run's own files (country group only). The Indian groups are in `results/exploratory_india_nc/`, a folder of their own because their source data (SHRUG) is non-commercial. All files of the run are on branch [`exploratory-run`](https://github.com/keyur140/regional-opportunity-finder-kp26/tree/exploratory-run); its manifest and its list of SHA-256 values are also in `results/exploratory_run/`.
 
 Figures in `docs/img/` are drawn from these files by `python docs/build_figures.py`.

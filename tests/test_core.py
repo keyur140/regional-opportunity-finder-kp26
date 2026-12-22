@@ -677,6 +677,71 @@ def test_recheck_agrees_and_finds_a_wrong_table(tmp_path, capsys):
         assert main(["--run", str(tmp_path / "run")]) == 1 and words in capsys.readouterr().out
 
 
+def test_practice_run_is_the_one_named_in_the_plan(tmp_path, monkeypatch, capsys):
+    """The files of the practice run (plan, section 2.2): the kept list is the one that the registered plan names, the
+    published tables are the run's own, and a changed file, a missing file or another score is found."""
+    import hashlib
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    monkeypatch.syspath_prepend(str(root / "tools"))
+    import recheck_exploratory as R
+
+    def sha(text):
+        return hashlib.sha256(text.encode()).hexdigest()
+
+    files = R.list_in_the_plan()
+    assert len(files) == 2712
+    for name, order in (("leaderboard_by_year.csv", lambda r: 0), ("comparisons.csv", lambda r: r.split(",")[2])):
+        parts = [(root / "results" / d / name).read_text(encoding="utf-8").splitlines() for d in ("exploratory_india_nc", "exploratory_countries")]
+        assert parts[0][0] == parts[1][0]
+        rows = sorted(parts[0][1:] + parts[1][1:], key=order)              # the run's order: per score, Indian groups before countries
+        assert sha("\n".join([parts[0][0], *rows]) + "\n") == files["backtest/" + name], name
+
+    # two small runs: the practice run knows the census of 1998, the registered run also the one of 2013
+    lines = ["place_id,activity_id,year,value", "P1,S1,1998,5", "P1,S1,2013,7", "P2,S1,1998,3", "P2,S1,2013,9"]
+    scores = pd.DataFrame({"group": "employment_state", "cutoff": 1990, "method": "A_density", "place_id": ["01", "02"], "horizon": 8, "n": 9,
+                           "positives": [2, 3], "auc": [0.75, np.nan], "ap": [0.5, np.nan], "p_at_10": [0.2, 0.3]})
+    keep, practice, registered = tmp_path / "keep", tmp_path / "practice", tmp_path / "registered"
+    for d in (keep, practice / "backtest", registered / "backtest", registered / "data"):
+        d.mkdir(parents=True)
+    (registered / "data/prepared_employment_state.csv").write_text("\n".join(lines) + "\n")
+    later = pd.concat([scores, scores.assign(cutoff=2005)])
+    later.to_csv(registered / "backtest/results_per_place.csv", index=False)
+    scores.to_csv(practice / "backtest/results_per_place.csv", index=False)
+    (practice / "log.txt").write_text("done")
+    manifest = json.dumps({"exploratory": {"census_last_year": 1998, "rows_removed": 2}})
+    for d in (keep, practice):
+        (d / "manifest.json").write_text(manifest)
+    of_practice = {"manifest.json": sha(manifest), "log.txt": sha("done"), "data/prepared_employment_state.csv": sha("\n".join([lines[0], lines[1], lines[3]]) + "\n"),
+                   "backtest/results_per_place.csv": sha((practice / "backtest/results_per_place.csv").read_text())}
+    kept = "".join(f"{h}  {n}\n" for n, h in of_practice.items())
+    (keep / "SHA256SUMS.txt").write_text(kept)
+    plan = tmp_path / "plan.md"
+    plan.write_text(f"its list of files: `{sha(kept)}`")
+    monkeypatch.setattr(R, "KEEP", keep)
+    monkeypatch.setattr(R, "PLAN", plan)
+
+    def check():
+        code = R.main(["--practice", str(practice), "--registered", str(registered)])
+        return code, capsys.readouterr().out
+
+    code, out = check()
+    assert code == 0 and "Everything agrees." in out and "left out: 2" in out and "1 data tables made again" in out
+    (practice / "log.txt").write_text("other")
+    later.assign(auc=later["auc"] + 1e-12).to_csv(registered / "backtest/results_per_place.csv", index=False)
+    (registered / "data/prepared_employment_state.csv").write_text("\n".join([*lines, "P3,S1,2013,1"]) + "\n")
+    code, out = check()
+    assert code == 1 and out.count("WRONG") == 3
+    assert "log.txt: not the file on the list" in out and "auc differs in 1 of 2 rows" in out and "3 lines of later censuses left out" in out
+    (practice / "log.txt").unlink()
+    assert "log.txt: missing" in check()[1]
+    plan.write_text("another list")
+    with pytest.raises(SystemExit, match="does not name this list"):
+        check()
+
+
 def test_run_facts_count_only_the_bookkeeping(tmp_path):
     """The 'sealed run in numbers' block of the benchmark page: counts of answers, jobs, hours, failed calls and the
     speed per model and CPU, from a copy of the state branch. A page without the markers is left alone."""
@@ -1337,12 +1402,63 @@ def test_sealed_issue_is_scored_later_like_the_history_test(tmp_path, monkeypatc
     assert result["mean"]["B_ml"]["auc"] == round(history["auc"].xs("B_ml", level="method").mean(), 4)
 
 
+def test_a_busy_data_server_is_asked_again(tmp_path, monkeypatch, capsys):
+    """The source check and the downloads try four times, with pauses. A page that stays closed is reported, never guessed."""
+    import io
+    import json
+    from pathlib import Path
+
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "tools"))
+    import check_sources as C
+    import fetch_data as F
+
+    pauses, calls = [], []
+    monkeypatch.setattr(C.time, "sleep", pauses.append)
+    monkeypatch.setattr(C, "STATE", tmp_path / "sources.json")
+    monkeypatch.setattr(C, "LOG", tmp_path / "log.csv")
+    C.STATE.write_text(json.dumps({"versions": {"baci_hs92": "V202601", "shrug_dataverse": "5.0"}}))
+
+    def closed(tries):
+        def page(url):
+            calls.append(url)
+            if url == C.BACI_URL:
+                return "BACI_HS92_V202601.zip"
+            if calls.count(url) <= tries:
+                raise OSError("closed")
+            return json.dumps({"data": {"latestVersion": {"versionNumber": 5, "versionMinorNumber": 0}}})
+        return page
+
+    monkeypatch.setattr(C, "_get", closed(2))
+    C.main(["--log"])
+    out = capsys.readouterr().out
+    assert pauses == [30, 120] and "changed=false" in out and "check_failed=false" in out
+    pauses.clear(), calls.clear()
+    monkeypatch.setattr(C, "_get", closed(9))
+    C.main(["--log"])
+    out = capsys.readouterr().out
+    assert pauses == [30, 120, 300] and "could not check shrug_dataverse: closed" in out and "check_failed=true" in out
+    assert [r.split(",")[1:] for r in C.LOG.read_text().splitlines()[1:]] == [["V202601", "5.0", "none", "none"], ["V202601", "", "none", "shrug_dataverse"]]
+
+    answers = [OSError("busy"), io.BytesIO(b""), io.BytesIO(b"data")]               # refused, then an empty file, then the file
+
+    def urlopen(request, timeout):
+        a = answers.pop(0)
+        if isinstance(a, Exception):
+            raise a
+        return a
+
+    monkeypatch.setattr(F.urllib.request, "urlopen", urlopen)
+    F._download("https://data/file.zip", tmp_path / "file.zip")
+    assert (tmp_path / "file.zip").read_bytes() == b"data" and not answers
+
+
 def test_issue_records_register_a_plan_once(tmp_path, monkeypatch, capsys):
     """The OSF registration of a counted issue, against a stand-in for OSF: nothing goes out without the author's
     confirmation, for a practice issue, for a changed file or when the outcome years have begun; no issue goes out twice."""
     import datetime as dt
     import hashlib
     import json
+    import shutil
     from pathlib import Path
 
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "tools"))
@@ -1398,7 +1514,8 @@ def test_issue_records_register_a_plan_once(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(R, "ROOT", tmp_path)
     monkeypatch.setattr(R, "call", osf)
     monkeypatch.setattr(R.osf_upload, "ensure_folder", lambda node, parent, name: f"{parent}{name}/")
-    monkeypatch.setattr(R.osf_upload, "upload_file", lambda node, folder, f: osf.files.append(folder + f.name) or {"sha256": "x"})
+    monkeypatch.setattr(R.osf_upload, "upload_file", lambda node, folder, f: osf.files.append(folder + f.name))
+    monkeypatch.setattr(R, "code_zip", lambda to: to / "code.zip")
     issue = seal("2027-Q2")
     text = R.plan_text(R.facts(issue))
     root = (issue / "ISSUE_ROOT.txt").read_text().split()[-1]
@@ -1414,10 +1531,12 @@ def test_issue_records_register_a_plan_once(tmp_path, monkeypatch, capsys):
         assert len(osf.sent) == before
 
     refused("has not confirmed", str(issue), "--submit")
-    (tmp_path / "live/OSF_STATEMENT.json").write_text(json.dumps({"statement": R.STATEMENT, "issues": ["2027-Q2"]}))
+    (tmp_path / "live/OSF_STATEMENT.json").write_text(json.dumps({"statement": R.STATEMENT, "issues": ["first"]}))
     refused("has not confirmed", str(seal("2028-Q2")), "--submit")         # confirmed for the first issue only
     refused("practice issue", str(seal("2026-Q4", kind="PRACTICE (never counted or scored)")), "--submit")
     refused("have begun", str(seal("2021-Q1", data_year=year - 3)), "--submit")
+    for other in ("2026-Q4", "2021-Q1"):
+        shutil.rmtree(tmp_path / "live/issues" / other)                    # else 2027-Q2 is not the first counted issue
     osf.spoil = True
     with pytest.raises(SystemExit, match="word for word"):                 # OSF kept other words: the draft is not made public
         R.main(["osf", str(issue), "--submit"])
@@ -1425,7 +1544,8 @@ def test_issue_records_register_a_plan_once(tmp_path, monkeypatch, capsys):
     assert not osf.public and "osf" not in R.record(issue)
     osf.files.clear()
     assert R.main(["osf", str(issue), "--draft"]) == 0 and not osf.public
-    assert sorted(osf.files) == ["/ISSUE_MANIFEST.json", "/ISSUE_ROOT.txt", "/SHA256SUMS.txt", "/countries/all_candidates.csv.gz", "/run-record/known_answer_checks.csv"]
+    on_disk = ["/" + p.relative_to(issue).as_posix() for p in issue.rglob("*") if p.is_file()]
+    assert sorted(osf.files) == sorted([*on_disk, "/code/code.zip"]) and len(on_disk) == 6             # every file of the issue, and the code
     assert R.main(["osf", str(issue), "--submit"]) == 0
     assert [p for m, p in osf.sent if m == "POST"] == ["/draft_registrations/", "/registrations/"]       # one draft, one registration
     assert R.record(issue)["osf"] == {"registration": "reg01", "url": "https://osf.io/reg01/", "registered_utc": "2027-04-05T08:00:00"}
@@ -1505,6 +1625,9 @@ def test_osf_results_deposit(tmp_path):
     assert "0.756 against 0.691" in text and "none of the 3 data groups" in text and "22 of the 23" in text
     page = Path(D.__file__).read_text(encoding="utf-8").split("## What is in this record", 1)[1]
     assert all(f"`{Path(f).name}`" in page for f in D.REPORTS)                       # READ_ME_FIRST names every report
+    assert "practice run of 2 November 2026" in page
+    for folder in [f"{t}{nc}" for t in D.TABLES for nc in ("", "_india_nc")] + D.PRACTICE[""] + D.PRACTICE["_nc"]:
+        assert (D.ROOT / "results" / folder / "README.md").exists(), folder                                 # every table folder goes in, with its page
 
 
 # ---------- what people see: names, counts, the app

@@ -17,7 +17,7 @@ Everything you need is inside this package. Nothing is hidden, nothing is random
 | LLM seed (`config.yaml` → `llm.seed`) | 20261028 |
 | LLM temperature | 0 |
 | Python hash seed | `PYTHONHASHSEED=0` |
-| Code fingerprint (SHA-256, same method as `manifest.json` → `code_sha256.combined`) | `7eb05e5fc98462a5cdfec4eb0d8bcbbd17270fbf045490da921ff6fe99b5af96` |
+| Code fingerprint (SHA-256, same method as `manifest.json` → `code_sha256.combined`) | `f115c367b58a8d0ed146e7394784cc698525518fefa63b6e448dcc82837cc8d3` |
 | `config_confirmatory.yaml` SHA-256 (the registered settings) | `001b69259768fde478e027acd31610b9616ebb5699283f30023863d29dcec960` |
 | `config.yaml` SHA-256 (the demo settings) | `4559e782c5e3e4f579699a798597858658868f48ed8de9a63acea37c71037727` |
 | `requirements.txt` SHA-256 | `7f2c1857a07f8a055c2b140954fb3a17f5cdf373b815a33cdb9ed9026c3a3de7` |
@@ -115,6 +115,15 @@ python tools/robustness.py report --work robust/work --answers robust/answers --
 ```bash
 python tools/data_breaks.py --run-files sealed --out check/breaks --docs check/docs
 ```
+
+**The practice run of 2 November 2026 (plan, section 2.2).** Branch `exploratory-run` holds its files and the program of that day, version 0.3.0.
+
+```bash
+git clone --depth 1 --branch exploratory-run https://github.com/keyur140/regional-opportunity-finder-kp26.git practice
+python tools/recheck_exploratory.py --practice practice/20261102T171906Z_real_7bd75ae9 --registered sealed/20261219T060431Z_real_7d8cc83b
+```
+
+It takes a few seconds and compares every file with the list whose SHA-256 stands in the registered plan, and every score with the same score of the registered run (`sealed` is the clone of step 4a).
 
 ## Step 5. Check a saved run without re-running anything
 

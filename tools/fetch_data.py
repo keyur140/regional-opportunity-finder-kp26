@@ -13,6 +13,7 @@
 Writes data/raw/baci/ (yearly CSV files from --from-year on, plus the two code files), data/raw/shrug/ and
 data/raw/india_shrug_employment.csv, and data/raw/FETCHED.json with the SHA-256 of every downloaded archive.
 The BACI zip (about 2.4 GB) is deleted after unpacking. No personal data is sent.
+A server that does not answer is asked up to four times, over about 8 minutes.
 """
 from __future__ import annotations
 
@@ -27,10 +28,12 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
+from check_sources import patiently
+
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 BACI_PAGE = "https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37"
-UA = {"User-Agent": "regional-opportunity-finder data fetch"}
+UA = {"User-Agent": "open-data download"}
 
 
 def _sha(path: Path) -> str:
@@ -41,25 +44,28 @@ def _sha(path: Path) -> str:
     return h.hexdigest()
 
 
+def _save(url: str, dest: Path) -> None:
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r, open(dest, "wb") as f:
+        while True:
+            b = r.read(1 << 20)
+            if not b:
+                break
+            f.write(b)
+    if dest.stat().st_size == 0:
+        raise OSError("empty file")
+
+
 def _download(url: str, dest: Path) -> None:
-    for attempt in range(4):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r, open(dest, "wb") as f:
-                while True:
-                    b = r.read(1 << 20)
-                    if not b:
-                        break
-                    f.write(b)
-            if dest.stat().st_size == 0:
-                raise OSError("empty file")
-            return
-        except Exception as e:
-            print(f"download failed ({e}); try {attempt + 1} of 4")
-    raise SystemExit(f"could not download {url}")
+    try:
+        patiently(_save, url, dest)
+    except Exception as e:
+        raise SystemExit(f"could not download {url}: {e}")
 
 
 def fetch_baci(from_year: int) -> dict:
-    page = urllib.request.urlopen(urllib.request.Request(BACI_PAGE, headers=UA), timeout=60).read().decode("utf-8", "replace")
+    _download(BACI_PAGE, RAW / "baci_page.html")
+    page = (RAW / "baci_page.html").read_text(encoding="utf-8", errors="replace")
+    (RAW / "baci_page.html").unlink()
     urls = sorted(set(re.findall(r'https://[^"\s]*BACI_HS92_V\d{6}[a-z]?\.zip', page)))
     if not urls:
         raise SystemExit("no BACI_HS92 zip link found on the CEPII page")

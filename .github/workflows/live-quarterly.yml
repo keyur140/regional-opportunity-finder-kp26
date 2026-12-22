@@ -8,7 +8,8 @@
 #   4. scores every counted issue whose outcome year is now in the data, once (tools/score_issue.py);
 #   5. stops if a known-answer check of the scoring code fails (G1, G2: they affect every method);
 #   6. seals the new issue (tools/make_issue.py) and writes its world report (tools/make_world_report.py). When the
-#      method failed a check in one data group only, that group is sealed with a label (plan, section 4.8);
+#      method failed a check in one data group only, that group is sealed with a label (plan, section 4.8). The seal gets an
+#      independent time stamp (OpenTimestamps);
 #   7. commits the issue;
 #   8. makes its permanent records (workflow live-records): a GitHub release, to which Zenodo gives a DOI, and its own
 #      registration on OSF. An earlier issue that lacks a record gets it now;
@@ -67,12 +68,11 @@ jobs:
       - name: Check the data sources
         id: check
         run: |
-          python tools/check_sources.py | tee check.txt
-          grep -E '^(changed|check_failed)=' check.txt >> "$GITHUB_OUTPUT"
-          { echo '### Data sources'; echo '```'; cat check.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          failed="$(grep -c '^check_failed=true' check.txt || true)"
-          rm check.txt    # else it would get a line in SHA256SUMS.txt without being in the repository
-          if [ "$failed" != "0" ]; then
+          python tools/check_sources.py | tee /tmp/check.txt
+          grep -E '^(changed|check_failed)=' /tmp/check.txt >> "$GITHUB_OUTPUT"
+          { echo '### Data sources'; echo '```'; cat /tmp/check.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          sed -n 's/^could not check/::warning::Could not check/p' /tmp/check.txt
+          if grep -q '^check_failed=true' /tmp/check.txt; then
             echo "::error::A data source page could not be read. The retry on the 15th, or a manual run, will try again."
             exit 1
           fi
@@ -143,6 +143,8 @@ jobs:
           mkdir -p "$d/run-record"
           cp "${{ steps.study.outputs.run_dir }}"/{manifest.json,SHA256SUMS.txt,config_used.yaml} "$d/run-record/"
           cp "${{ steps.study.outputs.run_dir }}/checks/known_answer_checks.csv" data/raw/FETCHED.json "$d/run-record/"
+          pip install -q opentimestamps-client==0.7.2 && ots stamp "$d/ISSUE_ROOT.txt" && ots info "$d/ISSUE_ROOT.txt.ots" | head -3 ||
+            echo "::warning::The seal got no time stamp. live-watch tries again on the 1st of the month."
           { echo "### Issue ${{ steps.plan.outputs.issue }}"; echo '```'; cat "$d/ISSUE_ROOT.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Keep the files as a download

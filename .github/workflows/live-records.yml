@@ -62,9 +62,9 @@ jobs:
         env:
           OSF_TOKEN: ${{ secrets.OSF_TOKEN }}
         run: |
-          python tools/issue_records.py check | tee check.txt
-          { echo '### Permanent records'; echo '```'; cat check.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          rm check.txt
+          python tools/issue_records.py check | tee /tmp/check.txt
+          { echo '### Permanent records'; echo '```'; cat /tmp/check.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice title=Permanent records::$(sed -z 's/\n/%0A/g' /tmp/check.txt)"
 
       - name: GitHub release of each counted issue
         id: release
@@ -81,7 +81,7 @@ jobs:
               (cd live/issues && zip -q -r -X "/tmp/$tag.zip" "$issue")
               (cd /tmp && sha256sum "$tag.zip" > "$tag.zip.sha256")
               gh release create "$tag" --target "$(git rev-parse HEAD)" --title "Live forecast $issue" --notes-file /tmp/notes.md \
-                "/tmp/$tag.zip" "/tmp/$tag.zip.sha256" "$d/ISSUE_ROOT.txt" "$d/SHA256SUMS.txt" "$d/report/WORLD_REPORT.pdf"
+                "/tmp/$tag.zip" "/tmp/$tag.zip.sha256" "$d"/ISSUE_ROOT.txt* "$d/SHA256SUMS.txt" "$d/report/WORLD_REPORT.pdf"
             fi
             python tools/issue_records.py add-release "$d"
           done

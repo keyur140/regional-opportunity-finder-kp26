@@ -27,7 +27,7 @@ Licence of this document: CC BY 4.0. The binding text is the preregistration (`p
 |---|---|---|---|---|
 | `exports_country` | CEPII BACI, HS92, 2000 to 2024 | 226 countries | 1,241 HS 4-digit products | exploratory and registered tables |
 | `employment_country` | ILOSTAT, 2008 to 2020 | 35 countries | 89 ISIC Rev.4 divisions | registered tables |
-| `employment_state`, `_district`, `_taluka` | Economic Census of India via SHRUG v2, 1990, 1998, 2005 and 2013 | 35 states, 628 districts, 5,881 talukas (2011 borders) | 90 SHRIC industry groups | registered tables in `results/registered_india_nc/` (CC BY-NC-SA 4.0, as the source); exploratory tables are with the OSF files |
+| `employment_state`, `_district`, `_taluka` | Economic Census of India via SHRUG v2, 1990, 1998, 2005 and 2013 | 35 states, 628 districts, 5,881 talukas (2011 borders) | 90 SHRIC industry groups | registered tables in `results/registered_india_nc/`, exploratory tables in `results/exploratory_india_nc/` (both CC BY-NC-SA 4.0, as the source) |
 
 `employment_country` cannot rank methods: only 2 countries have a score in the registered test. Its source also has an error (Iran, 2008 to 2012), see [`docs/DATA_BREAKS.md`](DATA_BREAKS.md).
 
@@ -68,9 +68,11 @@ Robustness, not confirmatory: primary year 2012; candidate threshold 0.25; horiz
 
 G1 metric code, G2 number checker, G3 planted signal, G4 shuffled answers, G5 flat scores, G6 AI known answer. A method that fails a gate is still reported in full but labelled "uninformative". Thresholds are in `config.yaml`, section `checks`.
 
-## 7. Scores of the exploratory run (countries, early years only)
+## 7. Scores of the exploratory run (early years only)
 
-**Not the registered result.** Run `20261102T171906Z_real_7bd75ae9`, software 0.3.0, 222 or 223 countries per year. Every number below is copied from `results/exploratory_countries/`. Method C was not run in that run. "not run" means machine learning had too few past years to learn from.
+**Not the registered result.** Run `20261102T171906Z_real_7bd75ae9`, software 0.3.0. All its files: branch [`exploratory-run`](https://github.com/keyur140/regional-opportunity-finder-kp26/tree/exploratory-run). Method C was not run in that run. "not run" means machine learning had too few past years to learn from.
+
+**Countries** (222 or 223 per year). Copied from `results/exploratory_countries/`.
 
 **AUC**
 
@@ -124,6 +126,29 @@ G1 metric code, G2 number checker, G3 planted signal, G4 shuffled answers, G5 fl
 ![Top-10 hits and average precision by year.](img/countries_topk_by_year.png)
 
 ![B against A on three scores.](img/countries_pooled_comparison.png)
+
+**Indian groups** (CC BY-NC-SA 4.0, source: SHRUG v2). Copied from `results/exploratory_india_nc/`. The answers for 1990 come from the census of 1998, those for 1998 from the census of 2005. In 1990 there was no earlier census for machine learning to learn from. In AUC, no group shows a clear difference between methods A and B. In talukas, B was a little lower than A in average precision and in precision at 10 (`comparisons.csv`).
+
+| Group | 'Today' year | Score | R random | A relatedness | B1 logistic | B2 forest | B boosting |
+|---|---|---|---|---|---|---|---|
+| Indian states | 1990 | AUC | 0.4629 | 0.6100 | not run | not run | not run |
+| Indian states | 1998 | AUC | 0.5318 | 0.5582 | 0.5513 | 0.5165 | 0.5275 |
+| Indian districts | 1990 | AUC | 0.4965 | 0.6869 | not run | not run | not run |
+| Indian districts | 1998 | AUC | 0.5092 | 0.6147 | 0.6196 | 0.6144 | 0.6177 |
+| Indian talukas | 1990 | AUC | 0.4958 | 0.7457 | not run | not run | not run |
+| Indian talukas | 1998 | AUC | 0.5009 | 0.6644 | 0.6650 | 0.6580 | 0.6638 |
+| Indian states | 1990 | average precision | 0.1867 | 0.2856 | not run | not run | not run |
+| Indian states | 1998 | average precision | 0.2656 | 0.2931 | 0.2942 | 0.2579 | 0.2521 |
+| Indian districts | 1990 | average precision | 0.1596 | 0.2937 | not run | not run | not run |
+| Indian districts | 1998 | average precision | 0.1898 | 0.2669 | 0.2672 | 0.2607 | 0.2590 |
+| Indian talukas | 1990 | average precision | 0.1331 | 0.2941 | not run | not run | not run |
+| Indian talukas | 1998 | average precision | 0.1646 | 0.2811 | 0.2810 | 0.2741 | 0.2730 |
+| Indian states | 1990 | precision at 10 | 0.0906 | 0.1844 | not run | not run | not run |
+| Indian states | 1998 | precision at 10 | 0.1343 | 0.1714 | 0.1686 | 0.1343 | 0.1429 |
+| Indian districts | 1990 | precision at 10 | 0.0928 | 0.1772 | not run | not run | not run |
+| Indian districts | 1998 | precision at 10 | 0.1298 | 0.1937 | 0.1943 | 0.1884 | 0.1898 |
+| Indian talukas | 1990 | precision at 10 | 0.0752 | 0.1824 | not run | not run | not run |
+| Indian talukas | 1998 | precision at 10 | 0.1100 | 0.2147 | 0.2175 | 0.2145 | 0.2111 |
 
 ![Known-answer checks.](img/known_answer_checks.png)
 
@@ -223,7 +248,7 @@ Each model was tested on one machine, so this table does not say which model or 
 ### 9.3 The sealed run in numbers
 
 <!-- sealed-run-facts:start -->
-*The sealed run is finished. Numbers as of 2026-12-22 15:09 UTC, made by `tools/make_run_facts.py` from the bookkeeping in branch `sealed-run-state`. They describe the execution only; no result of the study is read.*
+*The sealed run is finished. Numbers as of 2026-12-22 19:35 UTC, made by `tools/make_run_facts.py` from the bookkeeping in branch `sealed-run-state`. They describe the execution only; no result of the study is read.*
 
 | Fact | Value |
 |---|---|

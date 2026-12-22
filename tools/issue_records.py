@@ -19,6 +19,7 @@ The pattern is the one of the author's EARLY-ACT KP26 study: OSF makes no new pr
 own (form "Open-Ended Registration", CC BY 4.0). It is written as a research plan: which predictions are fixed, which data will
 judge them, when and how. OSF asks for a statement about this since 17 December 2026 (STATEMENT below). The tool gives it only
 when live/OSF_STATEMENT.json shows that the author has confirmed these words for the issue.
+Every file of the issue's folder goes to OSF, and a zip of the program code with the rules for the check.
 Before it sends anything the tool checks the seal, and asks OSF whether the issue is registered already, so that no issue is
 registered twice. Every upload is compared by SHA-256. The token is read from OSF_TOKEN and is never printed.
 Records: live/issues/<issue>_records.json, next to the sealed folder, which is never changed.
@@ -30,7 +31,9 @@ import csv
 import datetime as dt
 import json
 import os
+import subprocess
 import sys
+import tempfile
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -51,6 +54,8 @@ SUMMARY, FOREKNOWLEDGE = "432-2", "432-4"               # its two questions
 NO_DATA_YET = ("Data does not yet exist. No part of the data that will be used for this analysis plan exists, and no part will be "
                "generated until after this plan is registered.")
 CC_BY = "563c1cf88c5e4a3877f9e96a"                      # CC-By Attribution 4.0 International
+CODE = ["rof", "tools", "prereg", "safety", "live/REGISTERED.json", "config_confirmatory.yaml", "requirements.txt", "docs/LIVE_PROTOCOL.md",
+        "OSF_REGISTRATION.md", "REPRODUCE.md", "CITATION.cff", "AUTHORS.yaml", "LICENSE", "LICENSE-DOCS.md", "COMMERCIAL.md", "NOTICE.md"]
 SUBJECTS = ["584240da54be81056cecac48", "584240da54be81056cecab8f",      # the subjects of the study plan (osf.io/csdq5):
             "584240d954be81056ceca84f", "584240d954be81056cecaa3c"]      # Economics, International Economics, Regional Economics
 
@@ -84,7 +89,7 @@ def facts(folder: Path) -> dict:
         checks = [r["passed"].lower() == "true" for r in csv.DictReader(fh)]
     return {"man": man, "issue": man["issue"], "root": (folder / "ISSUE_ROOT.txt").read_text(encoding="utf-8").split()[-1],
             "year": int(c["data_year"]), "last": int(c["data_year"]) + int(man["horizon_years"]), "countries": c["places"],
-            "pairs": c["all_candidates"], "passed": sum(checks), "checks": len(checks),
+            "pairs": c["all_candidates"], "passed": sum(checks), "checks": len(checks), "stamp": (folder / "ISSUE_ROOT.txt.ots").exists(),
             "failed": [f"{x} in the group {k}" for k, v in g.items() for x in v.get("failed_checks", [])],
             "india": [(n, g[k]["places"], g[k]["data_year"]) for k, n in
                       (("employment_state", "states"), ("employment_district", "districts"), ("employment_taluka", "talukas")) if k in g]}
@@ -121,7 +126,11 @@ def plan_text(f: dict) -> str:
         + (f" Not passed: {'; '.join(f['failed'])}. The lists of such a group carry this label." if f["failed"] else ""),
         f"{len(parts) + 2}. Fingerprints (SHA-256). Seal of this forecast, which is the fingerprint of SHA256SUMS.txt, the list of all sealed files: {f['root']}. "
         f"Study code: {m['code_sha256']}. Settings: {m['config_sha256']}. Run {m['made_from_run']}: manifest {m['run_manifest_sha256']}, file list "
-        f"{m['run_sha256sums_sha256']}. The folder run-record holds these files of the run.",
+        f"{m['run_sha256sums_sha256']}.",
+        f"{len(parts) + 3}. The files. SHA256SUMS.txt names the sealed files, and ISSUE_ROOT.txt holds the seal. "
+        + ("ISSUE_ROOT.txt.ots is an independent time stamp of the seal (OpenTimestamps). " if f["stamp"] else "")
+        + "The folder run-record holds the run's settings, manifest, known-answer checks and list of files. The folder report shows the same lists in words and "
+        "pictures; it was made from the sealed files and is not part of the seal. The folder code holds the program code for the check.",
         "Licences: country files CC BY 4.0. Files in india-CC-BY-NC-SA: CC BY-NC-SA 4.0, because their source (SHRUG) requires it.",
         "Author: KEYUR SHAILESHKUMAR PATEL, ORCID https://orcid.org/0009-0008-5261-043X. MSc Artificial Intelligence student, Department of Computer Science, "
         "Brunel University London, UK; KP26 Research Lab, London, UK (the author's personal research name, not a registered company). Conducted independently; "
@@ -131,6 +140,12 @@ def plan_text(f: dict) -> str:
     if any(c in text for c in "<>&"):
         raise SystemExit("OSF changes the characters < > & in answers. Reword the text.")
     return text
+
+
+def short(f: dict) -> str:
+    """One paragraph for OSF's description field."""
+    return (f"Predictions for {f['countries']} countries, fixed before the outcome exists: which export products will be strong {f['man']['horizon_years']} years after {f['year']}. "
+            f"This plan says how they will be checked, once, when the trade data of {f['last']} exist. Part of the live stage (section 4.9) of the registered study plan {PLAN}.")
 
 
 def notes(f: dict) -> str:
@@ -147,10 +162,17 @@ def notes(f: dict) -> str:
             "University London project.\n")
 
 
-def files_for_osf(folder: Path) -> list[Path]:
-    """The sealed files, the seal and the run record. The world report is a text about the forecast, not a part of the plan: it stays on GitHub."""
-    names = [*sealed_files(folder), "SHA256SUMS.txt", "ISSUE_ROOT.txt"]
-    return [folder / n for n in names] + sorted(p for p in (folder / "run-record").rglob("*") if p.is_file())
+def files_for_osf(folder: Path) -> list[str]:
+    """Every file of the issue's folder: the sealed files first, then the seal, its time stamp, the run record and the world report."""
+    first = [*sealed_files(folder), "SHA256SUMS.txt", "ISSUE_ROOT.txt"]
+    return first + sorted({p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file()} - set(first))
+
+
+def code_zip(to: Path) -> Path:
+    """The program code and the rules for the check, as they are in the repository now."""
+    out = to / "regional-opportunity-finder-code.zip"
+    subprocess.run(["git", "archive", "--format=zip", f"--output={out}", "HEAD", *CODE], cwd=ROOT, check=True)
+    return out
 
 
 # ---------- OSF ----------
@@ -183,9 +205,11 @@ def registered_already(f: dict) -> list[dict]:
 
 
 def statement_confirmed(issue: str) -> None:
+    """live/OSF_STATEMENT.json: the words, and the issues they are confirmed for: names, "first" (the first counted issue) or "all"."""
     f = ROOT / "live" / "OSF_STATEMENT.json"
     s = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
-    if s.get("statement") != STATEMENT or not (s.get("issues") == "all" or issue in (s.get("issues") or [])):
+    names, first = s.get("issues") or [], next((d.name for d in counted_issues()), None)
+    if s.get("statement") != STATEMENT or not ("all" in names or issue in names or ("first" in names and issue == first)):
         raise SystemExit(f"The author has not confirmed OSF's statement for {issue} (live/OSF_STATEMENT.json). Nothing was sent. OSF asks: \"{STATEMENT}\"")
 
 
@@ -209,22 +233,24 @@ def osf(folder: Path, submit: bool) -> None:
     print(f"draft {draft}, files in draft node {node}")
     call("PATCH", f"/draft_registrations/{draft}/", {"data": {
         "id": draft, "type": "draft_registrations",
-        "attributes": {"title": name, "description": text.split("\n\n")[0] + " " + text.split("\n\n")[3], "registration_responses": answers,
+        "attributes": {"title": name, "description": short(f), "registration_responses": answers,
                        "tags": ["KP26 Research Lab", "economic complexity", "relatedness", "sealed forecast", "live forecast", f["issue"]],
                        "node_license": {"year": str(dt.datetime.now(dt.timezone.utc).year), "copyright_holders": ["KEYUR SHAILESHKUMAR PATEL"]}},
         "relationships": {"license": {"data": {"type": "licenses", "id": CC_BY}}}}})
     call("PUT", f"/draft_registrations/{draft}/relationships/subjects/", {"data": [{"type": "subjects", "id": i} for i in SUBJECTS]})
-    sent = []
-    for p in files_for_osf(folder):
-        at = "/"
-        for part in p.relative_to(folder).parts[:-1]:
-            at = osf_upload.ensure_folder(f"draft:{node}", at, part)
-        sent.append({**osf_upload.upload_file(f"draft:{node}", at, p), "name": p.relative_to(folder).as_posix()})       # stops at a wrong SHA-256
+    with tempfile.TemporaryDirectory() as tmp:
+        sent = [(folder / name, name) for name in files_for_osf(folder)]
+        zipped = code_zip(Path(tmp))
+        for p, name in [*sent, (zipped, f"code/{zipped.name}")]:
+            at = "/"
+            for part in Path(name).parts[:-1]:
+                at = osf_upload.ensure_folder(f"draft:{node}", at, part)
+            osf_upload.upload_file(f"draft:{node}", at, p)                                     # stops at a wrong SHA-256
     stored = call("GET", f"/draft_registrations/{draft}/")["data"]["attributes"]["registration_responses"]
     wrong = [k for k, v in answers.items() if stored.get(k) != v]
     if wrong:
         raise SystemExit(f"OSF did not store these answers word for word: {wrong}. The draft was not submitted.")
-    print(f"{len(sent)} files uploaded, each compared by SHA-256; answers stored word for word")
+    print(f"{len(sent) + 1} files uploaded, each compared by SHA-256; answers stored word for word")
     if not submit:
         print(f"Private draft, not submitted: https://osf.io/registries/drafts/{draft}/")
         return
@@ -285,7 +311,7 @@ def main(argv=None) -> int:
             print(notes(f))
         else:
             print(f"Title: {title(f)}\n\n{plan_text(f)}\n\nForeknowledge of data: {NO_DATA_YET}\n\nFiles:")
-            print("\n".join(f"  {p.relative_to(folder).as_posix()}" for p in files_for_osf(folder)))
+            print("\n".join(f"  {name}" for name in [*files_for_osf(folder), "code/regional-opportunity-finder-code.zip"]))
     return 0
 
 

@@ -49,7 +49,7 @@ Would the answers be the same if one choice of the study had been different? Thr
 
 ## Exploratory run on early years (2 November 2026, before registration)
 
-Countries, 'today' years 2002 to 2009. Not the registered result.
+Not the registered result. Countries, 'today' years 2002 to 2009:
 
 | Fact | Value |
 |---|---|
@@ -59,7 +59,9 @@ Countries, 'today' years 2002 to 2009. Not the registered result.
 
 ![AUC by year](https://raw.githubusercontent.com/keyur140/regional-opportunity-finder-kp26/main/docs/img/countries_auc_by_year.png)
 
-Tables: `results/exploratory_countries/`. Year-by-year scores: `docs/BENCHMARK.md`, section 7.
+For Indian places, the 'today' year 1998 showed no clear difference in AUC between the two: districts 0.618 for machine learning against 0.615 for the formula, talukas 0.664 against 0.664, states 0.527 against 0.558.
+
+Tables: `results/exploratory_countries/` and `results/exploratory_india_nc/` (CC BY-NC-SA 4.0). Year-by-year scores: `docs/BENCHMARK.md`, section 7. All files of the run: branch [`exploratory-run`](https://github.com/keyur140/regional-opportunity-finder-kp26/tree/exploratory-run).
 
 ![B against A on three scores](https://raw.githubusercontent.com/keyur140/regional-opportunity-finder-kp26/main/docs/img/countries_pooled_comparison.png)
 

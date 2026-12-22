@@ -39,7 +39,7 @@
 | A source has a newer version than `live/sources.json` | the same workflow downloads the data (`tools/fetch_data.py`), runs the code, checks every fingerprint of the run, scores the counted issues that are due (rule 4), stops if a known-answer check of the scoring code failed (rule 9), seals the issue, writes the world report, commits it, makes its permanent records (rule 10) and rebuilds the live page | automatic |
 | A step before the commit fails | nothing is published; GitHub emails the author; the files of the failed attempt are not committed | automatic |
 | The registration on OSF fails | the issue stays sealed and public on GitHub; GitHub emails the author; the next scheduled run, or `live-records` started by hand with "write", makes the missing record | automatic |
-| 1st of every month, 06:00 UTC | `live-watch` writes the version numbers of the two sources into `live/source_checks.csv`. It makes no forecast. GitHub switches off the schedules of a public repository in which nothing has happened for 60 days; this row keeps them on | automatic |
+| 1st of every month, 06:00 UTC | `live-watch` writes the version numbers of the two sources into `live/source_checks.csv` and completes the time stamps of the counted issues. It makes no forecast. GitHub switches off the schedules of a public repository in which nothing has happened for 60 days; this row keeps them on | automatic |
 
 Which configuration runs: the file `live/REGISTERED.json` (added on 14 December 2026) names the registered configuration, `config_confirmatory.yaml`, so issues are counted. Without that file the run would use `config_exploratory.yaml` and make a practice issue.
 
@@ -57,6 +57,7 @@ python -m rof run --config config_confirmatory.yaml                      # the r
 python tools/score_issue.py --run-dir outputs/runs/<run id>              # scores the counted issues that are due
 python tools/make_issue.py --run-dir outputs/runs/<run id> --issue 2027-Q1   # add --practice before registration
 python tools/make_world_report.py --issue-dir live/issues/2027-Q1
+pip install opentimestamps-client==0.7.2 && ots stamp live/issues/2027-Q1/ISSUE_ROOT.txt   # independent time stamp of the seal
 mkdir live/issues/2027-Q1/run-record                                     # the run's own record goes next to the sealed files
 cp outputs/runs/<run id>/{manifest.json,SHA256SUMS.txt,config_used.yaml,checks/known_answer_checks.csv} data/raw/FETCHED.json live/issues/2027-Q1/run-record/
 python tools/check_sources.py --update                                   # records the source versions used
@@ -69,7 +70,9 @@ Run the study on a machine without Ollama, as GitHub's is: then method B makes t
 ## Rules
 
 1. **Sealed once.** `make_issue.py` copies the forecast rows of a finished run without changing them, writes `SHA256SUMS.txt` and one
-   issue fingerprint (`ISSUE_ROOT.txt`), and refuses to overwrite an existing issue.
+   issue fingerprint (`ISSUE_ROOT.txt`), and refuses to overwrite an existing issue. The fingerprint of a counted issue gets an
+   independent time stamp (`ISSUE_ROOT.txt.ots`, [OpenTimestamps](https://opentimestamps.org)). It proves, without GitHub or OSF,
+   that the seal existed on that day. To check it, drop both files on the OpenTimestamps page or run `ots verify`.
 2. **Practice and counted are separate folders.** `live/practice/` is never scored. `live/issues/` is for counted issues;
    the tool refuses to make a counted issue from a demo run or an exploratory run.
 3. **No counted issue before OSF registration.**
@@ -87,9 +90,9 @@ Run the study on a machine without Ollama, as GitHub's is: then method B makes t
 9. **Known-answer checks.** When a check of the scoring code fails (G1, G2), no issue is made. When the method behind the lists fails a check in one data group only, the lists of that group are sealed and labelled: the failed check is written in `ISSUE_MANIFEST.json`, and the live page shows "Less certain" on every place of that group. This follows section 4.8 of the plan (a method that fails a check is reported in full and labelled). Until 21 December 2026 any failed check stopped the issue; see `OSF_REGISTRATION.md`, deviation 5.
 10. **Permanent records.** Right after sealing, each counted issue gets two public records outside this repository's files (workflow `live-records`, tool `tools/issue_records.py`):
     - a GitHub release `live-<issue>` with the sealed files. Zenodo saves the repository at every release and gives it a DOI;
-    - its own registration on OSF, written as the plan for checking that forecast: what is predicted, the sealed predictions, the data that will judge them, when and how. The outcome does not exist yet at that time. Every uploaded file is compared by SHA-256.
+    - its own registration on OSF, written as the plan for checking that forecast: what is predicted, the sealed predictions, the data that will judge them, when and how. The outcome does not exist yet at that time. The registration carries every file of the issue: the sealed files, the seal and its time stamp, the record of the run and the world report, plus a zip of the program code for the check. Every uploaded file is compared by SHA-256.
 
-    Both links stand in the ledger and in `live/issues/<issue>_records.json`, next to the sealed folder, which is never changed. No issue is registered twice: the tool first asks OSF whether a registration with the same seal exists. OSF takes research plans only and asks for a statement about it; the tool gives this statement only when `live/OSF_STATEMENT.json` shows that the author has confirmed the words for the issue.
+    Both links stand in the ledger and in `live/issues/<issue>_records.json`, next to the sealed folder, which is never changed. No issue is registered twice: the tool first asks OSF whether a registration with the same seal exists. OSF takes research plans only and asks for a statement about it; the tool gives this statement only when `live/OSF_STATEMENT.json` shows that the author has confirmed the words for the issue. Confirmed so far: the first counted issue (22 December 2026).
 
 ## Turning the live page on (author, once)
 

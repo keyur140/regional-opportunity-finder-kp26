@@ -15,6 +15,7 @@ Reads two public pages, sends no personal data:
     CEPII BACI page       -> newest "BACI_HS92_V<number>" file name
     Harvard Dataverse API -> newest version number of the SHRUG data set (doi:10.7910/DVN/DPESAK)
 Prints "changed=true" when a source is newer than live/sources.json. It does not download data and makes no forecast.
+A page that does not answer is asked up to four times, over about 8 minutes.
 """
 from __future__ import annotations
 
@@ -24,6 +25,7 @@ import datetime as dt
 import json
 import re
 import sys
+import time
 import urllib.request
 from pathlib import Path
 
@@ -34,8 +36,23 @@ BACI_URL = "https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37"
 SHRUG_URL = "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/DPESAK"
 
 
+PAUSES = (30, 120, 300)          # seconds between two tries: a data server can be busy for some minutes
+
+
+def patiently(fn, *args):
+    """What fn returns. After an error it is tried again, three times, with longer and longer pauses."""
+    for pause in (*PAUSES, None):
+        try:
+            return fn(*args)
+        except Exception as e:
+            if pause is None:
+                raise
+            print(f"no answer ({e}); next try in {pause} seconds", flush=True)
+            time.sleep(pause)
+
+
 def _get(url: str) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": "regional-opportunity-finder source check"})
+    req = urllib.request.Request(url, headers={"User-Agent": "open-data version check"})
     with urllib.request.urlopen(req, timeout=60) as r:
         return r.read().decode("utf-8", "replace")
 
@@ -61,7 +78,7 @@ def main(argv=None) -> int:
     now, errors = {}, []
     for key, fn in (("baci_hs92", baci_version), ("shrug_dataverse", shrug_version)):
         try:
-            now[key] = fn()
+            now[key] = patiently(fn)
         except Exception as e:  # a source page can be down; report it, do not guess
             errors.append(f"{key}: {e}")
     changed = [k for k, v in now.items() if old.get("versions", {}).get(k) != v]

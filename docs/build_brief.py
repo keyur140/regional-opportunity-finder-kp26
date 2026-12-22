@@ -222,8 +222,9 @@ s += [p("7. Results", H1),
       p("Only early 'today' years were tested (countries 2002 to 2009; India census 1990 and 1998), so the years of the registered test "
         "stayed unseen. All 43 known-answer checks passed (the first version of the run showed two weak checks and a comparison bug, fixed "
         "and disclosed). Countries (230): machine learning beat the classic formula by +0.057 AUC (0.73 against 0.67). India (35 states, "
-        "631 districts, 5,907 talukas): the two were about equal, both far above chance. These numbers are exploratory. Run "
-        "20261102T171906Z_real_7bd75ae9, 2,712 files verified.", BOX),
+        "631 districts, 5,907 talukas): no clear difference between the two (talukas 0.66 and 0.66, districts 0.62 and 0.61, states 0.53 "
+        "and 0.56; 0.5 is chance). These numbers are exploratory. Run 20261102T171906Z_real_7bd75ae9, 2,712 files verified; all of them "
+        "are on GitHub, branch exploratory-run.", BOX),
       p("7.3 Demo run (synthetic data, software test)", H2)]
 if synthetic:
     s.append(p("<b>DEMO DATA.</b> These numbers come from synthetic data made by the software to test itself. They show "

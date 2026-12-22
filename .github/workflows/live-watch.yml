@@ -2,7 +2,8 @@
 # Author: KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent). ORCID 0009-0008-5261-043X.
 #
 # On the 1st of every month this reads the version numbers of the two public data sources and adds one row to
-# live/source_checks.csv. It makes no forecast: issues are made only by live-quarterly, on the dates of the study plan.
+# live/source_checks.csv. It also completes the time stamps of the counted issues: the final proof is ready some hours after
+# the seal. It makes no forecast: issues are made only by live-quarterly, on the dates of the study plan.
 # Why it exists: the trade data change about once a year, so the 3-month routine can go many months without a commit, and
 # GitHub switches off the schedules of a public repository in which nothing has happened for 60 days. The row in the log
 # is a small true record, and it keeps the routine alive.
@@ -42,12 +43,20 @@ jobs:
         run: pip install -r requirements.txt
       - name: Look at the data sources and add one row to the log
         run: |
-          python tools/check_sources.py --log | tee check.txt
-          { echo '### Data sources'; echo '```'; cat check.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          rm check.txt
+          python tools/check_sources.py --log | tee /tmp/check.txt
+          { echo '### Data sources'; echo '```'; cat /tmp/check.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          sed -n 's/^could not check/::warning::Could not check/p' /tmp/check.txt
+      - name: Complete the time stamps of the counted issues
+        run: |
+          pip install -q opentimestamps-client==0.7.2
+          for f in live/issues/*/ISSUE_ROOT.txt; do
+            [ -f "$f" ] || continue
+            if [ -f "$f.ots" ]; then ots upgrade "$f.ots"; else ots stamp "$f"; fi || echo "::warning::$f: no complete time stamp yet"
+            rm -f "$f.ots.bak"
+          done
       - name: Commit the row
         run: |
-          git add live/source_checks.csv
+          git add live
           python tools/make_release.py
           sha256sum -c --quiet SHA256SUMS.txt
           git config user.name "github-actions[bot]"

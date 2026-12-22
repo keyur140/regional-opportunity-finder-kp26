@@ -8,18 +8,19 @@
 """Collects the files of a public record into one folder, with a SHA-256 list.
 
     python tools/make_osf_deposit.py --out _deposit
-    python tools/make_osf_deposit.py --results --run-files sealed --robustness-files robust --cite "<archive>. <address>" --out _deposit_results
+    python tools/make_osf_deposit.py --results --run-files sealed --robustness-files robust --practice-files practice \
+        --cite "<archive>. <address>" --out _deposit_results
 
 Without --results (the plan, deposited on OSF on 14 December 2026) the folder holds: the full package as one zip (the files
 tracked by git at the current commit), the plan, the guide, impact and brief PDFs, the citation, licence and reproduce
 files, the fingerprint list of the package, and the newest live issue with its world report.
 
 With --results it holds: the result reports as PDF, the result tables, the full package, the files of the registered
-run (a clone of branch sealed-run-result) and of the robustness checks (a clone of branch robustness-state), and
-READ_ME_FIRST.md, whose numbers are read from the result tables. There are no folders inside, because not every archive
-keeps them. The forward-looking lists and place reports of the run are left out: they are not part of any test, and they
-hold small parts of DGCI&S data, which has no open licence. --cite gives the end of the citation: the name of the archive
-and the permanent address of the record.
+run (a clone of branch sealed-run-result), of the robustness checks (branch robustness-state) and of the practice run
+before registration (branch exploratory-run), and READ_ME_FIRST.md, whose numbers are read from the result tables. There
+are no folders inside, because not every archive keeps them. The forward-looking lists and place reports of the registered
+run are left out: they are not part of any test, and they hold small parts of DGCI&S data, which has no open licence.
+--cite gives the end of the citation: the name of the archive and the permanent address of the record.
 
 DEPOSIT_SHA256SUMS.txt lists the SHA-256 of every file in the folder.
 Nothing is sent anywhere by this tool; tools/osf_upload.py does the upload.
@@ -46,6 +47,7 @@ FILES = ["prereg/OSF_preregistration.md", "docs/GUIDE.pdf", "docs/impact-easy-la
 REPORTS = ["docs/RESULTS.pdf", "docs/ROBUSTNESS.pdf", "docs/DATA_BREAKS.pdf", "docs/GUIDE.pdf", "docs/Project_Brief.pdf",
            "docs/impact-easy-language.pdf", "docs/PRODUCT_NAMES.md", "OSF_REGISTRATION.md", "REPRODUCE.md", "CITATION.cff", "LICENSE", "LICENSE-DOCS.md", "NOTICE.md"]
 TABLES = ["registered", "robustness", "data_breaks"]                                    # folders of results/, each also with _india_nc
+PRACTICE = {"": ["exploratory_countries", "exploratory_run"], "_nc": ["exploratory_india_nc"]}   # the practice run before registration
 TITLE = ("Results of the registered test: Can a language model restricted to checked numbers predict regional diversification better than relatedness "
          "and machine learning? (Study 1, Regional Opportunity Finder)")
 LEFT_OUT = ["*/forecast", "*/reports", "RESULTS.md", "RESULTS.pdf", "BENCHMARK.md", "results"]     # of branch sealed-run-result
@@ -105,17 +107,18 @@ def in_one_minute(robustness: str) -> list[str]:
         "The score (AUC) says how well a method puts the activities that really grew above those that did not: 0.5 means guessing, 1.0 means perfect."]
 
 
-def results_deposit(out: Path, run_files: Path, robustness_files: Path, cite: str) -> str:
+def results_deposit(out: Path, run_files: Path, robustness_files: Path, practice_files: Path, cite: str) -> str:
     text = (ROOT / "docs" / "ROBUSTNESS.md").read_text(encoding="utf-8")
     if "AI answers still running" in text:
         raise SystemExit("The robustness checks are not finished: docs/ROBUSTNESS.md still says 'AI answers still running'.")
     for f in REPORTS:
         shutil.copy2(ROOT / f, out / Path(f).name)
-    tables = archive(ROOT, out, "result-tables", only=[f"results/{t}" for t in TABLES])
-    tables_nc = archive(ROOT, out, "result-tables-india-nc", only=[f"results/{t}_india_nc" for t in TABLES])
+    tables = archive(ROOT, out, "result-tables", only=[f"results/{t}" for t in TABLES + PRACTICE[""]])
+    tables_nc = archive(ROOT, out, "result-tables-india-nc", only=[f"results/{t}" for t in [f"{t}_india_nc" for t in TABLES] + PRACTICE["_nc"]])
     package = archive(ROOT, out, f"regional-opportunity-finder-v{__version__}")
     run = archive(run_files, out, "registered-run-files", LEFT_OUT)
     rob = archive(robustness_files, out, "robustness-files")
+    practice = archive(practice_files, out, "practice-run-files")
     commit, day = git(ROOT, "rev-parse", "HEAD"), git(ROOT, "log", "-1", "--format=%cd", "--date=format:%d %B %Y").lstrip("0")
     nc, mixed = "CC BY-NC-SA 4.0", "CC BY 4.0; Indian numbers and pictures CC BY-NC-SA 4.0"
     (out / "READ_ME_FIRST.md").write_text("\n".join([
@@ -141,20 +144,22 @@ def results_deposit(out: Path, run_files: Path, robustness_files: Path, cite: st
         f"| `{package}` | the whole code repository, with all documents | code: AGPL-3.0-only; documents: `LICENSE-DOCS.md` |",
         f"| `{run}` | the registered run: prepared data, every prediction and score, all AI questions and answers, settings, log | {nc} for everything with Indian data; country data CC BY 4.0 |",
         f"| `{rob}` | the robustness checks: work files and AI answers | {nc} for everything with Indian data; country data CC BY 4.0 |",
+        f"| `{practice}` | the practice run of 2 November 2026, made before the plan was registered (plan, section 2.2; not the registered result): all its files and the program of that day | "
+        f"{nc} for everything with Indian data; country data CC BY 4.0; program MIT |",
         "| `OSF_REGISTRATION.md` | how the plan was registered, and every deviation from it | CC BY 4.0 |",
         "| `REPRODUCE.md` | how to check or repeat the study, step by step | CC BY 4.0 |",
         "| `CITATION.cff`, `LICENSE`, `LICENSE-DOCS.md`, `NOTICE.md` | citation, licences, and credit to the data sources | |",
         "| `DEPOSIT_SHA256SUMS.txt`, `DEPOSIT_INFO.txt` | the SHA-256 of every file, and the git commits they come from | |", "",
         "Where a page shows one licence for the whole record, it is CC BY-NC-SA 4.0, the strictest one here. Files with a freer licence keep it.", "",
         "## What is not in this record", "",
-        "- **The forward-looking lists and place reports of the run.** They are not part of any test. Some hold small parts of data from DGCI&S (Government of India), which has no open licence. "
+        "- **The forward-looking lists and place reports of the registered run.** They are not part of any test. Some hold small parts of data from DGCI&S (Government of India), which has no open licence. "
         "They are on GitHub: https://github.com/keyur140/regional-opportunity-finder-kp26/tree/sealed-run-result. "
         "In this record, single numbers from DGCI&S stand only in the saved questions to the AI, and its answers, about exports of Indian states; use those with credit to DGCI&S and for non-commercial purposes only.",
         "- **The first report of the run**, which was replaced. `RESULTS.pdf` says why, under \"How the run was executed\".",
         "- **The raw downloads** from CEPII (BACI), SHRUG and DGCI&S. `REPRODUCE.md` shows how to get them, and `live/SEALED_INPUTS_SHA256.txt` in the code repository lists their SHA-256.", "",
         "## Check the files", "",
         "```bash", "sha256sum -c DEPOSIT_SHA256SUMS.txt", "```", "",
-        "The file `SHA256SUMS.txt` inside the archive of the registered run lists every file as the run left it; use `sha256sum -c --quiet --ignore-missing SHA256SUMS.txt` there.", "",
+        "The archive of the practice run has its own list, `SHA256SUMS.txt`. The file of the same name inside the archive of the registered run lists every file as the run left it; use `sha256sum -c --quiet --ignore-missing SHA256SUMS.txt` there.", "",
         "## How to cite", "",
         f"PATEL, KEYUR SHAILESHKUMAR (2026). *{TITLE}*. {cite}", "",
         "To cite the software, see `CITATION.cff`.", "",
@@ -164,7 +169,7 @@ def results_deposit(out: Path, run_files: Path, robustness_files: Path, cite: st
     name = f"regional-opportunity-finder-results-{commit[:7]}"
     (out / "DEPOSIT_INFO.txt").write_text(
         f"version {__version__}\ngit commit {commit}\nbranch sealed-run-result {git(run_files, 'rev-parse', 'HEAD')}\n"
-        f"branch robustness-state {git(robustness_files, 'rev-parse', 'HEAD')}\nfolder name {name}\n", encoding="utf-8")
+        f"branch robustness-state {git(robustness_files, 'rev-parse', 'HEAD')}\nbranch exploratory-run {git(practice_files, 'rev-parse', 'HEAD')}\nfolder name {name}\n", encoding="utf-8")
     write_list(out)
     return name
 
@@ -190,15 +195,16 @@ def main() -> int:
     ap.add_argument("--results", action="store_true", help="the results record instead of the plan")
     ap.add_argument("--run-files", type=Path, help="with --results: a clone of branch sealed-run-result")
     ap.add_argument("--robustness-files", type=Path, help="with --results: a clone of branch robustness-state")
+    ap.add_argument("--practice-files", type=Path, help="with --results: a clone of branch exploratory-run")
     ap.add_argument("--cite", help="with --results: the end of the citation, for example 'Zenodo. https://doi.org/...'")
     a = ap.parse_args()
-    if a.results and not (a.run_files and a.robustness_files and a.cite):
-        ap.error("--results needs --run-files, --robustness-files and --cite")
+    if a.results and not (a.run_files and a.robustness_files and a.practice_files and a.cite):
+        ap.error("--results needs --run-files, --robustness-files, --practice-files and --cite")
     out = Path(a.out)
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
-    print(results_deposit(out, a.run_files, a.robustness_files, a.cite) if a.results else plan_deposit(out))
+    print(results_deposit(out, a.run_files, a.robustness_files, a.practice_files, a.cite) if a.results else plan_deposit(out))
     return 0
 
 
