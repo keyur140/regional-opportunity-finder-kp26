@@ -17,6 +17,8 @@ registered test (rof/backtest.py compare, rof/stats.py) and writes:
 Every number is computed here from the work files or read from results/registered*/. The answer to each comparison uses
 the registered rule (Holm p < 0.05 and a positive difference; "uninformative" when a known-answer check of a method
 failed). Holm's correction is made within each check over all its comparisons; one that has no result yet counts with p = 1.
+One part is not used: an error in the source data makes most of its "new industries" (SOURCE_ERROR, docs/DATA_BREAKS.md).
+What the rule would have said there is kept in the column answer_by_rule and in the report.
 """
 from __future__ import annotations
 
@@ -41,13 +43,15 @@ from rof.stats import holm, place_metrics  # noqa: E402
 GROUPS = ["exports_country", "employment_taluka", "employment_district", "employment_state", "employment_country"]
 HEAD = {"registered": "Registered test", "year_2012": "Main year 2012", "candidate_0.25": "Candidates below 0.25", "horizon_3": "After 3 years"}
 WAITING = "AI answers still running"
+SOURCE_ERROR = {("year_2012", "employment_country"): "countries by jobs"}          # found on 22 December 2026: docs/DATA_BREAKS.md, ISSUES.md row 25
+NOT_USABLE = "not usable (error in the source data)"
 COMP_COLS = ["analysis", "group", "metric", "method_a", "method_b", "n_places", "mean_a", "mean_b", "mean_diff", "ci_low", "ci_high", "p_value", "p_holm"]
 NO_CHECK = "no such check (census)"
 JUDGED = ["supported", "not supported (no clear difference)", "not supported (clear difference the other way)"]
 SAY = {"supported": "yes", "not supported (no clear difference)": "no clear difference",
        "not supported (clear difference the other way)": "no, clearly lower",
        "uninformative (a known-answer check failed)": "uninformative",
-       "not tested (too few places with a score)": "not testable"}
+       "not tested (too few places with a score)": "not testable", NOT_USABLE: "not usable (source error)"}
 
 
 class Saved:
@@ -132,10 +136,12 @@ def one_check(work: Path, check: str, have: dict | None, probes: pd.DataFrame) -
     comp = pd.concat(parts, ignore_index=True)
     comp["gate_status"] = ["; ".join(f"{m}: {kac.status_for(gates, r['group'], m)}" for m in (r["method_a"], r["method_b"])
                                      if kac.status_for(gates, r["group"], m) != "passed") or "passed" for _, r in comp.iterrows()]
-    comp["answer"] = [WAITING if (r["group"], r["method_b"]) in waiting else R.verdict(r) for _, r in comp.iterrows()]
+    comp["answer_by_rule"] = [WAITING if (r["group"], r["method_b"]) in waiting else R.verdict(r) for _, r in comp.iterrows()]
+    comp.insert(len(comp.columns) - 1, "answer", [NOT_USABLE if (check, r["group"]) in SOURCE_ERROR and r["answer_by_rule"] in JUDGED else r["answer_by_rule"]
+                                                  for _, r in comp.iterrows()])
     comp.insert(0, "hypothesis", [next(h for h, (a, b, _) in R.HYP.items() if a == r["method_a"] and (b == r["method_b"] or b == "C_*" and r["method_b"].startswith("C_")))
                                   for _, r in comp.iterrows()])
-    return {"check": check, "scores": res, "comp": comp, "known": known, "facts": facts, "ai": ai, "waiting": waiting}
+    return {"check": check, "scores": res, "comp": comp, "known": known, "facts": facts, "ai": ai}
 
 
 def registered(root: Path) -> pd.DataFrame:
@@ -184,15 +190,18 @@ def answer_tables(reg: pd.DataFrame, done: dict) -> list[str]:
 def agreement(reg: pd.DataFrame, done: dict) -> dict:
     """Puts each answer of a check next to the registered one. Only answers that could be judged both times are compared."""
     k = ["group", "method_a", "method_b"]
-    out = {"both": 0, "same": 0, "changed": [], "registered_only": 0, "check_only": 0, "neither": 0}
+    out = {"both": 0, "same": 0, "changed": [], "registered_only": 0, "check_only": [], "neither": 0, "source_error": 0}
     for c, d in done.items():
         if c == "registered":
             continue
         x = d["comp"][(d["comp"]["metric"] == "auc") & (d["comp"]["answer"] != WAITING)].merge(reg[[*k, "answer", "mean_diff"]], on=k, suffixes=("", "_registered"))
         for _, r in x.iterrows():
             now, then = r["answer"] in JUDGED, r["answer_registered"] in JUDGED
-            if not (now and then):
-                out["check_only" if now else "registered_only" if then else "neither"] += 1
+            if now and not then:
+                out["check_only"].append(SAY[r["answer"]])
+                continue
+            if not now:
+                out["source_error" if r["answer"] == NOT_USABLE else "registered_only" if then else "neither"] += 1
                 continue
             out["both"] += 1
             if r["answer"] == r["answer_registered"]:
@@ -201,6 +210,32 @@ def agreement(reg: pd.DataFrame, done: dict) -> dict:
                 out["changed"].append(f"{HEAD[c]}, {R.GROUP[r['group']]}, {r['hypothesis']} ({R.SHORT[r['method_b']]} against {R.SHORT[r['method_a']]}): "
                                       f"{SAY[r['answer']]}, {numbers(r)}, Holm p = {r['p_holm']:.2g}. Registered test: {SAY[r['answer_registered']]}, {R.signed(r['mean_diff_registered'])}.")
     return out
+
+
+def source_error(done: dict, places: pd.DataFrame) -> list[str]:
+    """The part that is not used, in plain words, with what the registered rule would have said."""
+    L = []
+    for (c, g), name in SOURCE_ERROR.items():
+        x = done[c]["comp"] if c in done else pd.DataFrame({"answer": []})
+        x = x[(x["answer"] == NOT_USABLE) & (x["metric"] == "auc") & (x["group"] == g)] if len(x) else x
+        if not len(x):
+            continue
+        f = places[(places["check"] == c) & (places["group"] == g)].iloc[0]
+        saved, less = T.ROOT / "results" / "data_breaks" / "jobs_without_two_countries.csv", ""
+        if saved.exists():
+            t = pd.read_csv(saved)
+            t = t[(t["check"] == c) & (t["left_out"] == "IRN SVK")].iloc[0]
+            less = (f"This check has {f['came_true']} new industries in {f['places_with_score']} countries. Without the two countries with a problem (Iran and Slovakia) {t['new_strengths']} are left, "
+                    f"in {t['countries_with_a_score']} countries; a comparison needs at least 5. ")
+        said = "; ".join(f"{r['hypothesis']}, {R.SHORT[r['method_b']]} against {R.SHORT[r['method_a']]}: \"{SAY[r['answer_by_rule']]}\", {numbers(r)}"
+                         + (f", but both rank worse than guessing ({r['mean_b']:.3f} and {r['mean_a']:.3f}; guessing is 0.5)" if max(r["mean_a"], r["mean_b"]) < 0.5 else "")
+                         for _, r in x.iterrows())
+        L += [f"## Not usable: {name}, {HEAD[c].lower()}", "",
+              "An error in the source data spoils this check. In the ILOSTAT table, the numbers of Iran for 2008 to 2012 carry the codes of an older industry list. Every country is compared with the total of all "
+              f"35 countries, so this error makes other countries look strong in industries where little changed. {less}**No registered answer is touched.** Details, and the same look at all other data: "
+              "[DATA_BREAKS.md](DATA_BREAKS.md).", "",
+              f"By the registered rule the answers would have been: {said}.", ""]
+    return L
 
 
 def held(reg: pd.DataFrame, done: dict) -> list[str]:
@@ -224,7 +259,7 @@ def held(reg: pd.DataFrame, done: dict) -> list[str]:
 def grid(reg: pd.DataFrame, done: dict) -> list[str]:
     """The short table: one row per data group, one column per question; in each cell the registered answer and what the checks gave."""
     def said(answer: str) -> str:
-        return WAITING if answer == WAITING else R.ANSWER.get(answer, answer)
+        return WAITING if answer == WAITING else R.ANSWER.get(answer, answer[0].upper() + answer[1:])
 
     def spread(x: pd.DataFrame) -> str:
         v = sorted({R.signed(d) for d in (x["mean_diff"].min(), x["mean_diff"].max()) if not pd.isna(d)}, key=float)
@@ -239,7 +274,7 @@ def grid(reg: pd.DataFrame, done: dict) -> list[str]:
             old, new, n_checks = pick(reg), pd.concat(each), sum(len(x) > 0 for x in each)
             parts = []
             for a, x in new.groupby("answer", sort=False):
-                parts.append(said(a) + ("" if len(x) == len(new) == 1 else f" in all {len(new)}" if len(x) == len(new) else f" in {len(x)} of {len(new)}")
+                parts.append(said(a) + ("" if len(x) == len(new) == 1 else (" in both" if len(new) == 2 else f" in all {len(new)}") if len(x) == len(new) else f" in {len(x)} of {len(new)}")
                              + (spread(x) if a in JUDGED else "") if a != WAITING else WAITING + ("" if len(x) == len(new) else f" for {len(x)} of {len(new)}"))
             cells.append("Registered test: " + "; ".join(said(a) + (spread(x) if a in JUDGED else "") for a, x in old.groupby("answer", sort=False))
                          + ("<br/>Check: " if n_checks == 1 else "<br/>Checks: ") + ("; ".join(parts) or "-"))
@@ -299,6 +334,8 @@ def picture(reg: pd.DataFrame, done: dict, out: Path) -> None:
                     col = R.COL[r["method_b"]] if r["answer"] in JUDGED else grey
                     ax.plot([r["ci_low"], r["ci_high"]], [at] * 2, color=col, lw=2, solid_capstyle="round", zorder=2)
                     ax.plot(r["mean_diff"], at, "o", ms=6.5, mew=1.5, mec="white" if c == "registered" else col, color=col if c == "registered" else "white", zorder=3)
+                    if r["answer"] == NOT_USABLE and q == 0:
+                        ax.annotate(SAY[NOT_USABLE], (0, y), xytext=(-7, 0), textcoords="offset points", va="center", ha="right", fontsize=8, color=R.MUTED, style="italic")
                     lo, hi = min(lo, r["ci_low"]), max(hi, r["ci_high"])
             ax.set_yticks(range(len(sets[g])))
             ax.set_yticklabels([HEAD[c] for c in sets[g]] if j == 0 else [], fontsize=8.5, color=R.INK)
@@ -316,7 +353,7 @@ def picture(reg: pd.DataFrame, done: dict, out: Path) -> None:
     dot = {"marker": "o", "lw": 2, "ms": 6.5}
     fig.legend([plt.Line2D([], [], color=R.COL[m], **dot) for m in used] + [plt.Line2D([], [], color=grey, **dot), plt.Line2D([], [], color=R.INK, **{**dot, "lw": 0}),
                plt.Line2D([], [], color=R.INK, mfc="white", mew=1.5, **{**dot, "lw": 0})],
-               [R.SHORT[m] for m in used] + ["uninformative", "registered test", "robustness check"], loc="lower center", ncol=len(used) + 3, frameon=False, fontsize=9)
+               [R.SHORT[m] for m in used] + ["uninformative or not usable", "registered test", "robustness check"], loc="lower center", ncol=len(used) + 3, frameon=False, fontsize=9)
     fig.supxlabel("Difference in score (AUC) with its 95% range. Right of the dashed line: the first-named method scored higher.", fontsize=9, color=R.MUTED, y=0.42 / fig.get_figheight())
     fig.tight_layout(rect=(0, 0.6 / fig.get_figheight(), 1, 1), h_pad=1.2)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -330,13 +367,14 @@ def write(work: Path, answers: Path | None, out: Path, docs: Path, pdf: bool = T
     probes = pd.read_csv(work / "registered_ai_checks.csv")
     done = {c: d for c in T.CHECKS if (d := one_check(work, c, have, probes)) is not None}
     reg = registered(T.ROOT)
-    waiting = sorted({(c, *w) for c, d in done.items() for w in d["waiting"]})
+    waiting = sum(int(((d["comp"]["metric"] == "auc") & (d["comp"]["answer"] == WAITING)).sum()) for c, d in done.items() if c != "registered")
     # ---- tables, Indian groups apart (other licence)
     tabs = {"comparisons.csv": pd.concat([d["comp"].assign(check=c) for c, d in done.items() if c != "registered"]),
             "scores.csv": pd.concat([d["scores"].groupby(["group", "cutoff", "horizon", "method"], as_index=False)[["auc", "ap", "p_at_10"]].mean().assign(check=c)
                                      for c, d in done.items()]),
-            "places.csv": pd.DataFrame([{k: f[k] for k in ("check", "group", "main_year", "horizon", "places", "places_with_score", "candidates",
-                                                           "came_true", "ml_trained", "data_sha256")} for d in done.values() for f in d["facts"]]),
+            "places.csv": pd.DataFrame([{**{k: f[k] for k in ("check", "group", "main_year", "horizon", "places", "places_with_score", "candidates",
+                                                              "came_true", "ml_trained")}, "ml_train_years": " ".join(map(str, f["ml_train_years"])), "data_sha256": f["data_sha256"]}
+                                        for d in done.values() for f in d["facts"]]),
             "known_answer_checks.csv": pd.concat([d["known"][d["known"]["group"] != "probe"].assign(check=c) for c, d in done.items()])}
     folders = {out: False, out.parent / (out.name + "_india_nc"): True}
     for folder, india in folders.items():
@@ -370,13 +408,17 @@ def write(work: Path, answers: Path | None, out: Path, docs: Path, pdf: bool = T
          f"**{A['same']} of the {A['both']} answers that could be judged both times are the same as in the registered test.**"
          + (" Changed:" if A["changed"] else "")] + ([""] + [f"- {x}" for x in A["changed"]] if A["changed"] else [])
     L += ["", f"The {int((reg['answer'] == 'supported').sum())} answers that were \"yes\" in the registered test, in the checks (difference in score):", "", *held(reg, done)]
-    other = [f"{A[k]} {'has' if A[k] == 1 else 'have'} {t}" for k, t in (("neither", "no answer in the registered test nor in the check"),
-             ("registered_only", "an answer in the registered test only"), ("check_only", "an answer in the check only")) if A[k]]
+    only = pd.Series(A["check_only"], dtype=object).value_counts()
+    n = {"neither": A["neither"], "registered_only": A["registered_only"], "check_only": len(A["check_only"]), "source_error": A["source_error"]}
+    other = [f"{n[k]} {'has' if n[k] == 1 else 'have'} {t}" for k, t in (("neither", "no answer in the registered test nor in the check"),
+             ("registered_only", "an answer in the registered test only"),
+             ("check_only", f"an answer in the check only ({'; '.join(f'{v} times {a}' if v > 1 else a for a, v in only.items())})"),
+             ("source_error", "an answer in the check that cannot be used, because of an error in the source data (explained below)")) if n[k]]
     if other:
-        L += ["", f"In the other comparisons a known-answer check failed or too few places have a score, so they cannot be put side by side: {'; '.join(other)}. "
+        L += ["", f"The other comparisons cannot be put side by side, mostly because a known-answer check failed or too few places have a score: {'; '.join(other)}. "
               "All of them are in the tables below."]
     if waiting:
-        L += ["", f"> The two AI models are still answering their tasks for {len(waiting)} of the comparisons of method C. Those cells say \"{WAITING}\"; "
+        L += ["", f"> The two AI models are still answering their tasks for {waiting} of the comparisons of method C. Those cells say \"{WAITING}\"; "
               "this page is updated when they are done. " + (f"The answers given here are final, except: {'; '.join(open_)}." if (open_ := can_still_change(done)) else
                                                             "The answers given here are final: the waiting ones cannot change them.")]
     L += ["", "![Difference in score with its 95% range: registered test and robustness checks.](img/robustness.png)", "",
@@ -384,10 +426,14 @@ def write(work: Path, answers: Path | None, out: Path, docs: Path, pdf: bool = T
           "Each cell: the answer by the registered rule, the difference in score (AUC) and its 95% range. A \"yes\" needs a p-value below 0.05 after Holm's "
           "correction for all comparisons of that check, so a 95% range above zero is not always enough. \"Uninformative\": a known-answer check of a method "
           "failed in that data group and check. \"Not testable\": fewer than 5 places have a score. \"No such check (census)\": a census has no 2012 edition and "
-          "no answer after 3 years.", ""] + answer_tables(reg, done)
-    L += ["## Places and candidates in each check", "", "| Check | Data group | 'Today' year | Years ahead | Places with a score | Candidates | Came true |", "|---|---|---|---|---|---|---|"]
+          "no answer after 3 years.", ""] + answer_tables(reg, done) + source_error(done, P)
+    L += ["## Places and candidates in each check", "", "| Check | Data group | 'Today' year | Years ahead | Places with a score | Candidates | Came true | Machine learning learned from |", "|---|---|---|---|---|---|---|---|"]
     for _, f in P.iterrows():
-        L.append(f"| {HEAD[f['check']]} | {R.GROUP[f['group']]} | {f['main_year']} | {f['horizon']} | {f['places_with_score']:,} of {f['places']:,} | {f['candidates']:,} | {f['came_true']:,} |")
+        y = f["ml_train_years"].split()
+        L.append(f"| {HEAD[f['check']]} | {R.GROUP[f['group']]} | {f['main_year']} | {f['horizon']} | {f['places_with_score']:,} of {f['places']:,} | {f['candidates']:,} | {f['came_true']:,} | "
+                 + (f"{y[0]} to {y[-1]}" if len(y) > 2 else " and ".join(y) or "no past years, so not trained") + " |")
+    if (~P["ml_trained"].astype(bool)).any():
+        L += ["", "\"Learned from\": the past 'today' years whose answers were already known. Without any, H1 and H2 have no answer, and the AI models start from the order of the classic formula."]
     K = tabs["known_answer_checks.csv"]
     bad = K[(K["check"] != "registered") & ~K["passed"]]
     L += ["", "## Known-answer checks", "", f"The checks of plan section 4.8 ran again for every robustness check: {int(K[K['check'] != 'registered']['passed'].sum())} of "
@@ -412,14 +458,17 @@ def write(work: Path, answers: Path | None, out: Path, docs: Path, pdf: bool = T
     if pdf:
         from make_world_report import _pdf
 
-        _pdf(docs, L, {"issue": ""}, False, name="ROBUSTNESS.pdf", title="Regional Opportunity Finder: robustness checks of the registered test")
+        _pdf(docs, L, {"issue": ""}, False, name="ROBUSTNESS.pdf", title="Regional Opportunity Finder: robustness checks of the registered test",
+             widths={5: [42, 32, 32, 32, 32], 6: [38, 20, 28, 28, 28, 28], 8: [24, 46, 14, 14, 20, 19, 14, 19]})
     if docs.resolve() == (T.ROOT / "docs").resolve():
         fill_pages([f"**{A['same']} of the {A['both']} answers that could be judged both times are the same as in the registered test.**" + (" Changed:" if A["changed"] else ""), "",
                     *([f"- {x}" for x in A["changed"]] + [""] if A["changed"] else []), *grid(reg, done), "",
                     "- In brackets: the difference in mean AUC, and the smallest and the largest one where there are several. Country groups have three checks; census data has only "
                     "the check with stricter candidates, because there is no 2012 census and no answer after 3 years. For H2 and H3 each AI model counts as its own comparison.",
+                    *([f"- \"{NOT_USABLE[0].upper()}{NOT_USABLE[1:]}\": explained in [DATA_BREAKS.md](https://github.com/keyur140/regional-opportunity-finder-kp26/blob/main/docs/DATA_BREAKS.md). "
+                       "It touches no registered answer."] if A["source_error"] else []),
                     *([f"- \"{WAITING}\": Qwen and Llama are still working on these checks; this table is updated when they are done."] if waiting else [])])
-    print(f"{A['same']} of {A['both']} answers that could be judged both times are the same; {len(waiting)} comparisons wait for AI answers")
+    print(f"{A['same']} of {A['both']} answers that could be judged both times are the same; {waiting} comparisons wait for AI answers")
     return docs / "ROBUSTNESS.md"
 
 

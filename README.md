@@ -53,8 +53,8 @@ timeline
     Dec 2026 : KP26 Research Lab, AGPL (v0.4) : GitHub
     14 Dec 2026 : OSF registration (doi 10.17605/OSF.IO/CSDQ5)
     15 to 19 Dec 2026 : Registered test run on GitHub : 4 of 25 comparisons supported
-    22 Dec 2026 : Robustness checks without the AI
-    Next : Robustness checks with the two AI models : Results on OSF
+    22 Dec 2026 : Robustness checks (AI part for Indian talukas still running) : Source data checked for jumps
+    Next : Last AI answers for Indian talukas : Results on OSF
 ```
 
 ---
@@ -84,6 +84,8 @@ Every country, state and district asks the same question: *what new business or 
 | Economic Census of India via SHRUG | Jobs in 90 industries | 35 states, 628 districts, 5,881 talukas | 1990, 1998, 2005, 2013 | CC BY-NC-SA 4.0 | Tested (main year 2005, answer 2013) |
 | DGCI&S (Government of India) | Exports by state of origin (HS 4-digit) | 36 states and union territories | financial years 2017-18 to 2025-26 | © DGCI&S: only small parts, with credit, non-commercial | Forward lists only, never tested; the table is not published here |
 
+An error in one source was found after the registered test: in the ILOSTAT table, Iran's jobs for 2008 to 2012 carry the codes of an older industry list. It changes no registered answer. What was found, and the same look at all other data: [`docs/DATA_BREAKS.md`](docs/DATA_BREAKS.md) ([PDF](docs/DATA_BREAKS.pdf)).
+
 ![What the registered test checks: data years, main 'today' year and outcome years for each source.](docs/img/registered_test.png)
 
 ## The registered test (fixed on OSF before any test year was opened)
@@ -96,7 +98,7 @@ Every country, state and district asks the same question: *what new business or 
 | AI models (method C) | Qwen2.5 7B Instruct and Llama 3.1 8B, open weights, run locally with Ollama, temperature 0, seed 20261028 |
 | Checks before any result is read | 6 known-answer gates (G1 to G6); a failed gate marks the test "uninformative", nothing is swapped |
 | Status | done, 19 December 2026, with `config_confirmatory.yaml` |
-| Changes after registration | listed in the deviations log in `OSF_REGISTRATION.md` (5 so far: a code fix so each group uses its registered main year; the run on GitHub's free machines in parallel jobs; the final step ran twice; the robustness checks are computed after the results were known; the 3-month routine labels a group whose method failed a check instead of stopping) |
+| Changes after registration | listed in the deviations log in `OSF_REGISTRATION.md` (6 so far: a code fix so each group uses its registered main year; the run on GitHub's free machines in parallel jobs; the final step ran twice; the robustness checks are computed after the results were known; the 3-month routine labels a group whose method failed a check instead of stopping; one robustness check is not used because of an error in the source data) |
 
 ## Results of the registered test (19 December 2026)
 
@@ -113,6 +115,7 @@ Every country, state and district asks the same question: *what new business or 
 - **Yes** means supported by the registered rule. The numbers are mean AUC per place: 0.5 is guessing, 1.0 is perfect. H2 and H3 are tested for each AI model separately.
 - **Uninformative:** machine learning failed one known-answer check in that data group, so by the plan (section 4.8) its tests there are reported but give no answer. 76 of 78 checks passed.
 - The AI starts from machine learning's order and re-ranks only the top 25. Its win over the classic formula for exports (H3) comes with no gain over machine learning (H2).
+- The four "Yes" answers stay "Yes" when all products and industries with a sudden jump in the source data are left out ([`docs/DATA_BREAKS.md`](docs/DATA_BREAKS.md); done after the results were known, not part of the plan).
 
 ![Score of every method in the registered test year, per data group.](docs/img/results_scores.png)
 
@@ -121,19 +124,20 @@ Every country, state and district asks the same question: *what new business or 
 Would the answers be the same if one choice of the study had been different? The plan named three such choices before any result was known (section 4.5): main year 2012 instead of 2015, only candidates with a strength below 0.25 instead of 0.5, and an outcome after 3 years instead of 5. These checks do not change the registered answers. Full report: [`docs/ROBUSTNESS.md`](docs/ROBUSTNESS.md) ([PDF](docs/ROBUSTNESS.pdf)). The numbers are differences in score (AUC).
 
 <!-- robustness:start (written by tools/robustness.py report; do not edit by hand) -->
-**4 of the 5 answers that could be judged both times are the same as in the registered test.** Changed:
+**22 of the 23 answers that could be judged both times are the same as in the registered test.** Changed:
 
-- Candidates below 0.25, Indian talukas: new industries by jobs (census), H1 (B machine learning against A classic): no clear difference, +0.004 (+0.001 to +0.007), Holm p = 0.83. Registered test: yes, +0.008.
+- Candidates below 0.25, Indian talukas: new industries by jobs (census), H1 (B machine learning against A classic): no clear difference, +0.004 (+0.001 to +0.007), Holm p = 0.63. Registered test: yes, +0.008.
 
 | Data group | H1: does machine learning beat the classic formula? | H2: does the AI beat machine learning? | H3: does the AI beat the classic formula? |
 |---|---|---|---|
-| Countries: new export products | Registered test: **Yes** (+0.065)<br/>Checks: **Yes** in all 3 (+0.053 to +0.092) | Registered test: No clear difference (0.000)<br/>Checks: AI answers still running | Registered test: **Yes** (+0.065)<br/>Checks: AI answers still running |
+| Countries: new export products | Registered test: **Yes** (+0.065)<br/>Checks: **Yes** in all 3 (+0.053 to +0.092) | Registered test: No clear difference (0.000)<br/>Checks: No clear difference in all 6 (0.000) | Registered test: **Yes** (+0.065)<br/>Checks: **Yes** in all 6 (+0.053 to +0.092) |
 | Indian talukas: new industries by jobs (census) | Registered test: **Yes** (+0.008)<br/>Check: No clear difference (+0.004) | Registered test: No, clearly lower (-0.018 to -0.016)<br/>Check: AI answers still running | Registered test: No, clearly lower (-0.010 to -0.008)<br/>Check: AI answers still running |
-| Indian districts: new industries by jobs (census) | Registered test: No clear difference (-0.005)<br/>Check: No clear difference (-0.004) | Registered test: No, clearly lower (-0.025 to -0.022)<br/>Check: AI answers still running | Registered test: No, clearly lower (-0.030 to -0.028)<br/>Check: AI answers still running |
-| Indian states: new industries by jobs (census) | Registered test: Uninformative<br/>Check: No clear difference (+0.057) | Registered test: Uninformative<br/>Check: AI answers still running | Registered test: No clear difference (+0.069 to +0.087)<br/>Check: AI answers still running |
-| Countries: new industries by jobs (ILOSTAT) | Registered test: Uninformative<br/>Checks: Not testable in 1 of 3; Uninformative in 2 of 3 | Registered test: Uninformative<br/>Checks: AI answers still running | Registered test: Not testable<br/>Checks: AI answers still running |
+| Indian districts: new industries by jobs (census) | Registered test: No clear difference (-0.005)<br/>Check: No clear difference (-0.004) | Registered test: No, clearly lower (-0.025 to -0.022)<br/>Check: No, clearly lower in both (-0.049 to -0.041) | Registered test: No, clearly lower (-0.030 to -0.028)<br/>Check: No, clearly lower in both (-0.053 to -0.045) |
+| Indian states: new industries by jobs (census) | Registered test: Uninformative<br/>Check: No clear difference (+0.057) | Registered test: Uninformative<br/>Check: No clear difference in both (-0.028 to -0.005) | Registered test: No clear difference (+0.069 to +0.087)<br/>Check: No clear difference in both (+0.030 to +0.052) |
+| Countries: new industries by jobs (ILOSTAT) | Registered test: Uninformative<br/>Checks: Not testable in 1 of 3; Uninformative in 2 of 3 | Registered test: Uninformative<br/>Checks: Not testable in 2 of 6; Uninformative in 4 of 6 | Registered test: Not testable<br/>Checks: Not usable (error in the source data) in 2 of 6; Uninformative in 4 of 6 |
 
 - In brackets: the difference in mean AUC, and the smallest and the largest one where there are several. Country groups have three checks; census data has only the check with stricter candidates, because there is no 2012 census and no answer after 3 years. For H2 and H3 each AI model counts as its own comparison.
+- "Not usable (error in the source data)": explained in [DATA_BREAKS.md](https://github.com/keyur140/regional-opportunity-finder-kp26/blob/main/docs/DATA_BREAKS.md). It touches no registered answer.
 - "AI answers still running": Qwen and Llama are still working on these checks; this table is updated when they are done.
 <!-- robustness:end -->
 
@@ -161,7 +165,7 @@ Every scorer must first pass tests where the right answer is already known. All 
 
 | Fact | Value |
 |---|---|
-| Working software | 6 methods, rolling history test, reports, web app; 41 automatic tests pass |
+| Working software | 6 methods, rolling history test, reports, web app; 43 automatic tests pass |
 | Known-answer checks on real data | 43 of 43 passed (early years); 76 of 78 passed (registered test) |
 | Machine learning against the classic formula (country exports, registered test, 'today' = 2015) | mean AUC 0.756 against 0.691; difference +0.065 (95% range 0.053 to 0.077); 225 countries |
 | Top-10 suggestions that came true within 5 years (country exports, registered test) | about 16 in 100 (B), 14 in 100 (C, both AI models), 9 in 100 (A), 1 in 100 (random) |
@@ -203,7 +207,7 @@ Or by hand:
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python -m pytest -q tests                              # 41 tests (maths, leakage, AI paths, safety, self-tuning, known-answer checks, authorship, release files, reports, full run)
+python -m pytest -q tests                              # 43 tests (maths, leakage, AI paths, safety, self-tuning, known-answer checks, authorship, release files, reports, full run)
 python -m rof run                                      # full study on DEMO data
 python -m rof verify                                   # re-check every SHA-256
 streamlit run app/streamlit_app.py                     # opens the web app in your browser
@@ -344,8 +348,9 @@ app/            web app (Streamlit)
 tests/          automatic checks
 prereg/         OSF preregistration (methods only; registered as doi:10.17605/OSF.IO/CSDQ5)
 safety/         safety policy (three levels; fingerprinted in every run)
-docs/           GUIDE.md (the guide for everyone), RESULTS.md (the registered test), ROBUSTNESS.md, BENCHMARK.md,
-                data sources, data card, model card, safety policy guide, impact PDF, project brief
+docs/           GUIDE.md (the guide for everyone), RESULTS.md (the registered test), ROBUSTNESS.md,
+                DATA_BREAKS.md (jumps in the source data), BENCHMARK.md, data sources, data card, model card,
+                safety policy guide, impact PDF, project brief
 data/templates/ CSV template for Indian state and employment data
 config.yaml     every setting, with the demo data (config_confirmatory.yaml: the registered settings;
                 config_exploratory.yaml: the first look at early years)
@@ -356,11 +361,12 @@ SHA256SUMS.txt  SHA-256 of every file in this package
 tools/          make_release.py (refreshes the files above); fetch_data.py, check_sources.py, make_issue.py,
                 make_world_report.py, build_site.py + site_template.html (3-month routine and live page);
                 sealed_*.py, make_results_report.py, recheck_results.py (registered run and its report);
-                robustness.py, robustness_report.py (plan section 4.5); make_osf_deposit.py, osf_upload.py (OSF);
+                robustness.py, robustness_report.py (plan section 4.5); data_breaks.py (jumps in the source data);
+                make_osf_deposit.py, osf_upload.py (OSF);
                 make_screenshots.js (the pictures of the app and the live page)
 live/           sealed issues: practice/ (never scored), issues/ (counted, after registration), sources.json
-results/        result tables: registered test and robustness checks (Indian groups in their own non-commercial
-                folders), and the exploratory run; the figures are drawn from these
+results/        result tables: registered test, robustness checks and jumps in the source data (Indian groups in
+                their own non-commercial folders), and the exploratory run; the figures are drawn from these
 AUTHORS.yaml, CHANGELOG.md, ISSUES.md, RESPONSIBLE_USE.md, OSF_REGISTRATION.md, CONTRIBUTING.md,
 CODE_OF_CONDUCT.md, SECURITY.md, wiki/ (pages for the GitHub wiki)
 COMMERCIAL.md   the paid licence option

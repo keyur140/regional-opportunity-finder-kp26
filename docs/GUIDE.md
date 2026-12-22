@@ -52,7 +52,8 @@ Places grow into things that are close to what they already do well. A place tha
 | Registered test | done, 19 December 2026: 25 comparisons, 4 supported, 13 not supported, 6 uninformative, 2 not testable | `docs/RESULTS.md` |
 | Machine learning (B) against the classic formula (A), country exports, registered test, AUC | 0.756 against 0.691; difference +0.065, 95% range 0.053 to 0.077 | `results/registered/comparisons.csv` |
 | The AI (C) against machine learning (B) | not better in any data group that could be judged; lower for Indian districts and talukas | `docs/RESULTS.md` |
-| Robustness checks (another main year, stricter candidates, 3 years instead of 5) | country exports: machine learning beat the classic formula in all 3 checks (+0.053 to +0.092). Indian talukas: with stricter candidates the small gain (+0.004) no longer passes the rule. The part with the two AI models is running | `docs/ROBUSTNESS.md` |
+| Robustness checks (another main year, stricter candidates, 3 years instead of 5) | country exports: machine learning and both AI models beat the classic formula in all 3 checks (+0.053 to +0.092); the AI models beat machine learning in none. Indian talukas: with stricter candidates the small gain of machine learning (+0.004) no longer passes the rule; the two AI models are still running there | `docs/ROBUSTNESS.md` |
+| Error found in a data source after the test | ILOSTAT: Iran's jobs for 2008 to 2012 carry old industry codes. No registered answer changes; one robustness check (countries by jobs, main year 2012) cannot be used | `docs/DATA_BREAKS.md` |
 | Earlier practice test | exploratory, countries, early years (2007 to 2009 pooled), 222 countries | `results/exploratory_countries/` |
 | Machine learning (B) against the classic formula (A) in that practice test, AUC | 0.7286 against 0.6714; difference +0.0572, 95% range 0.0463 to 0.0684 | `comparisons.csv` |
 | Top-10 hit rate in that practice test, B / A / random | 0.144 / 0.095 / about 0.025 | `comparisons.csv` |
@@ -184,6 +185,7 @@ Every 3 months a GitHub workflow checks the data sources. If one changed, it dow
 | The study plan | `prereg/OSF_preregistration.md` |
 | The results of the registered test | `docs/RESULTS.md`, `docs/RESULTS.pdf` |
 | The robustness checks | `docs/ROBUSTNESS.md`, `docs/ROBUSTNESS.pdf` |
+| Errors and jumps in the source data | `docs/DATA_BREAKS.md`, `docs/DATA_BREAKS.pdf` |
 | Exact definitions and scores | `docs/BENCHMARK.md` |
 | Facts about impact | `docs/IMPACT.md` |
 | Model facts | `docs/MODEL_CARD.md` |

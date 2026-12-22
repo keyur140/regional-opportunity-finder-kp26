@@ -403,6 +403,7 @@ def test_authorship_branding_and_no_other_email():
 
 def test_release_metadata_is_complete_and_fresh():
     """The package carries its own reproducibility metadata, and it matches the real files."""
+    import re
     import subprocess
     import sys
     from pathlib import Path
@@ -418,6 +419,11 @@ def test_release_metadata_is_complete_and_fresh():
     assert str(cff["version"]) == __version__
     r = subprocess.run([sys.executable, str(root / "tools" / "make_release.py"), "--check"], capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
+    # the pages that name the number of tests name the right one
+    n = Path(__file__).read_text(encoding="utf-8").count("\ndef test_")
+    for name in ("README.md", "wiki/Home.md", "docs/IMPACT.md"):
+        said = re.findall(r"(\d+) (?:automatic )?tests\b", (root / name).read_text(encoding="utf-8"))
+        assert said and set(said) == {str(n)}, f"{name} says {said}, but there are {n} tests"
 
 
 def test_authors_yaml_matches_code():
@@ -1083,6 +1089,15 @@ def test_robustness_checks_change_one_setting_and_match_the_study_code(tmp_path,
     pd.testing.assert_frame_equal(got.sort_index(), want.sort_index(), rtol=0, atol=1e-12)
     c = pd.read_csv(tmp_path / "res/comparisons.csv")
     assert set(c["check"]) == {"year_2012", "candidate_0.25", "horizon_3"} and set(c["group"]) == {"employment_country"}
+    # the one part with an error in the source data is never used as an answer; what the rule says is kept next to it
+    spoiled = (c["check"] == "year_2012") & c["answer_by_rule"].isin(Rep.JUDGED)
+    assert spoiled.any() and (c[spoiled]["answer"] == Rep.NOT_USABLE).all() and (c[~spoiled]["answer"] == c[~spoiled]["answer_by_rule"]).all()
+    line = {"group": "employment_country", "metric": "auc", "hypothesis": "H1", "method_a": "A_density", "method_b": "B_ml", "n_places": 23, "mean_a": 0.4, "mean_b": 0.6,
+            "mean_diff": 0.2, "ci_low": 0.1, "ci_high": 0.3, "p_value": 0.001, "p_holm": 0.002, "answer": Rep.NOT_USABLE, "answer_by_rule": "supported"}
+    places = pd.read_csv(tmp_path / "res/places.csv")
+    said = "\n".join(Rep.source_error({"year_2012": {"comp": pd.DataFrame([line])}}, places))
+    assert said.startswith("## Not usable: countries by jobs, main year 2012") and "the answers would have been: H1" in said
+    assert Rep.source_error({"year_2012": {"comp": pd.DataFrame([{**line, "answer": Rep.WAITING}])}}, places) == []
 
     # while AI answers are missing, the report names every answer that they could still change through Holm's correction
     family = pd.DataFrame({"metric": "auc", "group": "employment_state", "hypothesis": "H1", "p_value": [0.01, 0.04, 0.5, np.nan, np.nan],
@@ -1095,6 +1110,78 @@ def test_robustness_checks_change_one_setting_and_match_the_study_code(tmp_path,
     with pytest.raises(SystemExit):
         T.verify(state / "work")
     L.LLMClient._cache = None
+
+
+def test_data_breaks_finds_a_place_that_used_other_codes(monkeypatch):
+    """One country swaps two industry codes until 2015. The tool finds both industries and the country, and nothing else."""
+    from pathlib import Path
+
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "tools"))
+    import data_breaks as D
+
+    size = {"I0": 100.0, "I1": 1000.0, "I2": 500.0, "I3": 500.0}
+    rows = [{"place_id": f"P{p}", "activity_id": i, "activity_name": i, "year": y,
+             "value": size[{"I0": "I1", "I1": "I0"}.get(i, i) if p == 0 and y <= 2015 else i] * (1 + 0.01 * p) * 1.02 ** (y - 2013) * (5 if p == 0 else 1)}
+            for p in range(6) for i in size for y in range(2013, 2021)]
+    df = pd.DataFrame(rows)
+    j = D.jumps(df, 2013, 2020)
+    assert set(j["activity_id"]) == {"I0"} and set(zip(j["from"], j["to"])) == {(2015, 2016)}      # I1 is large elsewhere: it changes by less than 2
+    assert D.jumps(df, 2016, 2020).empty
+    m = D.moved(df)
+    assert set(m[m["moved"] > 0.01][["place_id", "year"]].itertuples(index=False, name=None)) == {("P0", 2016)}
+    assert D.years([2008, 2009, 2012, 2017, 2018, 2019]) == "2008, 2009, 2012 and 2017 to 2019" and D.years([2012]) == "2012"
+
+    # with nothing left out, the comparisons are the registered ones: the statistics of rof/backtest.py on the per-place scores
+    from rof.backtest import compare
+    rng = np.random.default_rng(1)
+    p = pd.DataFrame([{"place_id": f"P{k}", "activity_id": str(a), "label": float(a < 3), "score_A_density": rng.random(), "score_B_ml": rng.random() + 0.5 * (a < 3)}
+                      for k in range(12) for a in range(20)])
+    res = D.per_place(p, "exports_country")
+    reg = pd.DataFrame([{"hypothesis": "H1", "group": "exports_country", "method_a": "A_density", "method_b": "B_ml", "gate_status": "passed"}])
+    got, cfg = D.answers(res, reg).iloc[0], D.T.settings("registered")
+    want = compare(res, {**cfg, "backtest": {**cfg["backtest"], "metrics": ["auc"]}}).iloc[0]
+    assert got["mean_diff"] == want["mean_diff"] > 0 and got["p_holm"] == want["p_holm"] and got["answer"] == "supported"
+
+
+def test_sealed_inputs_take_the_saved_file_when_ilostat_changed(tmp_path, monkeypatch, capsys):
+    """ILOSTAT adds rows to its table often. The file of the registered run is kept, and every file must match its registered SHA-256."""
+    import hashlib
+    from pathlib import Path
+
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "tools"))
+    import sealed_inputs as S
+    from rof.data import ilostat
+
+    def put(root, last):
+        (root / "ilostat").mkdir(parents=True)
+        pd.DataFrame([{"ref_area": "AAA", "source": "x", "indicator": ilostat.INDICATOR, "sex": "SEX_T", "classif1": f"EC2_ISIC4_{a}", "time": y, "obs_value": 5.0 + y - 2008}
+                      for a in ("A01", "C10") for y in range(2008, last + 1)]).to_csv(root / "ilostat" / f"{ilostat.INDICATOR}.csv.gz", index=False)
+        (root / "ilostat/classif1_names.csv").write_text("classif1,classif1.label\nEC2_ISIC4_A01,ISIC-Rev.4: 01 - Farming\nEC2_ISIC4_C10,ISIC-Rev.4: 10 - Food\n")
+        ilostat.build(root / "ilostat").to_csv(root / "ilostat_country_employment.csv", index=False)
+        (root / "dgcis").mkdir()
+        (root / "dgcis/FY2017.json").write_text("{}")
+
+    names = [f"ilostat/{ilostat.INDICATOR}.csv.gz", "ilostat/classif1_names.csv", "ilostat_country_employment.csv", "dgcis/FY2017.json"]
+    then, now = tmp_path / "then", tmp_path / "now"
+    put(then, 2020)
+    put(now, 2021)
+    (tmp_path / "list.txt").write_text("# list\n" + "".join(f"{hashlib.sha256((then / n).read_bytes()).hexdigest()}  {n}\n" for n in names))
+    monkeypatch.setattr(S, "LIST", tmp_path / "list.txt")
+    monkeypatch.setattr(S, "RAW", now)
+    monkeypatch.setattr(S, "SAVED", then.as_uri() + "/")
+    with pytest.raises(SystemExit):
+        S.check(now)
+    S.registered_ilostat()
+    assert capsys.readouterr().out.count("taking the file of the registered run") == 1            # only the table changed, not the names
+    S.check(now)
+    assert "all 4 input files match" in capsys.readouterr().out
+    (now / "dgcis/FY2017.json").write_text("new")                                                    # a file that no test uses
+    with pytest.raises(SystemExit):
+        S.check(now)
+    S.check(now, new_dgcis=True)
+    (now / "ilostat_country_employment.csv").write_text("x")
+    with pytest.raises(SystemExit):
+        S.check(now, new_dgcis=True)
 
 
 def test_live_issue_labels_groups_with_a_failed_check(tmp_path, monkeypatch):

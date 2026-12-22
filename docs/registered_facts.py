@@ -5,8 +5,8 @@
 #               Brunel University London, UK; (2) KP26 Research Lab, London, UK
 # Note: Conducted independently; not an official Brunel University London project.
 # License: AGPL-3.0-only, or commercial licence (see COMMERCIAL.md). Docs and outputs: CC BY 4.0.
-"""The facts of the registered test for the brief, the impact PDF and the key-numbers picture. Every number is read
-from results/registered/ and results/registered_india_nc/; nothing is typed in by hand."""
+"""The facts of the registered test for the brief, the impact PDF and the key-numbers picture. Every score is read
+from results/registered/ and results/registered_india_nc/, and the number of tests from tests/test_core.py."""
 from pathlib import Path
 
 import pandas as pd
@@ -16,6 +16,7 @@ FOLDERS = [ROOT / "results" / "registered", ROOT / "results" / "registered_india
 NAMES = {"exports_country": "country exports", "employment_taluka": "Indian talukas", "employment_district": "Indian districts",
          "employment_state": "Indian states", "employment_country": "countries by jobs"}
 AI = {"C_llama3.1-8b": "Llama 3.1 8B", "C_qwen2.5-7b-instruct": "Qwen2.5 7B"}
+TESTS = (ROOT / "tests" / "test_core.py").read_text(encoding="utf-8").count("\ndef test_")
 
 
 def load() -> dict:
@@ -70,7 +71,7 @@ def rows(f: dict) -> list[list[str]]:
          + ", ".join(NAMES[g] for g in ("employment_district", "employment_taluka")
                      if all("other way" in h.loc[("H2", g, m)]["verdict"] for m in AI))],
         ["Known-answer checks", f"{f['checks'][0]} of {f['checks'][1]} passed in the registered run; 43 of 43 in the exploratory run"],
-        ["Working software", "6 methods, rolling history test, reports, web app; 41 automatic tests pass"],
+        ["Working software", f"6 methods, rolling history test, reports, web app; {TESTS} automatic tests pass"],
         ["Preregistration", "Registered on OSF, 14 December 2026: doi.org/10.17605/OSF.IO/CSDQ5"],
     ]
 

@@ -1,7 +1,7 @@
-check,group,main_year,horizon,places,places_with_score,candidates,came_true,ml_trained,data_sha256
-registered,employment_state,2005,8,35,34,1236,117,True,5b7011060e4f00dcaf2a76236963b50013ff247cd59be8a66246e8432d5492ec
-registered,employment_district,2005,8,628,626,31191,3893,True,87fa11fa6a2db6a0a30c4c71a5d575555db125202843e82ba866fe2eef9cc29d
-registered,employment_taluka,2005,8,5881,5801,362668,42011,True,32e429f748b3c1cbb3306ccebef551e087a21f2e4cf68d8aec448f0c2b8a421b
-candidate_0.25,employment_state,2005,8,35,24,770,61,True,5b7011060e4f00dcaf2a76236963b50013ff247cd59be8a66246e8432d5492ec
-candidate_0.25,employment_district,2005,8,628,604,23225,2556,True,87fa11fa6a2db6a0a30c4c71a5d575555db125202843e82ba866fe2eef9cc29d
-candidate_0.25,employment_taluka,2005,8,5881,5743,312026,32832,True,32e429f748b3c1cbb3306ccebef551e087a21f2e4cf68d8aec448f0c2b8a421b
+check,group,main_year,horizon,places,places_with_score,candidates,came_true,ml_trained,ml_train_years,data_sha256
+registered,employment_state,2005,8,35,34,1236,117,True,1990 1998,5b7011060e4f00dcaf2a76236963b50013ff247cd59be8a66246e8432d5492ec
+registered,employment_district,2005,8,628,626,31191,3893,True,1990 1998,87fa11fa6a2db6a0a30c4c71a5d575555db125202843e82ba866fe2eef9cc29d
+registered,employment_taluka,2005,8,5881,5801,362668,42011,True,1990 1998,32e429f748b3c1cbb3306ccebef551e087a21f2e4cf68d8aec448f0c2b8a421b
+candidate_0.25,employment_state,2005,8,35,24,770,61,True,1990 1998,5b7011060e4f00dcaf2a76236963b50013ff247cd59be8a66246e8432d5492ec
+candidate_0.25,employment_district,2005,8,628,604,23225,2556,True,1990 1998,87fa11fa6a2db6a0a30c4c71a5d575555db125202843e82ba866fe2eef9cc29d
+candidate_0.25,employment_taluka,2005,8,5881,5743,312026,32832,True,1990 1998,32e429f748b3c1cbb3306ccebef551e087a21f2e4cf68d8aec448f0c2b8a421b

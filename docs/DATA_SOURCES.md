@@ -40,6 +40,7 @@ Check each source's own licence and terms before use, and record the download da
 - Source: ILOSTAT, International Labour Organization, indicator EMP_TEMP_SEX_EC2_NB_A (employment by economic activity, ISIC Rev.4 2-digit divisions, annual, thousands), licence CC BY 4.0.
 - How: `python -m rof.data.ilostat download`, then `python -m rof.data.ilostat` writes `data/raw/ilostat_country_employment.csv`.
 - Rules (fixed before registration): total of both sexes; regional aggregates and ISIC Rev.3 rows dropped; **balanced panel**: only countries with data in every year 2008 to 2020 (35 countries, 89 industries; 28 in Europe), because a missing year would look like 'no jobs'; an industry missing in some years of a kept country is filled by a straight line between reported years (nearest year at the ends).
+- Known problems (found on 22 December 2026, after the registered test): Iran's jobs for 2008 to 2012 carry the codes of ISIC Rev.3, and for Slovakia the filling rule adds jobs that do not exist. No registered answer changes. Facts and tables: [`docs/DATA_BREAKS.md`](DATA_BREAKS.md). The registered rule stays as it is; a new study should leave out Iran before 2013 and should not fill the line "not elsewhere classified".
 
 ## Checking your file
 

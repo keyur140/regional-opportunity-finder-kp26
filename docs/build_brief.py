@@ -8,6 +8,7 @@
 """Builds the main project brief PDF from a finished run:  python docs/build_brief.py [run_dir]"""
 import glob
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -24,7 +25,7 @@ sys.path.insert(0, str(ROOT))
 from rof import __version__  # noqa: E402
 from rof.authorship import AI_ASSISTANCE, AUTHOR_AFFILIATIONS, AUTHOR_NAME, AUTHOR_NOTE, AUTHOR_ORCID, AUTHOR_WITH_LAB, LAB_NAME, LAB_NOTE, how_to_cite  # noqa: E402
 from rof.reports import label  # noqa: E402
-from registered_facts import answer_sentence, load, rows as fact_rows  # noqa: E402
+from registered_facts import TESTS, answer_sentence, load, rows as fact_rows  # noqa: E402
 
 RUN = "20261219T060431Z_real_7d8cc83b"      # the registered run
 facts = load()
@@ -40,8 +41,8 @@ primary = int(man["config"]["backtest"]["primary_cutoff"])
 ss = getSampleStyleSheet()
 NAVY = colors.HexColor("#1f3a5f")
 T = ParagraphStyle("t", parent=ss["Title"], fontSize=22, leading=27, textColor=NAVY)
-H1 = ParagraphStyle("h1", parent=ss["Heading1"], fontSize=15, leading=19, textColor=NAVY, spaceBefore=8, spaceAfter=5)
-H2 = ParagraphStyle("h2", parent=ss["Heading2"], fontSize=12, leading=15, textColor=NAVY, spaceBefore=6, spaceAfter=3)
+H1 = ParagraphStyle("h1", parent=ss["Heading1"], fontSize=15, leading=19, textColor=NAVY, spaceBefore=8, spaceAfter=5, keepWithNext=1)
+H2 = ParagraphStyle("h2", parent=ss["Heading2"], fontSize=12, leading=15, textColor=NAVY, spaceBefore=6, spaceAfter=3, keepWithNext=1)
 B = ParagraphStyle("b", parent=ss["BodyText"], fontSize=10, leading=14, spaceAfter=5)
 S = ParagraphStyle("s", parent=B, fontSize=8.5, leading=11)
 BL = ParagraphStyle("bl", parent=B, leftIndent=12, bulletIndent=2)
@@ -114,7 +115,7 @@ s += [p("1. The project on one page", H1),
         "census 2005 to 2013) and all statistics were registered on OSF before the outcomes of those years were opened."),
       p(f"<b>Status today.</b> The registered test finished on 19 December 2026: {answer_sentence(facts)}. Machine learning beat the "
         "classic formula for country exports and for Indian talukas. The two AI models did not beat machine learning in any data group "
-        "that could be judged. Section 7 has the numbers. 41 automatic tests pass."),
+        f"that could be judged. Section 7 has the numbers. {TESTS} automatic tests pass."),
       p("<b>Safety.</b> Weapons and explosives are never recommended (but logged, so nothing is secretly hidden); risky "
         "or controlled goods are shown at their true rank with a warning; the science itself is never changed."),
       p("<b>What is new.</b> To our knowledge no published study combines: an AI limited to checked numbers; a rolling "
@@ -146,12 +147,13 @@ s += [p("2. What already exists and the gap", H1),
 # ---------------- 3 data & method ----------------
 s += [p("3. Data", H1),
       tbl([["Group", "Source (free)", "Places", "Activities", "Years"],
-           ["exports_country", "CEPII BACI HS92 world trade", "about 200 countries", "about 1,200 HS4 products", "2000 to latest (about 2024)"],
-           ["employment_state / _district / _taluka", "India's Economic Census (MoSPI) via SHRUG v2 (Development Data Lab); licence CC BY-NC-SA 4.0", "35 states, about 630 districts, about 5,900 talukas (2011 borders)", "90 industry groups (SHRIC), jobs", "census 1990, 1998, 2005, 2013"],
+           ["exports_country", "CEPII BACI HS92 world trade", "226 countries", "1,241 HS4 products", "2000 to 2024"],
+           ["employment_state / _district / _taluka", "India's Economic Census (MoSPI) via SHRUG v2 (Development Data Lab); licence CC BY-NC-SA 4.0", "35 states, 628 districts, 5,881 talukas (2011 borders)", "90 industry groups (SHRIC), jobs", "census 1990, 1998, 2005, 2013"],
            ["employment_country", "ILOSTAT (ILO), jobs by industry; licence CC BY 4.0", "35 countries with every year", "89 ISIC Rev.4 2-digit industries", "2008 to 2020"],
-           ["exports_state (lists only, not tested)", "DGCI&S exports by state of origin", "36 states and union territories", "about 1,200 HS4 products", "financial years 2017-18 to 2025-26"]],
-          [32 * mm, 52 * mm, 28 * mm, 32 * mm, 26 * mm]),
+           ["exports_state (lists only, not tested)", "DGCI&S exports by state of origin", "36 states and union territories", "1,236 HS4 products", "financial years 2017-18 to 2025-26"]],
+          [36 * mm, 50 * mm, 29 * mm, 30 * mm, 25 * mm]),
       p("All sources are public and free; no personal data and no human participants. Every input file is fingerprinted.", S),
+      p("Found after the registered test: in the ILOSTAT table, Iran's jobs for 2008 to 2012 carry the codes of an older industry list. No registered answer changes (docs/DATA_BREAKS.md).", S),
       p("4. Method in plain words", H1),
       tbl([["Term", "Plain meaning", "Exact definition"],
            ["RCA (strength)", "Is this place unusually good at this activity?", "(place share of the activity) / (world share of the activity); 1 or more = strong; averaged over 3 years"],
@@ -178,7 +180,7 @@ s += [p("3. Data", H1),
            "<b>Deterministic:</b> fixed seeds, temperature 0, pinned package versions, Dockerfile.",
            "<b>Known-answer checks (lesson from the author's earlier study, Patel 2026):</b> before any result is read, each method "
            "must find a planted pattern, fall to chance on shuffled outcomes, not give flat scores, and (for the AI) pick an "
-           "obvious best answer in made-up tasks. A method that fails is reported as uninformative, never quietly replaced."]), PageBreak()]
+           "obvious best answer in made-up tasks. A method that fails is reported as uninformative, never quietly replaced."])]
 
 # ---------------- 5 stats & trust ----------------
 s += [p("5. History test and statistics", H1),
@@ -331,12 +333,12 @@ s += [p("11. Decisions made by the author", H1),
            ["1", "Done 14 December 2026: every open item in the plan fixed by the author", "Author"],
            ["2", "Done 14 December 2026: registered on OSF, doi.org/10.17605/OSF.IO/CSDQ5", "Author"],
            ["3", "Done 19 December 2026: the registered study, with the two models in Ollama (docs/RESULTS.md)", "Author, with the software"],
-           ["4", "Robustness checks of the plan, section 4.5 (docs/ROBUSTNESS.md): without the AI done 22 December 2026, with the two AI models running", "Author, with the software"],
+           ["4", "Robustness checks of the plan, section 4.5 (docs/ROBUSTNESS.md): done 22 December 2026, except the two AI models for Indian talukas (running)", "Author, with the software"],
            ["5", "Deeper prior-art search; write the paper with the table of deviations", "Author"],
            ["6", "Preprint, then journal submission", "Author"],
            ["7", "Study 2: checked-number assistant for small businesses", "Author"]],
           [12 * mm, 120 * mm, 38 * mm]),
-      p("13. How to cite", H1), p(how_to_cite(__version__)), p(f"<b>Use of AI assistance:</b> {AI_ASSISTANCE}", S),
+      p("13. How to cite", H1), p(re.sub(r"\*(.+?)\*", r"<i>\1</i>", how_to_cite(__version__))), p(f"<b>Use of AI assistance:</b> {AI_ASSISTANCE}", S),
       p("References", H2),
       *bl(["Balassa, B. (1965). Trade liberalisation and revealed comparative advantage. The Manchester School.",
            "Hidalgo, C. A., Klinger, B., Barabási, A.-L., & Hausmann, R. (2007). The product space conditions the development of nations. Science.",

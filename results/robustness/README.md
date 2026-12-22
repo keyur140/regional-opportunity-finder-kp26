@@ -10,7 +10,7 @@ Plan section 4.5 (doi:10.17605/OSF.IO/CSDQ5). Made by `tools/robustness.py`. In 
 
 | File | SHA-256 |
 |---|---|
-| `comparisons.csv` | `238ea0e47637dfd6cd1c5c7386e9c8a49e6557e278d57c54ec8d42194bd60ba1` |
-| `scores.csv` | `17b913a32a49bb2e6701e9a08e2a104a42c0dc11f17bcee7e64745d5347efb3e` |
-| `places.csv` | `165e13f4440def2309517e13fecfa0ba9d6a546e4d4857eab374279f3bf024d7` |
-| `known_answer_checks.csv` | `f1275a92601fe9b5cfacdbc105203b13087362293e54e0305d9fd27da9d507ae` |
+| `comparisons.csv` | `e834fbb5b3de3598b62be40028ec6606cf9f7f664bc85fd9d2f9c101639ed93a` |
+| `scores.csv` | `48fb33936101d590c847e97ed7674d2b4e65c58b13d0f4e53172965fd5f23be7` |
+| `places.csv` | `633abaa952658daddaf58c8af57a9ac4be5b53f76a14643c01b0842152e5f48f` |
+| `known_answer_checks.csv` | `a6bd0978038af9d0a7fe7684bb3ba481e56fa3ee62836b5944a9aa84298c4442` |

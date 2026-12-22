@@ -17,7 +17,7 @@ Everything you need is inside this package. Nothing is hidden, nothing is random
 | LLM seed (`config.yaml` → `llm.seed`) | 20261028 |
 | LLM temperature | 0 |
 | Python hash seed | `PYTHONHASHSEED=0` |
-| Code fingerprint (SHA-256, same method as `manifest.json` → `code_sha256.combined`) | `6107840943577ed5d387df7e915452a841cf45efd6ec93d330e7bd5b756e9f3d` |
+| Code fingerprint (SHA-256, same method as `manifest.json` → `code_sha256.combined`) | `e14d00fb8a4247906ae34fce37c6550cc77ba10cc335c0f109f120663e320234` |
 | `config_confirmatory.yaml` SHA-256 (the registered settings) | `001b69259768fde478e027acd31610b9616ebb5699283f30023863d29dcec960` |
 | `config.yaml` SHA-256 (the demo settings) | `4559e782c5e3e4f579699a798597858658868f48ed8de9a63acea37c71037727` |
 | `requirements.txt` SHA-256 | `7f2c1857a07f8a055c2b140954fb3a17f5cdf373b815a33cdb9ed9026c3a3de7` |
@@ -86,7 +86,7 @@ ROF_LLM_CACHE=sealed/llm_cache.jsonl python -m rof run --config config_confirmat
 python -m rof verify
 ```
 
-The first command stops when a source has changed a file since the registered run. DGCI&S may revise its numbers (on 22 December 2026 they were unchanged). They only feed the lists for Indian state exports, which no test uses: add `--new-dgcis` to both `sealed_inputs.py` commands to go on with the new ones.
+The first command stops when a source has changed a file since the registered run. ILOSTAT adds rows to its table often (it did between 14 and 22 December 2026), so the file of the registered run is kept on branch `sealed-run-result` (`inputs/ilostat/`), and the command takes that one when the new download differs. DGCI&S may revise its numbers (on 22 December 2026 they were unchanged). They only feed the lists for Indian state exports, which no test uses: add `--new-dgcis` to both `sealed_inputs.py` commands to go on with the new ones.
 
 Ollama must be running. A few written plans for the forward-looking lists may be asked again (13 in the registered run), because rounding can differ between machines. They are not part of any test.
 
@@ -98,7 +98,13 @@ The language model runs at temperature 0 with a fixed seed, so it is as repeatab
 
 ```bash
 git clone --depth 1 --branch robustness-state https://github.com/keyur140/regional-opportunity-finder-kp26.git robust
-python tools/robustness.py report --work robust/work --out check/tables --docs check/docs      # methods A and B
+python tools/robustness.py report --work robust/work --answers robust/answers --out check/tables --docs check/docs
+```
+
+**The look for jumps in the source data** (`docs/DATA_BREAKS.md`, not part of the plan) uses the saved scores and the ILOSTAT table of the registered run (branch `sealed-run-result`, step 4a).
+
+```bash
+python tools/data_breaks.py --run-files sealed --out check/breaks --docs check/docs
 ```
 
 ## Step 5. Check a saved run without re-running anything

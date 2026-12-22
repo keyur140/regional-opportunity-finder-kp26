@@ -10,7 +10,8 @@
     python tools/sealed_inputs.py fetch   --dir inputs    # download from the sources into one folder, then check
     python tools/sealed_inputs.py install --dir inputs    # check again, then unpack into data/raw for the run
 
-Stops with an error if any file differs from the registered fingerprint: the run must use the same data.
+Stops with an error if any file differs from the registered fingerprint: the run must use the same data. ILOSTAT adds rows
+to its table often; when its files differ, fetch takes the ones of the registered run, kept on branch sealed-run-result.
 """
 from __future__ import annotations
 
@@ -27,6 +28,7 @@ RAW = ROOT / "data" / "raw"
 LIST = ROOT / "live" / "SEALED_INPUTS_SHA256.txt"
 BACI_URL = "https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS92_V202601.zip"
 UA = {"User-Agent": "regional-opportunity-finder data fetch"}
+SAVED = "https://raw.githubusercontent.com/keyur140/regional-opportunity-finder-kp26/sealed-run-result/inputs/"      # ilostat/ (data: ILO, CC BY 4.0)
 
 
 def sha(p: Path) -> str:
@@ -62,8 +64,21 @@ def check(folder: Path, new_dgcis: bool = False) -> None:
     print(f"{'every tested input file matches' if new_dgcis else f'all {len(expected())} input files match'} live/SEALED_INPUTS_SHA256.txt", flush=True)
 
 
+def registered_ilostat() -> None:
+    """Takes the saved files of the registered run where ILOSTAT has changed its own, and makes the study table again from them."""
+    from rof.data import ilostat
+
+    changed = [n for n, h in expected().items() if n.startswith("ilostat/") and sha(RAW / n) != h]
+    for name in changed:
+        print(f"ILOSTAT has changed {name} since 14 December 2026; taking the file of the registered run: {SAVED}{name}", flush=True)
+        with urllib.request.urlopen(urllib.request.Request(SAVED + name, headers=UA), timeout=600) as r:
+            (RAW / name).write_bytes(r.read())
+    if changed:
+        ilostat.build(RAW / "ilostat").to_csv(RAW / "ilostat_country_employment.csv", index=False)
+
+
 def fetch(folder: Path, new_dgcis: bool = False) -> None:
-    sys.path.insert(0, str(ROOT / "tools"))
+    sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
     from fetch_data import fetch_dgcis, fetch_ilostat, fetch_shrug
 
     folder.mkdir(parents=True, exist_ok=True)
@@ -75,6 +90,7 @@ def fetch(folder: Path, new_dgcis: bool = False) -> None:
                 f.write(b)
     fetch_shrug()
     fetch_ilostat()
+    registered_ilostat()
     fetch_dgcis()
     for name in expected():
         if name != z.name:

@@ -37,7 +37,7 @@ This document is not part of the preregistration. The preregistration describes 
 
 | Who | What the tool gives them | Evidence today |
 |---|---|---|
-| Researchers | A fixed, open test: same places, labels, scores and seeds for every method | Exists now; 41 tests pass; reruns free |
+| Researchers | A fixed, open test: same places, labels, scores and seeds for every method | Exists now; 43 tests pass; reruns free |
 | Builders of AI advice tools | A design where the AI may only use numbers that code computed and a checker verified | The checker passes its known-answer checks (3 of 3). Registered test: the AI did not beat machine learning in any data group that could be judged (H2). It beat the classic formula for country exports only (H3) |
 | Countries and policy teams | Ranked options with plain plans and traceable numbers | Country exports, registered test: AUC 0.756 (B) and 0.691 (A) |
 | Indian states, districts, talukas | The same at local level | Registered test (2005 census as today, answers from 2013), B minus A in AUC: talukas +0.008 (supported), districts -0.005 (no clear difference), states uninformative. Tables: `results/registered_india_nc/` (non-commercial licence). Data ends in 2013 |
@@ -55,7 +55,8 @@ It will not promise success, replace local knowledge, or hide weak results. The 
 | H1 not supported | Indian districts | No clear difference between machine learning and the classic formula |
 | H2 not supported in any group that could be judged | country exports, Indian districts and talukas | Re-ranking the top 25 with these two AI models adds no ranking skill over machine learning. For districts and talukas it lowers the score |
 | H3 supported | country exports only | The AI's order is better than the classic formula there, but not better than the machine learning order it starts from |
-| Robustness checks | country exports, Indian talukas | For exports, machine learning beat the classic formula in all three checks (+0.053 to +0.092). For talukas, the small gain did not pass the rule when only candidates with a strength below 0.25 count (+0.004). Checks with the AI models are running. Report: `docs/ROBUSTNESS.md` |
+| Robustness checks | country exports, Indian talukas | For exports, machine learning beat the classic formula in all three checks (+0.053 to +0.092). Both AI models did too, but they never beat machine learning. For talukas, the small gain of machine learning did not pass the rule when only candidates with a strength below 0.25 count (+0.004); the AI models are still running there. Report: `docs/ROBUSTNESS.md` |
+| Jumps in the source data | all data groups | The four supported answers stay supported without the products and industries that jump. An error in the job data of countries spoils one robustness check and no registered answer. Report: `docs/DATA_BREAKS.md` |
 | No answer | Indian states (H1, H2), countries by jobs | A known-answer check failed for machine learning, or only 2 countries have a score |
 
 ## 6. Authorship

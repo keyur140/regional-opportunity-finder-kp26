@@ -354,7 +354,7 @@ def main() -> int:
     return 0
 
 
-def _pdf(out: Path, lines: list, man: dict, practice: bool, name: str = "WORLD_REPORT.pdf", title: str | None = None) -> None:
+def _pdf(out: Path, lines: list, man: dict, practice: bool, name: str = "WORLD_REPORT.pdf", title: str | None = None, widths: dict | None = None) -> None:
     from reportlab.lib import colors
     from reportlab.lib.pagesizes import A4
     from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
@@ -383,7 +383,7 @@ def _pdf(out: Path, lines: list, man: dict, practice: bool, name: str = "WORLD_R
     def flush():
         if rows:
             n = len(rows[0])
-            wd = {2: [45 * mm, 125 * mm], 5: [30 * mm, 37 * mm, 37 * mm, 37 * mm, 29 * mm]}.get(n, [170 * mm / n] * n)
+            wd = [w * mm for w in {2: [45, 125], 5: [30, 37, 37, 37, 29], **(widths or {})}.get(n, [170 / n] * n)]      # by number of columns
             t = Table([[Paragraph(inline(c), C) for c in r] for r in rows], colWidths=wd, repeatRows=1)
             t.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#e8f1fc")), ("GRID", (0, 0), (-1, -1), 0.3, colors.HexColor("#c9ced6")), ("VALIGN", (0, 0), (-1, -1), "TOP")]))
             story.extend([t, Spacer(1, 6)])

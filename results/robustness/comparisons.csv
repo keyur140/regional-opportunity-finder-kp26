@@ -1,91 +1,91 @@
-check,hypothesis,group,metric,method_a,method_b,n_places,mean_a,mean_b,mean_diff,ci_low,ci_high,p_value,p_holm,gate_status,answer
-year_2012,H1,exports_country,auc,A_density,B_ml,225.0,0.6908440226698834,0.7550088639099216,0.0641648412400381,0.05220876146303459,0.07608962250985911,2.8167816163557192e-21,2.8167816163557195e-20,passed,supported
-year_2012,H2,exports_country,auc,B_ml,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
-year_2012,H3,exports_country,auc,A_density,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
-year_2012,H2,exports_country,auc,B_ml,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
-year_2012,H3,exports_country,auc,A_density,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
-year_2012,H1,employment_country,auc,A_density,B_ml,,,,,,,,1.0,passed,not tested (too few places with a score)
-year_2012,H2,employment_country,auc,B_ml,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
-year_2012,H3,employment_country,auc,A_density,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
-year_2012,H2,employment_country,auc,B_ml,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
-year_2012,H3,employment_country,auc,A_density,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
-year_2012,H1,exports_country,ap,A_density,B_ml,225.0,0.07515905263143782,0.11749025290967637,0.04233120027823857,0.032913315035199606,0.05204039131611843,1.9458530649750824e-18,1.9458530649750824e-17,passed,supported
-year_2012,H2,exports_country,ap,B_ml,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
-year_2012,H3,exports_country,ap,A_density,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
-year_2012,H2,exports_country,ap,B_ml,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
-year_2012,H3,exports_country,ap,A_density,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
-year_2012,H1,employment_country,ap,A_density,B_ml,,,,,,,,1.0,passed,not tested (too few places with a score)
-year_2012,H2,employment_country,ap,B_ml,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
-year_2012,H3,employment_country,ap,A_density,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
-year_2012,H2,employment_country,ap,B_ml,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
-year_2012,H3,employment_country,ap,A_density,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
-year_2012,H1,exports_country,p_at_10,A_density,B_ml,226.0,0.09867256637168142,0.15663716814159295,0.057964601769911514,0.03982300884955752,0.07654867256637168,2.0203833255883717e-08,2.0203833255883717e-07,passed,supported
-year_2012,H2,exports_country,p_at_10,B_ml,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
-year_2012,H3,exports_country,p_at_10,A_density,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
-year_2012,H2,exports_country,p_at_10,B_ml,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
-year_2012,H3,exports_country,p_at_10,A_density,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
-year_2012,H1,employment_country,p_at_10,A_density,B_ml,,,,,,,,1.0,passed,not tested (too few places with a score)
-year_2012,H2,employment_country,p_at_10,B_ml,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
-year_2012,H3,employment_country,p_at_10,A_density,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
-year_2012,H2,employment_country,p_at_10,B_ml,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
-year_2012,H3,employment_country,p_at_10,A_density,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
-candidate_0.25,H1,exports_country,auc,A_density,B_ml,223.0,0.6700162665090467,0.7229526756990949,0.052936409190048266,0.037491504370108675,0.06873320472563585,8.859533812031668e-12,2.214883453007917e-10,passed,supported
-candidate_0.25,H2,exports_country,auc,B_ml,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
-candidate_0.25,H3,exports_country,auc,A_density,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
-candidate_0.25,H2,exports_country,auc,B_ml,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
-candidate_0.25,H3,exports_country,auc,A_density,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
-candidate_0.25,H1,employment_country,auc,A_density,B_ml,1.0,,,,,,,1.0,"A_density: uninformative (failed: G4 shuffled answers); B_ml: uninformative (failed: G3 planted signal, G4 shuffled answers)",uninformative (a known-answer check failed)
-candidate_0.25,H2,employment_country,auc,B_ml,C_qwen2.5-7b-instruct,,,,,,,,1.0,"B_ml: uninformative (failed: G3 planted signal, G4 shuffled answers)",AI answers still running
-candidate_0.25,H3,employment_country,auc,A_density,C_qwen2.5-7b-instruct,,,,,,,,1.0,A_density: uninformative (failed: G4 shuffled answers),AI answers still running
-candidate_0.25,H2,employment_country,auc,B_ml,C_llama3.1-8b,,,,,,,,1.0,"B_ml: uninformative (failed: G3 planted signal, G4 shuffled answers)",AI answers still running
-candidate_0.25,H3,employment_country,auc,A_density,C_llama3.1-8b,,,,,,,,1.0,A_density: uninformative (failed: G4 shuffled answers),AI answers still running
-candidate_0.25,H1,exports_country,ap,A_density,B_ml,223.0,0.06010648342745305,0.07955476656760475,0.019448283140151713,0.01022570925902177,0.027900888229089767,3.2861715893655666e-12,8.215428973413917e-11,passed,supported
-candidate_0.25,H2,exports_country,ap,B_ml,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
-candidate_0.25,H3,exports_country,ap,A_density,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
-candidate_0.25,H2,exports_country,ap,B_ml,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
-candidate_0.25,H3,exports_country,ap,A_density,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
-candidate_0.25,H1,employment_country,ap,A_density,B_ml,1.0,,,,,,,1.0,"A_density: uninformative (failed: G4 shuffled answers); B_ml: uninformative (failed: G3 planted signal, G4 shuffled answers)",uninformative (a known-answer check failed)
-candidate_0.25,H2,employment_country,ap,B_ml,C_qwen2.5-7b-instruct,,,,,,,,1.0,"B_ml: uninformative (failed: G3 planted signal, G4 shuffled answers)",AI answers still running
-candidate_0.25,H3,employment_country,ap,A_density,C_qwen2.5-7b-instruct,,,,,,,,1.0,A_density: uninformative (failed: G4 shuffled answers),AI answers still running
-candidate_0.25,H2,employment_country,ap,B_ml,C_llama3.1-8b,,,,,,,,1.0,"B_ml: uninformative (failed: G3 planted signal, G4 shuffled answers)",AI answers still running
-candidate_0.25,H3,employment_country,ap,A_density,C_llama3.1-8b,,,,,,,,1.0,A_density: uninformative (failed: G4 shuffled answers),AI answers still running
-candidate_0.25,H1,exports_country,p_at_10,A_density,B_ml,226.0,0.06460176991150442,0.09867256637168142,0.034070796460176994,0.019026548672566375,0.04911504424778762,2.6119238010258297e-05,0.0006268617122461991,passed,supported
-candidate_0.25,H2,exports_country,p_at_10,B_ml,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
-candidate_0.25,H3,exports_country,p_at_10,A_density,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
-candidate_0.25,H2,exports_country,p_at_10,B_ml,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
-candidate_0.25,H3,exports_country,p_at_10,A_density,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
-candidate_0.25,H1,employment_country,p_at_10,A_density,B_ml,35.0,0.002857142857142857,0.002857142857142857,0.0,0.0,0.0,1.0,1.0,"A_density: uninformative (failed: G4 shuffled answers); B_ml: uninformative (failed: G3 planted signal, G4 shuffled answers)",uninformative (a known-answer check failed)
-candidate_0.25,H2,employment_country,p_at_10,B_ml,C_qwen2.5-7b-instruct,,,,,,,,1.0,"B_ml: uninformative (failed: G3 planted signal, G4 shuffled answers)",AI answers still running
-candidate_0.25,H3,employment_country,p_at_10,A_density,C_qwen2.5-7b-instruct,,,,,,,,1.0,A_density: uninformative (failed: G4 shuffled answers),AI answers still running
-candidate_0.25,H2,employment_country,p_at_10,B_ml,C_llama3.1-8b,,,,,,,,1.0,"B_ml: uninformative (failed: G3 planted signal, G4 shuffled answers)",AI answers still running
-candidate_0.25,H3,employment_country,p_at_10,A_density,C_llama3.1-8b,,,,,,,,1.0,A_density: uninformative (failed: G4 shuffled answers),AI answers still running
-horizon_3,H1,exports_country,auc,A_density,B_ml,226.0,0.6802874048690197,0.7722689540646842,0.09198154919566444,0.07738220776272862,0.10743525554955158,8.571095462884724e-25,8.571095462884724e-24,passed,supported
-horizon_3,H2,exports_country,auc,B_ml,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
-horizon_3,H3,exports_country,auc,A_density,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
-horizon_3,H2,exports_country,auc,B_ml,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
-horizon_3,H3,exports_country,auc,A_density,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
-horizon_3,H1,employment_country,auc,A_density,B_ml,,,,,,,,1.0,A_density: uninformative (failed: G4 shuffled answers); B_ml: uninformative (failed: G4 shuffled answers),uninformative (a known-answer check failed)
-horizon_3,H2,employment_country,auc,B_ml,C_qwen2.5-7b-instruct,,,,,,,,1.0,B_ml: uninformative (failed: G4 shuffled answers),AI answers still running
-horizon_3,H3,employment_country,auc,A_density,C_qwen2.5-7b-instruct,,,,,,,,1.0,A_density: uninformative (failed: G4 shuffled answers),AI answers still running
-horizon_3,H2,employment_country,auc,B_ml,C_llama3.1-8b,,,,,,,,1.0,B_ml: uninformative (failed: G4 shuffled answers),AI answers still running
-horizon_3,H3,employment_country,auc,A_density,C_llama3.1-8b,,,,,,,,1.0,A_density: uninformative (failed: G4 shuffled answers),AI answers still running
-horizon_3,H1,exports_country,ap,A_density,B_ml,226.0,0.06311609798239222,0.12273445404468677,0.05961835606229455,0.04882908736947191,0.07109393098454042,2.538912089889575e-24,2.5389120898895748e-23,passed,supported
-horizon_3,H2,exports_country,ap,B_ml,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
-horizon_3,H3,exports_country,ap,A_density,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
-horizon_3,H2,exports_country,ap,B_ml,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
-horizon_3,H3,exports_country,ap,A_density,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
-horizon_3,H1,employment_country,ap,A_density,B_ml,,,,,,,,1.0,A_density: uninformative (failed: G4 shuffled answers); B_ml: uninformative (failed: G4 shuffled answers),uninformative (a known-answer check failed)
-horizon_3,H2,employment_country,ap,B_ml,C_qwen2.5-7b-instruct,,,,,,,,1.0,B_ml: uninformative (failed: G4 shuffled answers),AI answers still running
-horizon_3,H3,employment_country,ap,A_density,C_qwen2.5-7b-instruct,,,,,,,,1.0,A_density: uninformative (failed: G4 shuffled answers),AI answers still running
-horizon_3,H2,employment_country,ap,B_ml,C_llama3.1-8b,,,,,,,,1.0,B_ml: uninformative (failed: G4 shuffled answers),AI answers still running
-horizon_3,H3,employment_country,ap,A_density,C_llama3.1-8b,,,,,,,,1.0,A_density: uninformative (failed: G4 shuffled answers),AI answers still running
-horizon_3,H1,exports_country,p_at_10,A_density,B_ml,226.0,0.07920353982300886,0.15486725663716813,0.0756637168141593,0.057964601769911514,0.09292035398230089,4.645071213070373e-14,4.645071213070373e-13,passed,supported
-horizon_3,H2,exports_country,p_at_10,B_ml,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
-horizon_3,H3,exports_country,p_at_10,A_density,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
-horizon_3,H2,exports_country,p_at_10,B_ml,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
-horizon_3,H3,exports_country,p_at_10,A_density,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
-horizon_3,H1,employment_country,p_at_10,A_density,B_ml,35.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,A_density: uninformative (failed: G4 shuffled answers); B_ml: uninformative (failed: G4 shuffled answers),uninformative (a known-answer check failed)
-horizon_3,H2,employment_country,p_at_10,B_ml,C_qwen2.5-7b-instruct,,,,,,,,1.0,B_ml: uninformative (failed: G4 shuffled answers),AI answers still running
-horizon_3,H3,employment_country,p_at_10,A_density,C_qwen2.5-7b-instruct,,,,,,,,1.0,A_density: uninformative (failed: G4 shuffled answers),AI answers still running
-horizon_3,H2,employment_country,p_at_10,B_ml,C_llama3.1-8b,,,,,,,,1.0,B_ml: uninformative (failed: G4 shuffled answers),AI answers still running
-horizon_3,H3,employment_country,p_at_10,A_density,C_llama3.1-8b,,,,,,,,1.0,A_density: uninformative (failed: G4 shuffled answers),AI answers still running
+check,hypothesis,group,metric,method_a,method_b,n_places,mean_a,mean_b,mean_diff,ci_low,ci_high,p_value,p_holm,gate_status,answer,answer_by_rule
+year_2012,H1,exports_country,auc,A_density,B_ml,225.0,0.6908440226698834,0.7550088639099216,0.0641648412400381,0.05220876146303459,0.07608962250985911,2.8167816163557192e-21,2.8167816163557195e-20,passed,supported,supported
+year_2012,H2,exports_country,auc,B_ml,C_qwen2.5-7b-instruct,225.0,0.7550088639099216,0.7547786877963917,-0.00023017611352980477,-0.00040518661594647333,-7.068622485864472e-05,0.05032292770749214,0.2516146385374607,passed,not supported (no clear difference),not supported (no clear difference)
+year_2012,H3,exports_country,auc,A_density,C_qwen2.5-7b-instruct,225.0,0.6908440226698834,0.7547786877963917,0.0639346651265083,0.05197641136133532,0.07588736381559258,3.66791150558101e-21,3.0529558480471517e-20,passed,supported,supported
+year_2012,H2,exports_country,auc,B_ml,C_llama3.1-8b,225.0,0.7550088639099216,0.7548518141408843,-0.00015704976903724424,-0.00034491957059853284,1.8822155161915143e-05,0.6595880517589627,1.0,passed,not supported (no clear difference),not supported (no clear difference)
+year_2012,H3,exports_country,auc,A_density,C_llama3.1-8b,225.0,0.6908440226698834,0.7548518141408843,0.06400779147100086,0.05207681285757278,0.07590644683906171,3.392173164496835e-21,3.0529558480471517e-20,passed,supported,supported
+year_2012,H1,employment_country,auc,A_density,B_ml,,,,,,,,1.0,passed,not tested (too few places with a score),not tested (too few places with a score)
+year_2012,H2,employment_country,auc,B_ml,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,not tested (too few places with a score),not tested (too few places with a score)
+year_2012,H3,employment_country,auc,A_density,C_qwen2.5-7b-instruct,23.0,0.15166134287614735,0.25920277209452414,0.10754142921837678,0.05667283621548123,0.16078927627828232,0.000489301043457398,0.003425107304201786,passed,not usable (error in the source data),supported
+year_2012,H2,employment_country,auc,B_ml,C_llama3.1-8b,,,,,,,,1.0,passed,not tested (too few places with a score),not tested (too few places with a score)
+year_2012,H3,employment_country,auc,A_density,C_llama3.1-8b,23.0,0.15166134287614735,0.23367476798478695,0.08201342510863954,0.011019897119228059,0.15429134379835804,0.029466530147005055,0.17679918088203034,passed,not usable (error in the source data),not supported (no clear difference)
+year_2012,H1,exports_country,ap,A_density,B_ml,225.0,0.07515905263143782,0.11749025290967637,0.04233120027823857,0.032913315035199606,0.05204039131611843,1.9458530649750824e-18,1.9458530649750824e-17,passed,supported,supported
+year_2012,H2,exports_country,ap,B_ml,C_qwen2.5-7b-instruct,225.0,0.11749025290967637,0.10929600533400405,-0.00819424757567233,-0.0146866038565621,-0.001983191579690538,0.01883459815275759,0.11300758891654553,passed,not supported (no clear difference),not supported (no clear difference)
+year_2012,H3,exports_country,ap,A_density,C_qwen2.5-7b-instruct,225.0,0.07515905263143782,0.10929600533400405,0.03413695270256624,0.025352332699706458,0.04310722865346073,5.3146260852500335e-15,4.251700868200027e-14,passed,supported,supported
+year_2012,H2,exports_country,ap,B_ml,C_llama3.1-8b,225.0,0.11749025290967637,0.11164631243817774,-0.005843940471498629,-0.011958642203528193,-0.00017462208312010253,0.44598319724835767,1.0,passed,not supported (no clear difference),not supported (no clear difference)
+year_2012,H3,exports_country,ap,A_density,C_llama3.1-8b,225.0,0.07515905263143782,0.11164631243817774,0.03648725980673994,0.028175589559727633,0.044649162185735745,1.8540547345059344e-17,1.668649261055341e-16,passed,supported,supported
+year_2012,H1,employment_country,ap,A_density,B_ml,,,,,,,,1.0,passed,not tested (too few places with a score),not tested (too few places with a score)
+year_2012,H2,employment_country,ap,B_ml,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,not tested (too few places with a score),not tested (too few places with a score)
+year_2012,H3,employment_country,ap,A_density,C_qwen2.5-7b-instruct,23.0,0.09145719067445794,0.11067506206693739,0.01921787139247944,-0.026472397837816544,0.0711004254584649,0.004894882360444606,0.03426417652311224,passed,not usable (error in the source data),supported
+year_2012,H2,employment_country,ap,B_ml,C_llama3.1-8b,,,,,,,,1.0,passed,not tested (too few places with a score),not tested (too few places with a score)
+year_2012,H3,employment_country,ap,A_density,C_llama3.1-8b,23.0,0.09145719067445794,0.09075147207765158,-0.0007057185968063789,-0.032423763400527474,0.02834871979246173,0.14849233530614617,0.7424616765307308,passed,not usable (error in the source data),not supported (no clear difference)
+year_2012,H1,exports_country,p_at_10,A_density,B_ml,226.0,0.09867256637168142,0.15663716814159295,0.057964601769911514,0.03982300884955752,0.07654867256637168,2.0203833255883717e-08,2.0203833255883717e-07,passed,supported,supported
+year_2012,H2,exports_country,p_at_10,B_ml,C_qwen2.5-7b-instruct,226.0,0.15663716814159295,0.14778761061946905,-0.008849557522123894,-0.020353982300884955,0.0026548672566371677,0.22686093574409927,1.0,passed,not supported (no clear difference),not supported (no clear difference)
+year_2012,H3,exports_country,p_at_10,A_density,C_qwen2.5-7b-instruct,226.0,0.09867256637168142,0.14778761061946905,0.04911504424778762,0.030973451327433628,0.06814159292035397,9.447014127756176e-06,7.557611302204941e-05,passed,supported,supported
+year_2012,H2,exports_country,p_at_10,B_ml,C_llama3.1-8b,226.0,0.15663716814159295,0.15752212389380532,0.0008849557522123872,-0.011061946902654867,0.013274336283185837,0.9163844170582103,1.0,passed,not supported (no clear difference),not supported (no clear difference)
+year_2012,H3,exports_country,p_at_10,A_density,C_llama3.1-8b,226.0,0.09867256637168142,0.15752212389380532,0.058849557522123896,0.04026548672566372,0.07787610619469028,1.293156520055988e-07,1.1638408680503894e-06,passed,supported,supported
+year_2012,H1,employment_country,p_at_10,A_density,B_ml,,,,,,,,1.0,passed,not tested (too few places with a score),not tested (too few places with a score)
+year_2012,H2,employment_country,p_at_10,B_ml,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,not tested (too few places with a score),not tested (too few places with a score)
+year_2012,H3,employment_country,p_at_10,A_density,C_qwen2.5-7b-instruct,35.0,0.025714285714285714,0.017142857142857144,-0.00857142857142857,-0.03428571428571429,0.008571428571428572,0.9926914319066392,1.0,passed,not usable (error in the source data),not supported (no clear difference)
+year_2012,H2,employment_country,p_at_10,B_ml,C_llama3.1-8b,,,,,,,,1.0,passed,not tested (too few places with a score),not tested (too few places with a score)
+year_2012,H3,employment_country,p_at_10,A_density,C_llama3.1-8b,35.0,0.025714285714285714,0.022857142857142854,-0.0028571428571428567,-0.02857142857142857,0.02,0.9929682921153653,1.0,passed,not usable (error in the source data),not supported (no clear difference)
+candidate_0.25,H1,exports_country,auc,A_density,B_ml,223.0,0.6700162665090467,0.7229526756990949,0.052936409190048266,0.037491504370108675,0.06873320472563585,8.859533812031668e-12,2.0376927767672838e-10,passed,supported,supported
+candidate_0.25,H2,exports_country,auc,B_ml,C_qwen2.5-7b-instruct,223.0,0.7229526756990949,0.7228341267061257,-0.00011854899296942462,-0.0003125594279159343,8.247419707059942e-05,0.20779192476668928,1.0,passed,not supported (no clear difference),not supported (no clear difference)
+candidate_0.25,H3,exports_country,auc,A_density,C_qwen2.5-7b-instruct,223.0,0.6700162665090467,0.7228341267061257,0.05281786019707885,0.03737738959957089,0.06863132266231327,8.923732867453879e-12,2.0376927767672838e-10,passed,supported,supported
+candidate_0.25,H2,exports_country,auc,B_ml,C_llama3.1-8b,223.0,0.7229526756990949,0.7228173677368206,-0.0001353079622743461,-0.0003986276083561301,9.475622518748641e-05,0.27607281766186254,1.0,passed,not supported (no clear difference),not supported (no clear difference)
+candidate_0.25,H3,exports_country,auc,A_density,C_llama3.1-8b,223.0,0.6700162665090467,0.7228173677368206,0.05280110122777392,0.03742593727984534,0.06860661286046063,1.053273335136353e-11,2.2118740037863413e-10,passed,supported,supported
+candidate_0.25,H1,employment_country,auc,A_density,B_ml,1.0,,,,,,,1.0,"A_density: uninformative (failed: G4 shuffled answers); B_ml: uninformative (failed: G3 planted signal, G4 shuffled answers)",uninformative (a known-answer check failed),uninformative (a known-answer check failed)
+candidate_0.25,H2,employment_country,auc,B_ml,C_qwen2.5-7b-instruct,1.0,,,,,,,1.0,"B_ml: uninformative (failed: G3 planted signal, G4 shuffled answers)",uninformative (a known-answer check failed),uninformative (a known-answer check failed)
+candidate_0.25,H3,employment_country,auc,A_density,C_qwen2.5-7b-instruct,1.0,,,,,,,1.0,A_density: uninformative (failed: G4 shuffled answers),uninformative (a known-answer check failed),uninformative (a known-answer check failed)
+candidate_0.25,H2,employment_country,auc,B_ml,C_llama3.1-8b,1.0,,,,,,,1.0,"B_ml: uninformative (failed: G3 planted signal, G4 shuffled answers)",uninformative (a known-answer check failed),uninformative (a known-answer check failed)
+candidate_0.25,H3,employment_country,auc,A_density,C_llama3.1-8b,1.0,,,,,,,1.0,A_density: uninformative (failed: G4 shuffled answers),uninformative (a known-answer check failed),uninformative (a known-answer check failed)
+candidate_0.25,H1,exports_country,ap,A_density,B_ml,223.0,0.06010648342745305,0.07955476656760475,0.019448283140151713,0.01022570925902177,0.027900888229089767,3.2861715893655666e-12,7.88681181447736e-11,passed,supported,supported
+candidate_0.25,H2,exports_country,ap,B_ml,C_qwen2.5-7b-instruct,223.0,0.07955476656760475,0.07540297419136231,-0.0041517923762424466,-0.0093552535464332,0.001083936393512062,0.2356028153305333,1.0,passed,not supported (no clear difference),not supported (no clear difference)
+candidate_0.25,H3,exports_country,ap,A_density,C_qwen2.5-7b-instruct,223.0,0.06010648342745305,0.07540297419136231,0.015296490763909267,0.005790258765353045,0.024334136399244633,1.8193115842225618e-09,3.6386231684451236e-08,passed,supported,supported
+candidate_0.25,H2,exports_country,ap,B_ml,C_llama3.1-8b,223.0,0.07955476656760475,0.07497646868305309,-0.004578297884551683,-0.00884234729112592,-0.00023669272721407313,0.14068903490064838,1.0,passed,not supported (no clear difference),not supported (no clear difference)
+candidate_0.25,H3,exports_country,ap,A_density,C_llama3.1-8b,223.0,0.06010648342745305,0.07497646868305309,0.014869985255600024,0.005444965016403018,0.023719356110306726,1.7636601212535604e-08,3.1745882182564086e-07,passed,supported,supported
+candidate_0.25,H1,employment_country,ap,A_density,B_ml,1.0,,,,,,,1.0,"A_density: uninformative (failed: G4 shuffled answers); B_ml: uninformative (failed: G3 planted signal, G4 shuffled answers)",uninformative (a known-answer check failed),uninformative (a known-answer check failed)
+candidate_0.25,H2,employment_country,ap,B_ml,C_qwen2.5-7b-instruct,1.0,,,,,,,1.0,"B_ml: uninformative (failed: G3 planted signal, G4 shuffled answers)",uninformative (a known-answer check failed),uninformative (a known-answer check failed)
+candidate_0.25,H3,employment_country,ap,A_density,C_qwen2.5-7b-instruct,1.0,,,,,,,1.0,A_density: uninformative (failed: G4 shuffled answers),uninformative (a known-answer check failed),uninformative (a known-answer check failed)
+candidate_0.25,H2,employment_country,ap,B_ml,C_llama3.1-8b,1.0,,,,,,,1.0,"B_ml: uninformative (failed: G3 planted signal, G4 shuffled answers)",uninformative (a known-answer check failed),uninformative (a known-answer check failed)
+candidate_0.25,H3,employment_country,ap,A_density,C_llama3.1-8b,1.0,,,,,,,1.0,A_density: uninformative (failed: G4 shuffled answers),uninformative (a known-answer check failed),uninformative (a known-answer check failed)
+candidate_0.25,H1,exports_country,p_at_10,A_density,B_ml,226.0,0.06460176991150442,0.09867256637168142,0.034070796460176994,0.019026548672566375,0.04911504424778762,2.6119238010258297e-05,0.0005223847602051659,passed,supported,supported
+candidate_0.25,H2,exports_country,p_at_10,B_ml,C_qwen2.5-7b-instruct,226.0,0.09867256637168142,0.09070796460176991,-0.007964601769911504,-0.019026548672566375,0.0035398230088495566,0.1655828286018084,1.0,passed,not supported (no clear difference),not supported (no clear difference)
+candidate_0.25,H3,exports_country,p_at_10,A_density,C_qwen2.5-7b-instruct,226.0,0.06460176991150442,0.09070796460176991,0.02610619469026549,0.011504424778761064,0.04070796460176992,0.0004318902225897128,0.008205914229204544,passed,supported,supported
+candidate_0.25,H2,exports_country,p_at_10,B_ml,C_llama3.1-8b,226.0,0.09867256637168142,0.08584070796460178,-0.012831858407079648,-0.024778761061946902,-0.0013274336283185862,0.06645851668879908,1.0,passed,not supported (no clear difference),not supported (no clear difference)
+candidate_0.25,H3,exports_country,p_at_10,A_density,C_llama3.1-8b,226.0,0.06460176991150442,0.08584070796460178,0.021238938053097345,0.0066371681415929185,0.036283185840707964,0.024717670508855486,0.44491806915939874,passed,not supported (no clear difference),not supported (no clear difference)
+candidate_0.25,H1,employment_country,p_at_10,A_density,B_ml,35.0,0.002857142857142857,0.002857142857142857,0.0,0.0,0.0,1.0,1.0,"A_density: uninformative (failed: G4 shuffled answers); B_ml: uninformative (failed: G3 planted signal, G4 shuffled answers)",uninformative (a known-answer check failed),uninformative (a known-answer check failed)
+candidate_0.25,H2,employment_country,p_at_10,B_ml,C_qwen2.5-7b-instruct,35.0,0.002857142857142857,0.002857142857142857,0.0,0.0,0.0,1.0,1.0,"B_ml: uninformative (failed: G3 planted signal, G4 shuffled answers)",uninformative (a known-answer check failed),uninformative (a known-answer check failed)
+candidate_0.25,H3,employment_country,p_at_10,A_density,C_qwen2.5-7b-instruct,35.0,0.002857142857142857,0.002857142857142857,0.0,0.0,0.0,1.0,1.0,A_density: uninformative (failed: G4 shuffled answers),uninformative (a known-answer check failed),uninformative (a known-answer check failed)
+candidate_0.25,H2,employment_country,p_at_10,B_ml,C_llama3.1-8b,35.0,0.002857142857142857,0.002857142857142857,0.0,0.0,0.0,1.0,1.0,"B_ml: uninformative (failed: G3 planted signal, G4 shuffled answers)",uninformative (a known-answer check failed),uninformative (a known-answer check failed)
+candidate_0.25,H3,employment_country,p_at_10,A_density,C_llama3.1-8b,35.0,0.002857142857142857,0.002857142857142857,0.0,0.0,0.0,1.0,1.0,A_density: uninformative (failed: G4 shuffled answers),uninformative (a known-answer check failed),uninformative (a known-answer check failed)
+horizon_3,H1,exports_country,auc,A_density,B_ml,226.0,0.6802874048690197,0.7722689540646842,0.09198154919566444,0.07738220776272862,0.10743525554955158,8.571095462884724e-25,8.571095462884724e-24,passed,supported,supported
+horizon_3,H2,exports_country,auc,B_ml,C_qwen2.5-7b-instruct,226.0,0.7722689540646842,0.7721573132737444,-0.00011164079093969561,-0.0004001691038921554,0.0001114801261680569,0.3274429869334038,1.0,passed,not supported (no clear difference),not supported (no clear difference)
+horizon_3,H3,exports_country,auc,A_density,C_qwen2.5-7b-instruct,226.0,0.6802874048690197,0.7721573132737444,0.09186990840472475,0.07718626600918292,0.10736695505809989,1.1211724882114063e-24,9.374021995358703e-24,passed,supported,supported
+horizon_3,H2,exports_country,auc,B_ml,C_llama3.1-8b,226.0,0.7722689540646842,0.772099091078932,-0.00016986298575207776,-0.0004674779720101612,9.587025506179879e-05,0.06181937734724538,0.43273564143071763,passed,not supported (no clear difference),not supported (no clear difference)
+horizon_3,H3,exports_country,auc,A_density,C_llama3.1-8b,226.0,0.6802874048690197,0.772099091078932,0.09181168620991235,0.07717306202330729,0.10730589896087608,1.0415579994843003e-24,9.374021995358703e-24,passed,supported,supported
+horizon_3,H1,employment_country,auc,A_density,B_ml,,,,,,,,1.0,A_density: uninformative (failed: G4 shuffled answers); B_ml: uninformative (failed: G4 shuffled answers),uninformative (a known-answer check failed),uninformative (a known-answer check failed)
+horizon_3,H2,employment_country,auc,B_ml,C_qwen2.5-7b-instruct,,,,,,,,1.0,B_ml: uninformative (failed: G4 shuffled answers),uninformative (a known-answer check failed),uninformative (a known-answer check failed)
+horizon_3,H3,employment_country,auc,A_density,C_qwen2.5-7b-instruct,,,,,,,,1.0,A_density: uninformative (failed: G4 shuffled answers),uninformative (a known-answer check failed),uninformative (a known-answer check failed)
+horizon_3,H2,employment_country,auc,B_ml,C_llama3.1-8b,,,,,,,,1.0,B_ml: uninformative (failed: G4 shuffled answers),uninformative (a known-answer check failed),uninformative (a known-answer check failed)
+horizon_3,H3,employment_country,auc,A_density,C_llama3.1-8b,,,,,,,,1.0,A_density: uninformative (failed: G4 shuffled answers),uninformative (a known-answer check failed),uninformative (a known-answer check failed)
+horizon_3,H1,exports_country,ap,A_density,B_ml,226.0,0.06311609798239222,0.12273445404468677,0.05961835606229455,0.04882908736947191,0.07109393098454042,2.538912089889575e-24,2.5389120898895748e-23,passed,supported,supported
+horizon_3,H2,exports_country,ap,B_ml,C_qwen2.5-7b-instruct,226.0,0.12273445404468677,0.11697562464762062,-0.0057588293970661465,-0.012552560022135027,0.0007982168884951086,0.3835290602768253,1.0,passed,not supported (no clear difference),not supported (no clear difference)
+horizon_3,H3,exports_country,ap,A_density,C_qwen2.5-7b-instruct,226.0,0.06311609798239222,0.11697562464762062,0.053859526665228405,0.04280873897733352,0.06491234477349658,7.602214288902913e-23,6.841992860012622e-22,passed,supported,supported
+horizon_3,H2,exports_country,ap,B_ml,C_llama3.1-8b,226.0,0.12273445404468677,0.11574016068106839,-0.006994293363618373,-0.013141163049791401,-0.0012046639171007173,0.049311780546046534,0.34518246382232576,passed,not supported (no clear difference),not supported (no clear difference)
+horizon_3,H3,exports_country,ap,A_density,C_llama3.1-8b,226.0,0.06311609798239222,0.11574016068106839,0.052624062698676186,0.04275255291471484,0.06302559820454924,4.1298110556238855e-22,3.3038488444991084e-21,passed,supported,supported
+horizon_3,H1,employment_country,ap,A_density,B_ml,,,,,,,,1.0,A_density: uninformative (failed: G4 shuffled answers); B_ml: uninformative (failed: G4 shuffled answers),uninformative (a known-answer check failed),uninformative (a known-answer check failed)
+horizon_3,H2,employment_country,ap,B_ml,C_qwen2.5-7b-instruct,,,,,,,,1.0,B_ml: uninformative (failed: G4 shuffled answers),uninformative (a known-answer check failed),uninformative (a known-answer check failed)
+horizon_3,H3,employment_country,ap,A_density,C_qwen2.5-7b-instruct,,,,,,,,1.0,A_density: uninformative (failed: G4 shuffled answers),uninformative (a known-answer check failed),uninformative (a known-answer check failed)
+horizon_3,H2,employment_country,ap,B_ml,C_llama3.1-8b,,,,,,,,1.0,B_ml: uninformative (failed: G4 shuffled answers),uninformative (a known-answer check failed),uninformative (a known-answer check failed)
+horizon_3,H3,employment_country,ap,A_density,C_llama3.1-8b,,,,,,,,1.0,A_density: uninformative (failed: G4 shuffled answers),uninformative (a known-answer check failed),uninformative (a known-answer check failed)
+horizon_3,H1,exports_country,p_at_10,A_density,B_ml,226.0,0.07920353982300886,0.15486725663716813,0.0756637168141593,0.057964601769911514,0.09292035398230089,4.645071213070373e-14,4.645071213070373e-13,passed,supported,supported
+horizon_3,H2,exports_country,p_at_10,B_ml,C_qwen2.5-7b-instruct,226.0,0.15486725663716813,0.13716814159292035,-0.017699115044247787,-0.030088495575221242,-0.005309734513274337,0.007126566926248141,0.04275940155748884,passed,not supported (clear difference the other way),not supported (clear difference the other way)
+horizon_3,H3,exports_country,p_at_10,A_density,C_qwen2.5-7b-instruct,226.0,0.07920353982300886,0.13716814159292035,0.057964601769911514,0.04115044247787611,0.0743362831858407,1.0017211663542326e-09,8.013769330833861e-09,passed,supported,supported
+horizon_3,H2,exports_country,p_at_10,B_ml,C_llama3.1-8b,226.0,0.15486725663716813,0.13805309734513277,-0.016814159292035398,-0.029203539823008853,-0.004424778761061947,0.005826509697436497,0.04078556788205548,passed,not supported (clear difference the other way),not supported (clear difference the other way)
+horizon_3,H3,exports_country,p_at_10,A_density,C_llama3.1-8b,226.0,0.07920353982300886,0.13805309734513277,0.05884955752212388,0.042035398230088505,0.0752212389380531,6.422508945544496e-11,5.780258050990046e-10,passed,supported,supported
+horizon_3,H1,employment_country,p_at_10,A_density,B_ml,35.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,A_density: uninformative (failed: G4 shuffled answers); B_ml: uninformative (failed: G4 shuffled answers),uninformative (a known-answer check failed),uninformative (a known-answer check failed)
+horizon_3,H2,employment_country,p_at_10,B_ml,C_qwen2.5-7b-instruct,35.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,B_ml: uninformative (failed: G4 shuffled answers),uninformative (a known-answer check failed),uninformative (a known-answer check failed)
+horizon_3,H3,employment_country,p_at_10,A_density,C_qwen2.5-7b-instruct,35.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,A_density: uninformative (failed: G4 shuffled answers),uninformative (a known-answer check failed),uninformative (a known-answer check failed)
+horizon_3,H2,employment_country,p_at_10,B_ml,C_llama3.1-8b,35.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,B_ml: uninformative (failed: G4 shuffled answers),uninformative (a known-answer check failed),uninformative (a known-answer check failed)
+horizon_3,H3,employment_country,p_at_10,A_density,C_llama3.1-8b,35.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,A_density: uninformative (failed: G4 shuffled answers),uninformative (a known-answer check failed),uninformative (a known-answer check failed)

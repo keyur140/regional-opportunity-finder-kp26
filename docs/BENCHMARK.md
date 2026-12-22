@@ -25,9 +25,11 @@ Licence of this document: CC BY 4.0. The binding text is the preregistration (`p
 
 | Group | Source | Places | Activities | In this repository |
 |---|---|---|---|---|
-| `exports_country` | CEPII BACI, HS92, 2000 to latest year | about 220 countries | HS 4-digit products | exploratory and registered tables |
+| `exports_country` | CEPII BACI, HS92, 2000 to 2024 | 226 countries | 1,241 HS 4-digit products | exploratory and registered tables |
 | `employment_country` | ILOSTAT, 2008 to 2020 | 35 countries | 89 ISIC Rev.4 divisions | registered tables |
-| `employment_state`, `_district`, `_taluka` | Economic Census of India via SHRUG v2 | 2011 borders | 90 SHRIC industry groups | registered tables in `results/registered_india_nc/` (CC BY-NC-SA 4.0, as the source); exploratory tables are with the OSF files |
+| `employment_state`, `_district`, `_taluka` | Economic Census of India via SHRUG v2, 1990, 1998, 2005 and 2013 | 35 states, 628 districts, 5,881 talukas (2011 borders) | 90 SHRIC industry groups | registered tables in `results/registered_india_nc/` (CC BY-NC-SA 4.0, as the source); exploratory tables are with the OSF files |
+
+`employment_country` cannot rank methods: only 2 countries have a score in the registered test. Its source also has an error (Iran, 2008 to 2012), see [`docs/DATA_BREAKS.md`](DATA_BREAKS.md).
 
 ## 3. Methods to beat
 
@@ -221,7 +223,7 @@ Each model was tested on one machine, so this table does not say which model or 
 ### 9.3 The sealed run in numbers
 
 <!-- sealed-run-facts:start -->
-*The sealed run is finished. Numbers as of 2026-12-22 04:36 UTC, made by `tools/make_run_facts.py` from the bookkeeping in branch `sealed-run-state`. They describe the execution only; no result of the study is read.*
+*The sealed run is finished. Numbers as of 2026-12-22 09:14 UTC, made by `tools/make_run_facts.py` from the bookkeeping in branch `sealed-run-state`. They describe the execution only; no result of the study is read.*
 
 | Fact | Value |
 |---|---|

@@ -3,9 +3,12 @@
 **Author:** KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID 0009-0008-5261-043X
 
 ## Robustness checks and pages updated (2026-12-22, study code unchanged)
-- `docs/ROBUSTNESS.md` and PDF, `results/robustness/`, `results/robustness_india_nc/`: the robustness checks of plan section 4.5 for methods A and B. Method C follows when the two AI models have answered.
+- `docs/ROBUSTNESS.md` and PDF, `results/robustness/`, `results/robustness_india_nc/`: the robustness checks of plan section 4.5 for methods A, B and C. Only the two AI models for Indian talukas are still running.
+- New: `docs/DATA_BREAKS.md` and PDF, `results/data_breaks/`, `results/data_breaks_india_nc/`, `tools/data_breaks.py` (with a test): an error in the ILOSTAT job data, what it changes, and the same look at all other data. No registered answer changes; one robustness check is marked "not usable". `ISSUES.md` 25, `OSF_REGISTRATION.md` deviation 6.
+- `tools/sealed_inputs.py` (step 4b of `REPRODUCE.md`): ILOSTAT adds rows to its table often, so the exact file of the registered run can no longer be downloaded there. It is now kept on branch `sealed-run-result` (`inputs/ilostat/`), and the tool takes it from there (one more test, 43 in total). `ISSUES.md` 26.
+- The brief, the guide and the benchmark page give the exact number of places, products and tests; a test compares the number of tests on the pages with the real one.
 - `docs/RESULTS.md`: one table with every question and answer, one row per data group.
-- The 3-month routine labels a data group whose method failed a known-answer check instead of stopping (`tools/make_issue.py`, one more test, 41 in total). `OSF_REGISTRATION.md` deviation 5.
+- The 3-month routine labels a data group whose method failed a known-answer check instead of stopping (`tools/make_issue.py`, one more test). `OSF_REGISTRATION.md` deviation 5.
 - The live page and the world report say that the India lists look ahead to the next census (7 to 8 years later), not 5 years.
 - `REPRODUCE.md`: three ways to check or repeat the registered study, with the exact settings file and model weights.
 - Guide, impact page and PDF, project brief, model card, notice and licence pages brought up to date with the registered results.
