@@ -6,7 +6,7 @@ Plan section 4.5 of https://doi.org/10.17605/OSF.IO/CSDQ5. Tool: `tools/robustne
 - `answers/`: the answers of the two AI models, one file per job.
 - A file named `STOP` stops the rounds.
 
-**AI answers so far: 2,445 of 14,654.**
+**AI answers so far: 2,458 of 14,654.**
 
 | Check / data group / model | Answered |
 |---|---|
@@ -14,17 +14,17 @@ Plan section 4.5 of https://doi.org/10.17605/OSF.IO/CSDQ5. Tool: `tools/robustne
 | year_2012/exports_country/llama | 216 of 226 |
 | horizon_3/exports_country/qwen | 219 of 226 |
 | horizon_3/exports_country/llama | 215 of 226 |
-| candidate_0.25/exports_country/qwen | 205 of 226 |
+| candidate_0.25/exports_country/qwen | 209 of 226 |
 | candidate_0.25/exports_country/llama | 216 of 226 |
-| year_2012/employment_country/qwen | 31 of 35 |
+| year_2012/employment_country/qwen | 32 of 35 |
 | year_2012/employment_country/llama | 33 of 35 |
-| horizon_3/employment_country/qwen | 29 of 35 |
+| horizon_3/employment_country/qwen | 30 of 35 |
 | horizon_3/employment_country/llama | 33 of 35 |
-| candidate_0.25/employment_country/qwen | 28 of 35 |
+| candidate_0.25/employment_country/qwen | 30 of 35 |
 | candidate_0.25/employment_country/llama | 33 of 35 |
-| candidate_0.25/employment_state/qwen | 26 of 35 |
+| candidate_0.25/employment_state/qwen | 27 of 35 |
 | candidate_0.25/employment_state/llama | 33 of 35 |
-| candidate_0.25/employment_district/qwen | 409 of 628 |
+| candidate_0.25/employment_district/qwen | 413 of 628 |
 | candidate_0.25/employment_district/llama | 272 of 628 |
 | candidate_0.25/employment_taluka/qwen | 75 of 5881 |
 | candidate_0.25/employment_taluka/llama | 146 of 5881 |
