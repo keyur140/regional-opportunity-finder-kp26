@@ -9,6 +9,7 @@
 
     python tools/check_sources.py            # prints the result, exit code 0
     python tools/check_sources.py --update   # also writes the versions seen now into live/sources.json
+    python tools/check_sources.py --log      # also adds one row to the public log live/source_checks.csv
 
 Reads two public pages, sends no personal data:
     CEPII BACI page       -> newest "BACI_HS92_V<number>" file name
@@ -18,6 +19,7 @@ Prints "changed=true" when a source is newer than live/sources.json. It does not
 from __future__ import annotations
 
 import argparse
+import csv
 import datetime as dt
 import json
 import re
@@ -27,6 +29,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / "live" / "sources.json"
+LOG = ROOT / "live" / "source_checks.csv"
 BACI_URL = "https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37"
 SHRUG_URL = "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/DPESAK"
 
@@ -49,10 +52,11 @@ def shrug_version() -> str:
     return f"{v['versionNumber']}.{v['versionMinorNumber']}"
 
 
-def main() -> int:
+def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--update", action="store_true")
-    a = ap.parse_args()
+    ap.add_argument("--log", action="store_true")
+    a = ap.parse_args(argv)
     old = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
     now, errors = {}, []
     for key, fn in (("baci_hs92", baci_version), ("shrug_dataverse", shrug_version)):
@@ -70,6 +74,14 @@ def main() -> int:
     if a.update and not errors:
         STATE.write_text(json.dumps({"versions": now, "checked_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),
                                      "note": "Data source versions used by the newest sealed issue."}, indent=2) + "\n", encoding="utf-8")
+    if a.log:
+        first = not LOG.exists()
+        with open(LOG, "a", encoding="utf-8", newline="") as fh:
+            w = csv.writer(fh, lineterminator="\n")
+            if first:
+                w.writerow(["checked_utc", "baci_hs92", "shrug_dataverse", "newer_than_the_last_issue_used", "could_not_be_read"])
+            w.writerow([dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"), now.get("baci_hs92", ""), now.get("shrug_dataverse", ""),
+                        " ".join(changed) or "none", " ".join(e.split(":")[0] for e in errors) or "none"])
     return 0
 
 

@@ -3,7 +3,7 @@
 **Author:** KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab · ORCID https://orcid.org/0009-0008-5261-043X  
 *Conducted independently; not an official Brunel University London project.*
 
-**In easy words:** the plan for the test was written down and made public before the test years were opened. Nobody, including the author, can change it afterwards.
+**In easy words:** the plan for the test was written down and made public before the test years were opened. OSF keeps this version with its date, so anyone can compare the study with its plan.
 
 | What | Value |
 |---|---|
@@ -41,4 +41,4 @@ One exploratory run on early years only: countries 2002 to 2009, India 1990 and 
 
 ## Changes after registration
 
-Every change is listed in the deviations log in [`OSF_REGISTRATION.md`](https://github.com/keyur140/regional-opportunity-finder-kp26/blob/main/OSF_REGISTRATION.md). So far 6: a code fix, made before any sealed result was computed, so that each group is tested at its registered main year; the run on GitHub's free machines in parallel jobs; the final step, which ran twice because the files of its first run were lost; the robustness checks of plan section 4.5, which are computed after the registered results were known because the study code did not contain them; the 3-month routine, which now labels a data group whose method failed a known-answer check instead of stopping; and one robustness check (countries by jobs, main year 2012), which is not used because of an error in the source data.
+Every change is listed in the deviations log in [`OSF_REGISTRATION.md`](https://github.com/keyur140/regional-opportunity-finder-kp26/blob/main/OSF_REGISTRATION.md). So far 7: a code fix, made before any sealed result was computed, so that each group is tested at its registered main year; the run on GitHub's free machines in parallel jobs; the final step, which ran twice because the files of its first run were lost; the robustness checks of plan section 4.5, which are computed after the registered results were known because the study code did not contain them; the 3-month routine, which now labels a data group whose method failed a known-answer check instead of stopping; one robustness check (countries by jobs, main year 2012), which is not used because of an error in the source data; and the sealed live forecasts, which now also hold the scores of every candidate and get their own registration on OSF.

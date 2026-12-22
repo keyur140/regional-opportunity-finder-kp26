@@ -54,7 +54,7 @@ No look-ahead: B is trained only on earlier cutoffs whose outcome window ended o
 | Comparison | paired over places: mean difference, 95% range from 10,000 bootstrap resamples of places (seed 20261028), Wilcoxon signed-rank p-value, Holm correction |
 | Supported when | Holm-adjusted p < 0.05 **and** the mean difference is positive |
 
-## 5. Registered tests (registered on OSF, 14 December 2026, doi:10.17605/OSF.IO/CSDQ5; run once)
+## 5. Registered tests (registered on OSF, 14 December 2026, doi:10.17605/OSF.IO/CSDQ5; done 19 December 2026)
 
 | Hypothesis | Test | Primary year |
 |---|---|---|
@@ -68,7 +68,7 @@ Robustness, not confirmatory: primary year 2012; candidate threshold 0.25; horiz
 
 G1 metric code, G2 number checker, G3 planted signal, G4 shuffled answers, G5 flat scores, G6 AI known answer. A method that fails a gate is still reported in full but labelled "uninformative". Thresholds are in `config.yaml`, section `checks`.
 
-## 7. Scores so far (exploratory, countries, early years only)
+## 7. Scores of the exploratory run (countries, early years only)
 
 **Not the registered result.** Run `20261102T171906Z_real_7bd75ae9`, software 0.3.0, 222 or 223 countries per year. Every number below is copied from `results/exploratory_countries/`. Method C was not run in that run. "not run" means machine learning had too few past years to learn from.
 
@@ -218,7 +218,7 @@ Each model was tested on one machine, so this table does not say which model or 
 | The study code on that data: countries and India, methods R, A, B1, B2, B, 43 known-answer checks | 30 min 20 s | same run |
 | Sealing the issue and writing the world report | 7 s | same run |
 | Whole job | 35 min 24 s | same run |
-| Download of every input of the sealed run and check of 15 files against the registered SHA-256 | 21 min 59 s | run [49443886167](https://github.com/keyur140/regional-opportunity-finder-kp26/actions/runs/49443886167), 15 December 2026 |
+| Download of every input of the sealed run and check of 15 files against the registered SHA-256 | 21 min 8 s (whole job: 21 min 59 s) | run [49443886167](https://github.com/keyur140/regional-opportunity-finder-kp26/actions/runs/49443886167), 15 December 2026 |
 
 ### 9.3 The sealed run in numbers
 
@@ -229,7 +229,7 @@ Each model was tested on one machine, so this table does not say which model or 
 |---|---|
 | AI answers kept (one per task) | 24,533 (`llama3.1:8b` 6,825; `qwen2.5:7b-instruct` 17,708) |
 | Jobs in round 1 (round mode) | 17 jobs, 1,031 answers |
-| Lane jobs ended so far | 271 |
+| Lane jobs | 271 |
 | Pipeline time of those lane jobs | 828.9 hours on 4-CPU machines without a GPU |
 | AI calls that failed and were asked again later | 824 |
 | Lanes started again by the watchdog or by hand (job lost by GitHub) | 7 |

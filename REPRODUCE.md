@@ -17,7 +17,7 @@ Everything you need is inside this package. Nothing is hidden, nothing is random
 | LLM seed (`config.yaml` → `llm.seed`) | 20261028 |
 | LLM temperature | 0 |
 | Python hash seed | `PYTHONHASHSEED=0` |
-| Code fingerprint (SHA-256, same method as `manifest.json` → `code_sha256.combined`) | `447b479d709217462d5a6d2f37c4d3706282617326a17eec19c90b872e8e482a` |
+| Code fingerprint (SHA-256, same method as `manifest.json` → `code_sha256.combined`) | `7eb05e5fc98462a5cdfec4eb0d8bcbbd17270fbf045490da921ff6fe99b5af96` |
 | `config_confirmatory.yaml` SHA-256 (the registered settings) | `001b69259768fde478e027acd31610b9616ebb5699283f30023863d29dcec960` |
 | `config.yaml` SHA-256 (the demo settings) | `4559e782c5e3e4f579699a798597858658868f48ed8de9a63acea37c71037727` |
 | `requirements.txt` SHA-256 | `7f2c1857a07f8a055c2b140954fb3a17f5cdf373b815a33cdb9ed9026c3a3de7` |
@@ -83,7 +83,7 @@ To read the registered run in the web app, copy its folder and start the app:
 mkdir -p outputs/runs && cp -r sealed/20261219T060431Z_real_7d8cc83b outputs/runs/ && streamlit run app/streamlit_app.py
 ```
 
-**4b. Run the whole study again with the saved AI answers (1 hour 28 minutes in the registered run, plus the downloads).** The file `llm_cache.jsonl` holds all 24,533 answers of the two models, so the long AI step is not repeated.
+**4b. Run the whole study again with the saved AI answers (1 hour 28 minutes in the registered run, plus the downloads).** The file `llm_cache.jsonl` holds all saved answers of the two models (24,533 made before the final run, and 13 written plans that it asked again), so the long AI step is not repeated.
 
 ```bash
 python tools/sealed_inputs.py fetch --dir inputs          # downloads the data and checks each file against live/SEALED_INPUTS_SHA256.txt

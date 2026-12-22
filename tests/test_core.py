@@ -1242,6 +1242,7 @@ def test_live_issue_labels_groups_with_a_failed_check(tmp_path, monkeypatch):
     head = "gate,group,method,what,measured,expected,passed,meaning\nG1 metric code,all,all,x,1,1,True,m\n"
     checks = run / "checks/known_answer_checks.csv"
     monkeypatch.setattr(M, "ROOT", tmp_path)
+    monkeypatch.setattr(M, "complete_scores", lambda run: pd.DataFrame({"place_id": ["P1"]}))        # has its own test, below
     monkeypatch.setattr("sys.argv", ["make_issue.py", "--run-dir", str(run), "--issue", "2027-Q1"])
     checks.write_text(head.replace("True", "False"))
     assert M.main() == 1 and not (tmp_path / "live").exists()
@@ -1251,6 +1252,193 @@ def test_live_issue_labels_groups_with_a_failed_check(tmp_path, monkeypatch):
     assert groups["employment_state"]["failed_checks"] == ["G3 planted signal (B_ml)"]
     assert groups["exports_country"]["failed_checks"] == []            # method A does not make the lists
     assert M.main() == 1                                                # a sealed issue is never made again
+
+
+def test_sealed_issue_is_scored_later_like_the_history_test(tmp_path, monkeypatch, capsys):
+    """A live issue made with data up to 2007 and scored with the data of 2012 gets exactly the scores of the study's own
+    history test for 2007. It is not scored too early, not twice, and not when a sealed file has changed."""
+    import json
+    import shutil
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    import yaml
+
+    from rof.backtest import GroupData, run_group
+    from rof.opportunities import forecast_group
+    from rof.safety import SafetyPolicy
+
+    root = Path(__file__).resolve().parents[1]
+    monkeypatch.syspath_prepend(str(root / "tools"))
+    import all_candidates as A
+    import make_issue as M
+    import score_issue as S
+
+    cfg = yaml.safe_load((root / "config_confirmatory.yaml").read_text())
+    cfg["data"]["source"] = "synthetic"                                    # the demo safety rules, which hold back product P007
+    cfg["backtest"].update(extra_baselines=False, primary_cutoff=2007, first_cutoff=2007, last_cutoff=2007)
+    data = generate(seed=3, years=(2000, 2012), n_products=25, n_industries=2, n_capabilities=10)
+    data = data[(data["outcome"] == "exports") & (data["place_level"] == "country")]
+
+    def run_folder(last):
+        run, part = tmp_path / f"run{last}", data[data["year"] <= last]
+        for d in ("data", "forecast", "checks"):
+            (run / d).mkdir(parents=True)
+        part.to_csv(run / "data/prepared_exports_country.csv", index=False)
+        (run / "config_used.yaml").write_text(yaml.safe_dump(cfg))
+        shutil.copy(root / "safety/safety_policy.yaml", run / "safety_policy_used.yaml")
+        lists = forecast_group("exports_country", GroupData(part, cfg["features"]), cfg, None, A.NoRecord(),
+                               SafetyPolicy.load(run / "safety_policy_used.yaml", synthetic=True))
+        for name, t in zip(("opportunities", "strengths", "safety_exclusions_log"), lists):
+            t.to_csv(run / "forecast" / f"{name}.csv", index=False)
+        (run / "checks/known_answer_checks.csv").write_text("gate,group,method,passed\nG1 metric code,all,all,True\n")
+        (run / "manifest.json").write_text(json.dumps({"run_id": run.name, "config": {"data": {"source": "real"}, "run_type": "confirmatory"},
+                                                       "config_sha256": "c", "code_sha256": {"combined": "k"}, "author_name": "a", "author_orcid": "o"}))
+        (run / "SHA256SUMS.txt").write_text("")
+        return run
+
+    then, now = run_folder(2007), run_folder(2012)
+    for tool in (M, S):
+        monkeypatch.setattr(tool, "ROOT", tmp_path)
+    monkeypatch.setattr("sys.argv", ["make_issue.py", "--run-dir", str(then), "--issue", "2008-Q1"])
+    lists = pd.read_csv(then / "forecast/opportunities.csv")
+    lists.assign(ml_prob=lists["ml_prob"] + 1e-6).to_csv(then / "forecast/opportunities.csv", index=False)
+    with pytest.raises(SystemExit, match="ml_prob differs"):               # a table that is not the run's forecast is never sealed
+        M.main()
+    assert not (tmp_path / "live").exists()
+    lists.assign(method_used="C_some-model").to_csv(then / "forecast/opportunities.csv", index=False)
+    assert M.main() == 1 and not (tmp_path / "live").exists()              # lists of an AI model could not be scored later
+    lists.to_csv(then / "forecast/opportunities.csv", index=False)
+    assert M.main() == 0
+    issue = tmp_path / "live/issues/2008-Q1"
+    every = pd.read_csv(issue / S.CANDIDATES)
+    assert len(every) > len(lists) and set(every.loc[every["safety_level"] == 1, "activity_id"]) == {"P007"}
+    assert "P007" not in set(pd.read_csv(issue / "countries/opportunities.csv")["activity_id"])
+
+    capsys.readouterr()
+    assert S.main(["--run-dir", str(then)]) == 0 and "not due" in capsys.readouterr().out
+    seal = (issue / "SHA256SUMS.txt").read_text()
+    (issue / "countries/strengths.csv").write_text("changed")
+    with pytest.raises(SystemExit, match="not the sealed file"):
+        S.main(["--run-dir", str(now)])
+    pd.read_csv(then / "forecast/strengths.csv")[M.STR_COLS].to_csv(issue / "countries/strengths.csv", index=False, lineterminator="\n")
+    assert S.main(["--run-dir", str(now)]) == 0 and "1 issue(s) scored" in capsys.readouterr().out
+    assert S.main(["--run-dir", str(now)]) == 0 and "already scored" in capsys.readouterr().out
+    assert (issue / "SHA256SUMS.txt").read_text() == seal
+
+    history, _ = run_group("exports_country", GroupData(data, cfg["features"]), cfg, {}, now, SimpleNamespace(stage=lambda *a, **k: None, add_output=lambda *a: None))
+    history = history.set_index(["place_id", "method"]).sort_index()
+    mine = pd.read_csv(tmp_path / "live/scores/2008-Q1_per_country.csv").set_index(["place_id", "method"]).sort_index()
+    assert list(mine.index) == list(history.index) and history["auc"].notna().sum() > 30
+    for c in ("auc", "ap", "p_at_10", "n", "positives"):
+        assert np.allclose(mine[c].astype(float), history[c].astype(float), atol=1e-12, equal_nan=True), c
+    result = json.loads((tmp_path / "live/scores/2008-Q1.json").read_text())
+    assert result["outcome_years"] == [2011, 2012] and result["left_out_not_in_new_data"] == 0
+    assert result["mean"]["B_ml"]["auc"] == round(history["auc"].xs("B_ml", level="method").mean(), 4)
+
+
+def test_issue_records_register_a_plan_once(tmp_path, monkeypatch, capsys):
+    """The OSF registration of a counted issue, against a stand-in for OSF: nothing goes out without the author's
+    confirmation, for a practice issue, for a changed file or when the outcome years have begun; no issue goes out twice."""
+    import datetime as dt
+    import hashlib
+    import json
+    from pathlib import Path
+
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "tools"))
+    import issue_records as R
+
+    year = dt.datetime.now(dt.timezone.utc).year - 2                       # newest data year; the outcome is 5 years later
+
+    def seal(name, kind="COUNTED", data_year=year):
+        folder = tmp_path / "live/issues" / name
+        for d in ("countries", "run-record", "report"):
+            (folder / d).mkdir(parents=True, exist_ok=True)
+        (folder / R.CANDIDATES).write_bytes(b"table")
+        (folder / "report/WORLD_REPORT.pdf").write_bytes(b"text")
+        (folder / "run-record/known_answer_checks.csv").write_text("gate,passed\nG1,True\nG3,False\n")
+        (folder / "ISSUE_MANIFEST.json").write_text(json.dumps({
+            "issue": name, "kind": kind, "horizon_years": 5, "code_sha256": "k" * 64, "config_sha256": "c" * 64, "made_from_run": "run1",
+            "run_manifest_sha256": "m" * 64, "run_sha256sums_sha256": "s" * 64,
+            "groups": {"exports_country": {"places": 226, "data_year": data_year, "all_candidates": 226469, "failed_checks": []},
+                       "employment_state": {"places": 35, "data_year": 2013, "failed_checks": ["G3 planted signal (B_ml)"]}}}))
+        sums = "".join(f"{hashlib.sha256((folder / n).read_bytes()).hexdigest()}  {n}\n" for n in ("ISSUE_MANIFEST.json", R.CANDIDATES))
+        (folder / "SHA256SUMS.txt").write_text(sums)
+        (folder / "ISSUE_ROOT.txt").write_text(f"{kind}\nissue {name}\nroot {hashlib.sha256(sums.encode()).hexdigest()}\n")
+        return folder
+
+    class OSF:
+        """Keeps what a client sends, as the real service does."""
+        def __init__(self):
+            self.sent, self.drafts, self.public, self.files, self.spoil = [], {}, [], [], False
+
+        def __call__(self, method, path, body=None):
+            body = json.loads(json.dumps(body))                            # the service gets a copy, not the tool's own object
+            if method != "GET":
+                self.sent.append((method, path))
+            if path.startswith("/users/me/registrations"):
+                return {"data": self.public, "links": {"next": None}}
+            if path.startswith("/users/me/draft_registrations"):
+                return {"data": list(self.drafts.values()), "links": {"next": None}}
+            if path == "/draft_registrations/":
+                assert body["data"]["attributes"] == {"acceptable_use_confirmed": True}
+                self.drafts["d1"] = {"id": "d1", "attributes": {}, "relationships": {"branched_from": {"links": {"related": {"href": "https://api/v2/nodes/n1/"}}}}}
+                return {"data": self.drafts["d1"]}
+            if path == "/registrations/":
+                draft = self.drafts.pop(body["data"]["attributes"]["draft_registration"])
+                self.public.append({"id": "reg01", "attributes": {**draft["attributes"], "withdrawn": False, "date_registered": "2027-04-05T08:00:00.123"}})
+                return {"data": self.public[-1]}
+            if method == "PATCH":
+                self.drafts["d1"]["attributes"].update(body["data"]["attributes"])
+                if self.spoil:
+                    self.drafts["d1"]["attributes"]["registration_responses"][R.SUMMARY] += "."
+            return {"data": self.drafts.get("d1")}
+
+    osf = OSF()
+    monkeypatch.setattr(R, "ROOT", tmp_path)
+    monkeypatch.setattr(R, "call", osf)
+    monkeypatch.setattr(R.osf_upload, "ensure_folder", lambda node, parent, name: f"{parent}{name}/")
+    monkeypatch.setattr(R.osf_upload, "upload_file", lambda node, folder, f: osf.files.append(folder + f.name) or {"sha256": "x"})
+    issue = seal("2027-Q2")
+    text = R.plan_text(R.facts(issue))
+    root = (issue / "ISSUE_ROOT.txt").read_text().split()[-1]
+    for words in ("This registration is the plan for one check", "226 countries", f"average over {year + 4} and {year + 5}", "226,469 pairs", root,
+                  "1 of 2 passed", "G3 planted signal (B_ml) in the group employment_state", "35 states"):
+        assert words in text, words
+    assert root in R.notes(R.facts(issue))
+
+    def refused(words, *command):
+        before = len(osf.sent)
+        with pytest.raises(SystemExit, match=words):
+            R.main(["osf", *command])
+        assert len(osf.sent) == before
+
+    refused("has not confirmed", str(issue), "--submit")
+    (tmp_path / "live/OSF_STATEMENT.json").write_text(json.dumps({"statement": R.STATEMENT, "issues": ["2027-Q2"]}))
+    refused("has not confirmed", str(seal("2028-Q2")), "--submit")         # confirmed for the first issue only
+    refused("practice issue", str(seal("2026-Q4", kind="PRACTICE (never counted or scored)")), "--submit")
+    refused("have begun", str(seal("2021-Q1", data_year=year - 3)), "--submit")
+    osf.spoil = True
+    with pytest.raises(SystemExit, match="word for word"):                 # OSF kept other words: the draft is not made public
+        R.main(["osf", str(issue), "--submit"])
+    osf.spoil = False
+    assert not osf.public and "osf" not in R.record(issue)
+    osf.files.clear()
+    assert R.main(["osf", str(issue), "--draft"]) == 0 and not osf.public
+    assert sorted(osf.files) == ["/ISSUE_MANIFEST.json", "/ISSUE_ROOT.txt", "/SHA256SUMS.txt", "/countries/all_candidates.csv.gz", "/run-record/known_answer_checks.csv"]
+    assert R.main(["osf", str(issue), "--submit"]) == 0
+    assert [p for m, p in osf.sent if m == "POST"] == ["/draft_registrations/", "/registrations/"]       # one draft, one registration
+    assert R.record(issue)["osf"] == {"registration": "reg01", "url": "https://osf.io/reg01/", "registered_utc": "2027-04-05T08:00:00"}
+    R.record_file(issue).unlink()                                          # the record is lost: OSF is asked, and nothing is sent again
+    capsys.readouterr()
+    sent = len(osf.sent)
+    assert R.main(["osf", str(issue), "--submit"]) == 0 and "registered already" in capsys.readouterr().out
+    assert len(osf.sent) == sent and R.record(issue)["osf"]["registration"] == "reg01"
+    R.main(["add-release", str(issue)])
+    assert R.main(["missing", "osf"]) == 0 and "2027-Q2" not in capsys.readouterr().out
+    assert R.sealed_files(issue) and R.record(issue)["release"]["tag"] == "live-2027-Q2"
+    (issue / R.CANDIDATES).write_bytes(b"other table")
+    refused("not the sealed file", str(issue), "--submit")
 
 
 def test_plan_units_finds_wrong_units():

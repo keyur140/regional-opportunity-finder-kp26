@@ -145,7 +145,7 @@ After the registered test, a second program calculated the whole test again from
 
 ### 2.6 What is registered and what is not
 
-The plan fixes the main test in advance: cutoff year 2015 for countries (and 2012 as a second), census 2005 to 2013 for India. The plan was registered and made public on OSF on 14 December 2026 (https://doi.org/10.17605/OSF.IO/CSDQ5), before any outcome of these years was opened. The registered test ran from 14 to 19 December 2026; its results are in [`docs/RESULTS.md`](RESULTS.md). A second country group (jobs by industry, ILOSTAT, 35 countries) is tested at 2015 too.
+The plan fixes the main test in advance: cutoff year 2015 for countries (2012 only as a robustness check), census 2005 to 2013 for India. The plan was registered and made public on OSF on 14 December 2026 (https://doi.org/10.17605/OSF.IO/CSDQ5), before any outcome of these years was opened. The registered test ran from 15 to 19 December 2026; its results are in [`docs/RESULTS.md`](RESULTS.md). A second country group (jobs by industry, ILOSTAT, 35 countries) is tested at 2015 too.
 
 ![What the registered test checks: data years, main 'today' year and outcome years for each source.](img/registered_test.png)
 
@@ -179,7 +179,7 @@ certutil -hashfile README.md SHA256                       # Windows; compare wit
 
 ### 3.4 The live routine
 
-Every 3 months a GitHub workflow checks the data sources. If one changed, it downloads the data, runs the code, stops if a known-answer check of the scoring code fails, seals a new issue, writes the world report and rebuilds the live page. When the method failed a check in one data group only, the lists of that group carry a label. Rules: `docs/LIVE_PROTOCOL.md`.
+Every 3 months a GitHub workflow checks the data sources. If one changed, it downloads the data, runs the code, stops if a known-answer check of the scoring code fails, seals a new issue, writes the world report, registers the issue on OSF, makes a GitHub release of it (Zenodo gives it a DOI) and rebuilds the live page. When the method failed a check in one data group only, the lists of that group carry a label. Rules: `docs/LIVE_PROTOCOL.md`.
 
 ### 3.5 Where everything is
 
@@ -201,7 +201,7 @@ Every 3 months a GitHub workflow checks the data sources. If one changed, it dow
 
 | Word | Meaning |
 |---|---|
-| Activity | An export product (countries) or an industry (India) |
+| Activity | An export product, or an industry by jobs |
 | AUC | A ranking score: 0.5 is guessing, 1 is perfect |
 | Baseline | A simpler method used for comparison |
 | Cutoff / 'today' year | The last year the method is allowed to see |
@@ -231,4 +231,4 @@ Every 3 months a GitHub workflow checks the data sources. If one changed, it dow
 - Hidalgo, Klinger, Barabási, Hausmann (2007). The product space conditions the development of nations. *Science* 317.
 - Hidalgo, Hausmann (2009). The building blocks of economic complexity. *PNAS* 106.
 - Gaulier, Zignago (2010). BACI: international trade database at the product level. CEPII working paper 2010-23.
-- Asher, Lunt, Matsuura, Novosad (2021). Development research at high geographic resolution: SHRUG. *World Bank Economic Review* 35.
+- Asher, Lunt, Matsuura, Novosad (2021). Development research at high geographic resolution: an analysis of night-lights, firms, and poverty in India using the SHRUG open data platform. *World Bank Economic Review* 35.

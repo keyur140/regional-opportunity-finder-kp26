@@ -67,7 +67,7 @@ def block(f: dict) -> list[str]:
          f"| AI answers kept (one per task) | {f['answers']:,} ("
          + "; ".join(f"`{m}` {n:,}" for m, n in f["by_model"].items()) + ") |",
          f"| Jobs in round 1 (round mode) | {f['round_jobs']} jobs, {f['round_answers']:,} answers |",
-         f"| Lane jobs ended so far | {f['lane_jobs']} |",
+         f"| Lane jobs{'' if done else ' ended so far'} | {f['lane_jobs']} |",
          f"| Pipeline time of those lane jobs | {f['lane_hours']:,.1f} hours on 4-CPU machines without a GPU |",
          f"| AI calls that failed and were asked again later | {f['failed_calls']:,} |",
          f"| Lanes started again by the watchdog or by hand (job lost by GitHub) | {f['restarted_lanes']} |", ""]

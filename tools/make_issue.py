@@ -11,9 +11,12 @@
 
 Writes live/practice/<issue>/ (or live/issues/<issue>/ without --practice):
     countries/opportunities.csv, countries/strengths.csv           CC BY 4.0
+    countries/all_candidates.csv.gz                                CC BY 4.0 (every candidate with its scores)
     india-CC-BY-NC-SA/{states,districts,talukas}_*.csv(.gz)        CC BY-NC-SA 4.0 (SHRUG source data)
     ISSUE_MANIFEST.json, SHA256SUMS.txt, ISSUE_ROOT.txt
-Nothing is computed here: rows are copied from the run's forecast files. A sealed issue is never made again.
+The lists are copied from the run's forecast files without a change. They hold the 10 best products of each place. The
+later score of the country lists needs every candidate, so tools/all_candidates.py adds the complete table: the study's
+own forecast function on the run's data, checked against the run's lists. A sealed issue is never made again.
 
 Known-answer checks (plan, section 4.8): when a check that affects every method failed (G1, G2), no issue is sealed. When
 the method behind the lists failed a check in one data group, the lists of that group are sealed with this fact written
@@ -30,6 +33,8 @@ import sys
 from pathlib import Path
 
 import pandas as pd
+
+from all_candidates import complete_scores
 
 ROOT = Path(__file__).resolve().parents[1]
 OPP_COLS = ["place_id", "place_name", "parent_id", "continent", "rank", "rank_all", "activity_id", "activity_name",
@@ -92,11 +97,18 @@ def main() -> int:
     stg = pd.read_csv(run / "forecast" / "strengths.csv", low_memory=False)
     groups = {}
     c = opp[opp.group == "exports_country"]
+    if not a.practice and set(c["method_used"]) - {"B_ml"}:
+        print("An AI model re-ordered these country lists. The complete table holds the scores of methods A and B only, so the "
+              "lists could not be scored later. No counted issue is sealed; make the run without an AI model, as the 3-month routine does.")
+        return 1
     if len(c):
+        every = complete_scores(run)                                         # stops here, before a file is written, if it is not the run's forecast
+        write_csv(every, out / "countries" / "all_candidates.csv.gz")
         write_csv(c[OPP_COLS], out / "countries" / "opportunities.csv")
         write_csv(stg[stg.group == "exports_country"][STR_COLS], out / "countries" / "strengths.csv")
         groups["exports_country"] = {"places": int(c.place_id.nunique()), "data_year": int(c.data_year.max()),
-                                     "licence": "CC BY 4.0", "source": "CEPII BACI", "looks_ahead": "5 years", "failed_checks": failed(c, "exports_country")}
+                                     "licence": "CC BY 4.0", "source": "CEPII BACI", "looks_ahead": "5 years", "failed_checks": failed(c, "exports_country"),
+                                     "all_candidates": len(every)}
     if not a.no_india:
         for g, name in INDIA.items():
             d = opp[opp.group == g]
@@ -124,7 +136,8 @@ def main() -> int:
         "run_sha256sums_sha256": sha256_bytes((run / "SHA256SUMS.txt").read_bytes()),
         "author_name": man["author_name"], "author_orcid": man["author_orcid"],
         "publisher": "KP26 Research Lab (independent; not a registered company)",
-        "note": "Rows are copied unchanged from the run's forecast files. Safety level 1 activities are not listed; see the run's safety_exclusions_log.csv.",
+        "note": "The lists are copied unchanged from the run's forecast files. Safety level 1 activities are not in the lists. countries/all_candidates.csv.gz "
+                "holds every candidate with the scores of methods A and B, because the later score counts them all; level 1 is marked there.",
     }
     (out / "ISSUE_MANIFEST.json").write_text(json.dumps(issue, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     files = sorted(p for p in out.rglob("*") if p.is_file())

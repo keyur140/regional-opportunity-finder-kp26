@@ -14,7 +14,7 @@ All data are free and public. No personal data. No human participants.
 
 ## Rules fixed before registration
 
-- **ILOSTAT:** only countries with data in every year 2008 to 2020 are used (35 countries; 28 are in Europe). A missing year would look like "no jobs". 2,339 missing industry-year values inside these countries are filled: by a straight line between two reported years, or with the nearest reported year at the start and end.
+- **ILOSTAT:** only countries with data in every year 2008 to 2020 are used (35 countries; 28 are in Europe, counting Cyprus). A missing year would look like "no jobs". 2,339 missing industry-year values inside these countries are filled: by a straight line between two reported years, or with the nearest reported year at the start and end.
 - **DGCI&S:** the series is too short for the history test, so it is never tested. The state is the one the exporter wrote on the shipping bill; DGCI&S does not check it. Rows with an unspecified state are dropped. Its [data policy](https://ftddp.dgciskol.gov.in/dgcis/resources/pdfs/Data_dissemination_policy.pdf) does not allow others to publish the table, so everyone downloads it from DGCI&S.
 - **SHRUG:** every table made from it carries the non-commercial licence CC BY-NC-SA 4.0.
 - The SHA-256 of every input file is written in each run manifest.

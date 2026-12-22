@@ -1,0 +1,123 @@
+# Regional Opportunity Finder: permanent public records of every counted live issue (docs/LIVE_PROTOCOL.md).
+# Author: KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent). ORCID 0009-0008-5261-043X.
+#
+# For every counted issue in live/issues/ that does not have them yet, this makes
+#   1. a GitHub release (live-<issue>) with the sealed files; Zenodo, which is connected to the repository, saves the
+#      repository of every release and gives it a DOI;
+#   2. its own public registration on OSF (tools/issue_records.py), written as the plan for checking that forecast.
+# Then it writes both links next to the issue. The sealed files are never changed, and nothing is made twice.
+# The 3-month routine calls this workflow. Started by hand it only checks the settings, unless "write" is ticked.
+# Needs the repository secret OSF_TOKEN (osf.io, Settings, Personal access tokens, scope osf.full_write) and
+# live/OSF_STATEMENT.json, which shows that the author has confirmed OSF's statement. Without them the issue is still sealed
+# and released, and the workflow ends with an error, so that GitHub sends the author an email.
+name: live-records
+
+on:
+  workflow_dispatch:
+    inputs:
+      write:
+        description: "Make the missing releases and OSF registrations (off = only check the settings)"
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      write:
+        type: boolean
+        default: false
+    secrets:
+      OSF_TOKEN:
+        required: false
+    outputs:
+      changed:
+        description: "true when a record was added"
+        value: ${{ jobs.records.outputs.changed }}
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash    # stops at the first error, also in a command whose output goes through "tee"
+
+jobs:
+  records:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install (pinned versions)
+        run: pip install -r requirements.txt
+
+      - name: Check the settings and what is missing
+        env:
+          OSF_TOKEN: ${{ secrets.OSF_TOKEN }}
+        run: |
+          python tools/issue_records.py check | tee check.txt
+          { echo '### Permanent records'; echo '```'; cat check.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          rm check.txt
+
+      - name: GitHub release of each counted issue
+        id: release
+        if: inputs.write
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python tools/issue_records.py missing release | while read -r issue; do
+            [ -n "$issue" ] || continue
+            tag="live-$issue"; d="live/issues/$issue"
+            if ! gh release view "$tag" > /dev/null 2>&1; then
+              python tools/issue_records.py notes "$d" > /tmp/notes.md
+              (cd live/issues && zip -q -r -X "/tmp/$tag.zip" "$issue")
+              (cd /tmp && sha256sum "$tag.zip" > "$tag.zip.sha256")
+              gh release create "$tag" --target "$(git rev-parse HEAD)" --title "Live forecast $issue" --notes-file /tmp/notes.md \
+                "/tmp/$tag.zip" "/tmp/$tag.zip.sha256" "$d/ISSUE_ROOT.txt" "$d/SHA256SUMS.txt" "$d/report/WORLD_REPORT.pdf"
+            fi
+            python tools/issue_records.py add-release "$d"
+          done
+
+      - name: OSF registration of each counted issue
+        id: osf
+        if: inputs.write
+        continue-on-error: true
+        env:
+          OSF_TOKEN: ${{ secrets.OSF_TOKEN }}
+        run: |
+          python tools/issue_records.py missing osf > /tmp/todo.txt
+          failed=""
+          while read -r issue; do
+            [ -n "$issue" ] || continue
+            python tools/issue_records.py osf "live/issues/$issue" --submit || failed="$failed $issue"
+          done < /tmp/todo.txt
+          [ -z "$failed" ] || { echo "not registered:$failed"; exit 1; }
+
+      - name: Commit the records
+        id: commit
+        if: inputs.write
+        run: |
+          if [ -d live/issues ]; then git add live/issues; fi
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; echo "Nothing to add."; exit 0; fi
+          python tools/make_release.py
+          sha256sum -c --quiet SHA256SUMS.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add SHA256SUMS.txt REPRODUCE.md
+          git commit -q -m "Permanent records of the live issues (GitHub release, OSF registration)"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Say it loudly when a record is missing
+        if: steps.release.outcome == 'failure' || steps.osf.outcome == 'failure'
+        run: |
+          echo "::error::A counted issue is sealed, but a record is missing (GitHub release: ${{ steps.release.outcome }}, OSF registration: ${{ steps.osf.outcome }}). See the steps above; then start this workflow again with 'write' ticked."
+          exit 1

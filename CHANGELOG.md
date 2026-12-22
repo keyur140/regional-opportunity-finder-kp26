@@ -15,7 +15,10 @@
 - The web app opens every level of the registered run, also Indian districts and talukas (one more test). `ISSUES.md` 30.
 - The "most common" list of the live page follows the chosen level (countries, Indian states, districts, talukas).
 - `NOTICE.md`: the licence of the model Qwen2.5 7B Instruct is the Apache License 2.0 (before: "Qwen licence"). The notes on Indian trade data (DGCI&S) also name the saved AI questions and answers.
-- 47 tests in total.
+- Live forecasts: every counted issue gets its own GitHub release, to which Zenodo gives a DOI, and its own registration on OSF, written as the plan for checking that forecast (new: `tools/issue_records.py`, workflow `live-records`; links in the ledger of the live page). `docs/LIVE_PROTOCOL.md` rule 10.
+- A sealed country issue now holds the scores of every candidate, not only the 10 best products, and a tool scores each counted issue once when its outcome is in the data (new: `tools/all_candidates.py`, `tools/score_issue.py`; tested on the past). `ISSUES.md` 31, `OSF_REGISTRATION.md` deviation 7.
+- New workflow `live-watch`: a monthly look at the data sources, written into `live/source_checks.csv`. It also keeps the 3-month routine alive: GitHub switches off schedules after 60 quiet days. `ISSUES.md` 32.
+- 49 tests in total.
 - The brief, the guide and the benchmark page give the exact number of places, products and tests; a test compares the number of tests on the pages with the real one.
 - `docs/RESULTS.md`: one table with every question and answer, one row per data group.
 - The 3-month routine labels a data group whose method failed a known-answer check instead of stopping (`tools/make_issue.py`, one more test). `OSF_REGISTRATION.md` deviation 5.

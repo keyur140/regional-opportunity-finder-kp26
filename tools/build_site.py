@@ -64,7 +64,8 @@ def place_records(opp: pd.DataFrame, stg: pd.DataFrame) -> dict:
 
 
 def ledger() -> list[dict]:
-    """Every sealed issue in the repository (practice and counted), newest first, with its seal and scoring status.
+    """Every sealed issue in the repository (practice and counted), newest first, with its seal, scoring status and the
+    links to its permanent records (<issue>_records.json next to the sealed folder, written by tools/issue_records.py).
     Scores are read from live/scores/<issue>.json when that file exists; nothing is computed here."""
     rows = []
     for kind_dir, counted in (("issues", True), ("practice", False)):
@@ -78,6 +79,8 @@ def ledger() -> list[dict]:
             cy = (g.get("exports_country") or {}).get("data_year")
             sf = ROOT / "live" / "scores" / f"{man['issue']}.json"
             score = json.loads(sf.read_text(encoding="utf-8")) if sf.exists() else None
+            rf = d.parent / f"{d.name}_records.json"
+            kept = json.loads(rf.read_text(encoding="utf-8")) if rf.exists() else {}
             if not counted:
                 status = "Practice: never scored"
             elif score:
@@ -88,7 +91,7 @@ def ledger() -> list[dict]:
                          "country_year": cy, "india_year": (g.get("employment_state") or {}).get("data_year"),
                          "places": int(sum(v.get("places", 0) for v in g.values())), "run": man.get("made_from_run"),
                          "software": man.get("software_version"), "methods": man.get("method_used"), "root": root,
-                         "folder": f"live/{kind_dir}/{d.name}"})
+                         "folder": f"live/{kind_dir}/{d.name}", "records": {k: kept[k]["url"] for k in ("osf", "release") if k in kept}})
     return sorted(rows, key=lambda r: (r["issue"], r["counted"]), reverse=True)
 
 

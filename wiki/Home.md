@@ -27,11 +27,11 @@ flowchart LR
     F --> G["Sealed with SHA-256"]
 ```
 
-## Status (facts, 21 December 2026)
+## Status (facts, 22 December 2026)
 
 | What | Value |
 |---|---|
-| Software | version 0.5.0, 47 automatic tests pass |
+| Software | version 0.5.0, 49 automatic tests pass |
 | Preregistration | registered and public on OSF: https://doi.org/10.17605/OSF.IO/CSDQ5 |
 | Registered test | done: run on 15 to 19 December 2026 ([results](https://github.com/keyur140/regional-opportunity-finder-kp26/blob/main/docs/RESULTS.md)) |
 | Answers of the registered test | 25 comparisons: 4 supported, 13 not supported, 6 uninformative, 2 not testable. See [[Results so far]] |

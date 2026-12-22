@@ -5,10 +5,14 @@
 #   1. looks at the two public data sources (tools/check_sources.py);
 #   2. stops if no source has a newer version than the last sealed issue used, so nothing is published without new data;
 #   3. otherwise downloads the data (tools/fetch_data.py) and runs the study code on it;
-#   4. stops if a known-answer check of the scoring code fails (G1, G2: they affect every method);
-#   5. seals the new issue (tools/make_issue.py) and writes its world report (tools/make_world_report.py). When the
+#   4. scores every counted issue whose outcome year is now in the data, once (tools/score_issue.py);
+#   5. stops if a known-answer check of the scoring code fails (G1, G2: they affect every method);
+#   6. seals the new issue (tools/make_issue.py) and writes its world report (tools/make_world_report.py). When the
 #      method failed a check in one data group only, that group is sealed with a label (plan, section 4.8);
-#   6. commits the issue and rebuilds the live page.
+#   7. commits the issue;
+#   8. makes its permanent records (workflow live-records): a GitHub release, to which Zenodo gives a DOI, and its own
+#      registration on OSF. An earlier issue that lacks a record gets it now;
+#   9. rebuilds the live page.
 # Before OSF registration (no file live/REGISTERED.json) the run uses config_exploratory.yaml, which keeps the
 # registered test years sealed, and the issue is a PRACTICE issue. After registration, live/REGISTERED.json names
 # the registered configuration and issues are counted. A sealed issue is never made again or changed.
@@ -66,7 +70,9 @@ jobs:
           python tools/check_sources.py | tee check.txt
           grep -E '^(changed|check_failed)=' check.txt >> "$GITHUB_OUTPUT"
           { echo '### Data sources'; echo '```'; cat check.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          if grep -q '^check_failed=true' check.txt; then
+          failed="$(grep -c '^check_failed=true' check.txt || true)"
+          rm check.txt    # else it would get a line in SHA256SUMS.txt without being in the repository
+          if [ "$failed" != "0" ]; then
             echo "::error::A data source page could not be read. The retry on the 15th, or a manual run, will try again."
             exit 1
           fi
@@ -122,6 +128,11 @@ jobs:
               print(f"- failed: {r.gate}, {r.group}, {r.method}: measured {r.measured}, needed {r.expected}")
           PY
 
+      - name: Score the counted issues that are due (the first one about 5 years after it was sealed)
+        if: steps.plan.outputs.go == 'true'
+        shell: bash    # stops at an error, also when the output goes through "tee"
+        run: python tools/score_issue.py --run-dir "${{ steps.study.outputs.run_dir }}" | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Seal the issue and write the world report
         if: steps.plan.outputs.go == 'true'
         run: |
@@ -156,9 +167,20 @@ jobs:
           git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:main
           echo "published=true" >> "$GITHUB_OUTPUT"
 
-  site:
+  records:
     needs: run
-    if: needs.run.outputs.published == 'true'
+    if: ${{ !cancelled() && (github.event_name == 'schedule' || inputs.publish) }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/live-records.yml
+    with:
+      write: true
+    secrets:
+      OSF_TOKEN: ${{ secrets.OSF_TOKEN }}
+
+  site:
+    needs: [run, records]
+    if: ${{ !cancelled() && (needs.run.outputs.published == 'true' || needs.records.outputs.changed == 'true') }}
     permissions:
       contents: write
     uses: ./.github/workflows/live-site.yml
