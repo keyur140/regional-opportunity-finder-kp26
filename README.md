@@ -6,7 +6,7 @@ Plan section 4.5 of https://doi.org/10.17605/OSF.IO/CSDQ5. Tool: `tools/robustne
 - `answers/`: the answers of the two AI models, one file per job.
 - A file named `STOP` stops the rounds.
 
-**AI answers so far: 1,889 of 14,654.**
+**AI answers so far: 1,898 of 14,654.**
 
 | Check / data group / model | Answered |
 |---|---|
@@ -19,9 +19,9 @@ Plan section 4.5 of https://doi.org/10.17605/OSF.IO/CSDQ5. Tool: `tools/robustne
 | year_2012/employment_country/qwen | 25 of 35 |
 | year_2012/employment_country/llama | 30 of 35 |
 | horizon_3/employment_country/qwen | 25 of 35 |
-| horizon_3/employment_country/llama | 26 of 35 |
+| horizon_3/employment_country/llama | 31 of 35 |
 | candidate_0.25/employment_country/qwen | 25 of 35 |
-| candidate_0.25/employment_country/llama | 19 of 35 |
+| candidate_0.25/employment_country/llama | 23 of 35 |
 | candidate_0.25/employment_state/qwen | 25 of 35 |
 | candidate_0.25/employment_state/llama | 13 of 35 |
 | candidate_0.25/employment_district/qwen | 306 of 628 |
