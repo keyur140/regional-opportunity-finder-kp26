@@ -32,7 +32,7 @@
 |---|---|---|
 | 5 January, April, July, October, 06:00 UTC (retry on the 15th) | `live-quarterly` workflow runs `tools/check_sources.py` | automatic |
 | Nothing changed | nothing is run and nothing is published | - |
-| A source has a newer version than `live/sources.json` | the same workflow downloads the data (`tools/fetch_data.py`), runs the code, checks every fingerprint of the run, stops if a known-answer check failed, seals the issue, writes the world report, commits it and rebuilds the live page | automatic |
+| A source has a newer version than `live/sources.json` | the same workflow downloads the data (`tools/fetch_data.py`), runs the code, checks every fingerprint of the run, stops if a known-answer check of the scoring code failed (rule 9), seals the issue, writes the world report, commits it and rebuilds the live page | automatic |
 | Any step fails | nothing is published; GitHub emails the author; the files of the failed attempt are not committed | automatic |
 
 Which configuration runs: the file `live/REGISTERED.json` (added on 14 December 2026) names the registered configuration, `config_confirmatory.yaml`, so issues are counted. Without that file the run would use `config_exploratory.yaml` and make a practice issue.
@@ -45,8 +45,8 @@ So about one new country issue per year is expected, and India lists stay the sa
 ## Making an issue by hand (the same steps the workflow runs)
 
 ```
-python tools/fetch_data.py                                               # download BACI and SHRUG
-python -m rof run --config config.yaml                                   # the real run (registered configuration)
+python tools/fetch_data.py                                               # download BACI, SHRUG, ILOSTAT and DGCI&S
+python -m rof run --config config_confirmatory.yaml                      # the real run (registered configuration)
 python tools/make_issue.py --run-dir outputs/runs/<run id> --issue 2027-Q1   # add --practice before registration
 python tools/make_world_report.py --issue-dir live/issues/2027-Q1
 python tools/check_sources.py --update                                   # records the source versions used
@@ -68,6 +68,7 @@ python tools/build_site.py --issue-dir live/issues/2027-Q1 --out site    # optio
 6. **Safety.** Level 1 activities are not listed. Level 2 activities keep their true rank and show a warning. Scores are never altered.
 7. **Licences.** Country files: CC BY 4.0. Files in `india-CC-BY-NC-SA/`: CC BY-NC-SA 4.0 (SHRUG source). The paid commercial licence does not cover the India files.
 8. **Mistakes.** A wrong issue is not edited. It is marked withdrawn in `ISSUES.md`, with the reason, and a new issue is made.
+9. **Known-answer checks.** When a check of the scoring code fails (G1, G2), no issue is made. When the method behind the lists fails a check in one data group only, the lists of that group are sealed and labelled: the failed check is written in `ISSUE_MANIFEST.json`, and the live page shows "Less certain" on every place of that group. This follows section 4.8 of the plan (a method that fails a check is reported in full and labelled). Until 21 December 2026 any failed check stopped the issue; see `OSF_REGISTRATION.md`, deviation 5.
 
 ## Turning the live page on (author, once)
 
@@ -81,7 +82,7 @@ python tools/build_site.py --issue-dir live/issues/2027-Q1 --out site    # optio
 |---|---|
 | Easy view (default) | Top 10 per place as cards. Fixed words: *more likely than not* (50 in 100 or more), *possible* (20 to 49), *less likely* (5 to 19), *unlikely* (under 5). |
 | Expert view | Every number: chance, relatedness, world growth, what it builds on, row fingerprints. |
-| Track record | Registration (DOI), the registered test results once run, history test scores by year, and how many counted issues have been scored. Misses are shown like hits. |
+| Track record | Registration (DOI), the answers of the registered test (done on 19 December 2026), history test scores by year, and how many counted issues have been scored. Misses are shown like hits. |
 | Ledger | One row per sealed issue: practice or counted, data year, number of places, status, SHA-256 seal. |
 
 The words in Easy view are a fixed scale applied to the same numbers; they do not change any score or rank. The page is built by `tools/build_site.py`, which writes `data/ledger.json` and `data/track.json` from `live/`, `live/REGISTERED.json` and `results/`. Scores of counted issues are read from `live/scores/<issue>.json` when they exist (first one is due five years after the first counted issue).

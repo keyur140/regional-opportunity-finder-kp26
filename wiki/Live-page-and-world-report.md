@@ -7,6 +7,7 @@ Every 3 months a GitHub workflow checks the public data. Only when the data chan
 - Status: the study was registered on 14 December 2026. The one issue so far (2026-Q4) is a **practice** issue made before registration; it is never scored. Issues made from now on use the registered configuration and are counted.
 - Schedule: 5 January, April, July and October.
 - A country issue made from data year Y is scored once, when the data contain year Y + 5.
+- When the method failed a known-answer check in one data group, the lists of that group carry a label. When the scoring code itself fails a check, no issue is made.
 - Practice issue 2026-Q4: 226 countries, 35 Indian states, 628 districts, 5,881 talukas.
 - Data year: countries 2024; India 2005 census. The source has no village-level table.
 - India files carry a non-commercial licence (CC BY-NC-SA 4.0).
@@ -22,7 +23,7 @@ Every 3 months a GitHub workflow checks the public data. Only when the data chan
 |---|---|
 | Easy view (default) | Top 10 per place as cards. Fixed words: *more likely than not* (50 in 100 or more), *possible* (20 to 49), *less likely* (5 to 19), *unlikely* (under 5). |
 | Expert view | Every number: chance, relatedness, world growth, what it builds on, row fingerprints. |
-| Track record | Registration (DOI), the registered test results once run, history test scores by year, and how many counted issues have been scored. Misses are shown like hits. |
+| Track record | Registration (DOI), the answers of the registered test (done on 19 December 2026), history test scores by year, and how many counted issues have been scored. Misses are shown like hits. |
 | Ledger | One row per sealed issue: practice or counted, data year, number of places, status, SHA-256 seal. |
 
 The words in Easy view are a fixed scale applied to the same numbers; they do not change any score or rank. The page is built by `tools/build_site.py`, which writes `data/ledger.json` and `data/track.json` from `live/`, `live/REGISTERED.json` and `results/`. Scores of counted issues are read from `live/scores/<issue>.json` when they exist (first one is due five years after the first counted issue).

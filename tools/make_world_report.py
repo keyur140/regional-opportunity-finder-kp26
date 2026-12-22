@@ -187,7 +187,7 @@ def main() -> int:
     w(_md_table(pd.DataFrame([
         ("Issue", man["issue"]), ("Kind", man["kind"]), ("Made from run", man["made_from_run"]),
         ("Run type", man.get("run_type", "")), ("Software version of the run", man["software_version"]),
-        ("Method", ", ".join(man["method_used"])), ("Looking ahead", f"{hz} years"),
+        ("Method", ", ".join(man["method_used"])), ("Looking ahead", f"{hz} years (India lists: to the next census, 7 to 8 years later)"),
         ("Code fingerprint of the run (SHA-256)", f"`{man.get('code_sha256', '')}`"),
         ("Issue fingerprint (SHA-256)", f"`{root}`"),
     ], columns=["Item", "Value"])))
@@ -204,10 +204,14 @@ def main() -> int:
     w("1. **Count what each place sells.** For every place and product, the engine works out if the place is *strong* in it: it sells a bigger share of it than the world does on average.")
     w("2. **Measure which products go together.** Two products are *related* when the same places tend to be strong in both. Shirts and trousers are related. Shirts and aircraft engines are not.")
     w("3. **Look at what a place is not yet strong in.** These are the candidates.")
-    w("4. **Learn from the past.** The model looks at earlier years: which candidates did become strengths 5 years later, and what did they look like before (how related, how big, how fast the world market grew)? It then gives every candidate of today a chance between 0% and 100%.")
+    w("4. **Learn from the past.** The model looks at earlier years: which candidates did become strengths 5 years later (for India: at the next census), and what did they look like before (how related, how big, how fast the world market grew)? It then gives every candidate of today a chance between 0% and 100%.")
     w("5. **Rank, check and seal.** Candidates are sorted by chance. Every number is checked against the engine's own calculation. The files are sealed with SHA-256 fingerprints so nobody, including the author, can change them later without it showing.")
     w("")
-    w("Before any result is read, the run must pass known-answer checks: tests where the right answer is known in advance (for example, scores that are perfectly right must get the top mark, and shuffled answers must score like guessing). How well the method did on past years is in `docs/BENCHMARK.md`.")
+    w("Each run first takes known-answer checks: tests where the right answer is known in advance (for example, scores that are perfectly right must get the top mark, and shuffled answers must score like guessing). When the scoring code fails one, no issue is made. How well the method did on past years is in `docs/RESULTS.md`.")
+    for g, v in man["groups"].items():
+        if v.get("failed_checks"):
+            w("")
+            w(f"**Less certain: {names.get(g, g)}.** The method behind these lists did not pass every known-answer check there ({', '.join(v['failed_checks'])}). Read these lists with extra care.")
     w("")
     ex = top1.sort_values("place_name").iloc[0]
     w("## How to read one row: a worked example")
@@ -292,7 +296,7 @@ def main() -> int:
                 w(_md_table(_top3_table(o, pd.read_csv(sf) if sf.exists() else None, "State")))
                 w("")
         w(f"For India the lists are about **industries by number of workers**, not exports. They use the Economic Census of India (year {iy}) through SHRUG. "
-          "Districts and talukas (sub-districts) are in the CSV files of this issue and on the live page. The source has no village-level table. "
+          "They look ahead to the next census, 7 to 8 years later. Districts and talukas (sub-districts) are in the CSV files of this issue and on the live page. The source has no village-level table. "
           "The paid commercial licence does not cover the India files.")
         w("")
     w("## Limits (facts)")
@@ -322,7 +326,7 @@ def main() -> int:
         ("Strong / strength", "The place has a bigger share of the activity than the world average (RCA of 1 or more)."),
         ("RCA", "Revealed comparative advantage: the place's share of an activity divided by the world's share."),
         ("Opportunity", "An activity the place is not strong in today, ranked by its chance."),
-        ("Chance", f"The model's estimate that the activity becomes a strength within {hz} years."),
+        ("Chance", f"The model's estimate that the activity becomes a strength within {hz} years (India: by the next census, 7 to 8 years later)."),
         ("Relatedness", "How close an activity is to the place's present strengths, from 0 to 1."),
         ("Method B", "Gradient boosting, a standard machine-learning model, trained only on past years."),
         ("Issue", "One dated, sealed set of lists."),

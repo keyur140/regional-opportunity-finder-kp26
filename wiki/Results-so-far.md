@@ -4,13 +4,15 @@
 
 **25 registered comparisons: 4 supported, 13 not supported, 6 uninformative, 2 not testable.** Full report: [RESULTS.md](https://github.com/keyur140/regional-opportunity-finder-kp26/blob/main/docs/RESULTS.md).
 
-| Question | Countries: new export products | Indian talukas: jobs | Indian districts: jobs | Indian states: jobs | Countries: jobs |
-|---|---|---|---|---|---|
-| **H1** Machine learning (B) beats the classic formula (A) | **supported**: 0.756 against 0.691 | **supported**: 0.683 against 0.675 | not supported: 0.656 against 0.661 | uninformative | uninformative |
-| **H2** The AI (C) beats machine learning (B) | not supported: 0.755 against 0.756 | not supported, the AI is clearly lower: 0.665 (Qwen) and 0.667 (Llama) against 0.683 | not supported, the AI is clearly lower: 0.631 and 0.633 against 0.656 | uninformative | uninformative |
-| **H3** The AI (C) beats the classic formula (A) | **supported**: 0.755 against 0.691 | not supported, the AI is clearly lower: 0.665 and 0.667 against 0.675 | not supported, the AI is clearly lower: 0.631 and 0.633 against 0.661 | not supported: 0.648 and 0.629 against 0.561, no clear difference | not testable: only 2 countries have a score |
+| Data group | H1: does machine learning beat the classic formula? | H2: does the AI beat machine learning? | H3: does the AI beat the classic formula? |
+|---|---|---|---|
+| Countries: new export products | **Yes**: 0.756 against 0.691 | No clear difference: 0.755 against 0.756 | **Yes**: 0.755 against 0.691 |
+| Indian talukas: new industries by jobs | **Yes**: 0.683 against 0.675 | No, clearly lower: 0.665 (Qwen) and 0.667 (Llama) against 0.683 | No, clearly lower: 0.665 (Qwen) and 0.667 (Llama) against 0.675 |
+| Indian districts: new industries by jobs | No clear difference: 0.656 against 0.661 | No, clearly lower: 0.631 (Qwen) and 0.633 (Llama) against 0.656 | No, clearly lower: 0.631 (Qwen) and 0.633 (Llama) against 0.661 |
+| Indian states: new industries by jobs | Uninformative | Uninformative | No clear difference: 0.648 (Qwen) and 0.629 (Llama) against 0.561 |
+| Countries: new industries by jobs | Uninformative | Uninformative | Not testable: only 2 countries have a score |
 
-- The numbers are mean AUC per place: 0.5 is guessing, 1.0 is perfect. H2 and H3 are tested for each AI model separately.
+- **Yes** means supported by the registered rule. The numbers are mean AUC per place: 0.5 is guessing, 1.0 is perfect. H2 and H3 are tested for each AI model separately.
 - **Uninformative:** machine learning failed one known-answer check in that data group, so by the plan (section 4.8) its tests there are reported but give no answer. 76 of 78 checks passed.
 - The AI starts from machine learning's order and re-ranks only the top 25. Its win over the classic formula for exports (H3) comes with no gain over machine learning (H2).
 
@@ -19,6 +21,29 @@
 ![Each registered hypothesis with its 95% range](https://raw.githubusercontent.com/keyur140/regional-opportunity-finder-kp26/main/docs/img/results_hypotheses.png)
 
 Tables: `results/registered/` (CC BY 4.0) and `results/registered_india_nc/` (CC BY-NC-SA 4.0). Every score of every method: `docs/BENCHMARK.md`, section 8. Measured speed: section 9.
+
+## Robustness checks (plan, section 4.5)
+
+Would the answers be the same if one choice of the study had been different? Three such choices were named in the plan: main year 2012 instead of 2015, only candidates with a strength below 0.25 instead of 0.5, and an outcome after 3 years instead of 5. These checks do not change the registered answers. Full report: [ROBUSTNESS.md](https://github.com/keyur140/regional-opportunity-finder-kp26/blob/main/docs/ROBUSTNESS.md). The numbers are differences in score (AUC).
+
+<!-- robustness:start (written by tools/robustness.py report; do not edit by hand) -->
+**4 of the 5 answers that could be judged both times are the same as in the registered test.** Changed:
+
+- Candidates below 0.25, Indian talukas: new industries by jobs (census), H1 (B machine learning against A classic): no clear difference, +0.004 (+0.001 to +0.007), Holm p = 0.83. Registered test: yes, +0.008.
+
+| Data group | H1: does machine learning beat the classic formula? | H2: does the AI beat machine learning? | H3: does the AI beat the classic formula? |
+|---|---|---|---|
+| Countries: new export products | Registered test: **Yes** (+0.065)<br/>Checks: **Yes** in all 3 (+0.053 to +0.092) | Registered test: No clear difference (0.000)<br/>Checks: AI answers still running | Registered test: **Yes** (+0.065)<br/>Checks: AI answers still running |
+| Indian talukas: new industries by jobs (census) | Registered test: **Yes** (+0.008)<br/>Check: No clear difference (+0.004) | Registered test: No, clearly lower (-0.018 to -0.016)<br/>Check: AI answers still running | Registered test: No, clearly lower (-0.010 to -0.008)<br/>Check: AI answers still running |
+| Indian districts: new industries by jobs (census) | Registered test: No clear difference (-0.005)<br/>Check: No clear difference (-0.004) | Registered test: No, clearly lower (-0.025 to -0.022)<br/>Check: AI answers still running | Registered test: No, clearly lower (-0.030 to -0.028)<br/>Check: AI answers still running |
+| Indian states: new industries by jobs (census) | Registered test: Uninformative<br/>Check: No clear difference (+0.057) | Registered test: Uninformative<br/>Check: AI answers still running | Registered test: No clear difference (+0.069 to +0.087)<br/>Check: AI answers still running |
+| Countries: new industries by jobs (ILOSTAT) | Registered test: Uninformative<br/>Checks: Not testable in 1 of 3; Uninformative in 2 of 3 | Registered test: Uninformative<br/>Checks: AI answers still running | Registered test: Not testable<br/>Checks: AI answers still running |
+
+- In brackets: the difference in mean AUC, and the smallest and the largest one where there are several. Country groups have three checks; census data has only the check with stricter candidates, because there is no 2012 census and no answer after 3 years. For H2 and H3 each AI model counts as its own comparison.
+- "AI answers still running": Qwen and Llama are still working on these checks; this table is updated when they are done.
+<!-- robustness:end -->
+
+![Registered test and robustness checks](https://raw.githubusercontent.com/keyur140/regional-opportunity-finder-kp26/main/docs/img/robustness.png)
 
 ## Exploratory run on early years (2 November 2026, before registration)
 

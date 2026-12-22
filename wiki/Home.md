@@ -31,7 +31,7 @@ flowchart LR
 
 | What | Value |
 |---|---|
-| Software | version 0.5.0, 40 automatic tests pass |
+| Software | version 0.5.0, 41 automatic tests pass |
 | Preregistration | registered and public on OSF: https://doi.org/10.17605/OSF.IO/CSDQ5 |
 | Registered test | done: run on 15 to 19 December 2026 ([results](https://github.com/keyur140/regional-opportunity-finder-kp26/blob/main/docs/RESULTS.md)) |
 | Answers of the registered test | 25 comparisons: 4 supported, 13 not supported, 6 uninformative, 2 not testable. See [[Results so far]] |
@@ -47,7 +47,7 @@ flowchart LR
 | [[The benchmark]] | The exact test and the methods |
 | [[Known answer checks]] | The six checks every run must pass first |
 | [[Safety policy]] | What is never recommended, and what carries a warning |
-| [[Results so far]] | Exploratory numbers and pictures |
+| [[Results so far]] | The registered test, the robustness checks and the earlier practice run |
 | [[Live page and world report]] | The 3-month routine |
 | [[Quick start]] | Run it in about 5 minutes |
 | [[Reproduce and verify]] | Re-check every fingerprint |

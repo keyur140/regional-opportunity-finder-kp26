@@ -13,11 +13,12 @@ from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import mm
-from reportlab.platypus import Image, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.platypus import Image, KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from rof.authorship import AI_ASSISTANCE, AUTHOR_AFFILIATIONS, AUTHOR_NAME, AUTHOR_NOTE, AUTHOR_ORCID, AUTHOR_WITH_LAB, LAB_NAME, LAB_NOTE  # noqa: E402
+from registered_facts import load, rows as fact_rows  # noqa: E402
 
 out = ROOT / "docs" / "impact-easy-language.pdf"
 ss = getSampleStyleSheet()
@@ -58,7 +59,7 @@ s = [p("Finding Business Opportunities for Countries and States", T),
      p(f"<b>{LAB_NAME}</b>", S), p(f"<b>Author:</b> {AUTHOR_WITH_LAB} | <b>ORCID:</b> {AUTHOR_ORCID}", S),
      p("<b>Affiliations:</b> " + "; ".join(f"{i + 1}) {a}" for i, a in enumerate(AUTHOR_AFFILIATIONS)), S),
      p(f"<i>{AUTHOR_NOTE}</i>", S), p(f"<i>{LAB_NOTE}</i>", S), p(f"<b>Use of AI assistance:</b> {AI_ASSISTANCE}", S),
-     p("Version 5, 14 December 2026 (study registered on OSF; numbers from the exploratory run files)", S),
+     p("Version 6, 22 December 2026 (with the results of the registered test)", S),
 
      p("1. The idea in one paragraph", H1),
      p("Every country, state and village asks the same question: what new business or industry can we grow here? Today "
@@ -74,43 +75,39 @@ s = [p("Finding Business Opportunities for Countries and States", T),
        "years behind, so roughly 2024). Recent years get shorter check windows (1 to 3 years). Finally the tool uses all data up "
        "to now to suggest opportunities for 2026 onwards; those cannot be checked yet, so they are shown as forecasts. This way "
        "the result is not one lucky guess. We compare three methods on the same data: the classic formula, a machine learning "
-       "model, and our AI assistant. The main year (2015) and all tests are written down on OSF before we run anything, so "
-       "nobody can say we picked the best result afterwards."),
+       "model, and our AI assistant. The main year (2015; for India the census of 2005) and all tests were "
+       "written down in public on OSF on 14 December 2026, before the outcomes of those years were opened, so nobody can say we picked "
+       "the best result afterwards. The test finished on 19 December 2026."),
 
      img("history_test.png"),
 
      p("3. Where the project stands: checked facts", H1),
      img("key_numbers.png"),
-     tbl([["Fact", "Value"],
-          ["Working software", "6 methods, rolling history test, reports, web app; 40 automatic tests pass"],
-          ["Known-answer checks on real data", "43 of 43 passed"],
-          ["Real-data test so far", "Exploratory only. Countries: 'today' years 2002 to 2009. India: census years 1990 and 1998"],
-          ["Countries, 2007 to 2009: machine learning (B) against the classic formula (A)", "Mean AUC 0.729 against 0.671. Difference +0.057 (95% range 0.046 to 0.068), 222 countries"],
-          ["Countries: top-10 suggestions that came true within 5 years", "About 14 in 100 (B), 10 in 100 (A), 3 in 100 (random)"],
-          ["India: B minus A in AUC", "Districts +0.003, talukas -0.001, states -0.031. Every 95% range includes zero"],
-          ["AI method (C) on real data", "Not run yet"],
-          ["Registered test years (2012, 2015; India 2005 to 2013)", "Sealed, not looked at"],
-          ["Preregistration", "Registered on OSF, 14 December 2026: doi.org/10.17605/OSF.IO/CSDQ5"]],
-         [70 * mm, 100 * mm]),
+     tbl(fact_rows(load()), [66 * mm, 108 * mm]),
      Spacer(1, 3),
-     p("An AUC of 0.73 means: take one product a country later became strong in and one it did not; the method ranks the "
-       "right one higher about 73 times in 100. Guessing gives 50. It is a ranking score, not a success rate."),
+     *bl(["<b>AUC</b> is a ranking score. An AUC of 0.76 means: take one product a country later became strong in and one it did not; the "
+          "method ranks the right one higher about 76 times in 100. Guessing gives 50. It is not a success rate.",
+          "<b>Supported</b> means: the difference is positive and passes the rule that was fixed in public before the test.",
+          "<b>Uninformative</b> means: a check with a known answer failed for one of the two methods, so the numbers give no answer."]),
      p("<b>What it will not do:</b> promise that a business will succeed, replace local knowledge or politics, or hide weak "
-       "results. If the AI method does not beat the baselines, that is reported in full."),
+       "results. The AI models did not beat machine learning in any data group that could be judged, and this is reported in full."),
 
-     img("countries_auc_by_year.png"), img("countries_topk_by_year.png"), img("known_answer_checks.png"),
+     KeepTogether([img("results_hypotheses.png", 140),
+                   p("Every registered comparison that has a number, with its 95% range. India numbers: CC BY-NC-SA 4.0 (source: SHRUG v2).", S)]),
+     KeepTogether([img("results_years_exports_country.png", 140),
+                   p("Country exports: the score of every method for each 'today' year.", S)]),
 
      p("4. Authorship", H1),
      *bl(["Sole author: " + AUTHOR_NAME + ". Every file carries the author's name and ORCID.",
           "The author designed the study and made every key decision: places, outcomes, years, methods, models, licence and safety policy.",
           "An AI assistant helped write code and drafts; the author reviewed everything and takes full responsibility.",
-          "Planned record: OSF preregistration first, then one run on the sealed years, then a public report of every result."]),
+          "Public record: plan registered on OSF (14 December 2026), registered run (19 December 2026), report of every result, good or bad (21 December 2026)."]),
 
      p("5. How the study is built", H1),
      *bl(["Checked numbers: the AI may only state numbers that exact code computed, each with a SHA-256 fingerprint.",
           "Tested on real history over many years, with the test years sealed until the plan was registered (14 December 2026).",
           "Open: public data, open-source code and open-weight AI models; no paid services needed.",
-          "The plan is written down for OSF before the sealed years are run.",
+          "The plan was registered on OSF before the sealed years were opened. Every change after that is listed in OSF_REGISTRATION.md.",
           "Covers Indian states, districts and talukas as well as countries."]),
 
      p("6. Safety: honest and harmless", H1),
@@ -124,7 +121,7 @@ s = [p("Finding Business Opportunities for Countries and States", T),
           "<b>People are protected:</b> no personal data is used, so the tool cannot be used to find or target anyone, including "
           "vulnerable people. It contains no information about making weapons. It must not be used to plan harm."]),
 
-     p("7. Checks with known answers, and a first look at real data", H1),
+     p("7. Checks with known answers, and the practice run", H1),
      p("A scoring program can run without any error and still measure nothing. The author found exactly this in his "
        "earlier preregistered study of AI music (Patel 2026, doi:10.17605/OSF.IO/AMBGF): a popular scoring model gave almost "
        "the same score to everything. So every run of this tool now first tests each method on cases where the right answer "
@@ -133,7 +130,10 @@ s = [p("Finding Business Opportunities for Countries and States", T),
      p("Before registering the study, we ran it once on real data, looking only at early years so that the years of the "
        "real test stay unseen. India's data come from the government's Economic Census (1990 to 2013) for every state, "
        "district and taluka. The checks caught two weak checks of our own and one bug, all fixed before registration. "
-       "After the fixes, all 43 checks passed. The numbers are in section 3. They are exploratory, not the final result."),
+       "After the fixes, all 43 checks passed."),
+     KeepTogether([img("known_answer_checks.png", 140), p("The practice run, 2 November 2026.", S)]),
+     p("In the registered test, 76 of 78 checks passed. The two that failed belong to the machine learning method in two small data "
+       "groups (Indian states, and countries by jobs). The answers there are labelled uninformative, as the plan says."),
      p("8. The web app (demo data)", H1),
      p("Screenshots of the demo run. The data is made up; the yellow banner says so.", S),
      img("app_overview.png"), Spacer(1, 4), img("app_opportunities.png"),

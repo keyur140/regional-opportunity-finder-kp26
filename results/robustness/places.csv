@@ -1,0 +1,9 @@
+check,group,main_year,horizon,places,places_with_score,candidates,came_true,ml_trained,data_sha256
+registered,exports_country,2015,5,226,225,230338,5135,True,0816654fc26b662c2918fabd9c7a219ef36d95a32b94f4fcba971c693a77f978
+registered,employment_country,2015,5,35,2,891,2,True,cde917e10bc53aa5a1ed9dcf4f666f9d53797cac14a4857c7302fb31a3c92796
+year_2012,exports_country,2012,5,226,225,229304,5527,True,0816654fc26b662c2918fabd9c7a219ef36d95a32b94f4fcba971c693a77f978
+year_2012,employment_country,2012,5,35,23,985,40,False,cde917e10bc53aa5a1ed9dcf4f666f9d53797cac14a4857c7302fb31a3c92796
+candidate_0.25,exports_country,2015,5,226,223,211286,3775,True,0816654fc26b662c2918fabd9c7a219ef36d95a32b94f4fcba971c693a77f978
+candidate_0.25,employment_country,2015,5,35,1,503,1,True,cde917e10bc53aa5a1ed9dcf4f666f9d53797cac14a4857c7302fb31a3c92796
+horizon_3,exports_country,2015,3,226,226,230338,4615,True,0816654fc26b662c2918fabd9c7a219ef36d95a32b94f4fcba971c693a77f978
+horizon_3,employment_country,2015,3,35,0,891,0,True,cde917e10bc53aa5a1ed9dcf4f666f9d53797cac14a4857c7302fb31a3c92796

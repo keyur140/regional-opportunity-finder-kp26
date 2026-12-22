@@ -12,11 +12,13 @@ Licence of this document: CC BY 4.0.
 | Inputs (features) | density, current RCA, RCA trend, product complexity (PCI), place complexity (ECI), log place size, log activity size, activity world growth, place diversity, activity ubiquity |
 | Training data for B, B1, B2 | earlier 'today' years whose 5-year outcome was already known at the prediction year |
 | Tuning of B | 4 fixed settings (`config.yaml`, `ml_tuning.grid`), chosen on the newest past year only |
-| Language models for C | `qwen2.5:7b-instruct`, `llama3.1:8b` through Ollama, temperature 0, seed 20261028; exact weights digest saved in each run manifest |
+| Language models for C | `qwen2.5:7b-instruct`, `llama3.1:8b` through Ollama, temperature 0, seed 20261028. Exact weights (Ollama digest) in the registered run: Qwen `845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e`, Llama `46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e` |
 | What C may see | computed features only, names replaced by anonymous codes, candidates in random order |
 | Seeds | master 20261028; `PYTHONHASHSEED=0` |
 | Scores | `docs/BENCHMARK.md`, section 8 (registered test) and section 7 (exploratory, countries, early years); in words: `docs/RESULTS.md` |
-| Not yet measured | the robustness checks of the plan (section 4.5); calibration of the chance values |
+| Result in one line | in the registered test, B beat A for country exports and Indian talukas; C did not beat B in any data group that could be judged |
+| Robustness checks (plan, section 4.5) | `docs/ROBUSTNESS.md` |
+| Not measured | whether the chance values are well calibrated (for example, if 20 of 100 suggestions with a chance of 20% come true) |
 | Known limits | new strengths are rare, so most single suggestions do not come true; India data ends in 2013; trade data lags about 1 to 2 years; scores describe ranking, not causes |
 | Safety | weapons, ammunition and explosives are never shown as recommendations but are logged; risky legal goods carry a warning; scores are never altered (`docs/SAFETY.md`) |
 | Not for | deciding alone where public money goes; planning harm; getting around trade controls |

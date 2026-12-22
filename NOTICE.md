@@ -20,6 +20,8 @@ Affiliations: 1) MSc Artificial Intelligence student, Department of Computer Sci
 
 - **CEPII BACI** world trade data (Gaulier & Zignago 2010). Own licence and terms: see CEPII.
 - **SHRUG v2** (Development Data Lab; Asher, Lunt, Matsuura & Novosad 2021), Economic Census of India. CC BY-NC-SA 4.0.
+- **ILOSTAT** (International Labour Organization), employment by economic activity, indicator EMP_TEMP_SEX_EC2_NB_A. CC BY 4.0.
+- **DGCI&S** (Directorate General of Commercial Intelligence and Statistics, Kolkata), exports by state of origin. Terms of the portal: see DGCI&S. Used for forward lists only; this repository holds no table made from it.
 - **Open-weight language models**, run locally through Ollama: Qwen2.5 7B Instruct (Alibaba Cloud, Qwen licence) and Llama 3.1 8B (Meta, Llama 3.1 Community Licence). Each keeps its own licence.
 - **Python packages** listed in `requirements.txt`, each under its own open-source licence.
 

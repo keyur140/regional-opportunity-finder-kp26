@@ -24,6 +24,10 @@ sys.path.insert(0, str(ROOT))
 from rof import __version__  # noqa: E402
 from rof.authorship import AI_ASSISTANCE, AUTHOR_AFFILIATIONS, AUTHOR_NAME, AUTHOR_NOTE, AUTHOR_ORCID, AUTHOR_WITH_LAB, LAB_NAME, LAB_NOTE, how_to_cite  # noqa: E402
 from rof.reports import label  # noqa: E402
+from registered_facts import answer_sentence, load, rows as fact_rows  # noqa: E402
+
+RUN = "20261219T060431Z_real_7d8cc83b"      # the registered run
+facts = load()
 
 run_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(sorted(glob.glob(str(ROOT / "outputs/runs/2*")))[-1])
 out = ROOT / "docs" / "Project_Brief.pdf"
@@ -89,9 +93,9 @@ s += [Spacer(1, 30 * mm), p("Regional Opportunity Finder", T),
       p(f"<b>{LAB_NAME}</b>"), p(f"<b>Author:</b> {AUTHOR_WITH_LAB}"), p(f"<b>ORCID:</b> {AUTHOR_ORCID}"),
       p("<b>Affiliations:</b> " + "; ".join(f"{i + 1}) {a}" for i, a in enumerate(AUTHOR_AFFILIATIONS))),
       p(f"<i>{AUTHOR_NOTE}</i>"), p(f"<i>{LAB_NOTE}</i>"), p(f"<b>Use of AI assistance:</b> {AI_ASSISTANCE}", S), Spacer(1, 6 * mm),
-      p(f"Software version {__version__} · Brief written 29 October 2026 · Results from run <font name='Courier'>{man['run_id']}</font>", S),
-      p(f"Run manifest config SHA-256: <font name='Courier'>{man['config_sha256']}</font>", S),
-      p(f"Code SHA-256: <font name='Courier'>{man['code_sha256']['combined']}</font>", S),
+      p(f"Software version {__version__} · First written 29 October 2026, updated 22 December 2026 · Registered run <font name='Courier'>{RUN}</font>", S),
+      p("Study plan: registered on OSF on 14 December 2026, https://doi.org/10.17605/OSF.IO/CSDQ5", S),
+      p(f"Demo run (made-up data) shown in section 7.3: <font name='Courier'>{man['run_id']}</font>", S),
       p("Licence: text CC BY 4.0; code AGPL-3.0-only or a commercial licence (COMMERCIAL.md). Versions 0.1.0 to 0.3.0 remain MIT.", S), PageBreak()]
 
 # ---------------- 1 summary ----------------
@@ -106,10 +110,11 @@ s += [p("1. The project on one page", H1),
         "number checker rejects any AI sentence with a number that is not in the data; every fact carries a SHA-256 "
         "fingerprint; every AI prompt and answer is logged."),
       p("<b>The proof.</b> A history test: for every year from 2002 to the latest data, pretend it is 'today', predict, and "
-        "check against what really happened. Six methods compete on the same data. The main test year (2015) and all "
-        "statistics are preregistered on OSF before any real data is touched."),
-      p("<b>Status today.</b> The full software is built and tested (17 automatic tests pass, including a full run with a stand-in AI, the safety policy, safe self-tuning and the run history). It has run end to end on "
-        "synthetic demo data. Next: register on OSF, download the real data, run, write the paper."),
+        "check against what really happened. Six methods compete on the same data. The main test year (2015; India: "
+        "census 2005 to 2013) and all statistics were registered on OSF before the outcomes of those years were opened."),
+      p(f"<b>Status today.</b> The registered test finished on 19 December 2026: {answer_sentence(facts)}. Machine learning beat the "
+        "classic formula for country exports and for Indian talukas. The two AI models did not beat machine learning in any data group "
+        "that could be judged. Section 7 has the numbers. 41 automatic tests pass."),
       p("<b>Safety.</b> Weapons and explosives are never recommended (but logged, so nothing is secretly hidden); risky "
         "or controlled goods are shown at their true rank with a warning; the science itself is never changed."),
       p("<b>What is new.</b> To our knowledge no published study combines: an AI limited to checked numbers; a rolling "
@@ -197,16 +202,25 @@ s += [p("5. History test and statistics", H1),
           [32 * mm, 58 * mm, 80 * mm]), PageBreak()]
 
 # ---------------- 7 demo results ----------------
-s += [p("7. First results", H1),
-      p("<b>Exploratory run on real data (2 November 2026, before registration).</b> Only early 'today' years were tested "
-        "(countries 2002 to 2009; India census 1990 and 1998), so the years of the registered tests stay unseen. All 43 "
-        "known-answer checks passed (the first version of the run showed two weak checks and a comparison bug, fixed and "
-        "disclosed). Countries (230): machine learning beat the classic formula by +0.057 AUC (0.73 against 0.67) and its "
-        "top 10 came true about 4 to 5 times more often than chance. India (35 states, 631 districts, 5,907 talukas): the "
-        "classic formula and machine learning were about equal, both far above chance (talukas: AUC 0.70, top-10 hit rate "
-        "22% against 8% by chance). These are exploratory signs, not the study's results. Run "
+s += [p("7. Results", H1),
+      p("7.1 The registered test (19 December 2026)", H2),
+      p("The rule was fixed in public before the test: a comparison is <b>supported</b> when the difference is positive and the p-value "
+        "after Holm's correction is below 0.05. <b>Uninformative</b> means that a known-answer check of one of the two methods failed in "
+        "that data group, so the numbers give no answer."),
+      tbl(fact_rows(facts), [62 * mm, 108 * mm]), Spacer(1, 4),
+      KeepTogether([img("results_hypotheses.png", 150),
+                    p("Every comparison that has a number, with its 95% range. India numbers: CC BY-NC-SA 4.0 (source: SHRUG v2). The "
+                      "full report is docs/RESULTS.pdf.", S)]),
+      KeepTogether([img("results_years_exports_country.png", 150),
+                    p("Country exports: the score of every method for each 'today' year. The AI models were tested in the registered "
+                      "main year only.", S)]),
+      p("7.2 The practice run before registration (2 November 2026)", H2),
+      p("Only early 'today' years were tested (countries 2002 to 2009; India census 1990 and 1998), so the years of the registered test "
+        "stayed unseen. All 43 known-answer checks passed (the first version of the run showed two weak checks and a comparison bug, fixed "
+        "and disclosed). Countries (230): machine learning beat the classic formula by +0.057 AUC (0.73 against 0.67). India (35 states, "
+        "631 districts, 5,907 talukas): the two were about equal, both far above chance. These numbers are exploratory. Run "
         "20261102T171906Z_real_7bd75ae9, 2,712 files verified.", BOX),
-      p("7.1 Demo run (synthetic data, software test)", H2)]
+      p("7.3 Demo run (synthetic data, software test)", H2)]
 if synthetic:
     s.append(p("<b>DEMO DATA.</b> These numbers come from synthetic data made by the software to test itself. They show "
                "that the whole pipeline works and that the methods behave sensibly. They say <b>nothing</b> about real "
@@ -226,10 +240,8 @@ if len(c):
 s.append(p("<b>AI path check (build test of v0.1.0, 28 Oct 2026).</b> Method C and the AI-written plans were run end to end with a "
            "stand-in server that imitates a model (tests/mock_ollama.py; it is not a language model, so its scores are not "
            "results). 809 AI calls were logged with fingerprints; 485 of 486 AI-written plans passed the number checker and "
-           "the one that failed was replaced by the checked template; all 366 file fingerprints verified. After you chose two "
-           "models, a second test ran both C methods (Qwen2.5 7B and Llama 3.1 8B slots) through the whole pipeline. Real method C "
-           "results need a real model (for example qwen2.5:7b-instruct through Ollama) on your computer. The software passes the same "
-           "full-pipeline test with the stand-in AI, now also checking the safety policy and its logs."))
+           "the one that failed was replaced by the checked template; all 366 file fingerprints verified. The registered test used "
+           "the two real models (section 7.1)."))
 fig = run_dir / "reports/figures/history_exports_country.png"
 if fig.exists():
     s += [Spacer(1, 4), KeepTogether([p("Score by 'today' year, exports of countries (demo):", S), Image(str(fig), width=170 * mm, height=61 * mm)])]
@@ -251,34 +263,22 @@ s += [p("8. The software", H1),
       p("8.1 How to run it", H2),
       *bl(["Install Python 3.11 or newer. Unzip the project.",
            "Mac/Linux: <font name='Courier'>bash run_demo.sh</font> then <font name='Courier'>bash run_app.sh</font>. Windows: double-click run_demo.bat then run_app.bat.",
-           "Free local AI: install Ollama, run <font name='Courier'>ollama pull qwen2.5:7b-instruct</font>, set <font name='Courier'>llm.provider: ollama</font> in config.yaml.",
+           "Free local AI: install Ollama, run <font name='Courier'>ollama pull qwen2.5:7b-instruct</font> and <font name='Courier'>ollama pull llama3.1:8b</font>, set <font name='Courier'>llm.provider: ollama</font> in config.yaml.",
            "Or any API: set provider openai_compatible, base_url, model, and your key in the environment variable ROF_API_KEY.",
-           "Real study: register the preregistration on OSF, add data as in docs/DATA_SOURCES.md, set data.source: real, run."]),
+           "Registered study: the steps are in REPRODUCE.md, step 4 (settings file config_confirmatory.yaml)."]),
       PageBreak()]
 
 # ---------------- 9 impact ----------------
 s += [p("9. Impact: facts only", H1), img("key_numbers.png"),
-      tbl([["Fact", "Value"],
-           ["Working software", "6 methods, rolling history test, reports, web app; 40 automatic tests pass"],
-           ["Known-answer checks on real data", "43 of 43 passed"],
-           ["Real-data test so far", "Exploratory only. Countries: 'today' years 2002 to 2009. India: census years 1990 and 1998"],
-           ["Countries, 2007 to 2009: machine learning (B) against the classic formula (A)", "Mean AUC 0.729 against 0.671. Difference +0.057 (95% range 0.046 to 0.068), 222 countries"],
-           ["Countries: top-10 suggestions that came true within 5 years", "About 14 in 100 (B), 10 in 100 (A), 3 in 100 (random)"],
-           ["India: B minus A in AUC", "Districts +0.003, talukas -0.001, states -0.031. Every 95% range includes zero"],
-           ["AI method (C) on real data", "Not run yet"],
-           ["Registered test years (2012, 2015; India 2005 to 2013)", "Sealed, not looked at"],
-           ["Preregistration", "Registered on OSF, 14 December 2026: doi.org/10.17605/OSF.IO/CSDQ5"]],
-          [70 * mm, 100 * mm]),
-      p("An AUC of 0.73 means the method ranks a real future strength above a non-strength about 73 times in 100; guessing "
-        "gives 50. It is a ranking score, not a success rate. Numbers come from the exploratory run files."),
-      p("<b>What it will not do:</b> promise success, replace local knowledge or politics, or hide weak results. If the AI "
-        "method does not beat the baselines, that is reported in full."),
-      img("countries_auc_by_year.png"), img("countries_pooled_comparison.png"),
+      p("The table with every fact is in section 7.1. An AUC of 0.76 means: take one product a country later became strong in and one it "
+        "did not; the method ranks the right one higher about 76 times in 100. Guessing gives 50. It is a ranking score, not a success rate."),
+      p("<b>What it will not do:</b> promise success, replace local knowledge or politics, or hide weak results. The AI method did not beat "
+        "machine learning, and this is reported in full."),
       p("The web app, Opportunities tab (demo data):", S), img("app_opportunities.png"),
       p("9.1 Authorship", H2),
       *bl(["Sole author; every file carries the author's name and ORCID.",
            "The author designed the study and made every key decision. An AI assistant helped write code and drafts.",
-           "Planned record: OSF registration, then one run on the sealed years, then a public report of every result."]),
+           "Public record: plan registered on OSF (14 December 2026), registered run (19 December 2026), report of every result, good or bad (21 December 2026)."]),
       p("10. Limits and ethics", H1),
       *bl(["RCA measures relative strength, not size or wages. Trade data record where goods leave from, not always where they are made.",
            "State data cover fewer years and definitions can change.",
@@ -323,16 +323,18 @@ s += [p("11. Decisions made by the author", H1),
            ["Safety policy", "Weapons and explosives never recommended but logged; risky goods shown at true rank with a warning; scores never changed"],
            ["Known-answer checks", "Adopted from the author's earlier preregistered study: every method must pass a known-answer test; failures reported, never replaced"],
            ["Before registration", "One exploratory run on real data, early years only, disclosed in the preregistration"],
+           ["Where the registered run was made", "GitHub's free machines without a GPU, with the registered models unchanged"],
            ["India data", "Economic Census via SHRUG: states, districts and talukas"]],
           [55 * mm, 115 * mm]),
       p("12. Next steps", H1),
       tbl([["Step", "What", "Who"],
            ["1", "Done 14 December 2026: every open item in the plan fixed by the author", "Author"],
            ["2", "Done 14 December 2026: registered on OSF, doi.org/10.17605/OSF.IO/CSDQ5", "Author"],
-           ["3", "Run the registered study once (config_confirmatory.yaml), with the two models in Ollama", "Author, with the software"],
-           ["4", "Deeper prior-art search; write the paper and the deviations table", "Author"],
-           ["5", "Preprint, then journal submission", "Author"],
-           ["6", "Study 2: checked-number assistant for small businesses", "Author"]],
+           ["3", "Done 19 December 2026: the registered study, with the two models in Ollama (docs/RESULTS.md)", "Author, with the software"],
+           ["4", "Robustness checks of the plan, section 4.5 (docs/ROBUSTNESS.md): without the AI done 22 December 2026, with the two AI models running", "Author, with the software"],
+           ["5", "Deeper prior-art search; write the paper with the table of deviations", "Author"],
+           ["6", "Preprint, then journal submission", "Author"],
+           ["7", "Study 2: checked-number assistant for small businesses", "Author"]],
           [12 * mm, 120 * mm, 38 * mm]),
       p("13. How to cite", H1), p(how_to_cite(__version__)), p(f"<b>Use of AI assistance:</b> {AI_ASSISTANCE}", S),
       p("References", H2),

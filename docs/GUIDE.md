@@ -34,13 +34,13 @@ Places grow into things that are close to what they already do well. A place tha
 | Column | Meaning in easy words |
 |---|---|
 | Rank | 1 is the activity with the highest chance for this place |
-| Chance | Out of 100 past cases that looked like this one, how many became a new strength within 5 years |
+| Chance | Out of 100 past cases that looked like this one, how many became a new strength within 5 years (India lists: by the next census, 7 to 8 years later) |
 | Relatedness | From 0 to 1. How close the activity is to what the place is strong in today |
 | World growth per year | How fast the world market for it has been growing or shrinking |
 | Builds on | The present strengths of the place that are closest to the activity |
 | Warning | Shown for risky legal goods (for example tobacco, hazardous chemicals). The rank is not changed |
 
-**Important:** new strengths are rare. In the exploratory test, about 1 in 7 of the top-10 suggestions of the best method came true within 5 years (0.144), against about 1 in 40 for random picks (0.025). Source: `results/exploratory_countries/comparisons.csv`. So a list is a **short list to study**, not a promise.
+**Important:** new strengths are rare. In the registered test (country exports, 2015 to 2020), about 16 in 100 of the top-10 suggestions of machine learning came true within 5 years (0.157), against 9 in 100 for the classic formula (0.093) and 1 in 100 for random picks (0.014). Source: `results/registered/leaderboard_by_year.csv`. So a list is a **short list to study**, not a promise.
 
 ### 1.5 What is known today (facts)
 
@@ -52,13 +52,14 @@ Places grow into things that are close to what they already do well. A place tha
 | Registered test | done, 19 December 2026: 25 comparisons, 4 supported, 13 not supported, 6 uninformative, 2 not testable | `docs/RESULTS.md` |
 | Machine learning (B) against the classic formula (A), country exports, registered test, AUC | 0.756 against 0.691; difference +0.065, 95% range 0.053 to 0.077 | `results/registered/comparisons.csv` |
 | The AI (C) against machine learning (B) | not better in any data group that could be judged; lower for Indian districts and talukas | `docs/RESULTS.md` |
+| Robustness checks (another main year, stricter candidates, 3 years instead of 5) | country exports: machine learning beat the classic formula in all 3 checks (+0.053 to +0.092). Indian talukas: with stricter candidates the small gain (+0.004) no longer passes the rule. The part with the two AI models is running | `docs/ROBUSTNESS.md` |
 | Earlier practice test | exploratory, countries, early years (2007 to 2009 pooled), 222 countries | `results/exploratory_countries/` |
 | Machine learning (B) against the classic formula (A) in that practice test, AUC | 0.7286 against 0.6714; difference +0.0572, 95% range 0.0463 to 0.0684 | `comparisons.csv` |
 | Top-10 hit rate in that practice test, B / A / random | 0.144 / 0.095 / about 0.025 | `comparisons.csv` |
 | Known-answer checks | 43 of 43 passed (practice test); 76 of 78 passed (registered test) | `known_answer_checks_summary.csv` |
 | Live issues counted | 0. One practice issue exists | `docs/LIVE_PROTOCOL.md` |
 
-AUC is a score from 0.5 (guessing) to 1 (perfect ranking). "Exploratory" means: done before the plan was registered, on early years only, to find mistakes. The final result is the registered test.
+AUC is a score from 0.5 (guessing) to 1 (perfect ranking). "Exploratory" means: done before the plan was registered, on early years only, to find mistakes. The final result is the registered test. The full report, with a picture for every question, is [`docs/RESULTS.md`](RESULTS.md).
 
 ### 1.6 What this tool cannot do
 
@@ -85,7 +86,9 @@ The scores are never changed by the safety rule. Details: `docs/SAFETY.md`, `RES
 | Group | Source | Years | Unit | Licence |
 |---|---|---|---|---|
 | Countries | CEPII BACI, HS92, 4-digit products | 2000 to 2024 | export value, USD | CC BY 4.0 for our outputs |
+| Countries by jobs | ILOSTAT (International Labour Organization), 35 countries with complete yearly data | 2008 to 2020 for the test | employed people in 89 industries | CC BY 4.0 for our outputs |
 | India: states, districts, talukas | Economic Census of India through SHRUG v2 | 1990, 1998, 2005, 2013 | workers in 90 industry groups | CC BY-NC-SA 4.0 |
+| India: state exports (forward lists only, never in a test) | DGCI&S, Ministry of Commerce and Industry | from financial year 2017-18 | export value | see `docs/DATA_SOURCES.md` |
 
 Details and download steps: `docs/DATA_SOURCES.md`, `docs/DATA_CARD.md`.
 
@@ -138,7 +141,7 @@ A scorer can run without errors and still measure nothing. So each run first pas
 
 ### 2.6 What is registered and what is not
 
-The plan fixes the main test in advance: cutoff year 2015 for countries (and 2012 as a second), census 2005 to 2013 for India. These years have not been looked at. The plan was registered and made public on OSF on 14 December 2026 (https://doi.org/10.17605/OSF.IO/CSDQ5), before any of these years was opened. A second country group (jobs by industry, ILOSTAT, 35 countries) is tested at 2015 too.
+The plan fixes the main test in advance: cutoff year 2015 for countries (and 2012 as a second), census 2005 to 2013 for India. The plan was registered and made public on OSF on 14 December 2026 (https://doi.org/10.17605/OSF.IO/CSDQ5), before any outcome of these years was opened. The registered test ran from 14 to 19 December 2026; its results are in [`docs/RESULTS.md`](RESULTS.md). A second country group (jobs by industry, ILOSTAT, 35 countries) is tested at 2015 too.
 
 ![What the registered test checks: data years, main 'today' year and outcome years for each source.](img/registered_test.png)
 
@@ -157,8 +160,8 @@ python -m rof verify              # re-checks every SHA-256 of the run
 
 ```
 python tools/fetch_data.py                               # BACI, SHRUG, ILOSTAT and DGCI&S
-python -m rof run --config config_exploratory.yaml        # early years only; registered years stay sealed
-python -m rof run --config config_confirmatory.yaml       # the registered study (needs Ollama with the two models); run once
+python -m rof run --config config_exploratory.yaml        # early years only (the practice run)
+python -m rof run --config config_confirmatory.yaml       # the registered settings (needs Ollama with the two models)
 ```
 
 Exact versions, seeds and model names: `REPRODUCE.md`.
@@ -172,13 +175,15 @@ certutil -hashfile README.md SHA256                       # Windows; compare wit
 
 ### 3.4 The live routine
 
-Every 3 months a GitHub workflow checks the two data sources. If one changed, it downloads the data, runs the code, stops if any known-answer check fails, seals a new issue, writes the world report and rebuilds the live page. Rules: `docs/LIVE_PROTOCOL.md`.
+Every 3 months a GitHub workflow checks the data sources. If one changed, it downloads the data, runs the code, stops if a known-answer check of the scoring code fails, seals a new issue, writes the world report and rebuilds the live page. When the method failed a check in one data group only, the lists of that group carry a label. Rules: `docs/LIVE_PROTOCOL.md`.
 
 ### 3.5 Where everything is
 
 | You want | Open |
 |---|---|
 | The study plan | `prereg/OSF_preregistration.md` |
+| The results of the registered test | `docs/RESULTS.md`, `docs/RESULTS.pdf` |
+| The robustness checks | `docs/ROBUSTNESS.md`, `docs/ROBUSTNESS.pdf` |
 | Exact definitions and scores | `docs/BENCHMARK.md` |
 | Facts about impact | `docs/IMPACT.md` |
 | Model facts | `docs/MODEL_CARD.md` |
@@ -196,7 +201,7 @@ Every 3 months a GitHub workflow checks the two data sources. If one changed, it
 | Baseline | A simpler method used for comparison |
 | Cutoff / 'today' year | The last year the method is allowed to see |
 | Exploratory | Done before registration, to find mistakes. Not a final result |
-| Horizon | How far ahead the forecast looks: 5 years |
+| Horizon | How far ahead the forecast looks: 5 years for countries; for India from one census to the next, 7 to 8 years |
 | Issue | One dated, sealed set of forward-looking lists |
 | Preregistration | Writing the plan and the tests down publicly before looking at the results |
 | RCA | Revealed comparative advantage; 1 or more means strong |

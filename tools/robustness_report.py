@@ -12,6 +12,7 @@ registered test (rof/backtest.py compare, rof/stats.py) and writes:
 
   <out>/  and  <out>_india_nc/     comparisons.csv, scores.csv, places.csv, known_answer_checks.csv, README.md
   <docs>/ROBUSTNESS.md, ROBUSTNESS.pdf, img/robustness.png
+  the short table in README.md and wiki/Results-so-far.md (only when <docs> is the docs folder of the repository)
 
 Every number is computed here from the work files or read from results/registered*/. The answer to each comparison uses
 the registered rule (Holm p < 0.05 and a positive difference; "uninformative" when a known-answer check of a method
@@ -187,7 +188,7 @@ def agreement(reg: pd.DataFrame, done: dict) -> dict:
     for c, d in done.items():
         if c == "registered":
             continue
-        x = d["comp"][(d["comp"]["metric"] == "auc") & (d["comp"]["answer"] != WAITING)].merge(reg[[*k, "answer"]], on=k, suffixes=("", "_registered"))
+        x = d["comp"][(d["comp"]["metric"] == "auc") & (d["comp"]["answer"] != WAITING)].merge(reg[[*k, "answer", "mean_diff"]], on=k, suffixes=("", "_registered"))
         for _, r in x.iterrows():
             now, then = r["answer"] in JUDGED, r["answer_registered"] in JUDGED
             if not (now and then):
@@ -198,8 +199,61 @@ def agreement(reg: pd.DataFrame, done: dict) -> dict:
                 out["same"] += 1
             else:
                 out["changed"].append(f"{HEAD[c]}, {R.GROUP[r['group']]}, {r['hypothesis']} ({R.SHORT[r['method_b']]} against {R.SHORT[r['method_a']]}): "
-                                      f"{SAY[r['answer']]}, {numbers(r)}. Registered test: {SAY[r['answer_registered']]}.")
+                                      f"{SAY[r['answer']]}, {numbers(r)}, Holm p = {r['p_holm']:.2g}. Registered test: {SAY[r['answer_registered']]}, {R.signed(r['mean_diff_registered'])}.")
     return out
+
+
+def held(reg: pd.DataFrame, done: dict) -> list[str]:
+    """One line for each comparison that was supported in the registered test: in how many checks it is supported too."""
+    L = []
+    for _, r in reg[reg["answer"] == "supported"].iterrows():
+        now = []
+        for c, d in done.items():
+            x = d["comp"][(d["comp"]["metric"] == "auc") & (d["comp"][["group", "method_a", "method_b"]] == r[["group", "method_a", "method_b"]]).all(axis=1)]
+            if c != "registered" and len(x):
+                now.append((HEAD[c], x.iloc[0]))
+        judged = [(n, x) for n, x in now if x["answer"] in JUDGED]
+        wait, yes = sum(x["answer"] == WAITING for _, x in now), sum(x["answer"] == "supported" for _, x in judged)
+        said = [f"yes in {yes} of {len(judged)} {'check' if len(judged) == 1 else 'checks'} ("
+                + ", ".join(f"{n.lower()}: {R.signed(x['mean_diff'])}" for n, x in judged) + f"; registered: {R.signed(r['mean_diff'])})"] if judged else []
+        L.append(f"- **{r['hypothesis']}, {R.GROUP[r['group']]}**, {R.SHORT[r['method_b']]} against {R.SHORT[r['method_a']]}: "
+                 + "; ".join(said + ([f"{wait} {'check waits' if wait == 1 else 'checks wait'} for AI answers"] if wait else [])) + ".")
+    return L
+
+
+def grid(reg: pd.DataFrame, done: dict) -> list[str]:
+    """The short table: one row per data group, one column per question; in each cell the registered answer and what the checks gave."""
+    def said(answer: str) -> str:
+        return WAITING if answer == WAITING else R.ANSWER.get(answer, answer)
+
+    def spread(x: pd.DataFrame) -> str:
+        v = sorted({R.signed(d) for d in (x["mean_diff"].min(), x["mean_diff"].max()) if not pd.isna(d)}, key=float)
+        return f" ({' to '.join(v)})" if v else ""
+
+    L = ["| Data group | " + " | ".join(R.QUESTION.values()) + " |", "|---" * (1 + len(R.QUESTION)) + "|"]
+    for g in GROUPS:
+        cells = []
+        for h in R.QUESTION:
+            pick = lambda d: d[(d["metric"] == "auc") & (d["group"] == g) & (d["hypothesis"] == h)]     # noqa: E731, B023
+            each = [pick(d["comp"]) for c, d in done.items() if c != "registered"]
+            old, new, n_checks = pick(reg), pd.concat(each), sum(len(x) > 0 for x in each)
+            parts = []
+            for a, x in new.groupby("answer", sort=False):
+                parts.append(said(a) + ("" if len(x) == len(new) == 1 else f" in all {len(new)}" if len(x) == len(new) else f" in {len(x)} of {len(new)}")
+                             + (spread(x) if a in JUDGED else "") if a != WAITING else WAITING + ("" if len(x) == len(new) else f" for {len(x)} of {len(new)}"))
+            cells.append("Registered test: " + "; ".join(said(a) + (spread(x) if a in JUDGED else "") for a, x in old.groupby("answer", sort=False))
+                         + ("<br/>Check: " if n_checks == 1 else "<br/>Checks: ") + ("; ".join(parts) or "-"))
+        L.append(f"| {R.GROUP[g]} | " + " | ".join(cells) + " |")
+    return L
+
+
+def fill_pages(lines: list[str]) -> None:
+    """Puts the short version between the two markers in README.md and the wiki."""
+    a, b = "<!-- robustness:start (written by tools/robustness.py report; do not edit by hand) -->", "<!-- robustness:end -->"
+    for p in (T.ROOT / "README.md", T.ROOT / "wiki" / "Results-so-far.md"):
+        s = p.read_text(encoding="utf-8")
+        if a in s and b in s:
+            p.write_text(s[:s.index(a) + len(a)] + "\n" + "\n".join(lines) + "\n" + s[s.index(b):], encoding="utf-8")
 
 
 def picture(reg: pd.DataFrame, done: dict, out: Path) -> None:
@@ -297,8 +351,9 @@ def write(work: Path, answers: Path | None, out: Path, docs: Path, pdf: bool = T
          "| After 3 years | what grew is checked after 3 years, not 5 | yearly data (a census is followed by the next census) |", "",
          f"**{A['same']} of the {A['both']} answers that could be judged both times are the same as in the registered test.**"
          + (" Changed:" if A["changed"] else "")] + ([""] + [f"- {x}" for x in A["changed"]] if A["changed"] else [])
-    other = [f"{A[k]} {t}" for k, t in (("neither", "have no answer in the registered test nor in the check"), ("registered_only", "have an answer in the registered test only"),
-                                       ("check_only", "have an answer in the check only")) if A[k]]
+    L += ["", f"The {int((reg['answer'] == 'supported').sum())} answers that were \"yes\" in the registered test, in the checks (difference in score):", "", *held(reg, done)]
+    other = [f"{A[k]} {'has' if A[k] == 1 else 'have'} {t}" for k, t in (("neither", "no answer in the registered test nor in the check"),
+             ("registered_only", "an answer in the registered test only"), ("check_only", "an answer in the check only")) if A[k]]
     if other:
         L += ["", f"In the other comparisons a known-answer check failed or too few places have a score, so they cannot be put side by side: {'; '.join(other)}. "
               "All of them are in the tables below."]
@@ -307,7 +362,8 @@ def write(work: Path, answers: Path | None, out: Path, docs: Path, pdf: bool = T
               "this page is updated when they are done."]
     L += ["", "![Difference in score with its 95% range: registered test and robustness checks.](img/robustness.png)", "",
           "*Difference in score with its 95% range: registered test and robustness checks.*", "", "## Answers side by side", "",
-          "Each cell: the answer by the registered rule, the difference in score (AUC) and its 95% range. \"Uninformative\": a known-answer check of a method "
+          "Each cell: the answer by the registered rule, the difference in score (AUC) and its 95% range. A \"yes\" needs a p-value below 0.05 after Holm's "
+          "correction for all comparisons of that check, so a 95% range above zero is not always enough. \"Uninformative\": a known-answer check of a method "
           "failed in that data group and check. \"Not testable\": fewer than 5 places have a score. \"No such check (census)\": a census has no 2012 edition and "
           "no answer after 3 years.", ""] + answer_tables(reg, done)
     L += ["## Places and candidates in each check", "", "| Check | Data group | 'Today' year | Years ahead | Places with a score | Candidates | Came true |", "|---|---|---|---|---|---|---|"]
@@ -338,6 +394,12 @@ def write(work: Path, answers: Path | None, out: Path, docs: Path, pdf: bool = T
         from make_world_report import _pdf
 
         _pdf(docs, L, {"issue": ""}, False, name="ROBUSTNESS.pdf", title="Regional Opportunity Finder: robustness checks of the registered test")
+    if docs.resolve() == (T.ROOT / "docs").resolve():
+        fill_pages([f"**{A['same']} of the {A['both']} answers that could be judged both times are the same as in the registered test.**" + (" Changed:" if A["changed"] else ""), "",
+                    *([f"- {x}" for x in A["changed"]] + [""] if A["changed"] else []), *grid(reg, done), "",
+                    "- In brackets: the difference in mean AUC, and the smallest and the largest one where there are several. Country groups have three checks; census data has only "
+                    "the check with stricter candidates, because there is no 2012 census and no answer after 3 years. For H2 and H3 each AI model counts as its own comparison.",
+                    *([f"- \"{WAITING}\": Qwen and Llama are still working on these checks; this table is updated when they are done."] if waiting else [])])
     print(f"{A['same']} of {A['both']} answers that could be judged both times are the same; {len(waiting)} comparisons wait for AI answers")
     return docs / "ROBUSTNESS.md"
 

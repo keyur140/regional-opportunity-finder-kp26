@@ -6,7 +6,7 @@
 
 This document is not part of the preregistration. The preregistration describes methods only.
 
-> **In easy words:** today this project is a tested tool and a fair test plan. It has early, limited signs on real data. It has **not** yet shown that the AI method works. This page says exactly what is proven, what is not, and what would change that.
+> **In easy words:** the registered test is done. For new export products of countries, and for jobs in Indian talukas, machine learning put the right activities higher than the classic formula did. The two AI models did **not** beat machine learning in any data group that could be judged. This page says what was measured and what was not.
 
 ![The registered test in eight numbers.](img/key_numbers.png)
 
@@ -15,7 +15,7 @@ This document is not part of the preregistration. The preregistration describes 
 | Fact | Value | Where to check |
 |---|---|---|
 | Working software | 6 methods, rolling history test, reports, web app | this repository |
-| Automatic tests | 39 pass | `tests/`, the tests badge |
+| Automatic tests | 41 pass | `tests/`, the tests badge |
 | Known-answer checks on real data | 43 of 43 passed (early years); 76 of 78 passed (registered test) | `known_answer_checks_summary.csv` in `results/exploratory_countries/` and `results/registered/` |
 | Machine learning against the classic formula, country exports, 'today' = 2015 (registered test) | mean AUC 0.756 against 0.691 (difference +0.065, 95% range 0.053 to 0.077), 225 countries | `results/registered/comparisons.csv` |
 | The same on early years, 2007 to 2009 (exploratory) | mean AUC 0.729 against 0.671 (difference +0.057, 95% range 0.046 to 0.068), 222 countries | `results/exploratory_countries/comparisons.csv` |
@@ -37,7 +37,7 @@ This document is not part of the preregistration. The preregistration describes 
 
 | Who | What the tool gives them | Evidence today |
 |---|---|---|
-| Researchers | A fixed, open test: same places, labels, scores and seeds for every method | Exists now; 40 tests pass; reruns free |
+| Researchers | A fixed, open test: same places, labels, scores and seeds for every method | Exists now; 41 tests pass; reruns free |
 | Builders of AI advice tools | A design where the AI may only use numbers that code computed and a checker verified | The checker passes its known-answer checks (3 of 3). Registered test: the AI did not beat machine learning in any data group that could be judged (H2). It beat the classic formula for country exports only (H3) |
 | Countries and policy teams | Ranked options with plain plans and traceable numbers | Country exports, registered test: AUC 0.756 (B) and 0.691 (A) |
 | Indian states, districts, talukas | The same at local level | Registered test (2005 census as today, answers from 2013), B minus A in AUC: talukas +0.008 (supported), districts -0.005 (no clear difference), states uninformative. Tables: `results/registered_india_nc/` (non-commercial licence). Data ends in 2013 |
@@ -55,6 +55,7 @@ It will not promise success, replace local knowledge, or hide weak results. The 
 | H1 not supported | Indian districts | No clear difference between machine learning and the classic formula |
 | H2 not supported in any group that could be judged | country exports, Indian districts and talukas | Re-ranking the top 25 with these two AI models adds no ranking skill over machine learning. For districts and talukas it lowers the score |
 | H3 supported | country exports only | The AI's order is better than the classic formula there, but not better than the machine learning order it starts from |
+| Robustness checks | country exports, Indian talukas | For exports, machine learning beat the classic formula in all three checks (+0.053 to +0.092). For talukas, the small gain did not pass the rule when only candidates with a strength below 0.25 count (+0.004). Checks with the AI models are running. Report: `docs/ROBUSTNESS.md` |
 | No answer | Indian states (H1, H2), countries by jobs | A known-answer check failed for machine learning, or only 2 countries have a score |
 
 ## 6. Authorship

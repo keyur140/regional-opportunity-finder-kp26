@@ -60,7 +60,7 @@ No look-ahead: B is trained only on earlier cutoffs whose outcome window ended o
 | H2 | AUC(C) > AUC(B), each language model separately | same |
 | H3 | AUC(C) > AUC(A), each language model separately | same |
 
-Robustness, not confirmatory: primary year 2012; candidate threshold 0.25; horizon 3. Not done yet: the study code of the registered run does not compute them.
+Robustness, not confirmatory: primary year 2012; candidate threshold 0.25; horizon 3. The study code of the registered run does not compute them; `tools/robustness.py` does. Results: [`docs/ROBUSTNESS.md`](ROBUSTNESS.md).
 
 ## 6. Validity gates (run inside every run, before results are read)
 
@@ -136,41 +136,46 @@ Run `20261219T060431Z_real_7d8cc83b` · software 0.5.0 · finished 2026-12-19 07
 
 | Data group | 'Today' year | Places with a score | R random | A relatedness | B1 logistic | B2 forest | B boosting | C Llama 3.1 8B | C Qwen2.5 7B |
 |---|---|---|---|---|---|---|---|---|---|
-| Countries: new industries by jobs (ILOSTAT) | 2015 | 2 | 0.5486 | 0.7562 | 0.6171 | 0.6176 | 0.4652 | 0.7729 | 0.7690 |
+| Countries: new export products | 2015 | 225 | 0.5034 | 0.6906 | 0.7171 | 0.7477 | 0.7556 | 0.7554 | 0.7554 |
+| Indian talukas: new industries by jobs (census) | 2005 | 5801 | 0.4985 | 0.6751 | 0.6659 | 0.6845 | 0.6832 | 0.6674 | 0.6650 |
 | Indian districts: new industries by jobs (census) | 2005 | 626 | 0.4877 | 0.6610 | 0.6512 | 0.6546 | 0.6556 | 0.6334 | 0.6308 |
 | Indian states: new industries by jobs (census) | 2005 | 34 | 0.5759 | 0.5606 | 0.6580 | 0.6516 | 0.6511 | 0.6291 | 0.6479 |
-| Indian talukas: new industries by jobs (census) | 2005 | 5801 | 0.4985 | 0.6751 | 0.6659 | 0.6845 | 0.6832 | 0.6674 | 0.6650 |
-| Countries: new export products | 2015 | 225 | 0.5034 | 0.6906 | 0.7171 | 0.7477 | 0.7556 | 0.7554 | 0.7554 |
+| Countries: new industries by jobs (ILOSTAT) | 2015 | 2 | 0.5486 | 0.7562 | 0.6171 | 0.6176 | 0.4652 | 0.7729 | 0.7690 |
 
 **Average precision in the registered test year**
 
 | Data group | 'Today' year | Places with a score | R random | A relatedness | B1 logistic | B2 forest | B boosting | C Llama 3.1 8B | C Qwen2.5 7B |
 |---|---|---|---|---|---|---|---|---|---|
-| Countries: new industries by jobs (ILOSTAT) | 2015 | 2 | 0.0964 | 0.2083 | 0.0769 | 0.0778 | 0.0607 | 0.1214 | 0.1250 |
+| Countries: new export products | 2015 | 225 | 0.0275 | 0.0722 | 0.1027 | 0.1128 | 0.1157 | 0.1105 | 0.1102 |
+| Indian talukas: new industries by jobs (census) | 2005 | 5801 | 0.1757 | 0.3078 | 0.3059 | 0.3246 | 0.3213 | 0.2872 | 0.2823 |
 | Indian districts: new industries by jobs (census) | 2005 | 626 | 0.1920 | 0.3092 | 0.2875 | 0.3092 | 0.3059 | 0.2761 | 0.2654 |
 | Indian states: new industries by jobs (census) | 2005 | 34 | 0.2677 | 0.2300 | 0.3370 | 0.3173 | 0.3317 | 0.3982 | 0.3322 |
-| Indian talukas: new industries by jobs (census) | 2005 | 5801 | 0.1757 | 0.3078 | 0.3059 | 0.3246 | 0.3213 | 0.2872 | 0.2823 |
-| Countries: new export products | 2015 | 225 | 0.0275 | 0.0722 | 0.1027 | 0.1128 | 0.1157 | 0.1105 | 0.1102 |
+| Countries: new industries by jobs (ILOSTAT) | 2015 | 2 | 0.0964 | 0.2083 | 0.0769 | 0.0778 | 0.0607 | 0.1214 | 0.1250 |
 
 **Precision at 10 in the registered test year**
 
 | Data group | 'Today' year | Places with a score | R random | A relatedness | B1 logistic | B2 forest | B boosting | C Llama 3.1 8B | C Qwen2.5 7B |
 |---|---|---|---|---|---|---|---|---|---|
-| Countries: new industries by jobs (ILOSTAT) | 2015 | 35 | 0.0029 | 0.0029 | 0.0000 | 0.0029 | 0.0000 | 0.0057 | 0.0029 |
+| Countries: new export products | 2015 | 226 | 0.0142 | 0.0934 | 0.1296 | 0.1496 | 0.1566 | 0.1403 | 0.1416 |
+| Indian talukas: new industries by jobs (census) | 2005 | 5881 | 0.1189 | 0.2353 | 0.2337 | 0.2425 | 0.2397 | 0.2136 | 0.2078 |
 | Indian districts: new industries by jobs (census) | 2005 | 628 | 0.1255 | 0.2269 | 0.2140 | 0.2223 | 0.2186 | 0.1869 | 0.1896 |
 | Indian states: new industries by jobs (census) | 2005 | 35 | 0.1371 | 0.1429 | 0.1571 | 0.1714 | 0.1571 | 0.1600 | 0.1571 |
-| Indian talukas: new industries by jobs (census) | 2005 | 5881 | 0.1189 | 0.2353 | 0.2337 | 0.2425 | 0.2397 | 0.2136 | 0.2078 |
-| Countries: new export products | 2015 | 226 | 0.0142 | 0.0934 | 0.1296 | 0.1496 | 0.1566 | 0.1403 | 0.1416 |
+| Countries: new industries by jobs (ILOSTAT) | 2015 | 35 | 0.0029 | 0.0029 | 0.0000 | 0.0029 | 0.0000 | 0.0057 | 0.0029 |
 
 **Registered comparisons** (AUC, paired over places, 95% range from 10,000 resamples, Holm-corrected p)
 
 | Hypothesis | Data group | Places | Difference | 95% range | Holm p | Answer by the registered rule |
 |---|---|---|---|---|---|---|
-| **H1** B machine learning minus A classic | Countries: new industries by jobs (ILOSTAT) | 2 | - | - | - | uninformative (a known-answer check failed) |
-| **H2** C Llama 3.1 8B minus B machine learning | Countries: new industries by jobs (ILOSTAT) | 2 | - | - | - | uninformative (a known-answer check failed) |
-| **H2** C Qwen2.5 7B minus B machine learning | Countries: new industries by jobs (ILOSTAT) | 2 | - | - | - | uninformative (a known-answer check failed) |
-| **H3** C Llama 3.1 8B minus A classic | Countries: new industries by jobs (ILOSTAT) | 2 | - | - | - | not tested (too few places with a score) |
-| **H3** C Qwen2.5 7B minus A classic | Countries: new industries by jobs (ILOSTAT) | 2 | - | - | - | not tested (too few places with a score) |
+| **H1** B machine learning minus A classic | Countries: new export products | 225 | +0.0650 | +0.0527 to +0.0771 | 2.5e-19 | supported |
+| **H2** C Llama 3.1 8B minus B machine learning | Countries: new export products | 225 | -0.0001 | -0.0003 to 0.0000 | 1 | not supported (no clear difference) |
+| **H2** C Qwen2.5 7B minus B machine learning | Countries: new export products | 225 | -0.0002 | -0.0003 to 0.0000 | 1 | not supported (no clear difference) |
+| **H3** C Llama 3.1 8B minus A classic | Countries: new export products | 225 | +0.0648 | +0.0526 to +0.0770 | 2.8e-19 | supported |
+| **H3** C Qwen2.5 7B minus A classic | Countries: new export products | 225 | +0.0648 | +0.0526 to +0.0769 | 2.8e-19 | supported |
+| **H1** B machine learning minus A classic | Indian talukas: new industries by jobs (census) | 5801 | +0.0081 | +0.0057 to +0.0106 | 6.5e-09 | supported |
+| **H2** C Llama 3.1 8B minus B machine learning | Indian talukas: new industries by jobs (census) | 5801 | -0.0158 | -0.0173 to -0.0144 | 2.9e-97 | not supported (clear difference the other way) |
+| **H2** C Qwen2.5 7B minus B machine learning | Indian talukas: new industries by jobs (census) | 5801 | -0.0182 | -0.0197 to -0.0167 | 1e-132 | not supported (clear difference the other way) |
+| **H3** C Llama 3.1 8B minus A classic | Indian talukas: new industries by jobs (census) | 5801 | -0.0077 | -0.0103 to -0.0051 | 1.3e-12 | not supported (clear difference the other way) |
+| **H3** C Qwen2.5 7B minus A classic | Indian talukas: new industries by jobs (census) | 5801 | -0.0101 | -0.0127 to -0.0074 | 2.8e-19 | not supported (clear difference the other way) |
 | **H1** B machine learning minus A classic | Indian districts: new industries by jobs (census) | 626 | -0.0054 | -0.0168 to +0.0059 | 1 | not supported (no clear difference) |
 | **H2** C Llama 3.1 8B minus B machine learning | Indian districts: new industries by jobs (census) | 626 | -0.0222 | -0.0293 to -0.0149 | 3.9e-10 | not supported (clear difference the other way) |
 | **H2** C Qwen2.5 7B minus B machine learning | Indian districts: new industries by jobs (census) | 626 | -0.0248 | -0.0321 to -0.0177 | 1.1e-11 | not supported (clear difference the other way) |
@@ -181,16 +186,11 @@ Run `20261219T060431Z_real_7d8cc83b` · software 0.5.0 · finished 2026-12-19 07
 | **H2** C Qwen2.5 7B minus B machine learning | Indian states: new industries by jobs (census) | 34 | -0.0032 | -0.0464 to +0.0397 | 1 | uninformative (a known-answer check failed) |
 | **H3** C Llama 3.1 8B minus A classic | Indian states: new industries by jobs (census) | 34 | +0.0685 | -0.0254 to +0.1627 | 1 | not supported (no clear difference) |
 | **H3** C Qwen2.5 7B minus A classic | Indian states: new industries by jobs (census) | 34 | +0.0872 | -0.0060 to +0.1802 | 0.97 | not supported (no clear difference) |
-| **H1** B machine learning minus A classic | Indian talukas: new industries by jobs (census) | 5801 | +0.0081 | +0.0057 to +0.0106 | 6.5e-09 | supported |
-| **H2** C Llama 3.1 8B minus B machine learning | Indian talukas: new industries by jobs (census) | 5801 | -0.0158 | -0.0173 to -0.0144 | 2.9e-97 | not supported (clear difference the other way) |
-| **H2** C Qwen2.5 7B minus B machine learning | Indian talukas: new industries by jobs (census) | 5801 | -0.0182 | -0.0197 to -0.0167 | 1e-132 | not supported (clear difference the other way) |
-| **H3** C Llama 3.1 8B minus A classic | Indian talukas: new industries by jobs (census) | 5801 | -0.0077 | -0.0103 to -0.0051 | 1.3e-12 | not supported (clear difference the other way) |
-| **H3** C Qwen2.5 7B minus A classic | Indian talukas: new industries by jobs (census) | 5801 | -0.0101 | -0.0127 to -0.0074 | 2.8e-19 | not supported (clear difference the other way) |
-| **H1** B machine learning minus A classic | Countries: new export products | 225 | +0.0650 | +0.0527 to +0.0771 | 2.5e-19 | supported |
-| **H2** C Llama 3.1 8B minus B machine learning | Countries: new export products | 225 | -0.0001 | -0.0003 to 0.0000 | 1 | not supported (no clear difference) |
-| **H2** C Qwen2.5 7B minus B machine learning | Countries: new export products | 225 | -0.0002 | -0.0003 to 0.0000 | 1 | not supported (no clear difference) |
-| **H3** C Llama 3.1 8B minus A classic | Countries: new export products | 225 | +0.0648 | +0.0526 to +0.0770 | 2.8e-19 | supported |
-| **H3** C Qwen2.5 7B minus A classic | Countries: new export products | 225 | +0.0648 | +0.0526 to +0.0769 | 2.8e-19 | supported |
+| **H1** B machine learning minus A classic | Countries: new industries by jobs (ILOSTAT) | 2 | - | - | - | uninformative (a known-answer check failed) |
+| **H2** C Llama 3.1 8B minus B machine learning | Countries: new industries by jobs (ILOSTAT) | 2 | - | - | - | uninformative (a known-answer check failed) |
+| **H2** C Qwen2.5 7B minus B machine learning | Countries: new industries by jobs (ILOSTAT) | 2 | - | - | - | uninformative (a known-answer check failed) |
+| **H3** C Llama 3.1 8B minus A classic | Countries: new industries by jobs (ILOSTAT) | 2 | - | - | - | not tested (too few places with a score) |
+| **H3** C Qwen2.5 7B minus A classic | Countries: new industries by jobs (ILOSTAT) | 2 | - | - | - | not tested (too few places with a score) |
 <!-- registered-scores:end -->
 
 ## 9. Speed and cost (measured)
@@ -221,7 +221,7 @@ Each model was tested on one machine, so this table does not say which model or 
 ### 9.3 The sealed run in numbers
 
 <!-- sealed-run-facts:start -->
-*The sealed run is finished. Numbers as of 2026-12-21 23:33 UTC, made by `tools/make_run_facts.py` from the bookkeeping in branch `sealed-run-state`. They describe the execution only; no result of the study is read.*
+*The sealed run is finished. Numbers as of 2026-12-21 23:59 UTC, made by `tools/make_run_facts.py` from the bookkeeping in branch `sealed-run-state`. They describe the execution only; no result of the study is read.*
 
 | Fact | Value |
 |---|---|

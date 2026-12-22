@@ -5,8 +5,9 @@
 #   1. looks at the two public data sources (tools/check_sources.py);
 #   2. stops if no source has a newer version than the last sealed issue used, so nothing is published without new data;
 #   3. otherwise downloads the data (tools/fetch_data.py) and runs the study code on it;
-#   4. stops if any known-answer check fails;
-#   5. seals the new issue (tools/make_issue.py) and writes its world report (tools/make_world_report.py);
+#   4. stops if a known-answer check of the scoring code fails (G1, G2: they affect every method);
+#   5. seals the new issue (tools/make_issue.py) and writes its world report (tools/make_world_report.py). When the
+#      method failed a check in one data group only, that group is sealed with a label (plan, section 4.8);
 #   6. commits the issue and rebuilds the live page.
 # Before OSF registration (no file live/REGISTERED.json) the run uses config_exploratory.yaml, which keeps the
 # registered test years sealed, and the issue is a PRACTICE issue. After registration, live/REGISTERED.json names
@@ -109,17 +110,16 @@ jobs:
           echo "run_dir=$run_dir" >> "$GITHUB_OUTPUT"
           python -m rof verify --run-dir "$run_dir"
 
-      - name: Stop if a known-answer check failed
+      - name: Known-answer checks (make_issue.py stops when the scoring code itself failed one)
         if: steps.plan.outputs.go == 'true'
         run: |
-          python - "${{ steps.study.outputs.run_dir }}" <<'PY'
+          python - "${{ steps.study.outputs.run_dir }}" <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
           import sys, pandas as pd
           k = pd.read_csv(sys.argv[1] + "/checks/known_answer_checks.csv")
           bad = k[~k.passed.astype(str).str.lower().eq("true")]
-          print(f"known-answer checks: {len(k) - len(bad)} of {len(k)} passed")
-          if len(bad):
-              print(bad.to_string())
-              sys.exit("A known-answer check failed. No issue is sealed.")
+          print(f"known-answer checks: {len(k) - len(bad)} of {len(k)} passed\n")
+          for r in bad.itertuples():
+              print(f"- failed: {r.gate}, {r.group}, {r.method}: measured {r.measured}, needed {r.expected}")
           PY
 
       - name: Seal the issue and write the world report

@@ -17,14 +17,15 @@ Everything you need is inside this package. Nothing is hidden, nothing is random
 | LLM seed (`config.yaml` → `llm.seed`) | 20261028 |
 | LLM temperature | 0 |
 | Python hash seed | `PYTHONHASHSEED=0` |
-| Code fingerprint (SHA-256, same method as `manifest.json` → `code_sha256.combined`) | `453785c122b976ef21b09bc008e5f9cc652bc52c593da249d95cde829518519a` |
-| `config.yaml` SHA-256 | `4559e782c5e3e4f579699a798597858658868f48ed8de9a63acea37c71037727` |
+| Code fingerprint (SHA-256, same method as `manifest.json` → `code_sha256.combined`) | `88bba5b0f4e01e0446f178eff3e4f385876ccd65cb00dcd91ad38d8295797731` |
+| `config_confirmatory.yaml` SHA-256 (the registered settings) | `001b69259768fde478e027acd31610b9616ebb5699283f30023863d29dcec960` |
+| `config.yaml` SHA-256 (the demo settings) | `4559e782c5e3e4f579699a798597858658868f48ed8de9a63acea37c71037727` |
 | `requirements.txt` SHA-256 | `7f2c1857a07f8a055c2b140954fb3a17f5cdf373b815a33cdb9ed9026c3a3de7` |
 
-| Open-weight model (Ollama tag) | Exact weights |
+| Open-weight model (Ollama tag) | Exact weights: Ollama digest in the registered run |
 |---|---|
-| `qwen2.5:7b-instruct` | recorded per run in `manifest.json` → `llm_models_used` → `digest` |
-| `llama3.1:8b` | recorded per run in `manifest.json` → `llm_models_used` → `digest` |
+| `qwen2.5:7b-instruct` | `845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e` |
+| `llama3.1:8b` | `46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e` |
 <!-- release-facts:end -->
 
 ## Step 1. Check the package is exactly what was released
@@ -39,7 +40,7 @@ sha256sum -c SHA256SUMS.txt          # every line must say OK
 
 Windows (PowerShell): `Get-FileHash <file> -Algorithm SHA256` and compare with the line in `SHA256SUMS.txt`.
 
-The SHA-256 of the whole zip is listed in the release's fingerprints file and on OSF.
+The SHA-256 of the whole zip of a release is on its [release page](https://github.com/keyur140/regional-opportunity-finder-kp26/releases) and on OSF.
 
 ## Step 2. Same software
 
@@ -63,22 +64,40 @@ python -m rof verify                                  # re-checks every SHA-256 
 
 The demo results must match the saved run in `outputs/runs/` byte for byte (same seeds, same data, same code). Compare `forecast/opportunities.csv` and `backtest/leaderboard_by_year.csv` with `cmp` or `fc /b`. The new run also writes `COMPARISON_WITH_PREVIOUS_RUN.md`, which lists any score that moved.
 
-## Step 4. Re-run the real study
+## Step 4. Check or re-run the registered study
 
-1. Download the data exactly as in `docs/DATA_SOURCES.md` into `data/raw/`. Check each file's SHA-256 against the frozen inputs listed in the fingerprints file / OSF registration.
-2. In `config.yaml` set `data.source: real`.
-3. Install [Ollama](https://ollama.com) and pull the two preregistered open-weight models:
+There are three ways, from quick to long.
 
-   ```bash
-   ollama pull qwen2.5:7b-instruct
-   ollama pull llama3.1:8b
-   ollama list                       # the ID column is the start of each model's digest
-   ```
+**4a. Compute the registered answers again from the saved scores (minutes).** Branch `sealed-run-result` holds the files of the registered run.
 
-   Set `llm.provider: ollama`. Each run saves the full digest of the exact model weights in `manifest.json` (`llm_models_used` → `digest`). Compare it with the digest recorded in the registered run. A different digest means different weights, so say so when you report results.
-4. `python -m rof run`, then `python -m rof verify`.
+```bash
+git clone --depth 1 --branch sealed-run-result https://github.com/keyur140/regional-opportunity-finder-kp26.git sealed
+(cd sealed && sha256sum -c --quiet SHA256SUMS.txt)                                    # every file is unchanged
+python tools/recheck_results.py --run sealed/20261219T060431Z_real_7d8cc83b           # a second calculation of all 25 comparisons
+```
 
-The language model runs at temperature 0 with a fixed seed, so it is as repeatable as the model allows. Small differences can still come from different hardware. Every prompt and answer is saved in the run folder, so the original answers can always be checked.
+**4b. Run the whole study again with the saved AI answers (1 hour 28 minutes in the registered run, plus the downloads).** The file `llm_cache.jsonl` holds all 24,533 answers of the two models, so the long AI step is not repeated.
+
+```bash
+python tools/sealed_inputs.py fetch --dir inputs          # downloads the data and checks each file against live/SEALED_INPUTS_SHA256.txt
+python tools/sealed_inputs.py install --dir inputs        # unpacks it into data/raw
+ollama pull qwen2.5:7b-instruct && ollama pull llama3.1:8b
+ROF_LLM_CACHE=sealed/llm_cache.jsonl python -m rof run --config config_confirmatory.yaml
+python -m rof verify
+```
+
+Ollama must be running. A few written plans for the forward-looking lists may be asked again (13 in the registered run), because rounding can differ between machines. They are not part of any test.
+
+**4c. Run everything again, with new AI answers (long).** Leave out `ROF_LLM_CACHE`. The registered run needed about 830 machine hours on 4-CPU machines without a GPU. Compare `ollama list` with the digests in the table above: a different digest means different weights, so say so when you report results.
+
+The language model runs at temperature 0 with a fixed seed, so it is as repeatable as the model allows. Small differences can still come from different hardware. Every prompt and answer is saved, so the original answers can always be checked.
+
+**The robustness checks (plan, section 4.5)** use the prepared data of the registered run. Branch `robustness-state` holds their work files and AI answers.
+
+```bash
+git clone --depth 1 --branch robustness-state https://github.com/keyur140/regional-opportunity-finder-kp26.git robust
+python tools/robustness.py report --work robust/work --out check/tables --docs check/docs      # methods A and B
+```
 
 ## Step 5. Check a saved run without re-running anything
 

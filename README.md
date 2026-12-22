@@ -53,7 +53,8 @@ timeline
     Dec 2026 : KP26 Research Lab, AGPL (v0.4) : GitHub
     14 Dec 2026 : OSF registration (doi 10.17605/OSF.IO/CSDQ5)
     15 to 19 Dec 2026 : Registered test run on GitHub : 4 of 25 comparisons supported
-    Next : Robustness checks : Results on OSF
+    22 Dec 2026 : Robustness checks without the AI
+    Next : Robustness checks with the two AI models : Results on OSF
 ```
 
 ---
@@ -95,23 +96,48 @@ Every country, state and village asks the same question: *what new business or i
 | AI models (method C) | Qwen2.5 7B Instruct and Llama 3.1 8B, open weights, run locally with Ollama, temperature 0, seed 20261028 |
 | Checks before any result is read | 6 known-answer gates (G1 to G6); a failed gate marks the test "uninformative", nothing is swapped |
 | Status | done, 19 December 2026, with `config_confirmatory.yaml` |
-| Changes after registration | listed in the deviations log in `OSF_REGISTRATION.md` (4 so far: a code fix so each group uses its registered main year; the run on GitHub's free machines in parallel jobs; the final step ran twice; the robustness checks are computed after the results were known) |
+| Changes after registration | listed in the deviations log in `OSF_REGISTRATION.md` (5 so far: a code fix so each group uses its registered main year; the run on GitHub's free machines in parallel jobs; the final step ran twice; the robustness checks are computed after the results were known; the 3-month routine labels a group whose method failed a check instead of stopping) |
 
 ## Results of the registered test (19 December 2026)
 
 **25 registered comparisons: 4 supported, 13 not supported, 6 uninformative, 2 not testable.** Full report: [`docs/RESULTS.md`](docs/RESULTS.md) ([PDF](docs/RESULTS.pdf)). Tables: [`results/registered/`](results/registered/) and, for India (CC BY-NC-SA 4.0), [`results/registered_india_nc/`](results/registered_india_nc/).
 
-| Question | Countries: new export products | Indian talukas: jobs | Indian districts: jobs | Indian states: jobs | Countries: jobs |
-|---|---|---|---|---|---|
-| **H1** Machine learning (B) beats the classic formula (A) | **supported**: 0.756 against 0.691 | **supported**: 0.683 against 0.675 | not supported: 0.656 against 0.661 | uninformative | uninformative |
-| **H2** The AI (C) beats machine learning (B) | not supported: 0.755 against 0.756 | not supported, the AI is clearly lower: 0.665 (Qwen) and 0.667 (Llama) against 0.683 | not supported, the AI is clearly lower: 0.631 and 0.633 against 0.656 | uninformative | uninformative |
-| **H3** The AI (C) beats the classic formula (A) | **supported**: 0.755 against 0.691 | not supported, the AI is clearly lower: 0.665 and 0.667 against 0.675 | not supported, the AI is clearly lower: 0.631 and 0.633 against 0.661 | not supported: 0.648 and 0.629 against 0.561, no clear difference | not testable: only 2 countries have a score |
+| Data group | H1: does machine learning beat the classic formula? | H2: does the AI beat machine learning? | H3: does the AI beat the classic formula? |
+|---|---|---|---|
+| Countries: new export products | **Yes**: 0.756 against 0.691 | No clear difference: 0.755 against 0.756 | **Yes**: 0.755 against 0.691 |
+| Indian talukas: new industries by jobs | **Yes**: 0.683 against 0.675 | No, clearly lower: 0.665 (Qwen) and 0.667 (Llama) against 0.683 | No, clearly lower: 0.665 (Qwen) and 0.667 (Llama) against 0.675 |
+| Indian districts: new industries by jobs | No clear difference: 0.656 against 0.661 | No, clearly lower: 0.631 (Qwen) and 0.633 (Llama) against 0.656 | No, clearly lower: 0.631 (Qwen) and 0.633 (Llama) against 0.661 |
+| Indian states: new industries by jobs | Uninformative | Uninformative | No clear difference: 0.648 (Qwen) and 0.629 (Llama) against 0.561 |
+| Countries: new industries by jobs | Uninformative | Uninformative | Not testable: only 2 countries have a score |
 
-- The numbers are mean AUC per place: 0.5 is guessing, 1.0 is perfect. H2 and H3 are tested for each AI model separately.
+- **Yes** means supported by the registered rule. The numbers are mean AUC per place: 0.5 is guessing, 1.0 is perfect. H2 and H3 are tested for each AI model separately.
 - **Uninformative:** machine learning failed one known-answer check in that data group, so by the plan (section 4.8) its tests there are reported but give no answer. 76 of 78 checks passed.
 - The AI starts from machine learning's order and re-ranks only the top 25. Its win over the classic formula for exports (H3) comes with no gain over machine learning (H2).
 
 ![Score of every method in the registered test year, per data group.](docs/img/results_scores.png)
+
+## Robustness checks
+
+Would the answers be the same if one choice of the study had been different? The plan named three such choices before any result was known (section 4.5): main year 2012 instead of 2015, only candidates with a strength below 0.25 instead of 0.5, and an outcome after 3 years instead of 5. These checks do not change the registered answers. Full report: [`docs/ROBUSTNESS.md`](docs/ROBUSTNESS.md) ([PDF](docs/ROBUSTNESS.pdf)). The numbers are differences in score (AUC).
+
+<!-- robustness:start (written by tools/robustness.py report; do not edit by hand) -->
+**4 of the 5 answers that could be judged both times are the same as in the registered test.** Changed:
+
+- Candidates below 0.25, Indian talukas: new industries by jobs (census), H1 (B machine learning against A classic): no clear difference, +0.004 (+0.001 to +0.007), Holm p = 0.83. Registered test: yes, +0.008.
+
+| Data group | H1: does machine learning beat the classic formula? | H2: does the AI beat machine learning? | H3: does the AI beat the classic formula? |
+|---|---|---|---|
+| Countries: new export products | Registered test: **Yes** (+0.065)<br/>Checks: **Yes** in all 3 (+0.053 to +0.092) | Registered test: No clear difference (0.000)<br/>Checks: AI answers still running | Registered test: **Yes** (+0.065)<br/>Checks: AI answers still running |
+| Indian talukas: new industries by jobs (census) | Registered test: **Yes** (+0.008)<br/>Check: No clear difference (+0.004) | Registered test: No, clearly lower (-0.018 to -0.016)<br/>Check: AI answers still running | Registered test: No, clearly lower (-0.010 to -0.008)<br/>Check: AI answers still running |
+| Indian districts: new industries by jobs (census) | Registered test: No clear difference (-0.005)<br/>Check: No clear difference (-0.004) | Registered test: No, clearly lower (-0.025 to -0.022)<br/>Check: AI answers still running | Registered test: No, clearly lower (-0.030 to -0.028)<br/>Check: AI answers still running |
+| Indian states: new industries by jobs (census) | Registered test: Uninformative<br/>Check: No clear difference (+0.057) | Registered test: Uninformative<br/>Check: AI answers still running | Registered test: No clear difference (+0.069 to +0.087)<br/>Check: AI answers still running |
+| Countries: new industries by jobs (ILOSTAT) | Registered test: Uninformative<br/>Checks: Not testable in 1 of 3; Uninformative in 2 of 3 | Registered test: Uninformative<br/>Checks: AI answers still running | Registered test: Not testable<br/>Checks: AI answers still running |
+
+- In brackets: the difference in mean AUC, and the smallest and the largest one where there are several. Country groups have three checks; census data has only the check with stricter candidates, because there is no 2012 census and no answer after 3 years. For H2 and H3 each AI model counts as its own comparison.
+- "AI answers still running": Qwen and Llama are still working on these checks; this table is updated when they are done.
+<!-- robustness:end -->
+
+![Difference in score with its 95% range: registered test and robustness checks.](docs/img/robustness.png)
 
 ## First signs (exploratory, early years only)
 
@@ -135,7 +161,7 @@ Every scorer must first pass tests where the right answer is already known. All 
 
 | Fact | Value |
 |---|---|
-| Working software | 6 methods, rolling history test, reports, web app; 40 automatic tests pass |
+| Working software | 6 methods, rolling history test, reports, web app; 41 automatic tests pass |
 | Known-answer checks on real data | 43 of 43 passed (early years); 76 of 78 passed (registered test) |
 | Machine learning against the classic formula (country exports, registered test, 'today' = 2015) | mean AUC 0.756 against 0.691; difference +0.065 (95% range 0.053 to 0.077); 225 countries |
 | Top-10 suggestions that came true within 5 years (country exports, registered test) | about 16 in 100 (B), 14 in 100 (C, both AI models), 9 in 100 (A), 1 in 100 (random) |
@@ -177,7 +203,7 @@ Or by hand:
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python -m pytest -q tests                              # 40 tests (maths, leakage, AI paths, safety, self-tuning, known-answer checks, authorship, release files, reports, full run)
+python -m pytest -q tests                              # 41 tests (maths, leakage, AI paths, safety, self-tuning, known-answer checks, authorship, release files, reports, full run)
 python -m rof run                                      # full study on DEMO data
 python -m rof verify                                   # re-check every SHA-256
 streamlit run app/streamlit_app.py                     # opens the web app in your browser
@@ -189,9 +215,9 @@ The demo uses **synthetic (made-up) data** so you can test everything without do
 
 1. The plan is registered on OSF (https://doi.org/10.17605/OSF.IO/CSDQ5); the registered configuration is `config_confirmatory.yaml`.
 2. Download the data (free) as described in `docs/DATA_SOURCES.md` and put it in `data/raw/`.
-3. In `config.yaml` set `data.source: real`.
-4. Turn on the free local AI: install [Ollama](https://ollama.com), run `ollama pull qwen2.5:7b-instruct` and `ollama pull llama3.1:8b` (the two preregistered models), and set `llm.provider: ollama`. To use an API instead, set `llm.provider: openai_compatible`, `llm.base_url` and `llm.model`, and put your key in the environment variable `ROF_API_KEY`.
-5. Run `python -m rof run`. Real data takes hours (mostly the language model). Everything is saved.
+3. Use the registered settings file `config_confirmatory.yaml`, or your own copy of `config.yaml` with `data.source: real`.
+4. Turn on the free local AI: install [Ollama](https://ollama.com), run `ollama pull qwen2.5:7b-instruct` and `ollama pull llama3.1:8b` (the two preregistered models). In your own settings file set `llm.provider: ollama`. To use an API instead, set `llm.provider: openai_compatible`, `llm.base_url` and `llm.model`, and put your key in the environment variable `ROF_API_KEY`.
+5. Run `python -m rof run --config config_confirmatory.yaml`. The AI step takes long: the registered run needed about 830 machine hours on 4-CPU machines without a GPU ([`docs/BENCHMARK.md`](docs/BENCHMARK.md), section 9.3). To repeat it without asking the AI again, reuse the saved answers: see [`REPRODUCE.md`](REPRODUCE.md), step 4.
 
 ## Reproduce or verify
 
@@ -235,7 +261,7 @@ A method that fails is still reported, marked "uninformative", and never quietly
 
 ## Exploratory run before registration
 
-`python -m rof run --config config_exploratory.yaml` runs the whole study on real data but tests only early years (countries: 'today' years 2002 to 2009; India census: 1990 and 1998, with the 2013 census removed). The outcome years of the registered tests stay unseen. Every report carries an EXPLORATORY banner. See prereg section 2.2.
+`python -m rof run --config config_exploratory.yaml` runs the whole study on real data but tests only early years (countries: 'today' years 2002 to 2009; India census: 1990 and 1998, with the 2013 census removed). The outcome years of the registered tests stayed unseen until the registered run of December 2026. Every report carries an EXPLORATORY banner. See prereg section 2.2.
 
 ## How the project gets more accurate, safely
 
@@ -251,7 +277,7 @@ Choose exports or industries, then world, continent, country or Indian state. Ta
 
 ## The web app in pictures
 
-All screenshots show the demo run (made-up data, yellow DEMO banner). They are taken by `tools/make_screenshots.py`.
+All screenshots show the demo run (made-up data, yellow DEMO banner). They are taken by `tools/make_screenshots.js`.
 
 ![Web app, Overview tab: world map coloured by economic complexity. Demo data.](docs/img/app_overview.png)
 
@@ -276,14 +302,14 @@ Every 3 months a workflow checks the public data sources. Only when the data cha
 | World report | [`WORLD_REPORT.md`](live/practice/2026-Q4/report/WORLD_REPORT.md) · [`WORLD_REPORT.pdf`](live/practice/2026-Q4/report/WORLD_REPORT.pdf) |
 | Live page link | <https://keyur140.github.io/regional-opportunity-finder-kp26/> (served by GitHub Pages from branch `gh-pages`) |
 | Live page views | **Easy** (plain words: more likely than not, possible, less likely, unlikely) and **Expert** (every number and fingerprint) |
-| Track record | on the page: registration status, test results by year, and the score of every counted issue, good or bad |
+| Track record | on the page: registration status, the answer to every registered question, scores by year, and the score of every counted issue, good or bad |
 | Ledger | on the page: every sealed issue with its type (practice or counted), data year, places, status and SHA-256 seal |
 
 ![Live page, home: practice banner, number of places, search by level.](docs/img/live_home.png)
 
 ![Live page, Easy view for one country (India): top 10 with a plain word and a chance out of 100.](docs/img/live_easy.png)
 
-![Live page, track record: registration status and history test scores by year.](docs/img/live_track_record.png)
+![Live page, track record: the answers of the registered test (first question shown).](docs/img/live_track_record.png)
 
 ![Live page, ledger: every sealed issue.](docs/img/live_ledger.png)
 
@@ -318,7 +344,8 @@ app/            web app (Streamlit)
 tests/          automatic checks
 prereg/         OSF preregistration (methods only; registered as doi:10.17605/OSF.IO/CSDQ5)
 safety/         safety policy (three levels; fingerprinted in every run)
-docs/           GUIDE.md (the guide for everyone), data sources, data card, safety policy guide, impact PDF
+docs/           GUIDE.md (the guide for everyone), RESULTS.md (the registered test), ROBUSTNESS.md, BENCHMARK.md,
+                data sources, data card, model card, safety policy guide, impact PDF, project brief
 data/templates/ CSV template for Indian state and employment data
 config.yaml     every setting of the study
 LICENSE         AGPL-3.0-only (code) and CC BY 4.0 (documents and outputs)
@@ -327,13 +354,17 @@ REPRODUCE.md    exact steps, seeds, models and fingerprints to check every resul
 SHA256SUMS.txt  SHA-256 of every file in this package
 tools/          make_release.py (refreshes the files above); fetch_data.py, check_sources.py, make_issue.py,
                 make_world_report.py, build_site.py + site_template.html (3-month routine and live page);
-                make_osf_deposit.py, osf_upload.py (OSF deposit)
+                sealed_*.py, make_results_report.py, recheck_results.py (registered run and its report);
+                robustness.py, robustness_report.py (plan section 4.5); make_osf_deposit.py, osf_upload.py (OSF)
 live/           sealed issues: practice/ (never scored), issues/ (counted, after registration), sources.json
-results/        country-level exploratory result tables (figures are drawn from these)
+results/        result tables: registered test and robustness checks (Indian groups in their own non-commercial
+                folders), and the exploratory run; the figures are drawn from these
 AUTHORS.yaml, CHANGELOG.md, ISSUES.md, LICENSE-DOCS.md, RESPONSIBLE_USE.md, OSF_REGISTRATION.md,
 CONTRIBUTING.md, SECURITY.md, wiki/ (pages for the GitHub wiki)
 COMMERCIAL.md   the paid licence option
 ```
+
+Other branches: `sealed-run-result` (all files of the registered run), `sealed-run-state` (every AI answer of that run), `robustness-state` (work files of the robustness checks), `gh-pages` (the live page).
 
 ## Licence
 

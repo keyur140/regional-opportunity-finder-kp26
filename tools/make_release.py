@@ -23,6 +23,9 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 SKIP_DIRS = {".venv", "__pycache__", ".pytest_cache", ".git"}
 SUMS = "SHA256SUMS.txt"
+# the exact weights of the registered run (20261219T060431Z_real_7d8cc83b, manifest.json -> llm_models_used -> digest)
+DIGESTS = {"qwen2.5:7b-instruct": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+           "llama3.1:8b": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e"}
 
 
 def sha256_file(p: Path) -> str:
@@ -52,7 +55,7 @@ def release_facts() -> str:
 
     cfg = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
     code = hash_tree(ROOT, patterns=("*.py", "*.yaml", "*.txt", "*.toml"))["combined"]
-    models = "\n".join(f"| `{m}` | recorded per run in `manifest.json` → `llm_models_used` → `digest` |" for m in cfg["llm"]["models"])
+    models = "\n".join(f"| `{m}` | `{DIGESTS[m]}` |" for m in cfg["llm"]["models"])
     return (
         "<!-- release-facts:start (written by tools/make_release.py; do not edit by hand) -->\n"
         f"| Fact | Value |\n|---|---|\n"
@@ -62,9 +65,10 @@ def release_facts() -> str:
         f"| LLM temperature | {cfg['llm']['temperature']} |\n"
         f"| Python hash seed | `PYTHONHASHSEED=0` |\n"
         f"| Code fingerprint (SHA-256, same method as `manifest.json` → `code_sha256.combined`) | `{code}` |\n"
-        f"| `config.yaml` SHA-256 | `{sha256_file(ROOT / 'config.yaml')}` |\n"
+        f"| `config_confirmatory.yaml` SHA-256 (the registered settings) | `{sha256_file(ROOT / 'config_confirmatory.yaml')}` |\n"
+        f"| `config.yaml` SHA-256 (the demo settings) | `{sha256_file(ROOT / 'config.yaml')}` |\n"
         f"| `requirements.txt` SHA-256 | `{sha256_file(ROOT / 'requirements.txt')}` |\n\n"
-        f"| Open-weight model (Ollama tag) | Exact weights |\n|---|---|\n{models}\n"
+        f"| Open-weight model (Ollama tag) | Exact weights: Ollama digest in the registered run |\n|---|---|\n{models}\n"
         "<!-- release-facts:end -->"
     )
 

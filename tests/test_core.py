@@ -575,8 +575,10 @@ def test_results_report_verdicts(tmp_path):
     assert h[("H2", "C_llama3.1-8b")] == "missing from the run"          # never dropped silently
     text = md.read_text()
     assert "DEMO, NOT A RESULT" in text and "KEYUR SHAILESHKUMAR PATEL" in text
-    assert "**H1: Machine learning beats the classic formula?** **Supported** in: Countries: new export products." in text
-    assert "Clear difference the other way in: Countries: new export products (only C Qwen2.5 7B)." in text      # Llama is missing here
+    grid = next(ln for ln in text.splitlines() if ln.startswith("| Countries: new export products | "))
+    assert "| **Yes**: 0.730 against 0.670 |" in grid
+    assert "C Qwen2.5 7B: No, clearly lower: 0.700 against 0.730" in grid and "C Llama 3.1 8B: Missing from the run" in grid
+    assert "| **H1** B machine learning against A classic | Countries: new export products | 200 | 0.730 against 0.670 | +0.060 (+0.050 to +0.070) | 1e-08 | supported |" in text
     assert "| B machine learning minus A classic | Countries: new export products | +0.060* | - | - | - |  |" in text
     assert "only the top 25" in text and "Countries: new export products: 902." in text                         # median list length
     # plan 4.8: a failed check of one method in one group labels only the tests of that method there, numbers stay
@@ -594,7 +596,7 @@ def test_results_report_verdicts(tmp_path):
     # a failed check of the metric code (G1) affects every method: the run is not valid, no verdict table
     (run / "checks/known_answer_checks.csv").write_text("gate,group,method,what,measured,expected,passed,meaning\nG1 metric code,all,all,x,0,1,False,m\n")
     text = main(["--run", str(run), "--out", str(tmp_path / "res2"), "--docs", str(tmp_path / "docs2"), "--no-pdf"]).read_text()
-    assert "NOT VALID" in text and "| Question |" not in text
+    assert "NOT VALID" in text and "**Yes**" not in text and "| Comparison |" not in text
     bench = (tmp_path / "docs2/BENCHMARK.md").read_text()
     assert "NOT VALID" in bench and "| Data group |" not in bench and "0.7300" not in bench
 
@@ -1087,3 +1089,37 @@ def test_robustness_checks_change_one_setting_and_match_the_study_code(tmp_path,
     with pytest.raises(SystemExit):
         T.verify(state / "work")
     L.LLMClient._cache = None
+
+
+def test_live_issue_labels_groups_with_a_failed_check(tmp_path, monkeypatch):
+    """Plan 4.8 in the 3-month routine: a failed check of the method in one data group is written into the sealed issue
+    (the live page shows it); a failed check of the scoring code stops the issue."""
+    import json
+    from pathlib import Path
+
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "tools"))
+    import make_issue as M
+
+    run = tmp_path / "run"
+    for d in ("forecast", "checks"):
+        (run / d).mkdir(parents=True)
+    rows = [{**dict.fromkeys(M.OPP_COLS, "x"), "group": g, "place_id": p, "rank": 1, "data_year": 2024, "method_used": "B_ml"}
+            for g in ("exports_country", "employment_state") for p in ("P1", "P2")]
+    pd.DataFrame(rows).to_csv(run / "forecast/opportunities.csv", index=False)
+    pd.DataFrame([{**dict.fromkeys(M.STR_COLS, 1), "group": g, "place_id": "P1"} for g in ("exports_country", "employment_state")]
+                 ).to_csv(run / "forecast/strengths.csv", index=False)
+    (run / "manifest.json").write_text(json.dumps({"run_id": "t", "config": {"data": {"source": "real"}, "run_type": "confirmatory"}, "config_sha256": "c",
+                                                   "code_sha256": {"combined": "k"}, "author_name": "a", "author_orcid": "o"}))
+    (run / "SHA256SUMS.txt").write_text("")
+    head = "gate,group,method,what,measured,expected,passed,meaning\nG1 metric code,all,all,x,1,1,True,m\n"
+    checks = run / "checks/known_answer_checks.csv"
+    monkeypatch.setattr(M, "ROOT", tmp_path)
+    monkeypatch.setattr("sys.argv", ["make_issue.py", "--run-dir", str(run), "--issue", "2027-Q1"])
+    checks.write_text(head.replace("True", "False"))
+    assert M.main() == 1 and not (tmp_path / "live").exists()
+    checks.write_text(head + "G3 planted signal,employment_state,B_ml,x,0.75,>= 0.79,False,m\nG4 shuffled answers,exports_country,A_density,x,0.6,0.5,False,m\n")
+    assert M.main() == 0
+    groups = json.loads((tmp_path / "live/issues/2027-Q1/ISSUE_MANIFEST.json").read_text())["groups"]
+    assert groups["employment_state"]["failed_checks"] == ["G3 planted signal (B_ml)"]
+    assert groups["exports_country"]["failed_checks"] == []            # method A does not make the lists
+    assert M.main() == 1                                                # a sealed issue is never made again

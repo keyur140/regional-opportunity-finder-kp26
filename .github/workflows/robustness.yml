@@ -185,8 +185,15 @@ jobs:
         run: |
           set -o pipefail
           lscpu | grep -E "Model name|^CPU\(s\)"
+          up() { for i in $(seq 1 45); do curl -s http://127.0.0.1:11434/api/tags > /dev/null && return 0; sleep 2; done; return 1; }
           curl -fsSL https://ollama.com/install.sh | sh 2>&1 | tail -2
-          for i in $(seq 1 30); do curl -s http://127.0.0.1:11434/api/tags > /dev/null && break; sleep 2; done
+          # on some machines the server does not answer after the installation: then it is started again, up to 3 times
+          for t in 1 2 3; do
+            up && break
+            echo "the Ollama server does not answer, starting it again (try $t)"
+            sudo systemctl restart ollama
+          done
+          up || { sudo journalctl -u ollama --no-pager | tail -20; exit 1; }
           ollama pull "$MODEL" 2>&1 | tail -1
           ollama --version; ollama list
           want=$([ "$SHORT" = qwen ] && echo 845dbda0ea48 || echo 46e0c10c039e)

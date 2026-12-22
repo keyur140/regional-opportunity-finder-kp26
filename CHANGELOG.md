@@ -2,13 +2,22 @@
 
 **Author:** KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID 0009-0008-5261-043X
 
+## Robustness checks and pages updated (2026-12-22, study code unchanged)
+- `docs/ROBUSTNESS.md` and PDF, `results/robustness/`, `results/robustness_india_nc/`: the robustness checks of plan section 4.5 for methods A and B. Method C follows when the two AI models have answered.
+- `docs/RESULTS.md`: one table with every question and answer, one row per data group.
+- The 3-month routine labels a data group whose method failed a known-answer check instead of stopping (`tools/make_issue.py`, one more test, 41 in total). `OSF_REGISTRATION.md` deviation 5.
+- The live page and the world report say that the India lists look ahead to the next census (7 to 8 years later), not 5 years.
+- `REPRODUCE.md`: three ways to check or repeat the registered study, with the exact settings file and model weights.
+- Guide, impact page and PDF, project brief, model card, notice and licence pages brought up to date with the registered results.
+- `tools/make_screenshots.js` (before: `.py`) also takes the pictures of the live page; those pictures are new.
+
 ## Results of the registered test (2026-12-21, study code unchanged)
 - `docs/RESULTS.md` and PDF, `results/registered/`, `results/registered_india_nc/`, `docs/BENCHMARK.md` section 8: the registered test of 19 December 2026. 25 comparisons: 4 supported, 13 not supported, 6 uninformative, 2 not testable.
 - `tools/make_results_report.py` follows plan section 4.8 for failed known-answer checks; adds the answers per question, the secondary scores, and how many AI answers were valid.
 - New: `tools/recheck_results.py` (second calculation of the registered comparisons), `docs/SEALED_RUN_NOTES.md`, workflow `sealed-run-files`.
 - `OSF_REGISTRATION.md` deviation 3; `ISSUES.md` 18 to 20.
 - The watchdog of the sealed run no longer starts by itself.
-- New: robustness checks of plan section 4.5 (`tools/robustness.py`, `tools/robustness_report.py`, workflow `robustness`, one more test, 40 in total). They call the study code and change no study file. `OSF_REGISTRATION.md` deviation 4.
+- New: robustness checks of plan section 4.5 (`tools/robustness.py`, `tools/robustness_report.py`, workflow `robustness`, one more test). They call the study code and change no study file. `OSF_REGISTRATION.md` deviation 4.
 
 ## 0.5.0 (2026-12-14)
 - Plan FINAL v0.5 for OSF submission: every [CONFIRM] item fixed by the author (India main test census 2005 to 2013; ILOSTAT country employment added as a tested group; DGCI&S state exports for forward lists only; safety lists fixed; section 4.9 kept).

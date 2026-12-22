@@ -14,6 +14,10 @@ Writes live/practice/<issue>/ (or live/issues/<issue>/ without --practice):
     india-CC-BY-NC-SA/{states,districts,talukas}_*.csv(.gz)        CC BY-NC-SA 4.0 (SHRUG source data)
     ISSUE_MANIFEST.json, SHA256SUMS.txt, ISSUE_ROOT.txt
 Nothing is computed here: rows are copied from the run's forecast files. A sealed issue is never made again.
+
+Known-answer checks (plan, section 4.8): when a check that affects every method failed (G1, G2), no issue is sealed. When
+the method behind the lists failed a check in one data group, the lists of that group are sealed with this fact written
+in the manifest ("failed_checks"), and the live page shows it on every place of the group.
 """
 from __future__ import annotations
 
@@ -37,6 +41,12 @@ INDIA = {"employment_state": "states", "employment_district": "districts", "empl
 
 def sha256_bytes(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
+
+
+def failed_checks(run: Path) -> pd.DataFrame:
+    """The known-answer checks that this run did not pass."""
+    k = pd.read_csv(run / "checks" / "known_answer_checks.csv")
+    return k[k["passed"].astype(str).str.lower() != "true"]
 
 
 def write_csv(df: pd.DataFrame, path: Path) -> None:
@@ -69,7 +79,16 @@ def main() -> int:
     if not a.practice and man["config"].get("run_type", "confirmatory") == "exploratory":
         print("An exploratory run can only make a practice issue.")
         return 1
+    bad = failed_checks(run)
+    if (bad["method"] == "all").any():
+        print("A known-answer check of the scoring code failed. No issue is sealed.\n" + bad.to_string())
+        return 1
     opp = pd.read_csv(run / "forecast" / "opportunities.csv", low_memory=False)
+
+    def failed(d: pd.DataFrame, g: str) -> list[str]:
+        """Failed checks of the method behind these lists: B, and the AI model when it made the final order."""
+        behind = {"B_ml", *d["method_used"].dropna().str.replace(":", "-")}
+        return [f"{r.gate} ({r.method})" for r in bad.itertuples() if r.method in behind and r.group in (g, "probe")]
     stg = pd.read_csv(run / "forecast" / "strengths.csv", low_memory=False)
     groups = {}
     c = opp[opp.group == "exports_country"]
@@ -77,7 +96,7 @@ def main() -> int:
         write_csv(c[OPP_COLS], out / "countries" / "opportunities.csv")
         write_csv(stg[stg.group == "exports_country"][STR_COLS], out / "countries" / "strengths.csv")
         groups["exports_country"] = {"places": int(c.place_id.nunique()), "data_year": int(c.data_year.max()),
-                                     "licence": "CC BY 4.0", "source": "CEPII BACI"}
+                                     "licence": "CC BY 4.0", "source": "CEPII BACI", "looks_ahead": "5 years", "failed_checks": failed(c, "exports_country")}
     if not a.no_india:
         for g, name in INDIA.items():
             d = opp[opp.group == g]
@@ -87,7 +106,8 @@ def main() -> int:
             write_csv(d[OPP_COLS], out / "india-CC-BY-NC-SA" / f"{name}_opportunities{ext}")
             write_csv(stg[stg.group == g][STR_COLS], out / "india-CC-BY-NC-SA" / f"{name}_strengths{ext}")
             groups[g] = {"places": int(d.place_id.nunique()), "data_year": int(d.data_year.max()),
-                         "licence": "CC BY-NC-SA 4.0", "source": "Economic Census of India via SHRUG v2"}
+                         "licence": "CC BY-NC-SA 4.0", "source": "Economic Census of India via SHRUG v2",
+                         "looks_ahead": "to the next census, 7 to 8 years later", "failed_checks": failed(d, g)}
         if (out / "india-CC-BY-NC-SA").exists():
             (out / "india-CC-BY-NC-SA" / "LICENCE.md").write_text(
                 "# Licence of this folder\n\nThese tables are built from SHRUG (Economic Census of India) data and carry "

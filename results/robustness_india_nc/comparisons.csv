@@ -1,0 +1,46 @@
+check,hypothesis,group,metric,method_a,method_b,n_places,mean_a,mean_b,mean_diff,ci_low,ci_high,p_value,p_holm,gate_status,answer
+candidate_0.25,H1,employment_state,auc,A_density,B_ml,24.0,0.5902198785712097,0.647484867866427,0.05726498929521734,-0.08215357371330782,0.19098935978808884,0.31044643869663335,1.0,passed,not supported (no clear difference)
+candidate_0.25,H2,employment_state,auc,B_ml,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H3,employment_state,auc,A_density,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H2,employment_state,auc,B_ml,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H3,employment_state,auc,A_density,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H1,employment_district,auc,A_density,B_ml,604.0,0.6543078696464977,0.6501024882786578,-0.00420538136783983,-0.018590474290564266,0.010137884035263646,0.33230689582885686,1.0,passed,not supported (no clear difference)
+candidate_0.25,H2,employment_district,auc,B_ml,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H3,employment_district,auc,A_density,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H2,employment_district,auc,B_ml,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H3,employment_district,auc,A_density,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H1,employment_taluka,auc,A_density,B_ml,5743.0,0.6675972786797253,0.6715268006529885,0.003929521973263192,0.0009842931345725135,0.006955442282636749,0.03476216087565555,0.8342918610157332,passed,not supported (no clear difference)
+candidate_0.25,H2,employment_taluka,auc,B_ml,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H3,employment_taluka,auc,A_density,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H2,employment_taluka,auc,B_ml,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H3,employment_taluka,auc,A_density,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H1,employment_state,ap,A_density,B_ml,24.0,0.3291341794362914,0.37049686702587187,0.04136268758958045,-0.10760949182888288,0.1868357077881114,0.4661728570039869,1.0,passed,not supported (no clear difference)
+candidate_0.25,H2,employment_state,ap,B_ml,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H3,employment_state,ap,A_density,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H2,employment_state,ap,B_ml,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H3,employment_state,ap,A_density,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H1,employment_district,ap,A_density,B_ml,604.0,0.3186998275321951,0.3078667739558485,-0.010833053576346636,-0.02707840102649378,0.005607244159382139,0.20511446973108538,1.0,passed,not supported (no clear difference)
+candidate_0.25,H2,employment_district,ap,B_ml,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H3,employment_district,ap,A_density,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H2,employment_district,ap,B_ml,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H3,employment_district,ap,A_density,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H1,employment_taluka,ap,A_density,B_ml,5743.0,0.29818324635855636,0.31040209654497514,0.012218850186418816,0.00844319243095147,0.01600417081425186,1.768465766343237e-11,4.2443178392237685e-10,passed,supported
+candidate_0.25,H2,employment_taluka,ap,B_ml,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H3,employment_taluka,ap,A_density,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H2,employment_taluka,ap,B_ml,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H3,employment_taluka,ap,A_density,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H1,employment_state,p_at_10,A_density,B_ml,35.0,0.10095238095238095,0.11238095238095239,0.011428571428571429,-0.00857142857142857,0.03428571428571429,0.5204887981668506,1.0,passed,not supported (no clear difference)
+candidate_0.25,H2,employment_state,p_at_10,B_ml,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H3,employment_state,p_at_10,A_density,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H2,employment_state,p_at_10,B_ml,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H3,employment_state,p_at_10,A_density,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H1,employment_district,p_at_10,A_density,B_ml,628.0,0.18573703366696998,0.17825295723384896,-0.007484076433121019,-0.01624203821656051,0.001273885350318471,0.07730109786564796,1.0,passed,not supported (no clear difference)
+candidate_0.25,H2,employment_district,p_at_10,B_ml,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H3,employment_district,p_at_10,A_density,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H2,employment_district,p_at_10,B_ml,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H3,employment_district,p_at_10,A_density,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H1,employment_taluka,p_at_10,A_density,B_ml,5881.0,0.20078217990137734,0.20724366604318997,0.006461486141812617,0.0038428838632885566,0.00911409624213569,9.050809954794687e-06,0.0002262702488698672,passed,supported
+candidate_0.25,H2,employment_taluka,p_at_10,B_ml,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H3,employment_taluka,p_at_10,A_density,C_qwen2.5-7b-instruct,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H2,employment_taluka,p_at_10,B_ml,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
+candidate_0.25,H3,employment_taluka,p_at_10,A_density,C_llama3.1-8b,,,,,,,,1.0,passed,AI answers still running
