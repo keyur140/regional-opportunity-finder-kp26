@@ -1,0 +1,22 @@
+{
+ "check": "year_2012",
+ "group": "employment_country",
+ "changed": {
+  "backtest.primary_cutoff": 2012
+ },
+ "main_year": 2012,
+ "horizon": 5,
+ "places": 35,
+ "candidates": 985,
+ "came_true": 40,
+ "ml_trained": false,
+ "ml_train_years": [],
+ "ml_tuning": {
+  "tuned": false,
+  "reason": "no training rows"
+ },
+ "ai_tasks": 70,
+ "data_sha256": "cde917e10bc53aa5a1ed9dcf4f666f9d53797cac14a4857c7302fb31a3c92796",
+ "config_sha256": "001b69259768fde478e027acd31610b9616ebb5699283f30023863d29dcec960",
+ "seconds": 1
+}

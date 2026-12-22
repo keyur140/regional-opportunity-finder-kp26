@@ -1,0 +1,8 @@
+gate,group,method,what,measured,expected,passed,meaning
+G3 planted signal,exports_country,A_density,mean AUC on invented outcomes made from density (year 2015; best possible 0.834),0.8343,>= 0.767,True,"The outcomes, candidates and metric are wired correctly: a known signal is found."
+G3 planted signal,exports_country,B_ml,mean AUC after training on invented past outcomes (year 2015; best possible 0.841),0.8123,>= 0.773,True,The training code can learn a known pattern from past years and apply it to a new year.
+G4 shuffled answers,exports_country,A_density,mean AUC with the real outcomes shuffled within each place (226 places),0.4938,0.5 ± 0.030,True,"With the link between score and outcome broken, the score must drop to chance."
+G4 shuffled answers,exports_country,B_ml,mean AUC with the real outcomes shuffled within each place (226 places),0.4919,0.5 ± 0.030,True,"With the link between score and outcome broken, the score must drop to chance."
+G5 flat scores,exports_country,R_random,share of places where every candidate gets the same score,0.0,<= 0.5,True,A method that gives everything the same score is not measuring anything.
+G5 flat scores,exports_country,A_density,share of places where every candidate gets the same score,0.0,<= 0.5,True,A method that gives everything the same score is not measuring anything.
+G5 flat scores,exports_country,B_ml,share of places where every candidate gets the same score,0.0,<= 0.5,True,A method that gives everything the same score is not measuring anything.

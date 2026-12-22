@@ -1,0 +1,23 @@
+{
+ "check": "registered",
+ "group": "employment_country",
+ "changed": {},
+ "main_year": 2015,
+ "horizon": 5,
+ "places": 35,
+ "candidates": 891,
+ "came_true": 2,
+ "ml_trained": true,
+ "ml_train_years": [
+  2010
+ ],
+ "ml_tuning": {
+  "tuned": false,
+  "reason": "fewer than 2 past cutoffs: default settings used",
+  "scores": []
+ },
+ "ai_tasks": 0,
+ "data_sha256": "cde917e10bc53aa5a1ed9dcf4f666f9d53797cac14a4857c7302fb31a3c92796",
+ "config_sha256": "001b69259768fde478e027acd31610b9616ebb5699283f30023863d29dcec960",
+ "seconds": 2
+}

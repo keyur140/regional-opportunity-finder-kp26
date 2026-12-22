@@ -1,0 +1,63 @@
+{
+ "check": "registered",
+ "group": "employment_taluka",
+ "changed": {},
+ "main_year": 2005,
+ "horizon": 8,
+ "places": 5881,
+ "candidates": 362668,
+ "came_true": 42011,
+ "ml_trained": true,
+ "ml_train_years": [
+  1990,
+  1998
+ ],
+ "ml_tuning": {
+  "tuned": true,
+  "reason": "",
+  "scores": [
+   {
+    "setting": 0,
+    "params": {},
+    "validation_auc": 0.66113
+   },
+   {
+    "setting": 1,
+    "params": {
+     "learning_rate": 0.05,
+     "max_leaf_nodes": 15
+    },
+    "validation_auc": 0.65975
+   },
+   {
+    "setting": 2,
+    "params": {
+     "learning_rate": 0.1,
+     "max_leaf_nodes": 31
+    },
+    "validation_auc": 0.66015
+   },
+   {
+    "setting": 3,
+    "params": {
+     "learning_rate": 0.03,
+     "max_leaf_nodes": 63,
+     "max_iter": 500
+    },
+    "validation_auc": 0.65778
+   }
+  ],
+  "validation_cutoff": 1998,
+  "best_params": {
+   "max_iter": 300,
+   "learning_rate": 0.05,
+   "max_leaf_nodes": 31,
+   "l2_regularization": 1.0
+  },
+  "best_validation_auc": 0.66113
+ },
+ "ai_tasks": 0,
+ "data_sha256": "32e429f748b3c1cbb3306ccebef551e087a21f2e4cf68d8aec448f0c2b8a421b",
+ "config_sha256": "001b69259768fde478e027acd31610b9616ebb5699283f30023863d29dcec960",
+ "seconds": 449
+}

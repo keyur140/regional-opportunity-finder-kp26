@@ -1,0 +1,63 @@
+{
+ "check": "registered",
+ "group": "employment_district",
+ "changed": {},
+ "main_year": 2005,
+ "horizon": 8,
+ "places": 628,
+ "candidates": 31191,
+ "came_true": 3893,
+ "ml_trained": true,
+ "ml_train_years": [
+  1990,
+  1998
+ ],
+ "ml_tuning": {
+  "tuned": true,
+  "reason": "",
+  "scores": [
+   {
+    "setting": 0,
+    "params": {},
+    "validation_auc": 0.61533
+   },
+   {
+    "setting": 1,
+    "params": {
+     "learning_rate": 0.05,
+     "max_leaf_nodes": 15
+    },
+    "validation_auc": 0.6173
+   },
+   {
+    "setting": 2,
+    "params": {
+     "learning_rate": 0.1,
+     "max_leaf_nodes": 31
+    },
+    "validation_auc": 0.61616
+   },
+   {
+    "setting": 3,
+    "params": {
+     "learning_rate": 0.03,
+     "max_leaf_nodes": 63,
+     "max_iter": 500
+    },
+    "validation_auc": 0.6122
+   }
+  ],
+  "validation_cutoff": 1998,
+  "best_params": {
+   "max_iter": 300,
+   "learning_rate": 0.05,
+   "max_leaf_nodes": 15,
+   "l2_regularization": 1.0
+  },
+  "best_validation_auc": 0.6173
+ },
+ "ai_tasks": 0,
+ "data_sha256": "87fa11fa6a2db6a0a30c4c71a5d575555db125202843e82ba866fe2eef9cc29d",
+ "config_sha256": "001b69259768fde478e027acd31610b9616ebb5699283f30023863d29dcec960",
+ "seconds": 28
+}

@@ -1,0 +1,7 @@
+gate,group,method,what,measured,expected,passed,meaning
+G6 AI known answer,probe,C_qwen2.5-7b-instruct,share of 20 made-up tasks where the AI picked the obviously best code (chance 0.10),1.0,>= 0.8,True,The AI reads the numbers it is given and can find a clear answer.
+G6 AI known answer,probe,C_qwen2.5-7b-instruct,share of made-up tasks where the AI just repeated the order it was shown,0.0,<= 0.5,True,An AI that only echoes its input is not ranking anything.
+G6 AI known answer,probe,C_qwen2.5-7b-instruct,share of made-up tasks with no valid AI answer,0.0,<= 0.2,True,The AI answers in the required format.
+G6 AI known answer,probe,C_llama3.1-8b,share of 20 made-up tasks where the AI picked the obviously best code (chance 0.10),1.0,>= 0.8,True,The AI reads the numbers it is given and can find a clear answer.
+G6 AI known answer,probe,C_llama3.1-8b,share of made-up tasks where the AI just repeated the order it was shown,0.0,<= 0.5,True,An AI that only echoes its input is not ranking anything.
+G6 AI known answer,probe,C_llama3.1-8b,share of made-up tasks with no valid AI answer,0.0,<= 0.2,True,The AI answers in the required format.
