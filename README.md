@@ -165,13 +165,14 @@ Every scorer must first pass tests where the right answer is already known. All 
 
 | Fact | Value |
 |---|---|
-| Working software | 6 methods, rolling history test, reports, web app; 45 automatic tests pass |
+| Working software | 6 methods, rolling history test, reports, web app; 47 automatic tests pass |
 | Known-answer checks on real data | 43 of 43 passed (early years); 76 of 78 passed (registered test) |
 | Machine learning against the classic formula (country exports, registered test, 'today' = 2015) | mean AUC 0.756 against 0.691; difference +0.065 (95% range 0.053 to 0.077); 225 countries |
 | Top-10 suggestions that came true within 5 years (country exports, registered test) | about 16 in 100 (B), 14 in 100 (C, both AI models), 9 in 100 (A), 1 in 100 (random) |
 | AI method (C) on real data | done in the registered test; it did not beat machine learning in any data group that could be judged |
 | Speed of the AI step without a GPU (speed test, 4 CPUs) | 72.5 s per answer (Qwen2.5 7B), 87.2 s (Llama 3.1 8B); see [`docs/BENCHMARK.md`](docs/BENCHMARK.md), section 9 |
 | Registered test | done, 19 December 2026: 4 of 25 comparisons supported ([report](docs/RESULTS.md)) |
+| Second calculation of the registered test | a second program, written from the plan's text, starts from the data tables: all 626,324 candidates of the main years and all 25 comparisons agree ([`REPRODUCE.md`](REPRODUCE.md), step 4a) |
 | Preregistration | registered on OSF, 14 December 2026: https://doi.org/10.17605/OSF.IO/CSDQ5 |
 
 **What it will not do:** promise success, replace local knowledge or politics, or hide weak results. The AI method did not beat machine learning in any data group that could be judged; that is reported in full.
@@ -207,7 +208,7 @@ Or by hand:
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python -m pytest -q tests                              # 45 tests (maths, leakage, AI paths, safety, self-tuning, known-answer checks, authorship, release files, reports, full run)
+python -m pytest -q tests                              # 47 tests (maths, leakage, AI paths, safety, self-tuning, known-answer checks, authorship, release files, reports, web app, full run)
 python -m rof run                                      # full study on DEMO data
 python -m rof verify                                   # re-check every SHA-256
 streamlit run app/streamlit_app.py                     # opens the web app in your browser
@@ -360,9 +361,11 @@ REPRODUCE.md    exact steps, seeds, models and fingerprints to check every resul
 SHA256SUMS.txt  SHA-256 of every file in this package
 tools/          make_release.py (refreshes the files above); fetch_data.py, check_sources.py, make_issue.py,
                 make_world_report.py, build_site.py + site_template.html (3-month routine and live page);
-                sealed_*.py, make_results_report.py, recheck_results.py (registered run and its report);
+                display_names.py (product names with their customs code, on every page and in the app);
+                sealed_*.py, make_results_report.py (registered run and its report); recheck_from_data.py,
+                recheck_results.py (second calculation of the registered test, from the data up);
                 robustness.py, robustness_report.py (plan section 4.5); data_breaks.py (jumps in the source data);
-                make_osf_deposit.py, osf_upload.py (OSF);
+                plan_units.py (wrong units in the AI-written plans); make_osf_deposit.py, osf_upload.py (OSF);
                 make_screenshots.js (the pictures of the app and the live page)
 live/           sealed issues: practice/ (never scored), issues/ (counted, after registration), sources.json
 results/        result tables: registered test, robustness checks and jumps in the source data (Indian groups in

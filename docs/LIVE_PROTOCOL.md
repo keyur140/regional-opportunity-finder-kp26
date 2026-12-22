@@ -66,8 +66,8 @@ python tools/build_site.py --issue-dir live/issues/2027-Q1 --out site    # optio
    metrics as the history test (AUC, average precision, top-10 hit rate), against random order and method A. Results are
    descriptive. They are not part of the confirmatory tests.
 5. **The world report is outside the seal.** `report/` has its own `REPORT_SHA256SUMS.txt`. Every number in it is counted
-   from the sealed files.
-6. **Safety.** Level 1 activities are not listed. Level 2 activities keep their true rank and show a warning. Scores are never altered.
+   from the sealed files. When it is made again, a note under its title says why.
+6. **Safety.** Level 1 activities (weapons, ammunition, explosives) are never listed as opportunities; a place's present strengths can contain them. Level 2 activities keep their true rank and show a warning. Scores are never altered.
 7. **Licences.** Country files: CC BY 4.0. Files in `india-CC-BY-NC-SA/`: CC BY-NC-SA 4.0 (SHRUG source). The paid commercial licence does not cover the India files.
 8. **Mistakes.** A wrong issue is not edited. It is marked withdrawn in `ISSUES.md`, with the reason, and a new issue is made.
 9. **Known-answer checks.** When a check of the scoring code fails (G1, G2), no issue is made. When the method behind the lists fails a check in one data group only, the lists of that group are sealed and labelled: the failed check is written in `ISSUE_MANIFEST.json`, and the live page shows "Less certain" on every place of that group. This follows section 4.8 of the plan (a method that fails a check is reported in full and labelled). Until 21 December 2026 any failed check stopped the issue; see `OSF_REGISTRATION.md`, deviation 5.
@@ -84,6 +84,7 @@ python tools/build_site.py --issue-dir live/issues/2027-Q1 --out site    # optio
 |---|---|
 | Easy view (default) | Top 10 per place as cards. Fixed words: *more likely than not* (50 in 100 or more), *possible* (20 to 49), *less likely* (5 to 19), *unlikely* (under 5). |
 | Expert view | Every number: chance, relatedness, world growth, what it builds on, row fingerprints. |
+| Product names | Short name and official customs code, for example "Copper HS 7404" (copper scrap). Several products share one short name, so every count goes by the code. |
 | Track record | Registration (DOI), the answers of the registered test (done on 19 December 2026), history test scores by year, and how many counted issues have been scored. Misses are shown like hits. |
 | Ledger | One row per sealed issue: practice or counted, data year, number of places, status, SHA-256 seal. |
 

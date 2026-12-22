@@ -21,8 +21,9 @@ import streamlit as st
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
+sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 
+from display_names import continent as continent_name, most_common, place as place_name, product  # noqa: E402
 from rof.authorship import AI_ASSISTANCE, AUTHOR_NOTE, AUTHOR_ORCID, AUTHOR_WITH_LAB, LAB_EMAIL, LAB_NAME, LAB_NOTE  # noqa: E402
 from rof.chat import answer, build_facts, find_places  # noqa: E402
 from rof.llm_client import LLMClient  # noqa: E402
@@ -31,12 +32,18 @@ from rof.verify import verify_run  # noqa: E402
 
 st.set_page_config(page_title="Regional Opportunity Finder", page_icon="🌍", layout="wide")
 RUNS = ROOT / "outputs" / "runs"
+LEVELS = {"country": "Continent / Country", "state": "Indian state", "district": "Indian district", "taluka": "Indian taluka"}
 
 
 @st.cache_data
 def load_run(run_dir: str):
     d = Path(run_dir)
-    return (pd.read_csv(d / "forecast/opportunities.csv"), pd.read_csv(d / "forecast/strengths.csv"),
+    o, s = pd.read_csv(d / "forecast/opportunities.csv", low_memory=False), pd.read_csv(d / "forecast/strengths.csv", low_memory=False)
+    o["place_name"] = o["place_name"].map(place_name)
+    o["continent"] = [continent_name(i, c) for i, c in zip(o["place_id"], o["continent"])]
+    for t in (o, s):                     # the short name and the official customs code
+        t["activity_name"] = [product(n, i) for n, i in zip(t["activity_name"], t["activity_id"])]
+    return (o, s,
             pd.read_csv(d / "backtest/results_per_place.csv"), pd.read_csv(d / "backtest/comparisons.csv"),
             json.loads((d / "manifest.json").read_text()))
 
@@ -55,9 +62,10 @@ with st.sidebar:
     groups = sorted(opps["group"].unique())
     outcome = st.radio("What to look at", sorted({g.split("_")[0] for g in groups}, reverse=True),
                        format_func=lambda x: {"exports": "Export products", "employment": "Industries (jobs)"}[x])
-    levels = sorted({g.split("_")[1] for g in groups if g.startswith(outcome)})
-    level_choice = st.radio("Level", ["World"] + [{"country": "Continent / Country", "state": "Indian state"}[lv] for lv in levels])
-    group = f"{outcome}_{'state' if level_choice == 'Indian state' else 'country'}"
+    levels = [lv for lv in LEVELS if f"{outcome}_{lv}" in groups]
+    level_choice = st.radio("Level", ["World"] * ("country" in levels) + [LEVELS[lv] for lv in levels])
+    level = next((lv for lv in levels if LEVELS[lv] == level_choice), "country")
+    group = f"{outcome}_{level}"
     g_opps = opps[opps["group"] == group]
     place = None
     continent = None
@@ -68,10 +76,11 @@ with st.sidebar:
         pick = st.selectbox("Country", ["(whole continent)"] + names["place_name"].tolist())
         if pick != "(whole continent)":
             place = names[names["place_name"] == pick]["place_id"].iloc[0]
-    elif level_choice == "Indian state":
+    elif level != "country":
         names = g_opps.drop_duplicates("place_id").sort_values("place_name")
-        pick = st.selectbox("State", ["(all states)"] + names["place_name"].tolist())
-        if pick != "(all states)":
+        everything = f"(all {level}s)"
+        pick = st.selectbox(level.capitalize(), [everything] + names["place_name"].tolist())
+        if pick != everything:
             place = names[names["place_name"] == pick]["place_id"].iloc[0]
     st.divider()
     st.caption("AI model for the Ask tab")
@@ -83,7 +92,7 @@ with st.sidebar:
     st.divider()
     st.caption(f"**About** · {LAB_NAME}  \n{AUTHOR_WITH_LAB}  \n{AUTHOR_ORCID}  \n{AUTHOR_NOTE}  \n{LAB_NOTE}  \n"
                f"Lab contact: {LAB_EMAIL}  \nUse of AI assistance: {AI_ASSISTANCE}  \n"
-               "Licence: code AGPL-3.0-only or commercial licence (COMMERCIAL.md); outputs CC BY 4.0.")
+               "Licence: code AGPL-3.0-only or commercial licence (COMMERCIAL.md); outputs CC BY 4.0, Indian data non-commercial (NOTICE.md).")
 
 if synthetic:
     st.warning("DEMO DATA: this run uses synthetic (made-up) data to test the software. It says nothing about real places.")
@@ -93,6 +102,8 @@ st.header(f"{title} · {'Export products' if outcome == 'exports' else 'Industri
 
 tabs = st.tabs(["Overview", "Opportunities", "Written report", "Ask anything", "Benchmark (history test)", "Trust & fingerprints"])
 
+tested = results[results["group"] == group]                                # empty for a group that only has lists
+main_year = tested.loc[tested["is_primary"].astype(bool), "cutoff"].max()   # each group has its own; an exploratory run has none
 g_str = strengths[strengths["group"] == group]
 prof = g_str.groupby("place_id").agg(eci=("eci", "first"), diversity=("diversity", "first"), total=("total_value", "first")).reset_index()
 first = g_opps[g_opps["rank"] == 1][["place_id", "place_name", "continent", "activity_name", "ml_prob"]]
@@ -102,7 +113,7 @@ with tabs[0]:
     c1, c2, c3 = st.columns(3)
     c1.metric("Places", prof["place_id"].nunique())
     c2.metric("Data up to", int(g_opps["data_year"].max()))
-    c3.metric("Main test year", cfg["backtest"]["primary_cutoff"])
+    c3.metric("Main test year", int(main_year) if pd.notna(main_year) else "none" if len(tested) else "not tested")
     if group.endswith("country"):
         view = prof if not continent or continent == "All" else prof[prof["continent"] == continent]
         fig = px.choropleth(view, locations="place_id", color="eci", hover_name="place_name",
@@ -111,12 +122,17 @@ with tabs[0]:
         fig.update_layout(margin=dict(l=0, r=0, t=0, b=0), height=430)
         st.plotly_chart(fig, width="stretch")
     else:
-        fig = px.bar(prof.sort_values("eci"), x="eci", y="place_name", orientation="h", hover_data=["activity_name"],
-                     labels={"eci": "Economic complexity", "place_name": ""}, height=650)
+        fig = px.bar(prof.sort_values("eci").tail(40), x="eci", y="place_name", orientation="h", hover_data=["activity_name"],
+                     labels={"eci": "Economic complexity", "place_name": "", "activity_name": "Top opportunity"}, height=750)
+        fig.update_yaxes(dtick=1)
         st.plotly_chart(fig, width="stretch")
+        if len(prof) > 40:
+            st.caption(f"The 40 places with the highest economic complexity, of {len(prof):,}.")
     st.subheader("Most common top opportunities")
-    common = g_opps[g_opps["rank"] <= 3].groupby("activity_name").size().sort_values(ascending=False).head(15).reset_index(name="places")
-    st.plotly_chart(px.bar(common, x="places", y="activity_name", orientation="h", labels={"activity_name": ""}), width="stretch")
+    common = pd.DataFrame([(n, p) for n, _, p in most_common(g_opps[g_opps["rank"] <= 3], 15)], columns=["activity", "places"])
+    st.plotly_chart(px.bar(common, x="places", y="activity", orientation="h", labels={"activity": ""}), width="stretch")
+    if outcome == "exports":
+        st.caption("Number of places where the product is ranked 1 to 3. HS is the official customs code: several products share one short name.")
 
 with tabs[1]:
     sub = g_opps if place is None else g_opps[g_opps["place_id"] == place]
@@ -155,7 +171,7 @@ with tabs[2]:
     if place is not None:
         folder = "india_states" if group.endswith("state") else "countries"
         rp = rdir / folder / f"{slug(place)}.md"
-    elif level_choice == "Indian state":
+    elif level != "country":
         rp = rdir / "india_states" / "_india_overview.md"
     elif continent and continent != "All":
         rp = rdir / "continents" / f"{slug(continent)}.md"
@@ -173,7 +189,7 @@ with tabs[2]:
             else:
                 st.markdown(part, unsafe_allow_html=True)
     else:
-        st.info("No report for this selection.")
+        st.info("No written report for this selection. Reports exist for the world, continents, countries, Indian states and districts.")
 
 with tabs[3]:
     st.caption("Ask in your own words. Answers use only the computed results, and every number is checked. "
@@ -204,7 +220,7 @@ with tabs[3]:
         st.session_state.chat.append({"role": "assistant", "content": out["text"]})
 
 with tabs[4]:
-    r = results[results["group"] == group]
+    r = tested
     metric = st.selectbox("Score", ["auc", "p_at_10", "ap"], format_func=lambda m: {"auc": "AUC (0.5 = guessing)", "p_at_10": "Top-10 hit rate", "ap": "Average precision"}[m])
     lb = r.groupby(["cutoff", "method"])[metric].mean().reset_index()
     cmap = {label(m): color(m) for m in lb["method"].unique()}
@@ -212,18 +228,24 @@ with tabs[4]:
     st.plotly_chart(px.line(lb, x="cutoff", y=metric, color="method", markers=True, color_discrete_map=cmap,
                             category_orders={"method": [LABELS[k] for k in LABELS] + sorted(m for m in lb["method"].unique() if m.startswith("C:"))},
                             labels={"cutoff": "'Today' year in the history test"}), width="stretch")
-    prim = r[r["cutoff"] == cfg["backtest"]["primary_cutoff"]].groupby("method")[["auc", "ap", "p_at_10"]].mean().round(3).reset_index()
+    prim = (r if pd.isna(main_year) else r[r["cutoff"] == main_year]).groupby("method")[["auc", "ap", "p_at_10"]].mean().round(3).reset_index()
     prim["method"] = prim["method"].map(label)
-    st.subheader(f"Leaderboard, main year {cfg['backtest']['primary_cutoff']}")
+    st.subheader(f"Leaderboard, main year {int(main_year)}" if pd.notna(main_year) else "Leaderboard, average of all tested years" if len(r)
+                 else "This group has lists only, no history test")
     st.dataframe(prim.sort_values("auc", ascending=False), hide_index=True, width="stretch")
     st.subheader("Preregistered paired tests")
-    st.dataframe(comps[comps["group"] == group].round(4), hide_index=True, width="stretch")
+    pairs = comps[comps["group"] == group].round(4)
+    pairs = pairs.iloc[((pairs["analysis"] != "primary") * 2 + (pairs["metric"] != "auc")).argsort(kind="stable")]      # the registered main score first
+    pairs["analysis"] = pairs["analysis"].replace({"primary": "main year", "pooled_all_cutoffs": "all tested years"})
+    for c in ("p_value", "p_holm"):
+        pairs[c] = ["" if pd.isna(v) else "below 0.0001" if v < 0.0001 else f"{v:.4f}" for v in pairs[c]]
+    st.dataframe(pairs, hide_index=True, width="stretch")
 
 with tabs[5]:
     st.write(f"Run **{run_id}** · config SHA-256 `{manifest['config_sha256']}` · code SHA-256 `{manifest['code_sha256']['combined']}`")
     if st.button("Re-check every file's SHA-256 now"):
         ok = verify_run(RUNS / run_id)
-        st.success("All files match their fingerprints.") if ok else st.error("Some files changed after the run.")
+        st.success("All files match their fingerprints.") if ok else st.error(f"Some files changed after the run or are missing. To see which: python -m rof verify --run-dir outputs/runs/{run_id}")
     for w in manifest.get("warnings", []):
         st.warning(w)
     st.json({k: manifest[k] for k in ["inputs", "outputs", "environment"]}, expanded=False)

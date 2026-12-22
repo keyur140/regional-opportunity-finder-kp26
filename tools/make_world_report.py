@@ -29,7 +29,10 @@ import pandas as pd  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from display_names import continent, most_common, place, product, text  # noqa: E402
+
 from rof.authorship import AI_ASSISTANCE, AUTHOR_NAME, AUTHOR_NOTE, AUTHOR_ORCID, AUTHOR_WITH_LAB, LAB_NOTE  # noqa: E402
+from rof.reports import label as method_name  # noqa: E402
 
 BLUE, ORANGE, AQUA, YELLOW, MAGENTA, GREEN, VIOLET = "#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2"
 CONT_COL = dict(zip(["Africa", "Asia", "Europe", "North America", "Oceania", "South America"], [BLUE, ORANGE, AQUA, YELLOW, MAGENTA, GREEN]))
@@ -43,19 +46,6 @@ def _frame(ax):
     ax.tick_params(colors=MUTED, length=0)
 
 
-def _short(t, n=44):
-    t = str(t)
-    return t if len(t) <= n else t[: n - 1] + "…"
-
-
-def _fix(t):
-    """Repairs names that the source file stored with a broken encoding (display only)."""
-    try:
-        return str(t).encode("latin-1").decode("utf-8")
-    except (UnicodeEncodeError, UnicodeDecodeError):
-        return str(t)
-
-
 def _barh(labels, values, color, title, sub, xlabel, path, fmt="{:.0f}", legend=None):
     import textwrap
     from matplotlib.patches import Patch
@@ -65,7 +55,7 @@ def _barh(labels, values, color, title, sub, xlabel, path, fmt="{:.0f}", legend=
     h = 0.42 * len(labels) + 1.1 + top
     fig, ax = plt.subplots(figsize=(9, h), dpi=160)
     ax.barh(range(len(labels))[::-1], values, height=0.6, color=color)
-    ax.set_yticks(range(len(labels))[::-1], [_short(_fix(x)) for x in labels], color=INK, fontsize=10)
+    ax.set_yticks(range(len(labels))[::-1], [text(x) for x in labels], color=INK, fontsize=10)
     for i, v in zip(range(len(labels))[::-1], values):
         ax.text(v, i, " " + fmt.format(v), va="center", color=INK, fontsize=10)
     ax.set_xlim(0, max(values) * 1.12)
@@ -93,16 +83,16 @@ def _pct(v):
 
 
 def _top3_table(opp, stg, name_col="Place"):
-    """One row per place: its three highest-ranked opportunities and its strongest activity today."""
+    """One row per place: its three highest-ranked opportunities and its largest strength."""
     rows = []
-    s1 = stg[stg["rank"] == 1].set_index("place_id").activity_name if stg is not None else {}
+    s1 = {r.place_id: product(r.activity_name, r.activity_id, 38) for r in stg[stg["rank"] == 1].itertuples()} if stg is not None else {}
     for pid, g in opp[opp["rank"] <= 3].sort_values(["place_name", "rank"]).groupby("place_id", sort=False):
         g = g.sort_values("rank")
-        cells = [f"{_short(r.activity_name, 38)} ({_pct(r.ml_prob)})" + (" ⚠" if r.safety_level == 2 else "") for r in g.itertuples()]
+        cells = [f"{product(r.activity_name, r.activity_id, 38)}: {_pct(r.ml_prob)}" + (" ⚠" if r.safety_level == 2 else "") for r in g.itertuples()]
         cells += [""] * (3 - len(cells))
-        rows.append((g.place_name.iloc[0], *cells, _short(s1.get(pid, ""), 38)))
+        rows.append((g.place_name.iloc[0], *cells, s1.get(pid, "")))
     rows.sort(key=lambda r: str(r[0]))
-    return pd.DataFrame(rows, columns=[name_col, "Rank 1 (chance)", "Rank 2 (chance)", "Rank 3 (chance)", "Strongest today"])
+    return pd.DataFrame(rows, columns=[name_col, "Rank 1 (chance)", "Rank 2 (chance)", "Rank 3 (chance)", "Largest strength"])
 
 
 def main() -> int:
@@ -110,6 +100,7 @@ def main() -> int:
 
     ap = argparse.ArgumentParser()
     ap.add_argument("--issue-dir", required=True)
+    ap.add_argument("--note", default="", help="a sentence under the title, for example why the report was made again")
     a = ap.parse_args()
     d = Path(a.issue_dir)
     man = json.loads((d / "ISSUE_MANIFEST.json").read_text())
@@ -119,7 +110,8 @@ def main() -> int:
     practice = "PRACTICE" in man["kind"]
     hz = man["horizon_years"]
     opp = pd.read_csv(d / "countries" / "opportunities.csv")
-    opp["place_name"] = opp.place_name.map(_fix)
+    opp["place_name"] = opp.place_name.map(place)
+    opp["continent"] = [continent(p, c) for p, c in zip(opp.place_id, opp.continent)]
     stg = pd.read_csv(d / "countries" / "strengths.csv")
     top3 = opp[opp["rank"] <= 3]
     top1 = opp[opp["rank"] == 1]
@@ -128,9 +120,9 @@ def main() -> int:
     n_act = opp.activity_id.nunique()
     warn = opp[opp.safety_level == 2]
 
-    common = top3.groupby("activity_name").place_id.nunique().sort_values(ascending=False).head(12)
-    _barh(list(common.index), list(common.values), BLUE, "Most common top-3 opportunities, all countries",
-          f"Number of countries (of {n_c}) where the activity is ranked 1 to 3. Trade data up to {year}.",
+    common = [(product(name, i, 34), n) for name, i, n in most_common(top3, 12)]
+    _barh([k for k, _ in common], [n for _, n in common], BLUE, "Most common top-3 opportunities, all countries",
+          f"Number of countries (of {n_c}) where the product is ranked 1 to 3. HS: official customs code. Trade data up to {year}.",
           "countries", out / "img" / "world_common_top3.png")
 
     cont = top1.groupby("continent").agg(countries=("place_id", "nunique"), median_top1=("ml_prob", "median")).sort_values("median_top1", ascending=False)
@@ -140,7 +132,7 @@ def main() -> int:
           "median chance, %", out / "img" / "continent_top1_chance.png", "{:.1f}%")
 
     best = opp.sort_values("ml_prob", ascending=False).head(12)
-    _barh([f"{r.place_name}: {r.activity_name}" for r in best.itertuples()], [100 * v for v in best.ml_prob],
+    _barh([f"{r.place_name}: {product(r.activity_name, r.activity_id, 24)}" for r in best.itertuples()], [100 * v for v in best.ml_prob],
           [CONT_COL.get(c, VIOLET) for c in best.continent], "Highest estimated chances in this issue",
           f"Country and activity pairs with the highest model chance of becoming a new strength in {hz} years.",
           "chance, %", out / "img" / "highest_chances.png", "{:.1f}%",
@@ -152,7 +144,8 @@ def main() -> int:
     ax.hist(top1.ml_prob, bins=edges, color=BLUE, edgecolor="white", linewidth=2)
     med = float(top1.ml_prob.median())
     ax.axvline(med, color=INK, linewidth=1)
-    ax.text(med, ax.get_ylim()[1] * 0.95, f"  median {100 * med:.1f}%", color=INK, fontsize=10, va="top")
+    ax.set_ylim(0, ax.get_ylim()[1] * 1.1)                       # room for the label above the bars
+    ax.text(med, ax.get_ylim()[1] * 0.99, f"  median {100 * med:.1f}%", color=INK, fontsize=10, va="top")
     ax.set_xlim(0, max(0.5, float(top1.ml_prob.max()) + 0.05))
     ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
     ax.set_xlabel("estimated chance of the rank-1 opportunity", color=MUTED)
@@ -173,13 +166,16 @@ def main() -> int:
         w("> **Practice issue.** Made before the study was registered, from the exploratory run. It is never counted or scored. "
           "It shows what a real issue will look like.")
         w("")
+    if a.note:
+        w(f"> {a.note}")
+        w("")
     w("## In one minute")
     w("")
     w(f"- **What this is.** For each of {n_c} countries, a list of the 10 export products it is most likely to become strong in within {hz} years, that it is not strong in today.")
     w(f"- **Where the numbers come from.** Public trade data up to {year} (CEPII BACI), {n_act:,} different products appear in the lists. A computer model learned from past years which new strengths appeared.")
     w(f"- **How sure the model is.** For a country's rank-1 opportunity the model's chance is between {_pct(top1.ml_prob.min())} and {_pct(top1.ml_prob.max())}; the middle country is at {_pct(top1.ml_prob.median())}. So most single suggestions are more likely not to happen than to happen. The list is useful as a short list to study, not as a prediction of one thing.")
-    w(f"- **Most frequent suggestion.** \"{common.index[0]}\" is in the top 3 of {int(common.iloc[0])} countries.")
-    w(f"- **Warnings.** {len(warn)} of the {len(opp):,} listed rows are risky legal goods and carry a warning. Weapons, ammunition and explosives are not listed.")
+    w(f"- **Most frequent suggestion.** \"{common[0][0]}\" is in the top 3 of {common[0][1]} countries. HS is the official customs code of a product.")
+    w(f"- **Warnings.** {len(warn)} of the {len(opp):,} listed rows are risky legal goods and carry a warning. Weapons, ammunition and explosives are never listed as opportunities; a place that already exports them can show them under 'largest strength' and 'builds on'.")
     w("- **What it is not.** It is not investment advice, and it does not know about politics, prices, laws or local skills that are not in the trade data.")
     w("")
     w("## What this issue is")
@@ -187,7 +183,7 @@ def main() -> int:
     w(_md_table(pd.DataFrame([
         ("Issue", man["issue"]), ("Kind", man["kind"]), ("Made from run", man["made_from_run"]),
         ("Run type", man.get("run_type", "")), ("Software version of the run", man["software_version"]),
-        ("Method", ", ".join(man["method_used"])), ("Looking ahead", f"{hz} years (India lists: to the next census, 7 to 8 years later)"),
+        ("Method", ", ".join(method_name(m) for m in man["method_used"])), ("Looking ahead", f"{hz} years (India lists: to the next census, 7 to 8 years later)"),
         ("Code fingerprint of the run (SHA-256)", f"`{man.get('code_sha256', '')}`"),
         ("Issue fingerprint (SHA-256)", f"`{root}`"),
     ], columns=["Item", "Value"])))
@@ -217,10 +213,10 @@ def main() -> int:
     w("## How to read one row: a worked example")
     w("")
     w(_md_table(pd.DataFrame([
-        ("Place", ex.place_name), ("Rank", int(ex["rank"])), ("Opportunity", ex.activity_name),
+        ("Place", ex.place_name), ("Rank", int(ex["rank"])), ("Opportunity", f"{product(ex.activity_name, ex.activity_id)}: short name and official customs code"),
         ("Chance", f"{_pct(ex.ml_prob)}: out of 100 cases that look like this one in past data, about {round(100 * ex.ml_prob)} became a new strength within {hz} years"),
         ("Relatedness", f"{ex.density:.2f} on a scale from 0 to 1: how close the product is to what the place is already strong in"),
-        ("Strength today", f"{ex.rca_now:.2f}: below 1 means the place sells less of it than the world average; 1 or more would mean it is already strong"),
+        ("Strength in the newest year", f"{ex.rca_now:.2f} in {year}: 1 means the same share as in world trade. A place counts as strong when its average over the last three years is 1 or more, and as a candidate when this average is below 0.5"),
         ("World growth per year", f"{ex.growth_pct_per_year:+.1f}%: how fast world trade in this product changed per year in recent years"),
         ("Builds on", str(ex.related_strengths)),
         ("Row fingerprint", f"`{ex.fact_sha256}`"),
@@ -237,6 +233,7 @@ def main() -> int:
     w("![Highest chances](img/highest_chances.png)")
     w("")
     t = best[["place_name", "continent", "activity_name", "ml_prob", "density", "growth_pct_per_year"]].copy()
+    t["activity_name"] = [product(n, i) for n, i in zip(best.activity_name, best.activity_id)]
     t["ml_prob"] = (100 * t.ml_prob).map("{:.1f}%".format)
     t["density"] = t.density.map("{:.2f}".format)
     t["growth_pct_per_year"] = t.growth_pct_per_year.map("{:+.1f}%".format)
@@ -248,7 +245,8 @@ def main() -> int:
     if len(warn):
         w("### Rows with a warning (risky legal goods)")
         w("")
-        k = warn.groupby(["activity_name", "safety_label"], dropna=False).place_id.nunique().sort_values(ascending=False).reset_index()
+        k = warn.assign(activity_name=[product(n, i) for n, i in zip(warn.activity_name, warn.activity_id)])
+        k = k.groupby(["activity_name", "safety_label"], dropna=False).place_id.nunique().sort_values(ascending=False).reset_index()
         k.columns = ["Activity", "Warning group", "Countries where it is listed"]
         w(_md_table(k.fillna("")))
         w("")
@@ -262,10 +260,10 @@ def main() -> int:
     w("")
     for c in sorted(top3.continent.dropna().unique()):
         sub = top3[top3.continent == c]
-        k = sub.groupby("activity_name").place_id.nunique().sort_values(ascending=False).head(5)
+        k = most_common(sub, 5)
         w(f"### {c} ({sub.place_id.nunique()} countries)")
         w("")
-        w(_md_table(pd.DataFrame({"Most common activity": k.index, "Countries with it in top 3": k.values})))
+        w(_md_table(pd.DataFrame([(product(name, i), n) for name, i, n in k], columns=["Most common product", "Countries with it in top 3"])))
         w("")
         w(f"Every country in {c}, with its three highest-ranked opportunities. ⚠ marks a row with a warning.")
         w("")
@@ -283,8 +281,8 @@ def main() -> int:
             o = pd.read_csv(f)
             iy = int(o.data_year.max())
             o3 = o[o["rank"] <= 3]
-            k = o3.groupby("activity_name").place_id.nunique().sort_values(ascending=False).head(8)
-            _barh(list(k.index), list(k.values), ORANGE, f"Most common top-3 opportunities, Indian {label}",
+            k = [(product(name, i, 44), n) for name, i, n in most_common(o3, 8)]
+            _barh([x for x, _ in k], [n for _, n in k], ORANGE, f"Most common top-3 opportunities, Indian {label}",
                   f"Number of {label} (of {o.place_id.nunique()}) where the activity is ranked 1 to 3. Census year {iy}.",
                   label, out / "img" / f"india_{lvl}_common_top3.png")
             w(f"![India {label}](img/india_{lvl}_common_top3.png)")
@@ -304,7 +302,8 @@ def main() -> int:
     w("- The model only sees trade or employment tables. It does not see laws, prices, wages, ports, power supply, skills or politics.")
     w("- A chance is learned from the past. If the world changes in a new way, past patterns can fail.")
     w(f"- Trade data arrive late: this issue uses data up to {year}.")
-    w("- Product names are official customs names (HS 4-digit). Some are broad and some sound odd.")
+    w("- Product names are short: the first words of the customs description. Several products share one short name, so the official customs code (HS, 4 digits) stands next to it. \"Copper (HS 7404)\", for example, is copper scrap. Look the code up to see exactly what is meant. Under \"Builds on\" only the short names are known.")
+    w("- Names of Indian industries are copied from the data source (SHRUG) as they are, also with its spelling mistakes (\"Pipline transport\").")
     w("- Trade through another country (re-exports) can make a small place look strong in a product it does not make.")
     if practice:
         w("- This is a practice issue: it will never be scored, so it says nothing about how good the method is.")
@@ -323,8 +322,10 @@ def main() -> int:
     w("")
     w(_md_table(pd.DataFrame([
         ("Activity", "An export product (countries) or an industry (India)."),
-        ("Strong / strength", "The place has a bigger share of the activity than the world average (RCA of 1 or more)."),
-        ("RCA", "Revealed comparative advantage: the place's share of an activity divided by the world's share."),
+        ("Strong / strength", "On average over the last three years (India: in the census year), the activity has at least as big a share in the place as in the world (India: as in all of India). RCA of 1 or more."),
+        ("Largest strength", "Among the products a country is strong in, the one with the highest export value; for Indian states, the industry with the most workers."),
+        ("RCA", "Revealed comparative advantage: the activity's share in the place divided by its share in the world."),
+        ("HS code", "The official customs code of a product, the same in every country."),
         ("Opportunity", "An activity the place is not strong in today, ranked by its chance."),
         ("Chance", f"The model's estimate that the activity becomes a strength within {hz} years (India: by the next census, 7 to 8 years later)."),
         ("Relatedness", "How close an activity is to the place's present strengths, from 0 to 1."),

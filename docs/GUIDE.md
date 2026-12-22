@@ -34,6 +34,7 @@ Places grow into things that are close to what they already do well. A place tha
 | Column | Meaning in easy words |
 |---|---|
 | Rank | 1 is the activity with the highest chance for this place |
+| HS number | The official customs code of an export product. Names are short, and several products share one: "Copper" with code HS 7404 is copper scrap |
 | Chance | Out of 100 past cases that looked like this one, how many became a new strength within 5 years (India lists: by the next census, 7 to 8 years later) |
 | Relatedness | From 0 to 1. How close the activity is to what the place is strong in today |
 | World growth per year | How fast the world market for it has been growing or shrinking. Lists for Indian places: growth in all of India |
@@ -97,10 +98,10 @@ Details and download steps: `docs/DATA_SOURCES.md`, `docs/DATA_CARD.md`.
 
 | Term | Definition |
 |---|---|
-| RCA | (place's value in activity / place's total) divided by (world value in activity / world total), averaged over 3 years |
+| RCA | (place's value in activity / place's total) divided by (world value in activity / world total), averaged over 3 years. "World" means all places of the data group. Indian census: the census year alone |
 | Strong | RCA of 1.0 or more |
 | Candidate | An activity with RCA below 0.5 at the 'today' year |
-| Success | The candidate reaches RCA of 1.0 or more 5 years later |
+| Success | The candidate reaches RCA of 1.0 or more, on average over the 4th and 5th year after 'today'. Indian census: in the next census |
 | Proximity of two activities | The smaller of the two conditional probabilities that a place strong in one is strong in the other |
 | Relatedness density | Sum of proximities to the place's strong activities divided by the sum of proximities to all activities |
 | Complexity (ECI, PCI) | The standard eigenvector measures of Hidalgo and Hausmann (2009) |
@@ -139,6 +140,8 @@ A scorer can run without errors and still measure nothing. So each run first pas
 | G6 | The language model picks the obviously best option when there is one |
 
 ![Known-answer checks passed in the exploratory run.](img/known_answer_checks.png)
+
+After the registered test, a second program calculated the whole test again from the data tables up. It was written from the text of the plan and uses no code of the study. All 626,324 candidates of the main years, the scores of every method and all 25 comparisons agree (`tools/recheck_from_data.py`; `REPRODUCE.md`, step 4a). It was made in the same project, so it does not replace a check by other people.
 
 ### 2.6 What is registered and what is not
 

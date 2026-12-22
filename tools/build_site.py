@@ -24,6 +24,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from display_names import code, most_common, place
+
 ROOT = Path(__file__).resolve().parents[1]
 LEVELS = [("country", "countries/opportunities.csv", "countries/strengths.csv"),
           ("state", "india-CC-BY-NC-SA/states_opportunities.csv", "india-CC-BY-NC-SA/states_strengths.csv"),
@@ -33,14 +35,6 @@ LEVELS = [("country", "countries/opportunities.csv", "countries/strengths.csv"),
 
 def _num(v, nd):
     return None if v is None or (isinstance(v, float) and math.isnan(v)) else round(float(v), nd)
-
-
-def _fix(t):
-    """Repairs names that the source file stored with a broken encoding (display only)."""
-    try:
-        return str(t).encode("latin-1").decode("utf-8")
-    except (UnicodeEncodeError, UnicodeDecodeError):
-        return str(t)
 
 
 def _txt(v):
@@ -54,11 +48,11 @@ def place_records(opp: pd.DataFrame, stg: pd.DataFrame) -> dict:
         g = g.sort_values("rank")
         first = g.iloc[0]
         out[pid] = {
-            "n": _fix(first.place_name), "y": int(first.data_year), "m": _txt(first.method_used),
+            "n": place(first.place_name), "y": int(first.data_year), "m": _txt(first.method_used),
             "o": [[int(r["rank"]), r.activity_name, _num(r.ml_prob, 4), _num(r.density, 4), _num(r.growth_pct_per_year, 1),
                    _num(r.pci, 2), int(r.safety_level), _txt(r.safety_warning), _txt(r.safety_source), _txt(r.related_strengths),
-                   r.fact_sha256] for _, r in g.iterrows()],
-            "s": [[r.activity_name, _num(r.rca, 2)] for _, r in top_strengths.get(pid, pd.DataFrame()).iterrows()],
+                   r.fact_sha256, code(r.activity_id)] for _, r in g.iterrows()],
+            "s": [[r.activity_name, _num(r.rca, 2), code(r.activity_id)] for _, r in top_strengths.get(pid, pd.DataFrame()).iterrows()],
         }
     return out
 
@@ -160,8 +154,7 @@ def main() -> int:
             (out / "data" / f"{key}.json").write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         for pid, r in sorted(recs.items(), key=lambda kv: kv[1]["n"]):
             index.append([pid, r["n"], level[0], chunk_of[pid]])
-        top3 = opp[opp["rank"] <= 3].activity_name.value_counts().head(8)
-        common[level] = [[k, int(v)] for k, v in top3.items()]
+        common[level] = [[name, n, code(i)] for name, i, n in most_common(opp[opp["rank"] <= 3], 8)]
     meta = {"issue": man["issue"], "kind": man["kind"], "practice": man["kind"].startswith("PRACTICE"), "root": root,
             "run": man["made_from_run"], "software": man["software_version"], "method": man["method_used"],
             "groups": man["groups"], "common": common, "horizon": man["horizon_years"],

@@ -23,6 +23,7 @@ Every 3 months a GitHub workflow checks the public data. Only when the data chan
 |---|---|
 | Easy view (default) | Top 10 per place as cards. Fixed words: *more likely than not* (50 in 100 or more), *possible* (20 to 49), *less likely* (5 to 19), *unlikely* (under 5). |
 | Expert view | Every number: chance, relatedness, world growth, what it builds on, row fingerprints. |
+| Product names | Short name and official customs code, for example "Copper HS 7404" (copper scrap). Several products share one short name, so every count goes by the code. |
 | Track record | Registration (DOI), the answers of the registered test (done on 19 December 2026), history test scores by year, and how many counted issues have been scored. Misses are shown like hits. |
 | Ledger | One row per sealed issue: practice or counted, data year, number of places, status, SHA-256 seal. |
 

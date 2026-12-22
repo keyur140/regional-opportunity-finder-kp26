@@ -18,7 +18,8 @@
 #                 (python -m rof verify), the results report. Kept as an artifact for the author to review and publish.
 #
 # The run finished on 19 December 2026. The stages inputs and final are closed since 22 December 2026, because their
-# archives are public and held the DGCI&S data (ISSUES.md, row 22). This file stays as the record of how the run was made.
+# archives were public and held the DGCI&S data (ISSUES.md, row 22); both archives were deleted on that day. This file
+# stays as the record of how the run was made.
 #
 # Round 1 (15 Dec 2026) ran in an earlier "round mode" (20 shard jobs per round, all had to end before the next); its
 # answers are in llm_cache.jsonl of the state branch and count like every other answer.

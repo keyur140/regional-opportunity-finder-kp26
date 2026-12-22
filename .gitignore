@@ -5,3 +5,4 @@ __pycache__/
 .pytest_cache/
 data/raw/
 outputs/_test_runs/
+outputs/_test_runs_fo/

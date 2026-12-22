@@ -5,8 +5,8 @@ Affiliations: 1) MSc Artificial Intelligence student, Department of Computer Sci
 Licence: CC BY 4.0 (outputs). Input data keep their own licences.
 
 ## What the outputs are
-- `forecast/opportunities.csv`: for each place and group, the top 10 activities ranked by the chosen method, with features (relatedness density, current RCA, product complexity PCI, model chance, world market size and growth), the activities it is linked to, and `fact_sha256`, a fingerprint of the facts in that row.
-- `forecast/strengths.csv`: each place's current strong activities (RCA ≥ 1).
+- `forecast/opportunities.csv`: for each place and group, the top 10 activities ranked by the chosen method, with features (relatedness density, strength in the newest year `rca_now`, product complexity PCI, model chance, world market size and growth), the activities it is linked to, and `fact_sha256`, a fingerprint of the facts in that row.
+- `forecast/strengths.csv`: the 10 largest activities (by value) that each place is strong in (RCA ≥ 1; average of the last three years, census data: the census year).
 - Safety columns in `forecast/opportunities.csv`: `rank_all` (rank among all candidates, before the safety policy), `safety_level` (2 = shown with a warning, 3 = normal), `safety_rule`, `safety_label`, `safety_warning`, `safety_source`.
 - `forecast/safety_exclusions_log.csv`: every level 1 candidate (weapons, explosives) held back from the recommendations, with its score, the rank it would have had, and the rule.
 - `forecast/safety_warnings_log.csv`: every shown opportunity that carries a level 2 warning.
@@ -20,6 +20,8 @@ Public statistics only; no personal data; no human participants. Every number is
 ## Known limits
 - AI-written plans: the number checker compares the digits with the facts, not the unit. In the registered run most plans about jobs put a money sign on a number of jobs, and many add a wrong size word such as "million" (counted in `docs/RESULTS.md`, "The AI's answers"). Do not quote these plans.
 - "World" numbers (`world_size`, `growth_pct_per_year`) are totals over all places of the data group: for Indian groups all of India, for countries by jobs the 35 countries with complete data.
+- `rca_now` is the strength (RCA) of the newest year alone. Whether a place is strong, or an activity is a candidate, is decided with the average of three years. So a candidate can have `rca_now` of 0.5 or more: in the registered run 1,294 of the 2,260 country export rows, and 178 of them 1.00 or more. The run's own `DATA_DICTIONARY` describes this column wrongly (`ISSUES.md` 28). For census data both are the census year.
+- Product names are short, and several products share one name (15 different codes are called "Wood"). Use `activity_id`, the customs code (HS 1992, 4 digits), to tell them apart and to count. In the sealed files four country names have a broken encoding (such as "TÃ¼rkiye") and Sudan is called "Sudan (...2011)"; use `place_id`. Names of industries are copied from SHRUG as they are, also with its spelling mistakes ("Pipline transport", "Sale and of motor vehicles").
 - RCA measures relative strength, not absolute size or welfare. A high-chance opportunity can still be small or low paid.
 - Trade data record where goods are exported from, which can differ from where they are made (re-exports).
 - State-level data cover fewer years and may change definitions over time.

@@ -17,7 +17,7 @@ Everything you need is inside this package. Nothing is hidden, nothing is random
 | LLM seed (`config.yaml` → `llm.seed`) | 20261028 |
 | LLM temperature | 0 |
 | Python hash seed | `PYTHONHASHSEED=0` |
-| Code fingerprint (SHA-256, same method as `manifest.json` → `code_sha256.combined`) | `8b05d020bcb7b791c4a3b0589f5926dcdc12378f6476cc05201ed9f01f16eda3` |
+| Code fingerprint (SHA-256, same method as `manifest.json` → `code_sha256.combined`) | `c60f9f5ef9df2053cd6d46a579e90028138a22f7b791bcca2a1907fb87e19809` |
 | `config_confirmatory.yaml` SHA-256 (the registered settings) | `001b69259768fde478e027acd31610b9616ebb5699283f30023863d29dcec960` |
 | `config.yaml` SHA-256 (the demo settings) | `4559e782c5e3e4f579699a798597858658868f48ed8de9a63acea37c71037727` |
 | `requirements.txt` SHA-256 | `7f2c1857a07f8a055c2b140954fb3a17f5cdf373b815a33cdb9ed9026c3a3de7` |
@@ -74,6 +74,13 @@ There are three ways, from quick to long.
 git clone --depth 1 --branch sealed-run-result https://github.com/keyur140/regional-opportunity-finder-kp26.git sealed
 (cd sealed && sha256sum -c --quiet --ignore-missing SHA256SUMS.txt)                   # silent when every file is unchanged
 python tools/recheck_results.py --run sealed/20261219T060431Z_real_7d8cc83b           # a second calculation of all 25 comparisons
+python tools/recheck_from_data.py --run sealed/20261219T060431Z_real_7d8cc83b --learn # the whole history test, from the data tables up
+```
+
+To read the registered run in the web app, copy its folder and start the app:
+
+```bash
+mkdir -p outputs/runs && cp -r sealed/20261219T060431Z_real_7d8cc83b outputs/runs/ && streamlit run app/streamlit_app.py
 ```
 
 **4b. Run the whole study again with the saved AI answers (1 hour 28 minutes in the registered run, plus the downloads).** The file `llm_cache.jsonl` holds all 24,533 answers of the two models, so the long AI step is not repeated.

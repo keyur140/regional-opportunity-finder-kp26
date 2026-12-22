@@ -2,7 +2,10 @@
 # Author: KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent). ORCID 0009-0008-5261-043X.
 #
 # Files over 95 MB do not fit in a git branch as they are. This copies them, compressed with gzip, from the run's
-# artifact (kept 90 days) to branch sealed-run-result, with the SHA-256 of the original and of the compressed file.
+# artifact to branch sealed-run-result, with the SHA-256 of the original and of the compressed file.
+#
+# Done on 21 December 2026. The artifact held the DGCI&S data, so it was deleted on 22 December 2026 (ISSUES.md,
+# row 22). This workflow can't run again; it stays as the record of how the big files were kept.
 name: sealed-run-files
 
 on:

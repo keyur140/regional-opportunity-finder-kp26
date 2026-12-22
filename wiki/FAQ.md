@@ -15,6 +15,12 @@ So it cannot use what it remembers about what happened after the 'today' year. I
 **Has the registered test been run?**
 Yes. It finished on 19 December 2026. Of 25 registered comparisons, 4 were supported, 13 were not, 6 are uninformative and 2 could not be tested. See [[Results so far]] and the [full report](https://github.com/keyur140/regional-opportunity-finder-kp26/blob/main/docs/RESULTS.md).
 
+**Has anyone calculated the results a second time?**
+A second program did ([`tools/recheck_from_data.py`](https://github.com/keyur140/regional-opportunity-finder-kp26/blob/main/tools/recheck_from_data.py)). It was written from the text of the plan and uses no code of the study. It starts from the data tables and covers all 626,324 candidates of the main years. Everything agrees. Anyone can run it (`REPRODUCE.md`, step 4a). It was made in the same project, with the same AI assistance, so it is not a review by other people.
+
+**What is the number next to a product name, such as HS 7404?**
+The official customs code. Names in the lists are short, and several products share one: "Copper" with code HS 7404 is copper scrap. Names are copied from the data sources as they are, also with their spelling mistakes ("Pipline transport").
+
 **Did the AI method beat the simpler methods?**
 It did not beat machine learning in any data group that could be judged. It beat the classic formula for country exports, and was below it for Indian districts and talukas. This is reported in full.
 

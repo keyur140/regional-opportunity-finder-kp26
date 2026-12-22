@@ -143,9 +143,12 @@ def test_llm_plan_rejects_invented_numbers():
     assert text == "TEMPLATE" and bad.calls == 2
 
 
-def test_full_pipeline_small(tmp_path):
-    """Runs the whole study on tiny synthetic data, with a fake AI, and checks every fingerprint."""
+def test_full_pipeline_small(tmp_path, capsys):
+    """Runs the whole study on tiny synthetic data, with a fake AI, and checks every fingerprint. The second calculation
+    (tools/recheck_from_data.py) must agree with the run, and must find a changed number in each kind of file."""
+    import json
     import shutil
+    import sys
     import threading
     from http.server import HTTPServer
     from pathlib import Path
@@ -184,6 +187,38 @@ def test_full_pipeline_small(tmp_path):
         assert (rd / "READ_ME_FIRST.html").exists() and (rd / "DATA_DICTIONARY.md").exists()
         dd = pd.read_csv(rd / "DATA_DICTIONARY.csv")
         assert (dd["meaning"] != "(not yet described)").all(), dd[dd["meaning"] == "(not yet described)"]
+        # the second calculation agrees; a changed value, outcome, score or AI answer is found
+        sys.path.insert(0, str(ROOT / "tools"))
+        from recheck_from_data import main as recheck
+
+        def changed(name, column, row, value):
+            t = pd.read_csv(rd / name)
+            t.loc[t.index[row(t)][0], column] = value
+            t.to_csv(copy / name, index=False)
+
+        def other_answers():                                             # every ranking of one AI model the other way round
+            asked = [json.loads(x) for x in (rd / "logs/llm_calls.jsonl").read_text().splitlines()]
+            for q in asked:
+                if q["model"] == "llama3.1:8b" and '"ranking"' in q["response"]:
+                    q["response"] = json.dumps({"ranking": json.loads(q["response"])["ranking"][::-1]})
+            (copy / "logs/llm_calls.jsonl").write_text("".join(json.dumps(x) + "\n" for x in asked))
+
+        capsys.readouterr()
+        assert recheck(["--run", str(rd), "--main-year", "2006"]) == 0
+        assert "Everything agrees" in capsys.readouterr().out
+        copy = tmp_path / "copy"
+        for change, words in [
+            (lambda: changed("data/prepared_exports_country.csv", "value", lambda t: t["year"] == 2006, 1e15), "candidates, outcomes"),
+            (lambda: changed("backtest/predictions_primary_exports_state.csv", "label", lambda t: t["label"] == 0, 1), "one by one"),
+            (lambda: changed("backtest/results_per_place.csv", "auc", lambda t: (t["method"] == "R_random") & (t["cutoff"] == 2006) & t["auc"].notna(), 0.123),
+             "wrong: ['R_random']"),
+            (other_answers, "llama3.1-8b: the numbers it was shown, its answer")]:
+            shutil.rmtree(copy, ignore_errors=True)
+            shutil.copytree(rd, copy, ignore=shutil.ignore_patterns("reports", "forecast"))
+            change()
+            assert recheck(["--run", str(copy), "--main-year", "2006"]) == 1
+            wrong = [line for line in capsys.readouterr().out.splitlines() if line.startswith("WRONG")]
+            assert any(words in line for line in wrong) and not any("qwen" in line for line in wrong if words.startswith("llama")), (words, wrong)
         # run history: a second identical run shows zero change
         rd2 = run(str(cfgp), out)
         assert verify_run(rd2)
@@ -1278,3 +1313,54 @@ def test_osf_results_deposit(tmp_path):
     text = "\n".join(D.in_one_minute("**22 of the 23 answers that could be judged both times are the same as in the registered test.**"))
     assert "25 registered comparisons: 4 supported, 13 not supported, 6 uninformative, 2 not testable" in text
     assert "0.756 against 0.691" in text and "none of the 3 data groups" in text and "22 of the 23" in text
+
+
+# ---------- what people see: names, counts, the app
+def test_names_carry_the_customs_code_and_are_counted_by_code():
+    """Several products share one short name ("Copper" is five products): the code is shown and counts go by code."""
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+    from display_names import code, continent, most_common, place, product
+
+    assert product("Copper", "HS7404") == "Copper (HS 7404)" and code("HS0101") == "HS 0101" and product("Precious stones", "HS7103", longest=9) == "Precious… (HS 7103)"
+    assert product("Dairy", "S12") == "Dairy" and code("S12") == ""                    # Indian industries have no customs code
+    assert place("Sudan (...2011)") == "Sudan" and place("C\u00c3\u00b4te d'Ivoire") == "C\u00f4te d'Ivoire" and place("Brazil") == "Brazil"
+    assert continent("PCN", "Unknown") == "Oceania" and continent("BRA", "South America") == "South America"
+    rows = pd.DataFrame({"place_id": ["A", "B", "C", "C", "D", "E"], "activity_id": ["HS7404", "HS7404", "HS7402", "HS0701", "HS0701", "HS0701"],
+                         "activity_name": ["Copper", "Copper", "Copper", "Potatoes", "Potatoes", "Potatoes"]})
+    assert most_common(rows, 3) == [("Potatoes", "HS0701", 3), ("Copper", "HS7404", 2), ("Copper", "HS7402", 1)]
+
+
+def test_app_opens_every_level_and_place(tmp_path):
+    """The web app shows every group of a run (countries, Indian states, districts, talukas) without an error."""
+    import shutil
+    from pathlib import Path
+
+    from streamlit.testing.v1 import AppTest
+
+    root = Path(__file__).resolve().parents[1]
+    demo = max((root / "outputs/runs").glob("*_synthetic_*"))
+    run = tmp_path / "outputs/runs" / demo.name
+    shutil.copytree(demo, run, ignore=shutil.ignore_patterns("data", "logs", "predictions_*"))
+    for name in ["forecast/opportunities.csv", "forecast/strengths.csv", "backtest/results_per_place.csv", "backtest/comparisons.csv"]:
+        t = pd.read_csv(run / name)                                    # the demo has no districts and talukas: use its states again
+        states = t[t["group"] == "employment_state"]
+        pd.concat([t[t["group"] != "exports_state"], *(states.assign(group=f"employment_{lv}") for lv in ("district", "taluka"))]).to_csv(run / name, index=False)
+    for name in ["app/streamlit_app.py", "tools/display_names.py"]:
+        (tmp_path / name).parent.mkdir()
+        shutil.copy(root / name, tmp_path / name)
+    app = AppTest.from_file(str(tmp_path / "app/streamlit_app.py"), default_timeout=120).run()
+    look, seen = app.sidebar.radio[0], []
+    for kind in ("exports", "employment"):
+        look.set_value(kind).run()
+        for level in list(app.sidebar.radio[1].options):
+            app.sidebar.radio[1].set_value(level).run()
+            assert not app.exception, (kind, level, app.exception[0].value)
+            seen.append(level)
+            box = next((b for b in app.sidebar.selectbox if b.label in ("Country", "State", "District", "Taluka")), None)
+            if box:
+                name = box.options[1]
+                box.set_value(name).run()
+                assert not app.exception and app.header[0].value.startswith(name), (kind, level, name)
+    assert seen == ["World", "Continent / Country", "World", "Continent / Country", "Indian state", "Indian district", "Indian taluka"]
