@@ -1,0 +1,21 @@
+2026-11-02 17:19:06,923 INFO Run 20261102T171906Z_real_7bd75ae9 started
+2026-11-02 17:22:31,129 INFO Group employment_district: 631 places, 90 activities, years 1990-2005
+2026-11-02 17:24:29,148 INFO employment_district cutoff 1990 horizon 8: 28635 candidates, ML trained=False, LLM=False
+2026-11-02 17:26:53,099 INFO employment_district cutoff 1998 horizon 7: 33981 candidates, ML trained=True, LLM=False
+2026-11-02 17:32:07,864 INFO Group employment_state: 35 places, 90 activities, years 1990-2005
+2026-11-02 17:33:43,219 INFO employment_state cutoff 1990 horizon 8: 1255 candidates, ML trained=False, LLM=False
+2026-11-02 17:34:07,053 INFO employment_state cutoff 1998 horizon 7: 1427 candidates, ML trained=True, LLM=False
+2026-11-02 17:34:14,312 INFO Group employment_taluka: 5907 places, 90 activities, years 1990-2005
+2026-11-02 17:38:00,781 INFO employment_taluka cutoff 1990 horizon 8: 313861 candidates, ML trained=False, LLM=False
+2026-11-02 17:39:20,252 INFO employment_taluka cutoff 1998 horizon 7: 381500 candidates, ML trained=True, LLM=False
+2026-11-02 17:40:13,463 INFO Group exports_country: 230 places, 1241 activities, years 2000-2024
+2026-11-02 17:40:33,800 INFO exports_country cutoff 2002 horizon 5: 227394 candidates, ML trained=False, LLM=False
+2026-11-02 17:40:34,749 INFO exports_country cutoff 2003 horizon 5: 226181 candidates, ML trained=False, LLM=False
+2026-11-02 17:40:35,727 INFO exports_country cutoff 2004 horizon 5: 225893 candidates, ML trained=False, LLM=False
+2026-11-02 17:40:36,862 INFO exports_country cutoff 2005 horizon 5: 225631 candidates, ML trained=False, LLM=False
+2026-11-02 17:40:38,023 INFO exports_country cutoff 2006 horizon 5: 226623 candidates, ML trained=False, LLM=False
+2026-11-02 17:41:09,331 INFO exports_country cutoff 2007 horizon 5: 225885 candidates, ML trained=True, LLM=False
+2026-11-02 17:42:22,464 INFO exports_country cutoff 2008 horizon 5: 224736 candidates, ML trained=True, LLM=False
+2026-11-02 17:43:38,665 INFO exports_country cutoff 2009 horizon 5: 224012 candidates, ML trained=True, LLM=False
+2026-11-02 17:46:04,822 INFO Run 20261102T171906Z_real_7bd75ae9 finished. Reports: /home/user/work/unz/regional-opportunity-finder/outputs/runs/20261102T171906Z_real_7bd75ae9/reports/world.html
+2026-11-02 17:46:04,941 INFO Run history updated (3 things worth looking at). See COMPARISON_WITH_PREVIOUS_RUN.md

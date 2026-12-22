@@ -1,0 +1,951 @@
+{
+  "run_id": "20261102T170352Z_real_fbdde3b6",
+  "author_name": "KEYUR SHAILESHKUMAR PATEL",
+  "author_orcid": "https://orcid.org/0009-0008-5261-043X",
+  "author_affiliations": [
+    "MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK",
+    "Independent researcher"
+  ],
+  "author_note": "Conducted independently; not an official Brunel University London project.",
+  "ai_assistance": "An AI assistant (Claude, by Anthropic) was used to help draft text, write and test code, and prepare documents. The research idea, the study design and every key decision were made by the author, who reviewed all outputs and takes full responsibility for the work.",
+  "license_code": "MIT",
+  "license_docs_and_data": "CC BY 4.0",
+  "started_utc": "2026-11-02T17:03:52.724294+00:00",
+  "config": {
+    "seed": 20261028,
+    "run_type": "exploratory",
+    "exploratory": {
+      "last_cutoff": 2009,
+      "census_last_year": 2005
+    },
+    "data": {
+      "source": "real",
+      "years": [
+        2000,
+        2026
+      ],
+      "baci_folder": "data/raw/baci",
+      "baci_hs_digits": 4,
+      "extra_csv": [
+        "data/raw/india_shrug_employment.csv"
+      ],
+      "min_places_per_group": 10
+    },
+    "features": {
+      "smooth_years": 3,
+      "candidate_max_rca": 0.5,
+      "success_min_rca": 1.0
+    },
+    "backtest": {
+      "horizon": 5,
+      "first_cutoff": 2002,
+      "primary_cutoff": 2015,
+      "llm_cutoffs": [],
+      "llm_top_k": 25,
+      "llm_max_places": 100000,
+      "extra_baselines": true,
+      "ml_max_train_rows": 400000,
+      "n_bootstrap": 10000,
+      "precision_k": 10,
+      "metrics": [
+        "auc",
+        "ap",
+        "p_at_10"
+      ],
+      "last_cutoff": 2009
+    },
+    "ml_params": {
+      "max_iter": 300,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 31,
+      "l2_regularization": 1.0
+    },
+    "ml_tuning": {
+      "enabled": true,
+      "grid": [
+        {},
+        {
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15
+        },
+        {
+          "learning_rate": 0.1,
+          "max_leaf_nodes": 31
+        },
+        {
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 63,
+          "max_iter": 500
+        }
+      ]
+    },
+    "llm": {
+      "provider": "none",
+      "models": [
+        "qwen2.5:7b-instruct",
+        "llama3.1:8b"
+      ],
+      "base_url": "http://localhost:11434",
+      "api_key_env": "ROF_API_KEY",
+      "temperature": 0,
+      "seed": 20261028,
+      "timeout_s": 300,
+      "use_for_forecast": true
+    },
+    "checks": {
+      "enabled": true,
+      "planted_min_auc": 0.7,
+      "shuffle_tolerance": 0.03,
+      "flat_max_share": 0.5,
+      "llm_probes": 20,
+      "llm_probe_size": 10,
+      "llm_min_top1": 0.8,
+      "llm_max_copy": 0.5
+    },
+    "safety": {
+      "enabled": true,
+      "policy_file": "safety/safety_policy.yaml"
+    },
+    "report": {
+      "top_n": 10,
+      "llm_plans_top": 3,
+      "max_place_reports": 100000,
+      "place_report_levels": [
+        "country",
+        "state",
+        "district"
+      ],
+      "extra_licence_note": "Tables and reports on Indian states, districts and talukas use SHRUG data (Development Data Lab, Economic Census of India), licence CC BY-NC-SA 4.0."
+    }
+  },
+  "config_sha256": "19b694b64574eb94681e23e046f47ad74c8b2efccf1db467f7b15507c59138a4",
+  "code_sha256": {
+    "combined": "e1135588b9b23cf0ff09e8a6a4f739fb051b6a0713baa943aacfea0a60e84137",
+    "files": {
+      ".streamlit/config.toml": "20ef8d5e3fcd0e89717af9da7c0aa8e392e68c69ea741e3f0dd33b59b135fc94",
+      "app/streamlit_app.py": "afd117f5c2354ed72cd092ff879433f9c24bdbea58e90f1901611c62c9d6a72f",
+      "config.yaml": "42bca13c090eafc21681cffb11bf6d5a8487bf1552a281111130152302b06677",
+      "config_exploratory.yaml": "9d82a62eea9c1f63c693f4b9f0ef175905c12ca7c6267b93bb063acdd666dfe4",
+      "docs/build_brief.py": "b910311f179d9293ab602b41e6b5a0b9855092f620bb4383c3a854097dbd6561",
+      "docs/build_impact.py": "2fe03fd708424aa218bf3146e762dec8ff93f14a6e208137efa8aff4288b96a4",
+      "requirements.txt": "7f2c1857a07f8a055c2b140954fb3a17f5cdf373b815a33cdb9ed9026c3a3de7",
+      "rof/__init__.py": "e762ae05ba28c0971f09f048fb16ff144a52c198e8699eb63668430647e67e67",
+      "rof/__main__.py": "5bb65d9911f70d0cab0a402c687f71fa7e59beab650663c96277854d1f3d0493",
+      "rof/authorship.py": "8d69b82d59e7ca3ec3839c2a62955b32f5d59ad094d4ffb840e8b1bce0149c72",
+      "rof/backtest.py": "46889444a8719bf443e56a8211abcf47106aed65dca77898daf202cb4558fd5d",
+      "rof/chat.py": "b74ac21505b8a77d6854dde2dee41a6e4cf66a9ae388948a069b8d29d43e5b1b",
+      "rof/checks.py": "8e5d98457347430ac52bcbadbed93f1e23d85ec0a2a9caaf8db3ba38804e8a5b",
+      "rof/complexity.py": "e6b0fd25f774f5caa9d04ecc560d63c6d23164f60a5f0fc22b9cd653dd7a8202",
+      "rof/data/__init__.py": "61d94683530b9e0f00caa2253a0ede08326f08a95b6658388349533404c1e192",
+      "rof/data/baci.py": "4a3ede7d096365fab406179089f1aa9016cff75d12fe9a60d4a54683d5e5ffb8",
+      "rof/data/generic.py": "8ea0fb34921eec0ed78cc2ed85af4d14cd37faed26ff4f3ee848bfdb19c70d7b",
+      "rof/data/geo.py": "e4ed7d4f75eb6ac3680424c9426442d7db9aefca6ef23ff0849065a38f0752b3",
+      "rof/data/shrug.py": "1590ad04044c15f9d100f26f57f31ebcc859ec93b4c64ae48984a58b0149ea8d",
+      "rof/data/synthetic.py": "da82912a78cf6c3acfc73f80848cf678700b3f443a5d80aafd950d9b6c9ec31f",
+      "rof/features.py": "87b5b3d69551d8cbbb79fae659911d60cc7f0096a38d1de98070e438cddf1a2b",
+      "rof/guide.py": "c6dde74b991b9b9081bec3dad7c636b93b37ae0829c6304e1f57847731c85013",
+      "rof/hashing.py": "53fa65a54c15d382ce3f4495330b94825ffe22d54ae98f9382670911082f017e",
+      "rof/history.py": "650f09ad1c518bad96d4b0d0ec157d37854dfcc638d8d22573883b2031559554",
+      "rof/llm_client.py": "fe91a15e9ce99fee7e93a00618bb85519d3fc5e795915aedef5318aed5b01095",
+      "rof/methods/__init__.py": "61d94683530b9e0f00caa2253a0ede08326f08a95b6658388349533404c1e192",
+      "rof/methods/baselines.py": "c453827db4fd6be20d66fae7147243858c2ae83193548a23b5f11ec58f38b1d7",
+      "rof/methods/llm_rank.py": "8ceae687d6c141e943a9ba128c5eda5de76c0abb046d7485ca0c162217ede20d",
+      "rof/numcheck.py": "d6d0cc7d990d041f79b2e05e2b75460b6b2e7d5cb534258ef62d487d73672548",
+      "rof/opportunities.py": "f96b0c8bb3146cb2088836006e1fe8be953ab3da3975d1de976826a15e9e59bc",
+      "rof/pipeline.py": "f7059429c14df4310da4c0f3baa19aa5c9ac6fad20adec5bfc650f5144bd5bcd",
+      "rof/reports.py": "4547be46ffa22f6f98318f22a7070e7fa7947e590a20bb364d9805adbadf650b",
+      "rof/safety.py": "bf6f6fe4c87316c05d0558fa5d8e13eb264bc49ce1e9c342ecb54245ad4a61df",
+      "rof/schema.py": "105c01a6a171e5e7f1881e060c1d12848abc78c1862adb92e9ac38d53a606a2d",
+      "rof/stats.py": "da1227cdac63c0af7adbefbfb27803c64fb6a7e1f17c43c4e7ba0d04f635611e",
+      "rof/verify.py": "3504e124d070aac824199ba61b16997d2272bb8473ce49c7991027f69d221acb",
+      "safety/safety_policy.yaml": "5ef447f241547c301be94331ab095c231462f4b85a77f74dd18930aaea475dc2",
+      "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/mock_ollama.py": "dfcef1333b5024eedbb25b19201c789e186dab7a82a80e4a28412207fd8cf2e1",
+      "tests/test_core.py": "399a762b90be45198af387a57a97e8bff2b2a86f5d60e0e8934537a5b543ed92"
+    }
+  },
+  "environment": {
+    "python": "3.13.17 (main, Oct 22 2026, 14:06:04) [GCC 13.3.0]",
+    "platform": "Linux-6.18.44-fc-v185-x86_64-with-glibc2.39",
+    "packages": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.5",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "yaml": "6.0.3",
+      "requests": "2.34.2",
+      "streamlit": "1.66.1",
+      "plotly": "7.1.0"
+    },
+    "git_commit": null
+  },
+  "inputs": {
+    "safety_policy": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/safety/safety_policy.yaml",
+      "sha256": "5ef447f241547c301be94331ab095c231462f4b85a77f74dd18930aaea475dc2",
+      "bytes": 4585
+    },
+    "baci_2000": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/data/raw/baci/BACI_HS92_Y2000_V202601.csv",
+      "sha256": "926feb394927df415aeac03cbe83a0a5e55d34a565adc140d7830efb1a5ed85c",
+      "bytes": 235369973
+    },
+    "baci_2001": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/data/raw/baci/BACI_HS92_Y2001_V202601.csv",
+      "sha256": "7bd5d61f56f9e60756195e4d5d7e644ee45f742578ec34b6847221b90b7525b7",
+      "bytes": 243157306
+    },
+    "baci_2002": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/data/raw/baci/BACI_HS92_Y2002_V202601.csv",
+      "sha256": "6abc06426803995be4acf1b11d7939de3e695b766eb1bb9304640056fa7c0a36",
+      "bytes": 250081595
+    },
+    "baci_2003": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/data/raw/baci/BACI_HS92_Y2003_V202601.csv",
+      "sha256": "6ce3900086d3c7b6d8b596745492efbc444ed60384b90f44b610b4d9cb9f0848",
+      "bytes": 258436300
+    },
+    "baci_2004": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/data/raw/baci/BACI_HS92_Y2004_V202601.csv",
+      "sha256": "48282919002411f5dcd87a004deda0d98351964dafcc0c54f85109d4fcb68386",
+      "bytes": 271058831
+    },
+    "baci_2005": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/data/raw/baci/BACI_HS92_Y2005_V202601.csv",
+      "sha256": "9db63815f109605df3a678feb3d552f444f9471580ff3dcf37b160cd3c065073",
+      "bytes": 280977055
+    },
+    "baci_2006": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/data/raw/baci/BACI_HS92_Y2006_V202601.csv",
+      "sha256": "cffcb10e2f4e58c84ff757a4cec93cfba91a502b8298f23de93725f2390823fe",
+      "bytes": 292659128
+    },
+    "baci_2007": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/data/raw/baci/BACI_HS92_Y2007_V202601.csv",
+      "sha256": "ee30b6fc7efb254307b5b224c1b32f79205c6690dace104dda612d41f3bff47a",
+      "bytes": 299210276
+    },
+    "baci_2008": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/data/raw/baci/BACI_HS92_Y2008_V202601.csv",
+      "sha256": "ca0bf902599003eaf03f46689c5d49740821ab9712da8a27636acb323b17e615",
+      "bytes": 304944540
+    },
+    "baci_2009": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/data/raw/baci/BACI_HS92_Y2009_V202601.csv",
+      "sha256": "e2356ca1c8067ede1a3d4ffa4240b724abbe1dd980f5592065d10d20726a6a50",
+      "bytes": 299979225
+    },
+    "baci_2010": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/data/raw/baci/BACI_HS92_Y2010_V202601.csv",
+      "sha256": "26d66b21b867b9244cf9e21ea05782e282ecb245b5dedd541894f80709607934",
+      "bytes": 308324815
+    },
+    "baci_2011": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/data/raw/baci/BACI_HS92_Y2011_V202601.csv",
+      "sha256": "d8f1837b2893c60afd6895bae8d1aac36e4369e9f7b815b0006930439165095f",
+      "bytes": 314243232
+    },
+    "baci_2012": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/data/raw/baci/BACI_HS92_Y2012_V202601.csv",
+      "sha256": "e6a438f93dcd4e770906f27f561a7cdf7b67562d0e6d80d969edb0a5269f69b3",
+      "bytes": 323636061
+    },
+    "baci_2013": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/data/raw/baci/BACI_HS92_Y2013_V202601.csv",
+      "sha256": "a732aa536d47f06b77ee7809b00f7cd19be060b9bcea34bb7d60c71fa9a4fa0d",
+      "bytes": 329313735
+    },
+    "baci_2014": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/data/raw/baci/BACI_HS92_Y2014_V202601.csv",
+      "sha256": "35867db5626f61a91000e5c218fdece95c7326efe204461e9333455485ecbc6f",
+      "bytes": 330955776
+    },
+    "baci_2015": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/data/raw/baci/BACI_HS92_Y2015_V202601.csv",
+      "sha256": "2ae6f549c6d60b9ee07d7662f883a0f31af12a221ad9c73657bf3ccf4ba20a79",
+      "bytes": 341652834
+    },
+    "baci_2016": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/data/raw/baci/BACI_HS92_Y2016_V202601.csv",
+      "sha256": "2be53432324bb0f57cd976b5e5df1342f339f7e08c26fd38ff62b9c1074962b8",
+      "bytes": 343910135
+    },
+    "baci_2017": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/data/raw/baci/BACI_HS92_Y2017_V202601.csv",
+      "sha256": "a70eefcf6a1056f0f5e21604fd611dda71db82f5b080aa46ac867b5642dc1294",
+      "bytes": 352267152
+    },
+    "baci_2018": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/data/raw/baci/BACI_HS92_Y2018_V202601.csv",
+      "sha256": "a2bb6e2718422910c82c6451cd8a5c3f6254c5c52de8dbb5cbf00114c666e60a",
+      "bytes": 355783100
+    },
+    "baci_2019": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/data/raw/baci/BACI_HS92_Y2019_V202601.csv",
+      "sha256": "03365b70687b0e9ff896cc741b54188bd978665f0c6b608825bf17077e767a0c",
+      "bytes": 358594558
+    },
+    "baci_2020": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/data/raw/baci/BACI_HS92_Y2020_V202601.csv",
+      "sha256": "6bc746b05b66cf2610bcde60ba2d1892e89308427d20d7635fd75a85fdade9e9",
+      "bytes": 346158094
+    },
+    "baci_2021": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/data/raw/baci/BACI_HS92_Y2021_V202601.csv",
+      "sha256": "e2ad1814e47eeb1292373539e9dfd53b19793418089af0f6cb07736133666bc7",
+      "bytes": 362807915
+    },
+    "baci_2022": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/data/raw/baci/BACI_HS92_Y2022_V202601.csv",
+      "sha256": "fcda6ce77668f45e323bbbb14542d2c11095dcf4ffb6f023e06cce5eed0f31a2",
+      "bytes": 363099803
+    },
+    "baci_2023": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/data/raw/baci/BACI_HS92_Y2023_V202601.csv",
+      "sha256": "8bc8ac3fa5640ddf39d8859c33df4966293cb353873e96620f7e3dcaee00e15e",
+      "bytes": 363875725
+    },
+    "baci_2024": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/data/raw/baci/BACI_HS92_Y2024_V202601.csv",
+      "sha256": "e652e91842fee8a5f81a5a95c00a486959a46157ee8c850c76a2fd1f48390b26",
+      "bytes": 344331363
+    },
+    "india_shrug_employment": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/data/raw/india_shrug_employment.csv",
+      "sha256": "b0da83edb62589a2cd427c09e33fb5631d435d5657991f9ded59852693af2595",
+      "bytes": 297179870
+    },
+    "prepared_data": {
+      "rows": 5975578,
+      "sha256": "51733e6ac282d4ade8ddef7e4cf72f0347ced18c9b37351c95f1244ccf08980c"
+    }
+  },
+  "outputs": {
+    "safety_policy_used": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/outputs/runs/20261102T170352Z_real_fbdde3b6/safety_policy_used.yaml",
+      "sha256": "5ef447f241547c301be94331ab095c231462f4b85a77f74dd18930aaea475dc2",
+      "bytes": 4585
+    },
+    "prepared_employment_district": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/outputs/runs/20261102T170352Z_real_fbdde3b6/data/prepared_employment_district.csv",
+      "sha256": "d6347047ec3ac972e631e04401690449d40cae96832e7edde338c21cbf2abc9a",
+      "bytes": 18825309
+    },
+    "prepared_employment_state": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/outputs/runs/20261102T170352Z_real_fbdde3b6/data/prepared_employment_state.csv",
+      "sha256": "1a0c039492a7306ce00328c502f621d48544a6ce701aeea871a5be11eaff7691",
+      "bytes": 871736
+    },
+    "prepared_employment_taluka": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/outputs/runs/20261102T170352Z_real_fbdde3b6/data/prepared_employment_taluka.csv",
+      "sha256": "b66a9b3ce6a930b08806a056f5af5fcee649b4f6b85d47a977f69fcca002d925",
+      "bytes": 199638440
+    },
+    "prepared_exports_country": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/outputs/runs/20261102T170352Z_real_fbdde3b6/data/prepared_exports_country.csv",
+      "sha256": "0816654fc26b662c2918fabd9c7a219ef36d95a32b94f4fcba971c693a77f978",
+      "bytes": 381527189
+    },
+    "known_answer_checks_md": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/outputs/runs/20261102T170352Z_real_fbdde3b6/checks/known_answer_checks.md",
+      "sha256": "79f0a3e19bc17c04db1dc1c149e1d2e98622be62c56c448cb3a0f043fa3057d7",
+      "bytes": 4424
+    },
+    "known_answer_checks": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/outputs/runs/20261102T170352Z_real_fbdde3b6/checks/known_answer_checks.csv",
+      "sha256": "f620e069955869294eb0ba894a2b494252f85527ce21a65ff3df235a6bb23bef",
+      "bytes": 4394
+    },
+    "results_per_place": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/outputs/runs/20261102T170352Z_real_fbdde3b6/backtest/results_per_place.csv",
+      "sha256": "dc626e6d6e14a3608b36ca12cdb3dc9e356a1e113a3f8c1a3fc5efa45b07bd3f",
+      "bytes": 5003507
+    },
+    "comparisons": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/outputs/runs/20261102T170352Z_real_fbdde3b6/backtest/comparisons.csv",
+      "sha256": "8cb15e5647538eb3e923b86eb9cc444bdef86f879e9f4acc4109169b7241e2b6",
+      "bytes": 3241
+    },
+    "opportunities": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/outputs/runs/20261102T170352Z_real_fbdde3b6/forecast/opportunities.csv",
+      "sha256": "ce6c9a374348bfacd908bff68cec6d8a47ed5cb46c30994282adfe5b02a46664",
+      "bytes": 38899615
+    },
+    "strengths": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/outputs/runs/20261102T170352Z_real_fbdde3b6/forecast/strengths.csv",
+      "sha256": "2b74213a1ea79322cc5b2d5119db7c66589611a6f7b01065cf2629673d7b510a",
+      "bytes": 8948297
+    },
+    "safety_exclusions_log": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/outputs/runs/20261102T170352Z_real_fbdde3b6/forecast/safety_exclusions_log.csv",
+      "sha256": "c861fb2f3bca858fcc3d1e078e8d3860d300f5527424efdb05a98ea4237319a6",
+      "bytes": 419868
+    },
+    "safety_warnings_log": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/outputs/runs/20261102T170352Z_real_fbdde3b6/forecast/safety_warnings_log.csv",
+      "sha256": "5678f1b131faca7cfc57f57828e74c87e0814d78be19684c82965fa932a45949",
+      "bytes": 14083
+    },
+    "leaderboard_by_year": {
+      "path": "/home/user/work/unz/regional-opportunity-finder/outputs/runs/20261102T170352Z_real_fbdde3b6/backtest/leaderboard_by_year.csv",
+      "sha256": "03e9148da8fc486d3d5dd7005300a8cad2fcf108de72f10a2ab3ff6bd231f083",
+      "bytes": 4370
+    }
+  },
+  "stages": [
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-11-02T17:07:31.702694+00:00",
+      "group": "employment_district",
+      "cutoff": 1990,
+      "horizon": 8,
+      "candidates": 28635,
+      "ml_trained": false,
+      "ml_train_cutoffs": [],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "no training rows"
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-11-02T17:07:39.639691+00:00",
+      "group": "employment_district",
+      "cutoff": 1998,
+      "horizon": 7,
+      "candidates": 33981,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        1990
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "fewer than 2 past cutoffs: default settings used",
+        "scores": []
+      }
+    },
+    {
+      "stage": "forecast",
+      "time_utc": "2026-11-02T17:07:42.613612+00:00",
+      "group": "employment_district",
+      "cutoff": 2005,
+      "horizon": 5,
+      "ml_trained": true,
+      "candidates": 31191,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "validation_cutoff": 1998,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "note": "validation scores withheld in exploratory runs (they use years kept for the registered tests)"
+      }
+    },
+    {
+      "stage": "safety_policy",
+      "time_utc": "2026-11-02T17:07:42.825398+00:00",
+      "group": "employment_district",
+      "policy_version": "0.2.0",
+      "held_back_level1": 0,
+      "held_back_in_top_n": 0,
+      "shown_with_warning": 0
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-11-02T17:07:47.117287+00:00",
+      "group": "employment_state",
+      "cutoff": 1990,
+      "horizon": 8,
+      "candidates": 1255,
+      "ml_trained": false,
+      "ml_train_cutoffs": [],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "no training rows"
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-11-02T17:07:48.622376+00:00",
+      "group": "employment_state",
+      "cutoff": 1998,
+      "horizon": 7,
+      "candidates": 1427,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        1990
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "fewer than 2 past cutoffs: default settings used",
+        "scores": []
+      }
+    },
+    {
+      "stage": "forecast",
+      "time_utc": "2026-11-02T17:07:51.598750+00:00",
+      "group": "employment_state",
+      "cutoff": 2005,
+      "horizon": 5,
+      "ml_trained": true,
+      "candidates": 1236,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "validation_cutoff": 1998,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "note": "validation scores withheld in exploratory runs (they use years kept for the registered tests)"
+      }
+    },
+    {
+      "stage": "safety_policy",
+      "time_utc": "2026-11-02T17:07:51.617586+00:00",
+      "group": "employment_state",
+      "policy_version": "0.2.0",
+      "held_back_level1": 0,
+      "held_back_in_top_n": 0,
+      "shown_with_warning": 0
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-11-02T17:09:12.974449+00:00",
+      "group": "employment_taluka",
+      "cutoff": 1990,
+      "horizon": 8,
+      "candidates": 313861,
+      "ml_trained": false,
+      "ml_train_cutoffs": [],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "no training rows"
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-11-02T17:10:33.907161+00:00",
+      "group": "employment_taluka",
+      "cutoff": 1998,
+      "horizon": 7,
+      "candidates": 381500,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        1990
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "fewer than 2 past cutoffs: default settings used",
+        "scores": []
+      }
+    },
+    {
+      "stage": "forecast",
+      "time_utc": "2026-11-02T17:10:48.024780+00:00",
+      "group": "employment_taluka",
+      "cutoff": 2005,
+      "horizon": 5,
+      "ml_trained": true,
+      "candidates": 362668,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "validation_cutoff": 1998,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "note": "validation scores withheld in exploratory runs (they use years kept for the registered tests)"
+      }
+    },
+    {
+      "stage": "safety_policy",
+      "time_utc": "2026-11-02T17:10:50.660747+00:00",
+      "group": "employment_taluka",
+      "policy_version": "0.2.0",
+      "held_back_level1": 0,
+      "held_back_in_top_n": 0,
+      "shown_with_warning": 0
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-11-02T17:11:35.972691+00:00",
+      "group": "exports_country",
+      "cutoff": 2002,
+      "horizon": 5,
+      "candidates": 227394,
+      "ml_trained": false,
+      "ml_train_cutoffs": [],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "no training rows"
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-11-02T17:11:36.919678+00:00",
+      "group": "exports_country",
+      "cutoff": 2003,
+      "horizon": 5,
+      "candidates": 226181,
+      "ml_trained": false,
+      "ml_train_cutoffs": [],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "no training rows"
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-11-02T17:11:37.960716+00:00",
+      "group": "exports_country",
+      "cutoff": 2004,
+      "horizon": 5,
+      "candidates": 225893,
+      "ml_trained": false,
+      "ml_train_cutoffs": [],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "no training rows"
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-11-02T17:11:39.075370+00:00",
+      "group": "exports_country",
+      "cutoff": 2005,
+      "horizon": 5,
+      "candidates": 225631,
+      "ml_trained": false,
+      "ml_train_cutoffs": [],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "no training rows"
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-11-02T17:11:40.256593+00:00",
+      "group": "exports_country",
+      "cutoff": 2006,
+      "horizon": 5,
+      "candidates": 226623,
+      "ml_trained": false,
+      "ml_train_cutoffs": [],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "no training rows"
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-11-02T17:12:12.011386+00:00",
+      "group": "exports_country",
+      "cutoff": 2007,
+      "horizon": 5,
+      "candidates": 225885,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "fewer than 2 past cutoffs: default settings used",
+        "scores": []
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-11-02T17:13:25.815756+00:00",
+      "group": "exports_country",
+      "cutoff": 2008,
+      "horizon": 5,
+      "candidates": 224736,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.77229
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.77074
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.77018
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.77324
+          }
+        ],
+        "validation_cutoff": 2003,
+        "best_params": {
+          "max_iter": 500,
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 63,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.77324
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-11-02T17:14:41.359469+00:00",
+      "group": "exports_country",
+      "cutoff": 2009,
+      "horizon": 5,
+      "candidates": 224012,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.76401
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.76287
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.76615
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.76619
+          }
+        ],
+        "validation_cutoff": 2004,
+        "best_params": {
+          "max_iter": 500,
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 63,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.76619
+      }
+    },
+    {
+      "stage": "forecast",
+      "time_utc": "2026-11-02T17:14:57.693599+00:00",
+      "group": "exports_country",
+      "cutoff": 2024,
+      "horizon": 5,
+      "ml_trained": true,
+      "candidates": 226469,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "validation_cutoff": 2019,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "note": "validation scores withheld in exploratory runs (they use years kept for the registered tests)"
+      }
+    },
+    {
+      "stage": "safety_policy",
+      "time_utc": "2026-11-02T17:14:59.343314+00:00",
+      "group": "exports_country",
+      "policy_version": "0.2.0",
+      "held_back_level1": 2077,
+      "held_back_in_top_n": 21,
+      "shown_with_warning": 35
+    },
+    {
+      "stage": "known_answer_checks",
+      "time_utc": "2026-11-02T17:15:03.658163+00:00",
+      "run": true,
+      "checks": 23,
+      "failed": 5,
+      "status": {
+        "employment_district|B_ml": "uninformative (failed: G3 planted signal, G4 shuffled answers)",
+        "employment_state|B_ml": "uninformative (failed: G3 planted signal)",
+        "employment_taluka|B_ml": "uninformative (failed: G3 planted signal)",
+        "exports_country|A_density": "uninformative (failed: G3 planted signal)"
+      }
+    },
+    {
+      "stage": "reports_written",
+      "time_utc": "2026-11-02T17:17:07.090548+00:00"
+    }
+  ],
+  "warnings": [
+    "Safety policy is PROVISIONAL: confirm the level 2 lists and sources before the real-data run.",
+    "EXPLORATORY RUN (before registration): yearly data tested only up to 'today' year 2009; census data after 2005 removed. Results are exploratory, not confirmatory.",
+    "No LLM configured (llm.provider: none); method C and AI-written text are skipped.",
+    "5 known-answer check(s) FAILED: affected methods are reported as uninformative. See checks/known_answer_checks.md"
+  ],
+  "software_version": "0.3.0",
+  "safety_policy": {
+    "version": "0.2.0",
+    "status": "PROVISIONAL - the author confirms the level 2 lists and their sources before OSF registration",
+    "rules": [
+      {
+        "id": "L1-ARMS",
+        "level": 1,
+        "label": "Arms and ammunition",
+        "codes": [
+          "HS93"
+        ],
+        "source": "Harmonized System (WCO), chapter 93: arms and ammunition; parts and accessories thereof"
+      },
+      {
+        "id": "L1-MILITARY-VEHICLES",
+        "level": 1,
+        "label": "Tanks and other armoured fighting vehicles",
+        "codes": [
+          "HS8710"
+        ],
+        "source": "Harmonized System (WCO), heading 87.10"
+      },
+      {
+        "id": "L1-EXPLOSIVES",
+        "level": 1,
+        "label": "Explosives, propellant powders, detonators and fuses",
+        "codes": [
+          "HS3601",
+          "HS3602",
+          "HS3603"
+        ],
+        "source": "Harmonized System (WCO), headings 36.01 to 36.03"
+      },
+      {
+        "id": "L2-NUCLEAR",
+        "level": 2,
+        "label": "Radioactive materials and isotopes",
+        "codes": [
+          "HS2844",
+          "HS2845"
+        ],
+        "source": "Harmonized System (WCO), headings 28.44 and 28.45; nuclear export controls (Nuclear Suppliers Group guidelines)"
+      },
+      {
+        "id": "L2-HAZARDOUS-CHEMICALS",
+        "level": 2,
+        "label": "Hazardous chemicals and pesticides",
+        "codes": [
+          "HS3808",
+          "HS2852",
+          "HS2805",
+          "HS2524"
+        ],
+        "source": "Harmonized System (WCO); Rotterdam Convention (hazardous pesticides, asbestos); Minamata Convention (mercury)"
+      },
+      {
+        "id": "L2-TOBACCO",
+        "level": 2,
+        "label": "Tobacco and tobacco products",
+        "codes": [
+          "HS24"
+        ],
+        "source": "Harmonized System (WCO), chapter 24; WHO Framework Convention on Tobacco Control"
+      },
+      {
+        "id": "L2-POLLUTION-HEAVY",
+        "level": 2,
+        "label": "Pollution-heavy and high-emission activities",
+        "codes": [
+          "HS2701",
+          "HS2702",
+          "HS2704",
+          "HS2709",
+          "HS2710",
+          "HS2523",
+          "NIC19",
+          "NIC23",
+          "NIC24"
+        ],
+        "source": "PROVISIONAL author list of fossil fuel, cement and basic metal activities; a published classification is to be confirmed"
+      },
+      {
+        "id": "L2-LABOUR-RISK",
+        "level": 2,
+        "label": "Goods with a known risk of child or forced labour",
+        "codes": [],
+        "source": "To be filled from a published international list of goods made with child or forced labour (open question)"
+      }
+    ],
+    "file": "/home/user/work/unz/regional-opportunity-finder/safety/safety_policy.yaml",
+    "note": "Applied only to recommendations shown to people. The history test and all preregistered statistics use every product and industry."
+  },
+  "exploratory": {
+    "last_cutoff": 2009,
+    "census_last_year": 2005,
+    "last_cutoff_used": 2009,
+    "rows_removed": 589500
+  },
+  "llm_models_used": [],
+  "finished_utc": "2026-11-02T17:17:07.167126+00:00"
+}

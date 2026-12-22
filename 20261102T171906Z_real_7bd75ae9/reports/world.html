@@ -1,0 +1,471 @@
+<!doctype html><html><head><meta charset='utf-8'><title>World report and study results</title><style>body{font-family:Georgia,'Times New Roman',serif;max-width:900px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#1d1d1d}
+h1,h2,h3{font-family:Helvetica,Arial,sans-serif;color:#1f3a5f}table{border-collapse:collapse;width:100%;font-size:.9rem;margin:.6rem 0}
+th,td{border:1px solid #c9d1dc;padding:4px 6px;text-align:left;vertical-align:top}th{background:#e8eef6}
+.demo{background:#fff3cd;border:1px solid #e0b100;padding:.6rem 1rem;font-weight:bold}img{max-width:100%}
+code{font-size:.8rem;word-break:break-all}</style></head><body><h1>World report and study results</h1>
+<div class='demo'>EXPLORATORY RUN made before the study was registered: only early years were tested. These results guide the plan; they are not the study's confirmatory results.</div>
+
+<p><strong>Author:</strong> KEYUR SHAILESHKUMAR PATEL<br />
+<strong>ORCID:</strong> https://orcid.org/0009-0008-5261-043X<br />
+<strong>Affiliations:</strong> 1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; 2) Independent researcher<br />
+<em>Conducted independently; not an official Brunel University London project.</em><br />
+<em>Use of AI assistance: An AI assistant (Claude, by Anthropic) was used to help draft text, write and test code, and prepare documents. The research idea, the study design and every key decision were made by the author, who reviewed all outputs and takes full responsibility for the work.</em></p>
+<p>Run: <code>20261102T171906Z_real_7bd75ae9</code> · Software version 0.3.0 · Written 2026-11-02</p>
+<h2>The question this report answers</h2>
+<p>Can an AI that is only allowed to use checked numbers predict which new products and industries countries and Indian states will grow into, better than the classic relatedness formula and a machine learning model? And what are the best opportunities for each place today?</p>
+<p><em>Start with <code>READ_ME_FIRST.html</code> in the run folder for results at a glance, where every file is, and what every column means (<code>DATA_DICTIONARY.md</code>).</em></p>
+<h2>How the test works</h2>
+<p>For every year from the start of the data, we pretend it is 'today', use only data up to that year, and predict which activities each place will become strong in (RCA of 1 or more) within 5 years. Then we check against what really happened. The main (preregistered) year is 2015.</p>
+<p>Methods: R: random (floor); A: classic formula; B1: logistic regression; B2: random forest; B: gradient boosting; C: AI with checked numbers. The preregistered comparisons are A vs B, and B vs C and A vs C for each language model; the others are reference points.</p>
+<h2>Results: employment district</h2>
+<p><img alt="History test" src="figures/history_employment_district.png" /></p>
+<p>Average over places and every tested year (1990, 1998):</p>
+<table>
+<thead>
+<tr>
+<th>method</th>
+<th>auc</th>
+<th>ap</th>
+<th>p_at_10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R: random (floor)</td>
+<td>0.50</td>
+<td>0.18</td>
+<td>0.11</td>
+</tr>
+<tr>
+<td>A: classic formula</td>
+<td>0.65</td>
+<td>0.28</td>
+<td>0.19</td>
+</tr>
+<tr>
+<td>B1: logistic regression</td>
+<td>0.62</td>
+<td>0.27</td>
+<td>0.19</td>
+</tr>
+<tr>
+<td>B2: random forest</td>
+<td>0.61</td>
+<td>0.26</td>
+<td>0.19</td>
+</tr>
+<tr>
+<td>B: gradient boosting</td>
+<td>0.62</td>
+<td>0.26</td>
+<td>0.19</td>
+</tr>
+</tbody>
+</table>
+<p>Paired tests over places (preregistered):</p>
+<table>
+<thead>
+<tr>
+<th>metric</th>
+<th>comparison</th>
+<th>n_places</th>
+<th>difference (95% CI)</th>
+<th>p (Holm)</th>
+<th>checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ap</td>
+<td>B: gradient boosting minus A: classic formula</td>
+<td>625</td>
+<td>-0.008 (-0.017 to +0.001)</td>
+<td>0.1891</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>auc</td>
+<td>B: gradient boosting minus A: classic formula</td>
+<td>625</td>
+<td>+0.003 (-0.005 to +0.011)</td>
+<td>0.4270</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>p_at_10</td>
+<td>B: gradient boosting minus A: classic formula</td>
+<td>630</td>
+<td>-0.004 (-0.013 to +0.005)</td>
+<td>0.5660</td>
+<td>passed</td>
+</tr>
+</tbody>
+</table>
+<p>A positive difference means the second method did better. If the confidence interval includes 0, we cannot say it is better.</p>
+<h2>Results: employment state</h2>
+<p><img alt="History test" src="figures/history_employment_state.png" /></p>
+<p>Average over places and every tested year (1990, 1998):</p>
+<table>
+<thead>
+<tr>
+<th>method</th>
+<th>auc</th>
+<th>ap</th>
+<th>p_at_10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R: random (floor)</td>
+<td>0.50</td>
+<td>0.23</td>
+<td>0.11</td>
+</tr>
+<tr>
+<td>A: classic formula</td>
+<td>0.58</td>
+<td>0.29</td>
+<td>0.18</td>
+</tr>
+<tr>
+<td>B1: logistic regression</td>
+<td>0.55</td>
+<td>0.29</td>
+<td>0.17</td>
+</tr>
+<tr>
+<td>B2: random forest</td>
+<td>0.52</td>
+<td>0.26</td>
+<td>0.13</td>
+</tr>
+<tr>
+<td>B: gradient boosting</td>
+<td>0.53</td>
+<td>0.25</td>
+<td>0.14</td>
+</tr>
+</tbody>
+</table>
+<p>Paired tests over places (preregistered):</p>
+<table>
+<thead>
+<tr>
+<th>metric</th>
+<th>comparison</th>
+<th>n_places</th>
+<th>difference (95% CI)</th>
+<th>p (Holm)</th>
+<th>checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ap</td>
+<td>B: gradient boosting minus A: classic formula</td>
+<td>32</td>
+<td>-0.041 (-0.097 to +0.014)</td>
+<td>0.1891</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>auc</td>
+<td>B: gradient boosting minus A: classic formula</td>
+<td>32</td>
+<td>-0.031 (-0.108 to +0.047)</td>
+<td>1.0000</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>p_at_10</td>
+<td>B: gradient boosting minus A: classic formula</td>
+<td>35</td>
+<td>-0.029 (-0.080 to +0.023)</td>
+<td>0.5660</td>
+<td>passed</td>
+</tr>
+</tbody>
+</table>
+<p>A positive difference means the second method did better. If the confidence interval includes 0, we cannot say it is better.</p>
+<h2>Results: employment taluka</h2>
+<p><img alt="History test" src="figures/history_employment_taluka.png" /></p>
+<p>Average over places and every tested year (1990, 1998):</p>
+<table>
+<thead>
+<tr>
+<th>method</th>
+<th>auc</th>
+<th>ap</th>
+<th>p_at_10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R: random (floor)</td>
+<td>0.50</td>
+<td>0.15</td>
+<td>0.09</td>
+</tr>
+<tr>
+<td>A: classic formula</td>
+<td>0.70</td>
+<td>0.29</td>
+<td>0.20</td>
+</tr>
+<tr>
+<td>B1: logistic regression</td>
+<td>0.66</td>
+<td>0.28</td>
+<td>0.22</td>
+</tr>
+<tr>
+<td>B2: random forest</td>
+<td>0.66</td>
+<td>0.27</td>
+<td>0.21</td>
+</tr>
+<tr>
+<td>B: gradient boosting</td>
+<td>0.66</td>
+<td>0.27</td>
+<td>0.21</td>
+</tr>
+</tbody>
+</table>
+<p>Paired tests over places (preregistered):</p>
+<table>
+<thead>
+<tr>
+<th>metric</th>
+<th>comparison</th>
+<th>n_places</th>
+<th>difference (95% CI)</th>
+<th>p (Holm)</th>
+<th>checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ap</td>
+<td>B: gradient boosting minus A: classic formula</td>
+<td>5721</td>
+<td>-0.008 (-0.011 to -0.005)</td>
+<td>0.0000</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>auc</td>
+<td>B: gradient boosting minus A: classic formula</td>
+<td>5721</td>
+<td>-0.001 (-0.002 to +0.001)</td>
+<td>1.0000</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>p_at_10</td>
+<td>B: gradient boosting minus A: classic formula</td>
+<td>5791</td>
+<td>-0.004 (-0.006 to -0.001)</td>
+<td>0.0116</td>
+<td>passed</td>
+</tr>
+</tbody>
+</table>
+<p>A positive difference means the second method did better. If the confidence interval includes 0, we cannot say it is better.</p>
+<h2>Results: exports country</h2>
+<p><img alt="History test" src="figures/history_exports_country.png" /></p>
+<p>Average over places and every tested year (2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009):</p>
+<table>
+<thead>
+<tr>
+<th>method</th>
+<th>auc</th>
+<th>ap</th>
+<th>p_at_10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R: random (floor)</td>
+<td>0.50</td>
+<td>0.04</td>
+<td>0.03</td>
+</tr>
+<tr>
+<td>A: classic formula</td>
+<td>0.66</td>
+<td>0.08</td>
+<td>0.09</td>
+</tr>
+<tr>
+<td>B1: logistic regression</td>
+<td>0.71</td>
+<td>0.10</td>
+<td>0.13</td>
+</tr>
+<tr>
+<td>B2: random forest</td>
+<td>0.72</td>
+<td>0.11</td>
+<td>0.15</td>
+</tr>
+<tr>
+<td>B: gradient boosting</td>
+<td>0.73</td>
+<td>0.11</td>
+<td>0.14</td>
+</tr>
+</tbody>
+</table>
+<p>Paired tests over places (preregistered):</p>
+<table>
+<thead>
+<tr>
+<th>metric</th>
+<th>comparison</th>
+<th>n_places</th>
+<th>difference (95% CI)</th>
+<th>p (Holm)</th>
+<th>checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ap</td>
+<td>B: gradient boosting minus A: classic formula</td>
+<td>222</td>
+<td>+0.033 (+0.026 to +0.039)</td>
+<td>0.0000</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>auc</td>
+<td>B: gradient boosting minus A: classic formula</td>
+<td>222</td>
+<td>+0.057 (+0.046 to +0.068)</td>
+<td>0.0000</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>p_at_10</td>
+<td>B: gradient boosting minus A: classic formula</td>
+<td>223</td>
+<td>+0.049 (+0.034 to +0.063)</td>
+<td>0.0000</td>
+<td>passed</td>
+</tr>
+</tbody>
+</table>
+<p>A positive difference means the second method did better. If the confidence interval includes 0, we cannot say it is better.</p>
+<h2>Known-answer checks</h2>
+<p>Before any result is read, every scorer is tested on cases where the right answer is known: invented outcomes with a planted signal (it must be found), shuffled outcomes (the score must fall to chance, 0.5), flat scores, and, for the AI, small made-up tasks with one obviously best answer. A run without errors does not prove a scorer works; these checks do. <strong>All 43 checks passed.</strong></p>
+<p>Full table: <code>checks/known_answer_checks.md</code>.</p>
+<h2>Safety policy and transparency</h2>
+<p>One rule: hold back only what a public growth tool must never promote, show everything else at its true rank with a warning when it carries risk, and never hide anything from the science. The history test and all statistics above use every product and industry; the policy only changes what is shown as a recommendation.</p>
+<p>Policy version 0.2.0. Status: PROVISIONAL - the author confirms the level 2 lists and their sources before OSF registration</p>
+<table>
+<thead>
+<tr>
+<th>rule</th>
+<th>level</th>
+<th>what</th>
+<th>codes</th>
+<th>source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1-ARMS</td>
+<td>1</td>
+<td>Arms and ammunition</td>
+<td>HS93</td>
+<td>Harmonized System (WCO), chapter 93: arms and ammunition; parts and accessories thereof</td>
+</tr>
+<tr>
+<td>L1-MILITARY-VEHICLES</td>
+<td>1</td>
+<td>Tanks and other armoured fighting vehicles</td>
+<td>HS8710</td>
+<td>Harmonized System (WCO), heading 87.10</td>
+</tr>
+<tr>
+<td>L1-EXPLOSIVES</td>
+<td>1</td>
+<td>Explosives, propellant powders, detonators and fuses</td>
+<td>HS3601, HS3602, HS3603</td>
+<td>Harmonized System (WCO), headings 36.01 to 36.03</td>
+</tr>
+<tr>
+<td>L2-NUCLEAR</td>
+<td>2</td>
+<td>Radioactive materials and isotopes</td>
+<td>HS2844, HS2845</td>
+<td>Harmonized System (WCO), headings 28.44 and 28.45; nuclear export controls (Nuclear Suppliers Group guidelines)</td>
+</tr>
+<tr>
+<td>L2-HAZARDOUS-CHEMICALS</td>
+<td>2</td>
+<td>Hazardous chemicals and pesticides</td>
+<td>HS3808, HS2852, HS2805, HS2524</td>
+<td>Harmonized System (WCO); Rotterdam Convention (hazardous pesticides, asbestos); Minamata Convention (mercury)</td>
+</tr>
+<tr>
+<td>L2-TOBACCO</td>
+<td>2</td>
+<td>Tobacco and tobacco products</td>
+<td>HS24</td>
+<td>Harmonized System (WCO), chapter 24; WHO Framework Convention on Tobacco Control</td>
+</tr>
+<tr>
+<td>L2-POLLUTION-HEAVY</td>
+<td>2</td>
+<td>Pollution-heavy and high-emission activities</td>
+<td>HS2701, HS2702, HS2704, HS2709, HS2710, HS2523, NIC19, NIC23, NIC24</td>
+<td>PROVISIONAL author list of fossil fuel, cement and basic metal activities; a published classification is to be confirmed</td>
+</tr>
+<tr>
+<td>L2-LABOUR-RISK</td>
+<td>2</td>
+<td>Goods with a known risk of child or forced labour</td>
+<td>(none yet)</td>
+<td>To be filled from a published international list of goods made with child or forced labour (open question)</td>
+</tr>
+</tbody>
+</table>
+<p>In this run, 2077 candidate activities across all places matched level 1; 21 of them would have been in a place's top 10 and were held back. 35 shown opportunities carry a level 2 warning. Logs: <code>forecast/safety_exclusions_log.csv</code>, <code>forecast/safety_warnings_log.csv</code>; policy copy: <code>safety_policy_used.yaml</code>.</p>
+<h2>Words used in this report</h2>
+<ul>
+<li><strong>RCA (strength score):</strong> How unusually strong a place is in an activity: its share of that activity divided by the world's share. 1.00 or more = strong. Averaged over 3 years.</li>
+<li><strong>Candidate:</strong> An activity the place is not yet strong in (average RCA below 0.5). Only candidates can be recommended.</li>
+<li><strong>Success:</strong> A candidate that became strong (average RCA of 1.00 or more) at the end of the time window.</li>
+<li><strong>Relatedness (density):</strong> 0 to 1. How close a new activity is to what the place already does well. Higher = easier move.</li>
+<li><strong>Complexity (ECI, PCI):</strong> How sophisticated a place (ECI) or an activity (PCI) is. Above 0 = more complex than average; complex activities are usually better paid and harder to copy.</li>
+<li><strong>Chance %:</strong> The machine learning model's estimate that the place becomes strong in the activity, based on what happened to similar places in the past. A chance, not a promise.</li>
+<li><strong>History test (backtest):</strong> Pretend it is a past year, predict using only data known then, and check against what really happened.</li>
+<li><strong>Cutoff year:</strong> The 'today' year in the history test. The main (preregistered) year is set in config.yaml.</li>
+<li><strong>Horizon:</strong> How many years ahead the prediction is checked (5, shorter for the most recent cutoffs).</li>
+<li><strong>AUC:</strong> 0.5 = guessing, 1.0 = perfect. How often a method ranks a candidate that came true above one that did not.</li>
+<li><strong>Average precision (AP):</strong> How well the successes are concentrated at the top of the ranking (higher is better).</li>
+<li><strong>Top-10 hit rate (p_at_10):</strong> Share of a place's top 10 suggestions that really became strong.</li>
+<li><strong>Mean difference and 95% CI:</strong> Average gain of one method over another across places, with its uncertainty range. If the range includes 0, we cannot say the method is better.</li>
+<li><strong>p (Holm):</strong> Chance of seeing such a difference if there were no real difference, corrected for running many tests. Below 0.05 = statistically significant.</li>
+<li><strong>Safety level:</strong> 1 = never recommended (weapons, explosives; logged); 2 = shown at its true rank with a warning; 3 = normal.</li>
+<li><strong>True rank (rank_all):</strong> Rank among all candidates before the safety policy. The shown rank skips level 1 items only.</li>
+<li><strong>SHA-256 fingerprint:</strong> A 64-character code computed from a file or a row of facts. If anything changes, the code changes.</li>
+<li><strong>Method R / A / B1 / B2 / B / C:</strong> R random; A classic relatedness formula; B1 logistic regression; B2 random forest; B gradient boosting; C language model re-ranking with checked numbers.</li>
+</ul>
+<h2>Reports by area</h2>
+<ul>
+<li><a href="continents/africa.html">Continent: Africa</a></li>
+<li><a href="continents/asia.html">Continent: Asia</a></li>
+<li><a href="continents/europe.html">Continent: Europe</a></li>
+<li><a href="continents/north-america.html">Continent: North America</a></li>
+<li><a href="continents/oceania.html">Continent: Oceania</a></li>
+<li><a href="continents/south-america.html">Continent: South America</a></li>
+<li><a href="continents/unknown.html">Continent: Unknown</a></li>
+<li><a href="india_states/_india_overview.html">India: all states</a></li>
+<li><a href="countries/">Country reports folder</a></li>
+</ul>
+<h2>How to cite</h2>
+<p>PATEL, KEYUR SHAILESHKUMAR (2026). <em>Regional Opportunity Finder: checked-number AI for finding new industries in countries and Indian states</em> (Version 0.3.0) [Software]. ORCID: https://orcid.org/0009-0008-5261-043X</p>
+<p>Licence: text and tables CC BY 4.0, code MIT. Tables and reports on Indian states, districts and talukas use SHRUG data (Development Data Lab, Economic Census of India), licence CC BY-NC-SA 4.0.</p></body></html>

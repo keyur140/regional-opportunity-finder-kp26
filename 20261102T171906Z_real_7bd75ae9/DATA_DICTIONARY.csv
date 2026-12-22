@@ -1,0 +1,154 @@
+file,column,meaning
+backtest/comparisons.csv,analysis,primary (main preregistered year) or pooled (all years averaged)
+backtest/comparisons.csv,group,"Data group: outcome and level, for example exports_country or employment_state ('all' or 'probe' = general known-answer checks)"
+backtest/comparisons.csv,metric,"Score compared (auc, ap or p_at_10)"
+backtest/comparisons.csv,method_a,First method in the comparison
+backtest/comparisons.csv,method_b,Second method; a positive difference means method_b did better
+backtest/comparisons.csv,n_places,Number of places in the paired comparison
+backtest/comparisons.csv,mean_a,Average score of method_a
+backtest/comparisons.csv,mean_b,Average score of method_b
+backtest/comparisons.csv,mean_diff,Average of (method_b minus method_a) over places
+backtest/comparisons.csv,ci_low,Lower end of the 95% bootstrap interval of mean_diff
+backtest/comparisons.csv,ci_high,Upper end of the 95% bootstrap interval of mean_diff
+backtest/comparisons.csv,p_value,Wilcoxon signed-rank p-value before correction
+backtest/comparisons.csv,p_holm,p-value after Holm correction (use this one)
+backtest/comparisons.csv,gate_status,"passed, or 'uninformative' if a method in the pair failed a known-answer check (see checks/)"
+backtest/leaderboard_by_year.csv,group,"Data group: outcome and level, for example exports_country or employment_state ('all' or 'probe' = general known-answer checks)"
+backtest/leaderboard_by_year.csv,cutoff,'Today' year: features use only data up to this year
+backtest/leaderboard_by_year.csv,method,"Method code (R_random, A_density, B1_logit, B2_forest, B_ml, C_<model>)"
+backtest/leaderboard_by_year.csv,auc,"AUC for this place (0.5 = guessing, 1 = perfect)"
+backtest/leaderboard_by_year.csv,ap,Average precision for this place
+backtest/leaderboard_by_year.csv,p_at_10,Share of this place's top 10 that came true (0 to 1)
+backtest/results_per_place.csv,group,"Data group: outcome and level, for example exports_country or employment_state ('all' or 'probe' = general known-answer checks)"
+backtest/results_per_place.csv,cutoff,'Today' year: features use only data up to this year
+backtest/results_per_place.csv,horizon,Years ahead the outcome is checked (5; shorter for recent cutoffs)
+backtest/results_per_place.csv,method,"Method code (R_random, A_density, B1_logit, B2_forest, B_ml, C_<model>)"
+backtest/results_per_place.csv,place_id,"Place code: ISO3 for countries, IN-xx for Indian states"
+backtest/results_per_place.csv,n,Number of candidate activities scored for this place
+backtest/results_per_place.csv,positives,How many of those candidates really became strong
+backtest/results_per_place.csv,auc,"AUC for this place (0.5 = guessing, 1 = perfect)"
+backtest/results_per_place.csv,ap,Average precision for this place
+backtest/results_per_place.csv,p_at_10,Share of this place's top 10 that came true (0 to 1)
+checks/known_answer_checks.csv,gate,Which known-answer check (G1 to G6; see checks/known_answer_checks.md)
+checks/known_answer_checks.csv,group,"Data group: outcome and level, for example exports_country or employment_state ('all' or 'probe' = general known-answer checks)"
+checks/known_answer_checks.csv,method,"Method code (R_random, A_density, B1_logit, B2_forest, B_ml, C_<model>)"
+checks/known_answer_checks.csv,what,"What was tested, in plain words"
+checks/known_answer_checks.csv,measured,The number the check measured
+checks/known_answer_checks.csv,expected,The value or range a working method must give
+checks/known_answer_checks.csv,passed,True if the check passed
+checks/known_answer_checks.csv,meaning,What passing this check shows
+data/prepared_employment_district.csv,outcome,exports or employment
+data/prepared_employment_district.csv,place_level,country or state
+data/prepared_employment_district.csv,place_id,"Place code: ISO3 for countries, IN-xx for Indian states"
+data/prepared_employment_district.csv,place_name,Readable place name
+data/prepared_employment_district.csv,parent_id,"Country of a state, or continent of a country"
+data/prepared_employment_district.csv,continent,Continent name
+data/prepared_employment_district.csv,activity_id,Product code (HSxxxx) or industry code (for example NIC13); demo data use P### and I###
+data/prepared_employment_district.csv,activity_name,Readable product or industry name
+data/prepared_employment_district.csv,year,Calendar year
+data/prepared_employment_district.csv,value,"Export value in USD, or number of employees"
+data/prepared_employment_state.csv,outcome,exports or employment
+data/prepared_employment_state.csv,place_level,country or state
+data/prepared_employment_state.csv,place_id,"Place code: ISO3 for countries, IN-xx for Indian states"
+data/prepared_employment_state.csv,place_name,Readable place name
+data/prepared_employment_state.csv,parent_id,"Country of a state, or continent of a country"
+data/prepared_employment_state.csv,continent,Continent name
+data/prepared_employment_state.csv,activity_id,Product code (HSxxxx) or industry code (for example NIC13); demo data use P### and I###
+data/prepared_employment_state.csv,activity_name,Readable product or industry name
+data/prepared_employment_state.csv,year,Calendar year
+data/prepared_employment_state.csv,value,"Export value in USD, or number of employees"
+data/prepared_employment_taluka.csv,outcome,exports or employment
+data/prepared_employment_taluka.csv,place_level,country or state
+data/prepared_employment_taluka.csv,place_id,"Place code: ISO3 for countries, IN-xx for Indian states"
+data/prepared_employment_taluka.csv,place_name,Readable place name
+data/prepared_employment_taluka.csv,parent_id,"Country of a state, or continent of a country"
+data/prepared_employment_taluka.csv,continent,Continent name
+data/prepared_employment_taluka.csv,activity_id,Product code (HSxxxx) or industry code (for example NIC13); demo data use P### and I###
+data/prepared_employment_taluka.csv,activity_name,Readable product or industry name
+data/prepared_employment_taluka.csv,year,Calendar year
+data/prepared_employment_taluka.csv,value,"Export value in USD, or number of employees"
+data/prepared_exports_country.csv,outcome,exports or employment
+data/prepared_exports_country.csv,place_level,country or state
+data/prepared_exports_country.csv,place_id,"Place code: ISO3 for countries, IN-xx for Indian states"
+data/prepared_exports_country.csv,place_name,Readable place name
+data/prepared_exports_country.csv,parent_id,"Country of a state, or continent of a country"
+data/prepared_exports_country.csv,continent,Continent name
+data/prepared_exports_country.csv,activity_id,Product code (HSxxxx) or industry code (for example NIC13); demo data use P### and I###
+data/prepared_exports_country.csv,activity_name,Readable product or industry name
+data/prepared_exports_country.csv,year,Calendar year
+data/prepared_exports_country.csv,value,"Export value in USD, or number of employees"
+forecast/opportunities.csv,place_id,"Place code: ISO3 for countries, IN-xx for Indian states"
+forecast/opportunities.csv,activity_id,Product code (HSxxxx) or industry code (for example NIC13); demo data use P### and I###
+forecast/opportunities.csv,cutoff,'Today' year: features use only data up to this year
+forecast/opportunities.csv,horizon,Years ahead the outcome is checked (5; shorter for recent cutoffs)
+forecast/opportunities.csv,density,"Relatedness density, 0 to 1"
+forecast/opportunities.csv,rca_now,"Current strength score (RCA, 3-year average); below 0.5 for every candidate"
+forecast/opportunities.csv,rca_trend,Change in RCA over the 3-year window
+forecast/opportunities.csv,pci,"Product (activity) complexity, standardised"
+forecast/opportunities.csv,eci,"Economic complexity of the place, standardised"
+forecast/opportunities.csv,log_place_size,log(1 + total exports or jobs of the place)
+forecast/opportunities.csv,log_activity_size,log(1 + world total of the activity)
+forecast/opportunities.csv,activity_growth,Yearly log growth of the activity's world total
+forecast/opportunities.csv,diversity,Number of activities the place is strong in
+forecast/opportunities.csv,ubiquity,Number of places strong in the activity
+forecast/opportunities.csv,value_now,Current exports (USD) or jobs of the place in the activity
+forecast/opportunities.csv,label,"Outcome: 1 = became strong within the horizon, 0 = did not, empty = not yet known"
+forecast/opportunities.csv,ml_prob,Model chance of becoming strong (0 to 1); multiply by 100 for %
+forecast/opportunities.csv,final_score,Score used for ranking (from the method in method_used)
+forecast/opportunities.csv,method_used,Method that produced final_score
+forecast/opportunities.csv,rank_all,"True rank among all candidates, before the safety policy"
+forecast/opportunities.csv,safety_level,"2 = shown with a warning, 3 = normal (level 1 items are never in this table)"
+forecast/opportunities.csv,safety_rule,Id of the safety rule that matched (empty if none)
+forecast/opportunities.csv,safety_label,Short name of the safety rule
+forecast/opportunities.csv,safety_warning,Warning text shown to users
+forecast/opportunities.csv,safety_source,Source of the safety rule
+forecast/opportunities.csv,rank,"Rank shown to users (1 = best), after holding back safety level 1 items"
+forecast/opportunities.csv,related_strengths,"Up to 3 current strengths this activity is most linked to, with link strength"
+forecast/opportunities.csv,activity_name,Readable product or industry name
+forecast/opportunities.csv,place_name,Readable place name
+forecast/opportunities.csv,parent_id,"Country of a state, or continent of a country"
+forecast/opportunities.csv,continent,Continent name
+forecast/opportunities.csv,world_size,World total of the activity in the latest year (USD or jobs)
+forecast/opportunities.csv,growth_pct_per_year,"World growth of the activity, % per year"
+forecast/opportunities.csv,data_year,Latest data year used
+forecast/opportunities.csv,group,"Data group: outcome and level, for example exports_country or employment_state ('all' or 'probe' = general known-answer checks)"
+forecast/opportunities.csv,fact_sha256,SHA-256 fingerprint of this row's facts
+forecast/safety_exclusions_log.csv,group,"Data group: outcome and level, for example exports_country or employment_state ('all' or 'probe' = general known-answer checks)"
+forecast/safety_exclusions_log.csv,place_id,"Place code: ISO3 for countries, IN-xx for Indian states"
+forecast/safety_exclusions_log.csv,activity_id,Product code (HSxxxx) or industry code (for example NIC13); demo data use P### and I###
+forecast/safety_exclusions_log.csv,activity_name,Readable product or industry name
+forecast/safety_exclusions_log.csv,data_year,Latest data year used
+forecast/safety_exclusions_log.csv,final_score,Score used for ranking (from the method in method_used)
+forecast/safety_exclusions_log.csv,rank_if_shown,Rank the held-back item would have had
+forecast/safety_exclusions_log.csv,would_be_in_top_n,True if the held-back item would have been in the shown top list
+forecast/safety_exclusions_log.csv,safety_rule,Id of the safety rule that matched (empty if none)
+forecast/safety_exclusions_log.csv,safety_label,Short name of the safety rule
+forecast/safety_exclusions_log.csv,safety_source,Source of the safety rule
+forecast/safety_exclusions_log.csv,policy_version,Version of the safety policy file
+forecast/safety_warnings_log.csv,group,"Data group: outcome and level, for example exports_country or employment_state ('all' or 'probe' = general known-answer checks)"
+forecast/safety_warnings_log.csv,place_id,"Place code: ISO3 for countries, IN-xx for Indian states"
+forecast/safety_warnings_log.csv,rank,"Rank shown to users (1 = best), after holding back safety level 1 items"
+forecast/safety_warnings_log.csv,rank_all,"True rank among all candidates, before the safety policy"
+forecast/safety_warnings_log.csv,activity_id,Product code (HSxxxx) or industry code (for example NIC13); demo data use P### and I###
+forecast/safety_warnings_log.csv,activity_name,Readable product or industry name
+forecast/safety_warnings_log.csv,safety_level,"2 = shown with a warning, 3 = normal (level 1 items are never in this table)"
+forecast/safety_warnings_log.csv,safety_rule,Id of the safety rule that matched (empty if none)
+forecast/safety_warnings_log.csv,safety_label,Short name of the safety rule
+forecast/safety_warnings_log.csv,safety_warning,Warning text shown to users
+forecast/safety_warnings_log.csv,safety_source,Source of the safety rule
+forecast/safety_warnings_log.csv,fact_sha256,SHA-256 fingerprint of this row's facts
+forecast/strengths.csv,group,"Data group: outcome and level, for example exports_country or employment_state ('all' or 'probe' = general known-answer checks)"
+forecast/strengths.csv,place_id,"Place code: ISO3 for countries, IN-xx for Indian states"
+forecast/strengths.csv,rank,"Rank shown to users (1 = best), after holding back safety level 1 items"
+forecast/strengths.csv,activity_id,Product code (HSxxxx) or industry code (for example NIC13); demo data use P### and I###
+forecast/strengths.csv,activity_name,Readable product or industry name
+forecast/strengths.csv,value_now,Current exports (USD) or jobs of the place in the activity
+forecast/strengths.csv,rca,"Current strength score (RCA, 3-year average)"
+forecast/strengths.csv,eci,"Economic complexity of the place, standardised"
+forecast/strengths.csv,diversity,Number of activities the place is strong in
+forecast/strengths.csv,total_value,Total exports (USD) or jobs of the place
+forecast/strengths.csv,data_year,Latest data year used
+reports/plan_audit.csv,group,"Data group: outcome and level, for example exports_country or employment_state ('all' or 'probe' = general known-answer checks)"
+reports/plan_audit.csv,place_id,"Place code: ISO3 for countries, IN-xx for Indian states"
+reports/plan_audit.csv,activity_id,Product code (HSxxxx) or industry code (for example NIC13); demo data use P### and I###
+reports/plan_audit.csv,status,"How the plan text was produced: llm_checked (AI, all numbers verified) or template"
