@@ -11,7 +11,7 @@ Affiliations: 1) MSc Artificial Intelligence student, Department of Computer Sci
 | File or folder | What it is |
 |---|---|
 | `20261219T060431Z_real_7d8cc83b/` | the run folder: settings, manifest, prepared data, history test, known-answer checks, forward-looking lists, place reports, log. Start with its `READ_ME_FIRST.md` |
-| `llm_cache.jsonl` | the 24,533 saved answers of the two AI models that the run read |
+| `llm_cache.jsonl` | the 24,546 saved answers of the two AI models: 24,533 made before the final run (SHA-256 of these lines in `cache_sha.txt`), then 13 written plans that the final run asked again |
 | `big_files/` | three files of the run that are too big for GitHub, compressed; `BIG_FILES.tsv` gives the SHA-256 of each original |
 | `inputs/ilostat/` | the ILOSTAT table (`EMP_TEMP_SEX_EC2_NB_A.csv.gz`) and its industry names as downloaded for the run on 14 December 2026, added on 22 December 2026. ILOSTAT adds rows to this table often, so the exact file can no longer be downloaded. Their SHA-256 values are in `live/SEALED_INPUTS_SHA256.txt` on branch `main` |
 | `SHA256SUMS.txt` | the SHA-256 of every file as the run left it |
