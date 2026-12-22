@@ -6,7 +6,7 @@ Affiliations: 1) MSc Artificial Intelligence student, Department of Computer Sci
 
 > **Not the registered result.** This run was made before the study was registered, to see that the whole program works on real data. It tested early years only: countries 2002 to 2009, India 1990 and 1998. The years of the registered test stayed closed. The registered result is in [docs/RESULTS.md](https://github.com/keyur140/regional-opportunity-finder-kp26/blob/main/docs/RESULTS.md) on branch `main`, and its files are on branch [`sealed-run-result`](https://github.com/keyur140/regional-opportunity-finder-kp26/tree/sealed-run-result).
 
-The registered plan (<https://doi.org/10.17605/OSF.IO/CSDQ5>, section 2.2) names this run and the SHA-256 of its list of files. The files themselves were not on OSF or GitHub until 22 December 2026. They are here now, as the run wrote them, so that anyone can compare them with the plan.
+The registered plan (<https://doi.org/10.17605/OSF.IO/CSDQ5>, section 2.2) names this run and the SHA-256 of its list of files. Until 22 December 2026 only parts of the run were public: the result tables for countries, and its forward-looking lists in the practice issue 2026-Q4 of the live page. All its files are here now, as the run wrote them, so that anyone can compare them with the plan.
 
 ## What is here
 
@@ -26,7 +26,7 @@ git clone --depth 1 --branch sealed-run-result https://github.com/keyur140/regio
 python tools/recheck_exploratory.py --practice practice/20261102T171906Z_real_7bd75ae9 --registered sealed/20261219T060431Z_real_7d8cc83b    # on branch main
 ```
 
-The last command (about 1 minute) shows that the registered plan names the list of files (SHA-256 `aa72b967b485026f66fb68063619c19c3e00bd80ea3bda74c744495a4bcf606c`), that every file is the one on the list, and that all 55,458 rows of scores are also in the registered run, number for number.
+The last command (a few seconds) shows that the registered plan names the list of files (SHA-256 `aa72b967b485026f66fb68063619c19c3e00bd80ea3bda74c744495a4bcf606c`), that every file is the one on the list, and that all 55,458 rows of scores are also in the registered run, number for number.
 
 **The four data tables.** They are the prepared tables of the registered run without the Indian census of 2013, so they are not stored twice. The same command makes them again and compares their SHA-256. This also proves that the answers of the registered test for India were not in the data of this run: 589,500 lines of the 2013 census had been taken out.
 
