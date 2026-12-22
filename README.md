@@ -63,7 +63,7 @@ timeline
 
 ## What it does, in one paragraph
 
-Every country, state and district asks the same question: *what new business or industry can we grow here?* This tool reads free public data, finds what each place is already good at, and ranks the new products and industries it is most likely to become strong in next. For each one it writes a plain-language plan: why it fits, how big the world market is, the first steps, and how reliable the suggestion is. **The AI never invents numbers.** Exact code computes every number, a number checker rejects any AI sentence that contains a number not found in the data, and every fact carries a SHA-256 fingerprint.
+Every country, state and district asks the same question: *what new business or industry can we grow here?* This tool reads free public data, finds what each place is already good at, and ranks the new products and industries it is most likely to become strong in next. For each one it writes a plain-language plan: why it fits, how big the world market is, the first steps, and how reliable the suggestion is. **The AI may not invent numbers.** Exact code computes every number, a number checker rejects any AI text with a number that is not in the data, and every fact carries a SHA-256 fingerprint. The checker compares the digits, not the unit: in the registered run, most AI-written plans about jobs put a money sign on a number of jobs ([count](docs/RESULTS.md#the-ais-answers)). No test and no ranking depends on these texts.
 
 ![The registered test in eight numbers.](docs/img/key_numbers.png)
 
@@ -165,7 +165,7 @@ Every scorer must first pass tests where the right answer is already known. All 
 
 | Fact | Value |
 |---|---|
-| Working software | 6 methods, rolling history test, reports, web app; 43 automatic tests pass |
+| Working software | 6 methods, rolling history test, reports, web app; 45 automatic tests pass |
 | Known-answer checks on real data | 43 of 43 passed (early years); 76 of 78 passed (registered test) |
 | Machine learning against the classic formula (country exports, registered test, 'today' = 2015) | mean AUC 0.756 against 0.691; difference +0.065 (95% range 0.053 to 0.077); 225 countries |
 | Top-10 suggestions that came true within 5 years (country exports, registered test) | about 16 in 100 (B), 14 in 100 (C, both AI models), 9 in 100 (A), 1 in 100 (random) |
@@ -207,7 +207,7 @@ Or by hand:
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python -m pytest -q tests                              # 43 tests (maths, leakage, AI paths, safety, self-tuning, known-answer checks, authorship, release files, reports, full run)
+python -m pytest -q tests                              # 45 tests (maths, leakage, AI paths, safety, self-tuning, known-answer checks, authorship, release files, reports, full run)
 python -m rof run                                      # full study on DEMO data
 python -m rof verify                                   # re-check every SHA-256
 streamlit run app/streamlit_app.py                     # opens the web app in your browser
@@ -256,7 +256,7 @@ A scorer can run without any error and still measure nothing. In the author's ea
 |---|---|
 | G1 metric code | hand-worked cases give exactly the right AUC and precision |
 | G2 number checker | true numbers pass, invented numbers are caught |
-| G3 planted signal | with invented outcomes from a known rule, methods A and B find it (AUC ≥ 0.70) |
+| G3 planted signal | with invented outcomes from a known rule, methods A and B find it (at least 80% of the way from 0.5 to the best possible AUC) |
 | G4 shuffled answers | with shuffled outcomes, every method falls to chance (AUC ≈ 0.5); otherwise something leaks |
 | G5 flat scores | no method gives the same score to everything |
 | G6 AI known answer | the language model finds an obviously best option in made-up tasks (≥ 80%, chance 10%) and does not just copy its input |

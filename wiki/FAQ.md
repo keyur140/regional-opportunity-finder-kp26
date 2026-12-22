@@ -4,7 +4,7 @@
 No. A high rank means similar places often grew this activity. It is a first screen, not a decision.
 
 **Does the AI make up numbers?**
-No. Exact code computes every number. A number checker rejects any AI sentence that contains a number not found in the data.
+No. Exact code computes every number. A number checker rejects any AI text that contains a number not found in the data. It compares the digits, not the unit: in the registered run, most AI-written plans about jobs put a money sign on a number of jobs ([count](https://github.com/keyur140/regional-opportunity-finder-kp26/blob/main/docs/RESULTS.md#the-ais-answers)). No test and no ranking depends on these texts.
 
 **Which AI models are tested?**
 Qwen2.5 7B Instruct and Llama 3.1 8B. Both are open-weight and run locally with Ollama, at temperature 0 with a fixed seed.

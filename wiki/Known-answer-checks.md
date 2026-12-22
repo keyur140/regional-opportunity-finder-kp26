@@ -8,7 +8,7 @@
 | Check | What it tests | Pass rule |
 |---|---|---|
 | G1 metric code | Hand-made cases | Perfect scores give AUC 1, reversed 0, constant 0.5 |
-| G2 number checker | Correct and wrong numbers | Correct passes; wrong is rejected |
+| G2 number checker | Correct and wrong numbers | Correct passes; wrong is rejected. It compares the digits, not the unit |
 | G3 planted signal | Invented outcomes from a known rule | Method reaches at least 80% of the way from chance to the best possible score |
 | G4 shuffled answers | Real outcomes shuffled within each place | Mean AUC within 0.5 ± max(0.03, 3 standard errors) |
 | G5 flat scores | Same score for every candidate | In at most 50% of places |

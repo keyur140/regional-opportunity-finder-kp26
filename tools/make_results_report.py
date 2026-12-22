@@ -38,6 +38,7 @@ import pandas as pd  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+import plan_units  # noqa: E402
 
 INK, MUTED, GRID = "#1f2328", "#59636e", "#d8dee4"
 COL = {"A_density": "#257de0", "B_ml": "#f47230", "C_qwen2.5-7b-instruct": "#00b894", "C_llama3.1-8b": "#f2a600",
@@ -410,6 +411,15 @@ def ai_facts(run: Path) -> list[str]:
                      f"{len(good):,} ({100 * len(good) / asked:.1f}%) passed the number checker, {first:,} at the first try and "
                      f"{len(good) - first:,} at the second. The other {len(failed):,} used a number that is not in the facts twice, so the "
                      "report shows the plan made from the template instead.")
+        if len(good) and plan_units.calls_file(run):
+            u = plan_units.counts(run)
+            jobs, exports = (u[u.index.str.startswith(k)].sum() for k in ("employment", "exports"))
+            L.append("- **Units in these plans** (a later look, `tools/plan_units.py`): the number checker compares the digits with the facts, not the unit. "
+                     f"Of the {jobs['plans']:,} plans about jobs that passed, {jobs['wrong_money_sign']:,} ({jobs['wrong_money_sign'] / jobs['plans']:.0%}) put a money sign on a "
+                     f"number of jobs, and {jobs['wrong_size_word']:,} ({jobs['wrong_size_word'] / jobs['plans']:.0%}) add a wrong size word, such as \"million\". "
+                     f"Of the {exports['plans']:,} plans about exports, {exports['any_error']:,} have another currency than the data (US dollars) or a wrong size word. "
+                     "In all texts about Indian places, AI-written or not, \"world\" and \"global\" numbers cover India only. "
+                     "Please do not quote these plans. No test uses them, and the rankings do not depend on them.")
     return L
 
 

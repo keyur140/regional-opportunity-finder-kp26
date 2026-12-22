@@ -25,6 +25,16 @@ on:
         required: true
         default: v0.5.0
         type: string
+      title:
+        description: "Release title (empty: Regional Opportunity Finder and the tag)"
+        required: false
+        default: ""
+        type: string
+      notes_file:
+        description: "File in this repository with the release text (empty: a short standard text)"
+        required: false
+        default: ""
+        type: string
       dry_run:
         description: "Only download and check, do not touch releases"
         required: true
@@ -65,10 +75,15 @@ jobs:
           TAG: ${{ inputs.tag }}
           NODE: ${{ inputs.node }}
           FOLDER: ${{ inputs.folder }}
+          TITLE: ${{ inputs.title }}
+          NOTES_FILE: ${{ inputs.notes_file }}
         run: |
           cp dist_check.txt "dist/OSF_CHECK_${TAG}.txt"
+          # a new tag points at the commit whose files are in the deposit
+          commit="$(sed -nE 's/^git commit ([0-9a-f]{40})$/\1/p' dist/DEPOSIT_INFO.txt)"
           if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Regional Opportunity Finder $TAG" \
-              --notes "Files copied from the public OSF registration https://osf.io/${NODE}/ (folder: ${FOLDER}). Every file was checked against the SHA-256 that OSF stores and against the deposit's SHA256SUMS list; see OSF_CHECK_${TAG}.txt. Plan: https://doi.org/10.17605/OSF.IO/CSDQ5. Author: KEYUR SHAILESHKUMAR PATEL (ORCID 0009-0008-5261-043X), KP26 Research Lab."
+            notes=(--notes "Files copied from the public OSF registration https://osf.io/${NODE}/ (folder: ${FOLDER}). Every file was checked against the SHA-256 that OSF stores and against the deposit's SHA256SUMS list; see OSF_CHECK_${TAG}.txt. Plan: https://doi.org/10.17605/OSF.IO/CSDQ5. Author: KEYUR SHAILESHKUMAR PATEL (ORCID 0009-0008-5261-043X), KP26 Research Lab.")
+            if [ -n "$NOTES_FILE" ]; then notes=(--notes-file "$NOTES_FILE"); fi
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "${commit:-$GITHUB_SHA}" --title "${TITLE:-Regional Opportunity Finder $TAG}" "${notes[@]}"
           fi
           gh release upload "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --clobber

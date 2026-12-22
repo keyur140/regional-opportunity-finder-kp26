@@ -37,7 +37,7 @@ This document is not part of the preregistration. The preregistration describes 
 
 | Who | What the tool gives them | Evidence today |
 |---|---|---|
-| Researchers | A fixed, open test: same places, labels, scores and seeds for every method | Exists now; 43 tests pass; reruns free |
+| Researchers | A fixed, open test: same places, labels, scores and seeds for every method | Exists now; 45 tests pass; reruns free |
 | Builders of AI advice tools | A design where the AI may only use numbers that code computed and a checker verified | The checker passes its known-answer checks (3 of 3). Registered test: the AI did not beat machine learning in any data group that could be judged (H2). It beat the classic formula for country exports only (H3) |
 | Countries and policy teams | Ranked options with plain plans and traceable numbers | Country exports, registered test: AUC 0.756 (B) and 0.691 (A) |
 | Indian states, districts, talukas | The same at local level | Registered test (2005 census as today, answers from 2013), B minus A in AUC: talukas +0.008 (supported), districts -0.005 (no clear difference), states uninformative. Tables: `results/registered_india_nc/` (non-commercial licence). Data ends in 2013 |

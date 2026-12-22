@@ -139,6 +139,7 @@ Differences in the other scores the plan names (section 4.3). They do not change
 
 - **AI rankings in the history test:** 13,610 asked for (one per place and model), 13,610 valid. Method B's order was never needed as a replacement.
 - **AI-written plans** (forward-looking lists; descriptive, plan section 4.3): of 2,889 plans the AI wrote, 2,265 (78.4%) passed the number checker, 1,813 at the first try and 452 at the second. The other 624 used a number that is not in the facts twice, so the report shows the plan made from the template instead.
+- **Units in these plans** (a later look, `tools/plan_units.py`): the number checker compares the digits with the facts, not the unit. Of the 1,775 plans about jobs that passed, 1,463 (82%) put a money sign on a number of jobs, and 1,151 (65%) add a wrong size word, such as "million". Of the 490 plans about exports, 27 have another currency than the data (US dollars) or a wrong size word. In all texts about Indian places, AI-written or not, "world" and "global" numbers cover India only. Please do not quote these plans. No test uses them, and the rankings do not depend on them.
 
 ## What this does and does not mean
 

@@ -19,6 +19,6 @@ Licence of this document: CC BY 4.0.
 | Result in one line | in the registered test, B beat A for country exports and Indian talukas; C did not beat B in any data group that could be judged |
 | Robustness checks (plan, section 4.5) | `docs/ROBUSTNESS.md` |
 | Not measured | whether the chance values are well calibrated (for example, if 20 of 100 suggestions with a chance of 20% come true) |
-| Known limits | new strengths are rare, so most single suggestions do not come true; India data ends in 2013; trade data lags about 1 to 2 years; the job data of countries have an error in the source (`docs/DATA_BREAKS.md`); scores describe ranking, not causes |
+| Known limits | new strengths are rare, so most single suggestions do not come true; India data ends in 2013; trade data lags about 1 to 2 years; the job data of countries have an error in the source (`docs/DATA_BREAKS.md`); the number checker compares digits, not units, so AI-written plans can carry a wrong unit (`docs/RESULTS.md`, "The AI's answers"); scores describe ranking, not causes |
 | Safety | weapons, ammunition and explosives are never shown as recommendations but are logged; risky legal goods carry a warning; scores are never altered (`docs/SAFETY.md`) |
 | Not for | deciding alone where public money goes; planning harm; getting around trade controls |

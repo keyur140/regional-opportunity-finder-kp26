@@ -1216,3 +1216,65 @@ def test_live_issue_labels_groups_with_a_failed_check(tmp_path, monkeypatch):
     assert groups["employment_state"]["failed_checks"] == ["G3 planted signal (B_ml)"]
     assert groups["exports_country"]["failed_checks"] == []            # method A does not make the lists
     assert M.main() == 1                                                # a sealed issue is never made again
+
+
+def test_plan_units_finds_wrong_units():
+    """The number checker compares digits only; tools/plan_units.py counts the wrong units that it lets through."""
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+    from plan_units import unit_errors
+
+    f = {"current_value": 8474.0, "world_market_size": 2781486.0, "world_growth_pct_per_year": -2.7}
+    money, size = "wrong money sign", "wrong size word"
+    for text, jobs, exports in [
+        ("valued at $2,781,486 million, growing by -2.7% per year", {money, size}, {size}),
+        ("valued at $2,781,486", {money}, set()),
+        ("a size of 2,781,486 (USD)", {money}, set()),
+        ("about 2.8 million jobs worldwide and 8,474 here", set(), set()),
+        ("a market of $2.8 million", {money}, set()),
+        ("a market of $2.8 billion", {money, size}, {size}),
+        ("the local market is ₹8,474.0 million", {money, size}, {money, size}),
+        ("a market of 2,781,486 EUR", {money}, {money}),
+    ]:
+        assert unit_errors(text, f, True) == jobs, text
+        assert unit_errors(text, f, False) == exports, text
+
+
+def test_osf_results_deposit(tmp_path):
+    """The results record: numbers from the result tables, no forward-looking lists, every file in the SHA-256 list."""
+    import shutil
+    import subprocess
+    import sys
+    import zipfile
+    from pathlib import Path
+
+    if not shutil.which("git"):
+        pytest.skip("git is not installed")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+    import make_osf_deposit as D
+
+    run = tmp_path / "sealed"
+    for f in ("README.md", "RESULTS.md", "results/old.csv", "llm_cache.jsonl", "2026_run/backtest/scores.csv", "2026_run/forecast/opportunities.csv",
+              "2026_run/reports/countries/a.md", "2026_run/READ_ME_FIRST.md"):
+        (run / f).parent.mkdir(parents=True, exist_ok=True)
+        (run / f).write_text(f)
+    git = ["git", "-c", "user.name=t", "-c", "user.email=t", "-c", "commit.gpgsign=false"]
+    for cmd in (["init", "-q"], ["add", "-A"], ["commit", "-qm", "x"]):
+        subprocess.run([*git, *cmd], cwd=run, check=True)
+    out = tmp_path / "out"
+    out.mkdir()
+    name = D.archive(run, out, "registered-run-files", D.LEFT_OUT)
+    inside = {n.split("/", 1)[1] for n in zipfile.ZipFile(out / name).namelist() if not n.endswith("/")}
+    assert inside == {"README.md", "llm_cache.jsonl", "2026_run/backtest/scores.csv", "2026_run/READ_ME_FIRST.md"}
+    (run / "README.md").write_text("changed")
+    with pytest.raises(SystemExit):
+        D.archive(run, out, "registered-run-files", D.LEFT_OUT)
+    D.write_list(out)
+    h, n = (out / "DEPOSIT_SHA256SUMS.txt").read_text().split()
+    assert n == name and h == D.hashlib.sha256((out / name).read_bytes()).hexdigest()
+
+    text = "\n".join(D.in_one_minute("**22 of the 23 answers that could be judged both times are the same as in the registered test.**"))
+    assert "25 registered comparisons: 4 supported, 13 not supported, 6 uninformative, 2 not testable" in text
+    assert "0.756 against 0.691" in text and "none of the 3 data groups" in text and "22 of the 23" in text

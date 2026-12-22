@@ -129,11 +129,11 @@ with tabs[1]:
     show = sub[["place_name", "rank", "activity_name", "warning", "ml_prob", "density", "growth_pct_per_year", "pci", "related_strengths", "fact_sha256"]].copy()
     show["ml_prob"] = (show["ml_prob"] * 100).round(1)
     show = show.rename(columns={"place_name": "place", "activity_name": "opportunity", "ml_prob": "chance %", "density": "relatedness",
-                                "growth_pct_per_year": "world growth %/yr", "pci": "complexity", "related_strengths": "builds on",
+                                "growth_pct_per_year": "growth of the activity %/yr", "pci": "complexity", "related_strengths": "builds on",
                                 "fact_sha256": "fingerprint"})
     if place is not None:
         st.plotly_chart(px.bar(show.sort_values("rank", ascending=False), x="chance %", y="opportunity", orientation="h",
-                               hover_data=["relatedness", "world growth %/yr"], labels={"opportunity": ""}), width="stretch")
+                               hover_data=["relatedness", "growth of the activity %/yr"], labels={"opportunity": ""}), width="stretch")
         st.plotly_chart(px.scatter(show, x="relatedness", y="complexity", size=show["chance %"].fillna(1).clip(lower=1), text="rank",
                                    hover_name="opportunity", title="Fit (relatedness) vs. complexity"), width="stretch")
     st.dataframe(show, width="stretch", hide_index=True)

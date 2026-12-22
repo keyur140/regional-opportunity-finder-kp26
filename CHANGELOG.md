@@ -5,7 +5,10 @@
 ## Robustness checks and pages updated (2026-12-22, study code unchanged)
 - `docs/ROBUSTNESS.md` and PDF, `results/robustness/`, `results/robustness_india_nc/`: the robustness checks of plan section 4.5 for methods A, B and C. Only the two AI models for Indian talukas are still running.
 - New: `docs/DATA_BREAKS.md` and PDF, `results/data_breaks/`, `results/data_breaks_india_nc/`, `tools/data_breaks.py` (with a test): an error in the ILOSTAT job data, what it changes, and the same look at all other data. No registered answer changes; one robustness check is marked "not usable". `ISSUES.md` 25, `OSF_REGISTRATION.md` deviation 6.
-- `tools/sealed_inputs.py` (step 4b of `REPRODUCE.md`): ILOSTAT adds rows to its table often, so the exact file of the registered run can no longer be downloaded there. It is now kept on branch `sealed-run-result` (`inputs/ilostat/`), and the tool takes it from there (one more test, 43 in total). `ISSUES.md` 26.
+- `tools/sealed_inputs.py` (step 4b of `REPRODUCE.md`): ILOSTAT adds rows to its table often, so the exact file of the registered run can no longer be downloaded there. It is now kept on branch `sealed-run-result` (`inputs/ilostat/`), and the tool takes it from there (one more test). `ISSUES.md` 26.
+- New: `tools/plan_units.py` (with a test) counts wrong units in the AI-written plans: the number checker compares digits, not units, so most plans about jobs put a money sign on a number of jobs. Written in `docs/RESULTS.md` and wherever the pages speak of checked numbers. No test uses these texts. `ISSUES.md` 27.
+- The live page and the web app no longer call a growth rate of India "world growth".
+- `tools/make_osf_deposit.py --results` collects the files for the results record on OSF (with a test). 45 tests in total.
 - The brief, the guide and the benchmark page give the exact number of places, products and tests; a test compares the number of tests on the pages with the real one.
 - `docs/RESULTS.md`: one table with every question and answer, one row per data group.
 - The 3-month routine labels a data group whose method failed a known-answer check instead of stopping (`tools/make_issue.py`, one more test). `OSF_REGISTRATION.md` deviation 5.

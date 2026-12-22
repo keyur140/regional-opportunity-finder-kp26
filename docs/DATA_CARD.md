@@ -15,9 +15,11 @@ Licence: CC BY 4.0 (outputs). Input data keep their own licences.
 - `backtest/leaderboard_by_year.csv`: mean scores per method and year.
 
 ## How they were made
-Public statistics only; no personal data; no human participants. Every number is computed by deterministic code in `rof/`. Language-model output is limited to re-ranking and plan text, and the plan text passes a number checker or is replaced by a template.
+Public statistics only; no personal data; no human participants. Every number is computed by deterministic code in `rof/`. Language-model output is limited to re-ranking and plan text, and the plan text passes a number checker (digits, not units) or is replaced by a template.
 
 ## Known limits
+- AI-written plans: the number checker compares the digits with the facts, not the unit. In the registered run most plans about jobs put a money sign on a number of jobs, and many add a wrong size word such as "million" (counted in `docs/RESULTS.md`, "The AI's answers"). Do not quote these plans.
+- "World" numbers (`world_size`, `growth_pct_per_year`) are totals over all places of the data group: for Indian groups all of India, for countries by jobs the 35 countries with complete data.
 - RCA measures relative strength, not absolute size or welfare. A high-chance opportunity can still be small or low paid.
 - Trade data record where goods are exported from, which can differ from where they are made (re-exports).
 - State-level data cover fewer years and may change definitions over time.

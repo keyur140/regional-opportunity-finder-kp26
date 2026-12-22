@@ -107,8 +107,8 @@ s += [p("1. The project on one page", H1),
         "already good at, ranks the new products and industries it is most likely to become strong in next, and writes a plan "
         "for each: why it fits, the market size and growth, first steps, and how reliable the suggestion has been in the past. "
         "A web app lets anyone pick a place, see maps and charts, read the report, and ask questions in their own words."),
-      p("<b>The rule that makes it trustworthy.</b> The AI never invents numbers. Exact code computes every number; a "
-        "number checker rejects any AI sentence with a number that is not in the data; every fact carries a SHA-256 "
+      p("<b>The rule that makes it trustworthy.</b> The AI may not invent numbers. Exact code computes every number; a "
+        "number checker rejects any AI text with a number that is not in the data (it compares the digits, not the unit); every fact carries a SHA-256 "
         "fingerprint; every AI prompt and answer is logged."),
       p("<b>The proof.</b> A history test: for every year from 2002 to the latest data, pretend it is 'today', predict, and "
         "check against what really happened. Six methods compete on the same data. The main test year (2015; India: "
@@ -285,6 +285,8 @@ s += [p("9. Impact: facts only", H1), img("key_numbers.png"),
       *bl(["RCA measures relative strength, not size or wages. Trade data record where goods leave from, not always where they are made.",
            "State data cover fewer years and definitions can change.",
            "Past patterns can break (pandemics, wars, policy shocks).",
+           "The number checker does not test units: in the registered run most AI-written plans about jobs put a money sign on a number of jobs. "
+           "No test and no ranking depends on these texts.",
            "The tool is a first screen for people, not an automatic decision maker. It must not be used to plan harm to people."])]
 
 # ---------------- 10.1 safety ----------------

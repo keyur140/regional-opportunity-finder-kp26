@@ -36,7 +36,7 @@ Places grow into things that are close to what they already do well. A place tha
 | Rank | 1 is the activity with the highest chance for this place |
 | Chance | Out of 100 past cases that looked like this one, how many became a new strength within 5 years (India lists: by the next census, 7 to 8 years later) |
 | Relatedness | From 0 to 1. How close the activity is to what the place is strong in today |
-| World growth per year | How fast the world market for it has been growing or shrinking |
+| World growth per year | How fast the world market for it has been growing or shrinking. Lists for Indian places: growth in all of India |
 | Builds on | The present strengths of the place that are closest to the activity |
 | Warning | Shown for risky legal goods (for example tobacco, hazardous chemicals). The rank is not changed |
 
@@ -213,7 +213,7 @@ Every 3 months a GitHub workflow checks the data sources. If one changed, it dow
 
 ## Questions people ask
 
-**Is this an AI that makes up answers?** No. Every number comes from an exact calculation. Text written by a language model is checked number by number; a text with a wrong number is rejected.
+**Is this an AI that makes up answers?** No. Every number comes from an exact calculation. Text written by a language model is checked number by number; a text with a number that is not in the data is rejected. The checker compares the digits, not the unit, so AI-written plans can still put a money sign on a number of jobs (counted in [`docs/RESULTS.md`](RESULTS.md#the-ais-answers)). The live page and the world report show no AI-written plans.
 
 **Can I use it for my country today?** Yes, as a short list to study. Read section 1.6 first.
 
