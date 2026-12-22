@@ -97,7 +97,8 @@ def ledger() -> list[dict]:
 
 def track_record() -> dict:
     """History-test scores copied from the result tables in the repository: the registered test when its tables
-    exist (results/registered/ and, for India, results/registered_india_nc/), and the exploratory early-years run.
+    exist (results/registered/ and, for India, results/registered_india_nc/), and the exploratory early-years run. "five"
+    counts what two methods have in common among their five best (tools/top5_overlap.py).
     Nothing is computed here except rounding. Yearly scores that rest on fewer than 5 places are left out."""
     out = {"registration": None, "registered": None, "exploratory": None}
     rj = ROOT / "live" / "REGISTERED.json"
@@ -117,7 +118,7 @@ def track_record() -> dict:
         few = set() if years is None else {(r.group, r.cutoff) for r in years.itertuples() if r.places_with_score < 5}
         rec = {"by_year": [[r.group, int(r.cutoff), r.method, _num(r.auc, 3), _num(r.p_at_10, 3)]
                            for r in d.itertuples() if (r.group, r.cutoff) not in few],
-               "few": sorted({g for g, _ in few}), "tests": [], "answers": []}
+               "few": sorted({g for g, _ in few}), "tests": [], "answers": [], "five": []}
         c = table(folders, "comparisons.csv")
         if c is not None:
             c = c[c["metric"] == "auc"]
@@ -129,6 +130,11 @@ def track_record() -> dict:
             rec["answers"] = [[r.hypothesis, r.group, r.method_a, r.method_b, _num(r.n_places, 0), _num(r.mean_a, 3), _num(r.mean_b, 3),
                                _num(r.mean_diff, 3), _num(r.ci_low, 3), _num(r.ci_high, 3), _num(r.p_holm, 4), r.verdict]
                               for r in h.itertuples()]
+        o = table(("top5_overlap", "top5_overlap_india_nc"), "overlap.csv")
+        if o is not None:
+            rec["five"] = [[r.group, str(r.years), r.method_1, r.method_2, int(r.lists), _num(r.mean_same, 2), [int(getattr(r, f"same_{i}")) for i in range(6)],
+                            [_num(r.mean_came_true_1, 2), _num(r.mean_came_true_2, 2)], str(r.years).isdigit() and (r.group, int(r.years)) in few]
+                           for r in o.itertuples() if r.test == key]
         out[key] = rec
     return out
 

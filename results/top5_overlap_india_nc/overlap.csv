@@ -1,0 +1,10 @@
+group,test,years,method_1,method_2,lists,mean_same,same_0,same_1,same_2,same_3,same_4,same_5,mean_jaccard,mean_came_true_1,mean_came_true_2,mean_came_true_random,known_answer_checks
+employment_taluka,registered,2005,A_density,B_ml,5881,2.33413,303,972,1917,1895,734,60,0.33136,1.38293,1.44958,0.595817,passed
+employment_taluka,registered,2005,B_ml,C_qwen2.5-7b-instruct,5881,2.43445,131,871,2056,2015,751,57,0.345522,1.44958,1.17157,0.595817,passed
+employment_taluka,registered,2005,B_ml,C_llama3.1-8b,5881,2.38497,350,997,1689,1831,912,102,0.344795,1.44958,1.23193,0.595817,passed
+employment_district,registered,2005,A_density,B_ml,628,2.26433,31,118,214,188,73,4,0.318231,1.27707,1.28981,0.656051,passed
+employment_district,registered,2005,B_ml,C_qwen2.5-7b-instruct,628,2.3742,13,107,222,207,76,3,0.334028,1.28981,1.00159,0.656051,passed
+employment_district,registered,2005,B_ml,C_llama3.1-8b,628,2.23408,42,113,203,201,64,5,0.313878,1.28981,1.03981,0.656051,passed
+employment_state,registered,2005,A_density,B_ml,35,1.82857,2,10,18,3,1,1,0.244671,0.771429,0.942857,0.685714,B_ml failed one
+employment_state,registered,2005,B_ml,C_qwen2.5-7b-instruct,35,2.65714,0,3,12,15,4,1,0.383673,0.942857,0.885714,0.685714,B_ml failed one
+employment_state,registered,2005,B_ml,C_llama3.1-8b,35,2.31429,0,8,11,14,1,1,0.323016,0.942857,1.08571,0.685714,B_ml failed one

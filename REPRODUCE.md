@@ -17,7 +17,7 @@ Everything you need is inside this package. Nothing is hidden, nothing is random
 | LLM seed (`config.yaml` → `llm.seed`) | 20261028 |
 | LLM temperature | 0 |
 | Python hash seed | `PYTHONHASHSEED=0` |
-| Code fingerprint (SHA-256, same method as `manifest.json` → `code_sha256.combined`) | `02be5d49a06c949a82fbb4efe2e2330ae9d53d31eb51a7a925900d8bc2e1b30c` |
+| Code fingerprint (SHA-256, same method as `manifest.json` → `code_sha256.combined`) | `e9a5df419beaadcf04b5322c8adda3c7bedfaa16053a4e143027fba1eb288021` |
 | `config_confirmatory.yaml` SHA-256 (the registered settings) | `001b69259768fde478e027acd31610b9616ebb5699283f30023863d29dcec960` |
 | `config.yaml` SHA-256 (the demo settings) | `4559e782c5e3e4f579699a798597858658868f48ed8de9a63acea37c71037727` |
 | `requirements.txt` SHA-256 | `7f2c1857a07f8a055c2b140954fb3a17f5cdf373b815a33cdb9ed9026c3a3de7` |
@@ -114,6 +114,12 @@ python tools/robustness.py report --work robust/work --answers robust/answers --
 
 ```bash
 python tools/data_breaks.py --run-files sealed --out check/breaks --docs check/docs
+```
+
+**The same short lists?** (`results/top5_overlap/`, not part of the plan) counts what the five best opportunities of two methods have in common. It takes about 90 seconds.
+
+```bash
+python tools/top5_overlap.py --run sealed/20261219T060431Z_real_7d8cc83b --out check/top5
 ```
 
 **The practice run of 2 November 2026 (plan, section 2.2).** Branch `exploratory-run` holds its files and the program of that day, version 0.3.0.

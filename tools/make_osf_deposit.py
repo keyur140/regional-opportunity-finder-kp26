@@ -46,7 +46,7 @@ FILES = ["prereg/OSF_preregistration.md", "docs/GUIDE.pdf", "docs/impact-easy-la
 
 REPORTS = ["docs/RESULTS.pdf", "docs/ROBUSTNESS.pdf", "docs/DATA_BREAKS.pdf", "docs/GUIDE.pdf", "docs/Project_Brief.pdf",
            "docs/impact-easy-language.pdf", "docs/PRODUCT_NAMES.md", "OSF_REGISTRATION.md", "REPRODUCE.md", "CITATION.cff", "LICENSE", "LICENSE-DOCS.md", "NOTICE.md"]
-TABLES = ["registered", "robustness", "data_breaks"]                                    # folders of results/, each also with _india_nc
+TABLES = ["registered", "robustness", "data_breaks", "top5_overlap"]                    # folders of results/, each also with _india_nc
 PRACTICE = {"": ["exploratory_countries", "exploratory_run"], "_nc": ["exploratory_india_nc"]}   # the practice run before registration
 TITLE = ("Results of the registered test: Can a language model restricted to checked numbers predict regional diversification better than relatedness "
          "and machine learning? (Study 1, Regional Opportunity Finder)")

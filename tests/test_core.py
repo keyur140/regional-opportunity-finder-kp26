@@ -219,6 +219,16 @@ def test_full_pipeline_small(tmp_path, capsys):
             assert recheck(["--run", str(copy), "--main-year", "2006"]) == 1
             wrong = [line for line in capsys.readouterr().out.splitlines() if line.startswith("WRONG")]
             assert any(words in line for line in wrong) and not any("qwen" in line for line in wrong if words.startswith("llama")), (words, wrong)
+        # tools/top5_overlap.py makes the ranking of a test year again and compares it with the scores that the run saved
+        from top5_overlap import ranking_again
+        table = pd.read_csv(rd / "data/prepared_exports_country.csv")
+        assert {"score_A_density", "score_B_ml"} <= set(ranking_again(rd, table, "exports_country", 2007))
+        shutil.rmtree(copy)
+        shutil.copytree(rd, copy, ignore=shutil.ignore_patterns("reports", "forecast"))
+        changed("backtest/results_per_place.csv", "ap",
+                lambda t: (t["group"] == "exports_country") & (t["method"] == "B_ml") & (t["cutoff"] == 2007) & t["ap"].notna(), 0.123)
+        with pytest.raises(SystemExit, match="but the run saved 0.123"):
+            ranking_again(copy, table, "exports_country", 2007)
         # run history: a second identical run shows zero change
         rd2 = run(str(cfgp), out)
         assert verify_run(rd2)
@@ -740,6 +750,46 @@ def test_practice_run_is_the_one_named_in_the_plan(tmp_path, monkeypatch, capsys
     plan.write_text("another list")
     with pytest.raises(SystemExit, match="does not name this list"):
         check()
+
+
+def test_same_short_lists_are_counted(monkeypatch):
+    """tools/top5_overlap.py: what the five best of two methods have in common; the published numbers fit the published lists."""
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    monkeypatch.syspath_prepend(str(root / "tools"))
+    import top5_overlap as T
+
+    codes = [f"HS{i:02}" for i in range(8)]
+    up, down = np.arange(8.0), -np.arange(8.0)
+    ranking = pd.concat([pd.DataFrame({"place_id": pid, "activity_id": codes[::-1], "cutoff": 2015, "label": [1, 0, 0, 0, 0, 0, 0, 1], "score_R_random": up[::-1],
+                                       "score_A_density": a[::-1], "score_B_ml": b[::-1], "score_C_x": 0.0}) for pid, a, b in (("P1", up, down), ("P2", up, up))])
+    lists = T.short_lists(ranking).set_index("place_id")
+    assert lists.loc["P1", "top5_A_density"] == "HS07;HS06;HS05;HS04;HS03" and lists.loc["P1", "top5_B_ml"] == "HS00;HS01;HS02;HS03;HS04"
+    assert lists.loc["P2", "top5_C_x"] == "HS00;HS01;HS02;HS03;HS04"                          # equal scores: in the order of the codes
+    assert lists["came_true"].tolist() == [2, 2] and lists["candidates"].tolist() == [8, 8] and lists["came_true_A_density"].tolist() == [1, 1]
+    assert T.same(lists, T.A, T.B).tolist() == [2, 5]
+    one, two = T.summary(lists.reset_index(), "g", "registered", "passed")
+    assert (one["mean_same"], one["same_2"], one["same_5"], one["same_0"], one["lists"]) == (3.5, 1, 1, 0, 2) and np.isclose(one["mean_jaccard"], (2 / 8 + 1) / 2)
+    assert (two["method_1"], two["method_2"], two["mean_same"]) == ("B_ml", "C_x", 3.5)
+    assert [T.share(*x) for x in ((0, 5), (1, 500), (1, 3), (5, 5))] == ["0%", "under 1%", "33%", "100%"]
+
+    every = {}
+    for folder in ("top5_overlap", "top5_overlap_india_nc"):
+        o, places = (pd.read_csv(root / "results" / folder / f, dtype={"years": str}, keep_default_na=False) for f in ("overlap.csv", "places.csv"))
+        assert (root / "results" / folder / "README.md").read_text(encoding="utf-8") == T.page(o, folder.endswith("nc"), root / "results" / folder)
+        for r in o[o["method_1"] == T.A].itertuples():
+            p = places[(places["group"] == r.group) & (places["test"] == r.test)]
+            n = T.same(p, T.A, T.B)
+            assert len(p) == r.lists and (n == p["same_A_B"]).all() and [int((n == i).sum()) for i in range(6)] == [getattr(r, f"same_{i}") for i in range(6)]
+            assert np.allclose([n.mean(), p["came_true_A_density"].mean(), p["came_true_B_ml"].mean()], [r.mean_same, r.mean_came_true_1, r.mean_came_true_2], atol=1e-5)
+            every[r.group, r.test] = r
+    c, d, k = (every[g, "registered"] for g in ("exports_country", "employment_district", "employment_taluka"))
+    for page in ("README.md", "wiki/Results-so-far.md"):
+        text = (root / page).read_text(encoding="utf-8")
+        for words in (f"{c.mean_same:.2f} are on both lists on average, and {c.same_0} of {c.lists} countries have none in common", f"it is {d.mean_same:.2f} and {k.mean_same:.2f} of 5",
+                      f"machine learning got {c.mean_came_true_2:.2f} right on average, the classic formula {c.mean_came_true_1:.2f} and random order {c.mean_came_true_random:.2f}"):
+            assert words in text, (page, words)
 
 
 def test_run_facts_count_only_the_bookkeeping(tmp_path):

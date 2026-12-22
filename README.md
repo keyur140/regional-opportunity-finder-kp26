@@ -116,6 +116,7 @@ An error in one source was found after the registered test: in the ILOSTAT table
 - **Uninformative:** machine learning failed one known-answer check in that data group, so by the plan (section 4.8) its tests there are reported but give no answer. 76 of 78 checks passed.
 - The AI starts from machine learning's order and re-ranks only the top 25. Its win over the classic formula for exports (H3) comes with no gain over machine learning (H2).
 - The four "Yes" answers stay "Yes" when all products and industries with a sudden jump in the source data are left out ([`docs/DATA_BREAKS.md`](docs/DATA_BREAKS.md); done after the results were known, not part of the plan).
+- **Do the classic formula and machine learning give the same short list?** For countries, mostly not: of the 5 best products of each method, 0.33 are on both lists on average, and 169 of 226 countries have none in common. For Indian districts and talukas it is 2.26 and 2.33 of 5. Of its 5 products, machine learning got 0.83 right on average, the classic formula 0.49 and random order 0.06 (counted on 22 December 2026, after the results were known; not part of the plan). Tables: [`results/top5_overlap/`](results/top5_overlap/) and, for India (CC BY-NC-SA 4.0), [`results/top5_overlap_india_nc/`](results/top5_overlap_india_nc/).
 
 ![Score of every method in the registered test year, per data group.](docs/img/results_scores.png)
 
@@ -165,7 +166,7 @@ Every scorer must first pass tests where the right answer is already known. All 
 
 | Fact | Value |
 |---|---|
-| Working software | 6 methods, rolling history test, reports, web app; 51 automatic tests pass |
+| Working software | 6 methods, rolling history test, reports, web app; 52 automatic tests pass |
 | Known-answer checks on real data | 43 of 43 passed (early years); 76 of 78 passed (registered test) |
 | Machine learning against the classic formula (country exports, registered test, 'today' = 2015) | mean AUC 0.756 against 0.691; difference +0.065 (95% range 0.053 to 0.077); 225 countries |
 | Top-10 suggestions that came true within 5 years (country exports, registered test) | about 16 in 100 (B), 14 in 100 (C, both AI models), 9 in 100 (A), 1 in 100 (random) |
@@ -208,7 +209,7 @@ Or by hand:
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python -m pytest -q tests                              # 51 tests (maths, leakage, AI paths, safety, self-tuning, known-answer checks, authorship, release files, reports, web app, full run)
+python -m pytest -q tests                              # 52 tests (maths, leakage, AI paths, safety, self-tuning, known-answer checks, authorship, release files, reports, web app, full run)
 python -m rof run                                      # full study on DEMO data
 python -m rof verify                                   # re-check every SHA-256
 streamlit run app/streamlit_app.py                     # opens the web app in your browser
@@ -370,13 +371,13 @@ tools/          make_release.py (refreshes the files above); fetch_data.py, chec
                 recheck_results.py (second calculation of the registered test, from the data up);
                 recheck_exploratory.py (the practice run against the plan and the registered run);
                 robustness.py, robustness_report.py (plan section 4.5); data_breaks.py (jumps in the source data);
-                plan_units.py (wrong units in the AI-written plans); make_osf_deposit.py, osf_upload.py (OSF);
+                top5_overlap.py (do two methods give the same short list?); plan_units.py (wrong units in the AI-written plans); make_osf_deposit.py, osf_upload.py (OSF);
                 make_screenshots.js (the pictures of the app and the live page)
 live/           sealed issues: practice/ (never scored), issues/ (counted, after registration), sources.json,
                 source_checks.csv (monthly look at the data sources), scores/ (scores of counted issues);
                 names/ (official product names, from CEPII BACI)
-results/        result tables: registered test, robustness checks and jumps in the source data (Indian groups in
-                their own non-commercial folders), and the exploratory run; the figures are drawn from these
+results/        result tables: registered test, robustness checks, jumps in the source data and the same short lists
+                (Indian groups in their own non-commercial folders), and the exploratory run; the figures are drawn from these
 AUTHORS.yaml, CHANGELOG.md, ISSUES.md, RESPONSIBLE_USE.md, OSF_REGISTRATION.md, CONTRIBUTING.md,
 CODE_OF_CONDUCT.md, SECURITY.md, wiki/ (pages for the GitHub wiki)
 COMMERCIAL.md   the paid licence option

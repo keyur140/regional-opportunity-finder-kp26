@@ -21,7 +21,8 @@
 - The checks of the data sources and the downloads try four times over about 8 minutes before they give up (one more test). `ISSUES.md` 36.
 - The practice run of 2 November 2026 is public: all its files on branch [`exploratory-run`](https://github.com/keyur140/regional-opportunity-finder-kp26/tree/exploratory-run), its manifest and its list of SHA-256 values in `results/exploratory_run/`, its Indian result tables in `results/exploratory_india_nc/` and in section 7 of `docs/BENCHMARK.md`. New: `tools/recheck_exploratory.py` (with a test) compares it with the registered plan and with the registered run. Everything agrees. `ISSUES.md` 35, `OSF_REGISTRATION.md` deviation 8.
 - Small statements on the pages corrected after every page was read against its source. `ISSUES.md` 34.
-- 51 tests in total.
+- New on the live page (track record) and in the README: do the classic formula and machine learning give the same short list? `tools/top5_overlap.py` (with a test) counts what the five best opportunities of two methods have in common and how many came true. Tables: `results/top5_overlap/`, `results/top5_overlap_india_nc/`. Counted after the results were known; not part of the plan.
+- 52 tests in total.
 - The brief, the guide and the benchmark page give the exact number of places, products and tests; a test compares the number of tests on the pages with the real one.
 - `docs/RESULTS.md`: one table with every question and answer, one row per data group.
 - The 3-month routine labels a data group whose method failed a known-answer check instead of stopping (`tools/make_issue.py`, one more test). `OSF_REGISTRATION.md` deviation 5.
