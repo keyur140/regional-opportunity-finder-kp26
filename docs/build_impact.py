@@ -62,7 +62,7 @@ s = [p("Finding Business Opportunities for Countries and States", T),
      p("Version 6, 22 December 2026 (with the results of the registered test)", S),
 
      p("1. The idea in one paragraph", H1),
-     p("Every country, state and village asks the same question: what new business or industry can we grow here? Today "
+     p("Every country, state and district asks the same question: what new business or industry can we grow here? Today "
        "this is answered by expensive consultants or by economists using one classic formula called \"relatedness\" (if you "
        "already make shirts, making trousers is easier than making aeroplanes). Our tool reads free public data, ranks the "
        "best new opportunities for each place, and writes a short plan for each one. The key rule: the AI never invents "

@@ -1,6 +1,6 @@
 # The guide for everyone
 
-**KP26 Research Lab** · **Author:** KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID https://orcid.org/0009-0008-5261-043X
+**KP26 Research Lab** · **Author:** KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID https://orcid.org/0009-0008-5261-043X  
 Affiliations: 1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; 2) KP26 Research Lab, London, UK. *Conducted independently; not an official Brunel University London project.* *KP26 Research Lab is the author's personal research name. It is not a registered company.*
 
 > **Who this is for.** Anyone. Part 1 needs no technical knowledge. Part 2 is for people who want the method. Part 3 is for people who want to check or rebuild everything. Every number here is copied from a file in this repository, and the file is named.
@@ -9,7 +9,7 @@ Affiliations: 1) MSc Artificial Intelligence student, Department of Computer Sci
 
 ### 1.1 The question
 
-A country, a state or a district wants more good jobs. It cannot be good at everything. So: **which new product or industry is it most likely to succeed in next?**
+A country, a state or a district wants more good jobs. It cannot be good at everything. So: **which new product or industry is it most likely to become strong in next?**
 
 ### 1.2 The idea in one picture
 
@@ -24,7 +24,7 @@ Places grow into things that are close to what they already do well. A place tha
 | Ranked list | For each place, the 10 new activities with the highest chance | `forecast/opportunities.csv` in a run; `live/` for sealed issues |
 | Written reports | World, continent, country and state reports in plain language | `reports/` in a run; `live/.../report/WORLD_REPORT.pdf` |
 | Web app | Maps, tables, a chat that answers only with checked numbers | `app/` (start with `run_app.sh` or `run_app.bat`) |
-| Live page | Search any country, Indian state, district or taluka | <https://keyur140.github.io/regional-opportunity-finder-kp26/> (built by `tools/build_site.py`) |
+| Live page | Search any country, Indian state, district or taluka | [keyur140.github.io/regional-opportunity-finder-kp26](https://keyur140.github.io/regional-opportunity-finder-kp26/) (built by `tools/build_site.py`) |
 | Proof files | A SHA-256 fingerprint of every file, the settings, the code version | `manifest.json`, `SHA256SUMS.txt` in every run and issue |
 
 ![Live page: search a place and see its list.](img/live_home.png)
@@ -152,7 +152,7 @@ The plan fixes the main test in advance: cutoff year 2015 for countries (and 201
 
 ```
 pip install -r requirements.txt
-python -m rof run                 # demo run, a few minutes
+python -m rof run                 # demo run, about 10 minutes
 python -m rof verify              # re-checks every SHA-256 of the run
 ```
 

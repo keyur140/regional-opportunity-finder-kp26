@@ -12,6 +12,8 @@
 // Web app (uses the newest run in outputs/runs: the demo run of this package, so every picture shows the DEMO banner):
 //     streamlit run app/streamlit_app.py --server.headless true --server.port 8765
 //     node tools/make_screenshots.js app docs/img
+// The world map is loaded from cdn.plot.ly. If that address is blocked, unpack the npm package plotly.js (version 3) and
+// give its folder with the same map files as a third value: node tools/make_screenshots.js app docs/img package/dist/topojson
 //
 // Live page (build it first, then it is opened from a small local web server):
 //     python tools/build_site.py --issue-dir live/practice/2026-Q4 --out site
@@ -23,8 +25,12 @@ const TABS = [["Overview", "app_overview"], ["Opportunities", "app_opportunities
   ["Benchmark (history test)", "app_benchmark"], ["Trust & fingerprints", "app_trust"]];
 const TYPES = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".png": "image/png", ".pdf": "application/pdf" };
 
-async function app(browser, out) {
-  const pg = await browser.newPage({ viewport: { width: 1400, height: 900 } });
+async function app(browser, out, maps) {
+  const pg = await browser.newPage({ viewport: { width: 1400, height: 900 }, deviceScaleFactor: 2 });
+  if (maps) {
+    await pg.route("https://cdn.plot.ly/un/*", (route) =>
+      route.fulfill({ path: path.join(maps, path.basename(route.request().url())), headers: { "Access-Control-Allow-Origin": "*" } }));
+  }
   await pg.goto("http://localhost:8765", { waitUntil: "networkidle" });
   await pg.waitForSelector("text=Overview", { timeout: 60000 });
   await pg.waitForTimeout(4000);
@@ -63,33 +69,37 @@ async function live(browser, out, site) {
     await pg.addStyleTag({ content: "nav.top{position:static!important}" });     // the menu bar must not cover the picture
     await pg.waitForTimeout(300);
   };
-  const shot = (pg, what, file) => (what ? pg.locator(what) : pg).screenshot({ path: `${out}/${file}.png` });
+  const shot = (pg, file) => pg.screenshot({ path: `${out}/${file}.png` });
+  // one part of the page, from its top to its end, or to the top of the element "until"
+  const part = async (pg, what, file, until) => {
+    const clip = await pg.evaluate(([sel, stop]) => {
+      const r = document.querySelector(sel).getBoundingClientRect();
+      const end = stop ? document.querySelectorAll(stop[0])[stop[1]].getBoundingClientRect().y - 6 : r.y + r.height;
+      return { x: r.x + scrollX, y: r.y + scrollY, width: r.width, height: end - r.y };
+    }, [what, until]);
+    await pg.screenshot({ path: `${out}/${file}.png`, clip, fullPage: true });
+  };
 
-  await shot(await page({ viewport: { width: 1280, height: 900 } }), null, "live_home");
+  await shot(await page({ viewport: { width: 1280, height: 900 } }), "live_home");
   let pg = await page();
   await place(pg, "c", "India");
-  await shot(pg, "#place", "live_easy");
-  // the track record is long: the picture shows it down to the end of the first question
-  const clip = await pg.evaluate(() => {
-    const t = document.querySelector("#track").getBoundingClientRect(), next = document.querySelectorAll("#track h4")[1].getBoundingClientRect();
-    return { x: t.x + scrollX, y: t.y + scrollY, width: t.width, height: next.y - t.y - 6 };
-  });
-  await pg.screenshot({ path: `${out}/live_track_record.png`, clip, fullPage: true });
-  await shot(pg, "#ledger", "live_ledger");
+  await part(pg, "#place", "live_easy");
+  await part(pg, "#track", "live_track_record", ["#track h4", 1]);      // long: only down to the end of the first question
+  await part(pg, "#ledger", "live_ledger");
   pg = await page({}, true);
   await place(pg, "c", "India");
-  await shot(pg, "#place", "live_country");
+  await part(pg, "#place", "live_country");
   pg = await page({}, true);
   await place(pg, "d", "Pune");
-  await shot(pg, "#place", "live_district");
-  await shot(await page({ viewport: { width: 390, height: 844 }, colorScheme: "dark" }), null, "live_phone_dark");
+  await part(pg, "#place", "live_district");
+  await shot(await page({ viewport: { width: 390, height: 844 }, colorScheme: "dark" }), "live_phone_dark");
   console.log("live page: 7 pictures");
   server.close();
 }
 
 (async () => {
-  const [what, out, site = "site"] = process.argv.slice(2);
-  if (!["app", "live"].includes(what) || !out) { console.error("usage: node tools/make_screenshots.js app|live OUT_FOLDER [SITE_FOLDER]"); process.exit(2); }
+  const [what, out, folder] = process.argv.slice(2);
+  if (!["app", "live"].includes(what) || !out) { console.error("usage: node tools/make_screenshots.js app|live OUT_FOLDER [MAP_FOLDER|SITE_FOLDER]"); process.exit(2); }
   const browser = await chromium.launch({ args: ["--no-sandbox"] });
-  try { await (what === "app" ? app(browser, out) : live(browser, out, site)); } finally { await browser.close(); }
+  try { await (what === "app" ? app(browser, out, folder) : live(browser, out, folder || "site")); } finally { await browser.close(); }
 })();

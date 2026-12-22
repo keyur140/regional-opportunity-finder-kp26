@@ -109,14 +109,14 @@ with tabs[0]:
                             hover_data={"activity_name": True, "diversity": True},
                             color_continuous_scale="Blues", labels={"eci": "Economic complexity", "activity_name": "Top opportunity"})
         fig.update_layout(margin=dict(l=0, r=0, t=0, b=0), height=430)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
     else:
         fig = px.bar(prof.sort_values("eci"), x="eci", y="place_name", orientation="h", hover_data=["activity_name"],
                      labels={"eci": "Economic complexity", "place_name": ""}, height=650)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
     st.subheader("Most common top opportunities")
     common = g_opps[g_opps["rank"] <= 3].groupby("activity_name").size().sort_values(ascending=False).head(15).reset_index(name="places")
-    st.plotly_chart(px.bar(common, x="places", y="activity_name", orientation="h", labels={"activity_name": ""}), use_container_width=True)
+    st.plotly_chart(px.bar(common, x="places", y="activity_name", orientation="h", labels={"activity_name": ""}), width="stretch")
 
 with tabs[1]:
     sub = g_opps if place is None else g_opps[g_opps["place_id"] == place]
@@ -133,10 +133,10 @@ with tabs[1]:
                                 "fact_sha256": "fingerprint"})
     if place is not None:
         st.plotly_chart(px.bar(show.sort_values("rank", ascending=False), x="chance %", y="opportunity", orientation="h",
-                               hover_data=["relatedness", "world growth %/yr"], labels={"opportunity": ""}), use_container_width=True)
+                               hover_data=["relatedness", "world growth %/yr"], labels={"opportunity": ""}), width="stretch")
         st.plotly_chart(px.scatter(show, x="relatedness", y="complexity", size=show["chance %"].fillna(1).clip(lower=1), text="rank",
-                                   hover_name="opportunity", title="Fit (relatedness) vs. complexity"), use_container_width=True)
-    st.dataframe(show, use_container_width=True, hide_index=True)
+                                   hover_name="opportunity", title="Fit (relatedness) vs. complexity"), width="stretch")
+    st.dataframe(show, width="stretch", hide_index=True)
     st.download_button("Download this table (CSV)", show.to_csv(index=False), file_name=f"opportunities_{group}.csv")
     xlog = RUNS / run_id / "forecast/safety_exclusions_log.csv"
     if xlog.exists():
@@ -148,7 +148,7 @@ with tabs[1]:
             st.caption("Weapons and explosives are never shown as opportunities. They are listed here with the rank they "
                        "would have had, so nothing is hidden. Scores and the history test are not changed by the policy.")
             st.dataframe(x[["place_id", "activity_id", "safety_label", "rank_if_shown", "safety_rule"]], hide_index=True,
-                         use_container_width=True)
+                         width="stretch")
 
 with tabs[2]:
     rdir = RUNS / run_id / "reports"
@@ -183,7 +183,7 @@ with tabs[3]:
         st.session_state.chat = []
     for m in st.session_state.chat:
         with st.chat_message(m["role"]):
-            st.markdown(m["content"])
+            st.markdown(m["content"].replace("\n", "  \n"))      # two spaces keep the line breaks
     q = st.chat_input("Ask anything about opportunities, places, or how reliable the results are")
     if q:
         st.session_state.chat.append({"role": "user", "content": q})
@@ -194,7 +194,7 @@ with tabs[3]:
         with st.chat_message("assistant"):
             with st.spinner("Thinking with checked facts..."):
                 out = answer(client if client.enabled else None, q, facts, st.session_state.chat)
-            st.markdown(out["text"])
+            st.markdown(out["text"].replace("\n", "  \n"))
             badge = {"llm_checked": "✅ All numbers checked against the data",
                      "llm_unverified": f"⚠️ Some numbers could not be verified: {out['check']['unmatched']}",
                      "facts_only": "ℹ️ No AI model connected: showing checked facts", "error": "❌ Model error"}[out["mode"]]
@@ -211,13 +211,13 @@ with tabs[4]:
     lb["method"] = lb["method"].map(label)
     st.plotly_chart(px.line(lb, x="cutoff", y=metric, color="method", markers=True, color_discrete_map=cmap,
                             category_orders={"method": [LABELS[k] for k in LABELS] + sorted(m for m in lb["method"].unique() if m.startswith("C:"))},
-                            labels={"cutoff": "'Today' year in the history test"}), use_container_width=True)
+                            labels={"cutoff": "'Today' year in the history test"}), width="stretch")
     prim = r[r["cutoff"] == cfg["backtest"]["primary_cutoff"]].groupby("method")[["auc", "ap", "p_at_10"]].mean().round(3).reset_index()
     prim["method"] = prim["method"].map(label)
     st.subheader(f"Leaderboard, main year {cfg['backtest']['primary_cutoff']}")
-    st.dataframe(prim.sort_values("auc", ascending=False), hide_index=True, use_container_width=True)
+    st.dataframe(prim.sort_values("auc", ascending=False), hide_index=True, width="stretch")
     st.subheader("Preregistered paired tests")
-    st.dataframe(comps[comps["group"] == group].round(4), hide_index=True, use_container_width=True)
+    st.dataframe(comps[comps["group"] == group].round(4), hide_index=True, width="stretch")
 
 with tabs[5]:
     st.write(f"Run **{run_id}** · config SHA-256 `{manifest['config_sha256']}` · code SHA-256 `{manifest['code_sha256']['combined']}`")

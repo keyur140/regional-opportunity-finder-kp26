@@ -1,6 +1,6 @@
 # Preregistration
 
-**Author:** KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab · ORCID https://orcid.org/0009-0008-5261-043X
+**Author:** KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab · ORCID https://orcid.org/0009-0008-5261-043X  
 *Conducted independently; not an official Brunel University London project.*
 
 **In easy words:** the plan for the test was written down and made public before the test years were opened. Nobody, including the author, can change it afterwards.

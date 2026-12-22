@@ -2,8 +2,8 @@
 
 ![Banner](https://capsule-render.vercel.app/api?type=waving&color=0:257DE0,50:00B894,100:F2A600&height=120&section=header&text=Regional%20Opportunity%20Finder&fontColor=ffffff&fontSize=34)
 
-A KP26 Research Lab project by KEYUR SHAILESHKUMAR PATEL (ORCID https://orcid.org/0009-0008-5261-043X).
-Affiliations: 1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; 2) KP26 Research Lab, London, UK.
+A KP26 Research Lab project by KEYUR SHAILESHKUMAR PATEL (ORCID https://orcid.org/0009-0008-5261-043X).  
+Affiliations: 1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; 2) KP26 Research Lab, London, UK.  
 *Conducted independently; not an official Brunel University London project.*
 
 [![Open the live page](https://img.shields.io/badge/LIVE%20PAGE-open%20the%20forecasts%2C%20track%20record%20and%20ledger-257DE0?style=for-the-badge)](https://keyur140.github.io/regional-opportunity-finder-kp26/)
@@ -49,7 +49,7 @@ flowchart LR
 | [[Safety policy]] | What is never recommended, and what carries a warning |
 | [[Results so far]] | The registered test, the robustness checks and the earlier practice run |
 | [[Live page and world report]] | The 3-month routine |
-| [[Quick start]] | Run it in about 5 minutes |
+| [[Quick start]] | Run it in about 10 minutes |
 | [[Reproduce and verify]] | Re-check every fingerprint |
 | [[Licence and commercial use]] | AGPL, commercial licence, data licences |
 | [[How to cite]] | Citation text |

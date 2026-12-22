@@ -12,16 +12,16 @@
 
 **Checked-number AI for finding the new products and industries that countries and Indian states can grow next.**
 
-**Author:** KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent)
-**ORCID:** https://orcid.org/0009-0008-5261-043X
-**Affiliations:** 1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; 2) KP26 Research Lab, London, UK
-*Conducted independently; not an official Brunel University London project.*
-*KP26 Research Lab is the author's personal research name. It is not a registered company.*
+**Author:** KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent)  
+**ORCID:** https://orcid.org/0009-0008-5261-043X  
+**Affiliations:** 1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; 2) KP26 Research Lab, London, UK  
+*Conducted independently; not an official Brunel University London project.*  
+*KP26 Research Lab is the author's personal research name. It is not a registered company.*  
 **Lab contact:** kp26.research.lab@gmail.com
 
 **Use of AI assistance:** An AI assistant (Claude, by Anthropic) was used to help draft text, write and test code, and prepare documents. The research idea, the study design and every key decision were made by the author, who reviewed all outputs and takes full responsibility for the work.
 
-Licence: code AGPL-3.0-only, or a paid commercial licence (see `COMMERCIAL.md`); documents and data outputs CC BY 4.0 (see `LICENSE`). Version 0.5.0.
+Licence: code AGPL-3.0-only, or a paid commercial licence (see `COMMERCIAL.md`); documents and data outputs CC BY 4.0 with exceptions for Indian data (see `LICENSE-DOCS.md`). Version 0.5.0.
 
 ![Version](https://img.shields.io/badge/version-0.5.0-2a78d6)
 ![Python](https://img.shields.io/badge/python-3.11%2B-2a78d6)
@@ -63,7 +63,7 @@ timeline
 
 ## What it does, in one paragraph
 
-Every country, state and village asks the same question: *what new business or industry can we grow here?* This tool reads free public data, finds what each place is already good at, and ranks the new products and industries it is most likely to succeed in next. For each one it writes a plain-language plan: why it fits, how big the world market is, the first steps, and how reliable the suggestion is. **The AI never invents numbers.** Exact code computes every number, a number checker rejects any AI sentence that contains a number not found in the data, and every fact carries a SHA-256 fingerprint.
+Every country, state and district asks the same question: *what new business or industry can we grow here?* This tool reads free public data, finds what each place is already good at, and ranks the new products and industries it is most likely to become strong in next. For each one it writes a plain-language plan: why it fits, how big the world market is, the first steps, and how reliable the suggestion is. **The AI never invents numbers.** Exact code computes every number, a number checker rejects any AI sentence that contains a number not found in the data, and every fact carries a SHA-256 fingerprint.
 
 ![The registered test in eight numbers.](docs/img/key_numbers.png)
 
@@ -88,7 +88,7 @@ Every country, state and village asks the same question: *what new business or i
 
 ## The registered test (fixed on OSF before any test year was opened)
 
-| | |
+| What | Facts |
 |---|---|
 | Registration | https://doi.org/10.17605/OSF.IO/CSDQ5 (14 December 2026, public) |
 | Hypotheses | H1: B beats A. H2: C beats B. H3: C beats A. Mean per-place ROC AUC, two-sided, Holm-corrected, p < 0.05 and a positive difference |
@@ -191,7 +191,7 @@ Exact benchmark definition: [`docs/BENCHMARK.md`](docs/BENCHMARK.md). Full impac
 - **The tool must not be used to plan harm to people.**
 - The level 2 lists were **confirmed by the author** on 14 December 2026 and registered (see `docs/SAFETY.md`).
 
-## Quick start (about 5 minutes)
+## Quick start (about 10 minutes)
 
 You need Python 3.11 or newer.
 
@@ -334,7 +334,7 @@ Every 3 months a workflow checks the public data sources. Only when the data cha
 
 Exact definitions, registered tests and scores so far: [`docs/BENCHMARK.md`](docs/BENCHMARK.md).
 
-Primary metric: AUC per place at the 2015 cutoff, with 5-year horizon; also average precision and top-10 hit rate, for every cutoff year. To add your own method, return one score per candidate row (see `rof/methods/baselines.py`).
+Primary metric: AUC per place in the main year (2015 with the answer 5 years later; for the Indian census 2005 with the answer from 2013); also average precision and top-10 hit rate, for every 'today' year. To add your own method, return one score per candidate row (see `rof/methods/baselines.py`).
 
 ## Project layout
 
@@ -347,20 +347,22 @@ safety/         safety policy (three levels; fingerprinted in every run)
 docs/           GUIDE.md (the guide for everyone), RESULTS.md (the registered test), ROBUSTNESS.md, BENCHMARK.md,
                 data sources, data card, model card, safety policy guide, impact PDF, project brief
 data/templates/ CSV template for Indian state and employment data
-config.yaml     every setting of the study
-LICENSE         AGPL-3.0-only (code) and CC BY 4.0 (documents and outputs)
+config.yaml     every setting, with the demo data (config_confirmatory.yaml: the registered settings;
+                config_exploratory.yaml: the first look at early years)
+LICENSE         AGPL-3.0-only (code); LICENSE-DOCS.md: documents, figures and data outputs
 NOTICE.md       copyright, licences, third-party data and models
 REPRODUCE.md    exact steps, seeds, models and fingerprints to check every result
 SHA256SUMS.txt  SHA-256 of every file in this package
 tools/          make_release.py (refreshes the files above); fetch_data.py, check_sources.py, make_issue.py,
                 make_world_report.py, build_site.py + site_template.html (3-month routine and live page);
                 sealed_*.py, make_results_report.py, recheck_results.py (registered run and its report);
-                robustness.py, robustness_report.py (plan section 4.5); make_osf_deposit.py, osf_upload.py (OSF)
+                robustness.py, robustness_report.py (plan section 4.5); make_osf_deposit.py, osf_upload.py (OSF);
+                make_screenshots.js (the pictures of the app and the live page)
 live/           sealed issues: practice/ (never scored), issues/ (counted, after registration), sources.json
 results/        result tables: registered test and robustness checks (Indian groups in their own non-commercial
                 folders), and the exploratory run; the figures are drawn from these
-AUTHORS.yaml, CHANGELOG.md, ISSUES.md, LICENSE-DOCS.md, RESPONSIBLE_USE.md, OSF_REGISTRATION.md,
-CONTRIBUTING.md, SECURITY.md, wiki/ (pages for the GitHub wiki)
+AUTHORS.yaml, CHANGELOG.md, ISSUES.md, RESPONSIBLE_USE.md, OSF_REGISTRATION.md, CONTRIBUTING.md,
+CODE_OF_CONDUCT.md, SECURITY.md, wiki/ (pages for the GitHub wiki)
 COMMERCIAL.md   the paid licence option
 ```
 
@@ -370,7 +372,7 @@ Other branches: `sealed-run-result` (all files of the registered run), `sealed-r
 
 - **Code, version 0.4.0 and later:** GNU AGPL-3.0-only. Free for research, teaching and open-source use. If you run a changed version as an online service, you must share your changed source code with its users.
 - **Paid option:** a commercial licence for closed products or paid services, from the author. See `COMMERCIAL.md`.
-- **Documents, reports, figures and data outputs:** CC BY 4.0. Tables built from SHRUG (India) data: CC BY-NC-SA 4.0.
+- **Documents, reports, figures and data outputs:** CC BY 4.0. Tables built from SHRUG (India) data: CC BY-NC-SA 4.0. Lists built from the DGCI&S export figures of Indian states: small parts, with credit, not for commercial use (rules of DGCI&S). The full terms per source are in [`NOTICE.md`](NOTICE.md) and [`LICENSE-DOCS.md`](LICENSE-DOCS.md).
 - **Earlier versions stay MIT forever.** These exact files were released under MIT and nothing here changes that:
 
 | Version | File | SHA-256 |
@@ -379,7 +381,7 @@ Other branches: `sealed-run-result` (all files of the registered run), `sealed-r
 | 0.2.0 | regional-opportunity-finder-v0.2.0.zip | 6e05862d9659361c734d9f67c358c5d4eadcfa1acce1ff2b40e796c578e42a40 |
 | 0.3.0 | regional-opportunity-finder-v0.3.0.zip | 8f908e792a0b55691dfa2956f76fcbc51fd17d2b207c39e8b17d951f71ad4060 |
 
-(Hashes computed on 3 December 2026 from the released files. v0.3.0 matches `fingerprints/FINGERPRINTS_2026-11-08.md`.)
+(Computed on 3 December 2026 from the released files.)
 
 ## How to cite
 

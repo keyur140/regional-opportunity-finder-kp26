@@ -105,7 +105,7 @@ section{scroll-margin-top:110px}
 const $=s=>document.querySelector(s),esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LV={c:"Countries",s:"Indian states",d:"Indian districts",t:"Indian talukas"},LN={c:"country",s:"state",d:"district",t:"taluka"};
 let INDEX=[],META={},level="c",cache={},cur=null,LEDGER=[],TRACK={};
-const WORD=p=>p==null?["not estimated",0]:p>=.5?["more likely than not",3]:p>=.2?["possible",2]:p>=.05?["less likely",1]:["unlikely",0];
+const WORD=p=>{if(p==null)return["not estimated",0];const n=Math.round(p*100);return n>=50?["more likely than not",3]:n>=20?["possible",2]:n>=5?["less likely",1]:["unlikely",0]};
 const MN={R_random:"Random order",A_density:"A: classic formula",B_ml:"B: machine learning"},MC={A_density:"var(--blue)",B_ml:"var(--orange)"};
 const mname=m=>MN[m]||m.replace(/^C_/,"C: AI model "),mcol=(m,i)=>MC[m]||["var(--aqua)","var(--yellow)"][i%2];
 const LG={c:"exports_country",s:"employment_state",d:"employment_district",t:"employment_taluka"};

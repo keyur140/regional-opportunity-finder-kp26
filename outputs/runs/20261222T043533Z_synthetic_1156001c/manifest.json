@@ -1,0 +1,5299 @@
+{
+  "run_id": "20261222T043533Z_synthetic_1156001c",
+  "author_name": "KEYUR SHAILESHKUMAR PATEL",
+  "author_orcid": "https://orcid.org/0009-0008-5261-043X",
+  "author_affiliations": [
+    "MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK",
+    "KP26 Research Lab, London, UK"
+  ],
+  "author_note": "Conducted independently; not an official Brunel University London project.",
+  "publisher": "KP26 Research Lab (independent; not a registered company)",
+  "lab_contact": "kp26.research.lab@gmail.com",
+  "ai_assistance": "An AI assistant (Claude, by Anthropic) was used to help draft text, write and test code, and prepare documents. The research idea, the study design and every key decision were made by the author, who reviewed all outputs and takes full responsibility for the work.",
+  "license_code": "AGPL-3.0-only OR commercial licence (COMMERCIAL.md)",
+  "license_docs_and_data": "CC BY 4.0",
+  "started_utc": "2026-12-22T04:35:33.560674+00:00",
+  "config": {
+    "seed": 20261028,
+    "run_type": "confirmatory",
+    "exploratory": {
+      "last_cutoff": 2009,
+      "census_last_year": 2005
+    },
+    "data": {
+      "source": "synthetic",
+      "years": [
+        2000,
+        2026
+      ],
+      "baci_folder": "data/raw/baci",
+      "baci_hs_digits": 4,
+      "extra_csv": [
+        "data/raw/india_state_exports.csv",
+        "data/raw/india_state_employment.csv",
+        "data/raw/country_employment.csv"
+      ],
+      "min_places_per_group": 10
+    },
+    "features": {
+      "smooth_years": 3,
+      "candidate_max_rca": 0.5,
+      "success_min_rca": 1.0
+    },
+    "backtest": {
+      "horizon": 5,
+      "first_cutoff": 2002,
+      "primary_cutoff": 2015,
+      "llm_cutoffs": [
+        2015
+      ],
+      "llm_top_k": 25,
+      "llm_max_places": 100000,
+      "extra_baselines": true,
+      "ml_max_train_rows": 400000,
+      "n_bootstrap": 10000,
+      "precision_k": 10,
+      "metrics": [
+        "auc",
+        "ap",
+        "p_at_10"
+      ]
+    },
+    "ml_params": {
+      "max_iter": 300,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 31,
+      "l2_regularization": 1.0
+    },
+    "ml_tuning": {
+      "enabled": true,
+      "grid": [
+        {},
+        {
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15
+        },
+        {
+          "learning_rate": 0.1,
+          "max_leaf_nodes": 31
+        },
+        {
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 63,
+          "max_iter": 500
+        }
+      ]
+    },
+    "llm": {
+      "provider": "none",
+      "models": [
+        "qwen2.5:7b-instruct",
+        "llama3.1:8b"
+      ],
+      "base_url": "http://localhost:11434",
+      "api_key_env": "ROF_API_KEY",
+      "temperature": 0,
+      "seed": 20261028,
+      "timeout_s": 300,
+      "use_for_forecast": true
+    },
+    "checks": {
+      "enabled": true,
+      "planted_oracle_auc": 0.85,
+      "planted_min_share": 0.8,
+      "shuffle_tolerance": 0.03,
+      "flat_max_share": 0.5,
+      "llm_probes": 20,
+      "llm_probe_size": 10,
+      "llm_min_top1": 0.8,
+      "llm_max_copy": 0.5
+    },
+    "safety": {
+      "enabled": true,
+      "policy_file": "safety/safety_policy.yaml"
+    },
+    "report": {
+      "top_n": 10,
+      "llm_plans_top": 3,
+      "max_place_reports": 100000
+    }
+  },
+  "config_sha256": "21452ae92e02999e5c74668f9df1ff606dacdecae168137c7aa4237ef0bcd4b0",
+  "code_sha256": {
+    "combined": "6107840943577ed5d387df7e915452a841cf45efd6ec93d330e7bd5b756e9f3d",
+    "files": {
+      ".streamlit/config.toml": "20ef8d5e3fcd0e89717af9da7c0aa8e392e68c69ea741e3f0dd33b59b135fc94",
+      "AUTHORS.yaml": "4a1f12a4fad50e1c180a2d906332e0a6fa94aed5a659bc98ef0e968c02fcdb25",
+      "app/streamlit_app.py": "8e8e5ae3c3c317525efa0043b5a2e1a45b1b8032455bd200355ebe879e782c83",
+      "config.yaml": "4559e782c5e3e4f579699a798597858658868f48ed8de9a63acea37c71037727",
+      "config_confirmatory.yaml": "001b69259768fde478e027acd31610b9616ebb5699283f30023863d29dcec960",
+      "config_exploratory.yaml": "d07fba4bbf83cfb380bbc66c9635c40b7271cd658c5051f88ec0374b4f7d7931",
+      "docs/build_brief.py": "bd6476b8e579a516183c094dc01c1cabb43da802b87bd9a2d7ba065e8b3cb82d",
+      "docs/build_figures.py": "11f85cc5b3357ea724a8fbe316b59bb5f35b3e2f1bcc73e139b1d006959bf49e",
+      "docs/build_guide.py": "2d09e11b8d8a055c46db1d3aea39e83f005bbaa1d7dce89705e9143c8e8f31ab",
+      "docs/build_impact.py": "5e76cb66b199dc009621900cce78b4f95c3fc4c0a2132a9ec7edbe05b8a6c699",
+      "docs/build_registered_test_figure.py": "0cf64cc059f97662c41bc62fc98044e29c590deb84959ee087547d338038e591",
+      "docs/registered_facts.py": "a5de61ed8e91dd19d35cefdf452ad3b3889d0414ef80721a7badfc502876ef20",
+      "live/SEALED_INPUTS_SHA256.txt": "57c14f05cc1baecf472f258f8bd58b2c0ff474d56fd01c9d31b2de6934bbcfcf",
+      "live/practice/2026-Q4/ISSUE_ROOT.txt": "d8cd2aab1d801b29784f24df40173b02417ae53c31faa13121a771512ab1af55",
+      "live/practice/2026-Q4/SHA256SUMS.txt": "ddde2ef79689124ee7bbedd96f21351566619fc617b8a8e0b505e0b859b9b27c",
+      "live/practice/2026-Q4/report/REPORT_SHA256SUMS.txt": "a9c1987871b53ff36a25e75b1eb10bd1ba4f43def25e9d594018d05dfde11d7f",
+      "requirements.txt": "7f2c1857a07f8a055c2b140954fb3a17f5cdf373b815a33cdb9ed9026c3a3de7",
+      "rof/__init__.py": "dafceb5d9a1235672d9166bac75125a3d648da232eddf3f433f7bde56e6bf4df",
+      "rof/__main__.py": "488dade97d0f485940fc371ac35763588f09118f1c02ab70ee4090a5a6b6139b",
+      "rof/authorship.py": "f38786f073cb20cd45ec7c398a4d4fb197fd7fa97124209c31bcb1c8616adaec",
+      "rof/backtest.py": "2b19934aaa23c9b1d162acf499c3f8ec7dd879b883a356ecd591d8ea9044ce4b",
+      "rof/chat.py": "9d7395d14e17193ee126962956372e1df033307cb6b5b2a92dfe0cf35af3450f",
+      "rof/checks.py": "0b1052c891f0e0dec9775e726637f57ea78881a49ba82bcc1929354b01a7e3ce",
+      "rof/complexity.py": "f5ec8bfd585185d0e24e6504a35419c6fcc74de1149dcfd91f466ff6382089cc",
+      "rof/data/__init__.py": "b8eb59769e90ff48a269a4caf2cd1a861b628fd2f9959cd1375bbe55cd7abe41",
+      "rof/data/baci.py": "038018c57c4bb6d8658017c32eda704125583d6eb293cf2f1bd9eefa9611f79b",
+      "rof/data/dgcis.py": "061e57bb6242c5bcc205f70d7caa4ad86453d3b77829adc2377068e4fa83c43a",
+      "rof/data/generic.py": "6364ffd67d0be6e9c67c2b670b13fe1ec6a2ecdbf173ba234173b9ab39757b3f",
+      "rof/data/geo.py": "e04156251c7854d98bb5142c0d3bb100309b73bfeff01b7112c12602e704ccfa",
+      "rof/data/ilostat.py": "7d465ed3cb30a12f2782aade043342d3c471db34c47e904239e8c11f94e9a28f",
+      "rof/data/shrug.py": "aeb9c79060854d78d8ab6754468280cf7934a69191225d3b1b6eef2018866c19",
+      "rof/data/synthetic.py": "b503c0919ef6dcf814d49376d96686a8225ef5cb879f8318d51e7a5a8c0979f7",
+      "rof/features.py": "0fc45a065eecf0e16795b93583f27d981b7e58312ce3a03948cd9a2a8f483e05",
+      "rof/guide.py": "5e8f032e121ab39ac9287af33c9ce50f2afd793cfc9838761683a0315a3b851c",
+      "rof/hashing.py": "a2619b72ba82414ca69b0f5c788d065607ad62c6174a41d6abd1a003dd932ce0",
+      "rof/history.py": "06bc05e61fb16da8a3d2a97bc4464b373d7350647af522cba88d28d7bc161578",
+      "rof/llm_client.py": "3a2d4eff1df88679cd35d90bf4507f6550761b90dcb1359624654676751d8498",
+      "rof/methods/__init__.py": "b8eb59769e90ff48a269a4caf2cd1a861b628fd2f9959cd1375bbe55cd7abe41",
+      "rof/methods/baselines.py": "b4a97a8914580ad3574265def3e74c90f38538278eaac003a001fcc1a41a6183",
+      "rof/methods/llm_rank.py": "a8b257872e304e6e0a676063df9f84a3294c3448ee97deca0ab4934169e27080",
+      "rof/numcheck.py": "e8bedb9a733d675b54109e40742ccbbe584efa23f17f8a3063d8fa601a3c7dd3",
+      "rof/opportunities.py": "b087f01419e09fe4d433839148eaa3cf64424a2254a8945eb13e25e6d677352c",
+      "rof/pipeline.py": "4033557acd6b6ff0399134854a0ef20740ddc04542284576a41ef41fe18c8e86",
+      "rof/reports.py": "ba0be7bf5a26967fba5f66bf57ae6b26d09125fb9660b97c94dbbbd597a2f746",
+      "rof/safety.py": "bd48067a03f4bd39ba37a8d10f11f1f86cdf97efc65bda0e31f58c38882edbfc",
+      "rof/schema.py": "fe926264bdff30bea8f068b374d8708661a113a3c258b38524ea139b9ac0f901",
+      "rof/stats.py": "70f1d8aaf313bbcd716ea260749e5c02c5657ec4c93a29dc29cf43004bb87287",
+      "rof/verify.py": "baf09a7f741b00941fa57df8158d83b6c403defe18c89cfc41a091abbbaebf10",
+      "safety/safety_policy.yaml": "6d16b891020441bbd6808223efc2825c162c968661a1f6e487a5315865f8a92d",
+      "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/mock_ollama.py": "f01314433db5c2ce6c1a79cb429d5fd51524e2efee040f58e664126ed25bc9b5",
+      "tests/test_core.py": "4462fa808f383a07d1273c6fbbbc58a130553f54ce9f61aba2130151c7888e63",
+      "tools/build_site.py": "9d27354354ecf25c30efe49aac9e44376a7a64a5261883315196368fbf68442f",
+      "tools/check_sources.py": "6140f8e652acf7847026d430ee6fae1d63d46e7e89fe0239b7b3152cf03cba94",
+      "tools/fetch_data.py": "92feb4b4ff6a38e139fbe911357e8b1938c2f1e04d773f3874c0803bd0818c07",
+      "tools/llm_cache_merge.py": "69197b92d2ab02c4e52027d5d81593af90403c5f479806e72243c8e0d8aaf73e",
+      "tools/llm_cpu_bench.py": "5aca6e354147be5ce9dcee967203b6e110271828edbad8297c692d91059edc2e",
+      "tools/make_issue.py": "465f9c4739ac177d5fe5650e05c41a9e98897e6b9877732138bac0ab75a3b52e",
+      "tools/make_osf_deposit.py": "3f17d197e800841abefd4132ba1f00140d65a4f1bf6e75c98717e57755cf122b",
+      "tools/make_release.py": "25fcb8fd46108a285a65460c411111e1fb4035c6e081ae6e67846893aad02299",
+      "tools/make_results_report.py": "78d0d1dd9d85f3e62a3173d631e98953b140d495c1406c47722a42def3034f1a",
+      "tools/make_run_facts.py": "93cb5749a2d7deeb2e9e34211f34257186505b335779a447a09858bdb7dbdc52",
+      "tools/make_world_report.py": "989faf7867416834f13db67801b793cebb4e9c7a07a06387be1ae5c17bd6489f",
+      "tools/osf_release_files.py": "2b25d32614af35c1a0af5711e2bbbb747a2066e39b43e6d8b9d88c82efed9364",
+      "tools/osf_upload.py": "337abd5059dbb7d3fbaf429b02e3eea85ccb050619268885d1f95cf06bcf45a8",
+      "tools/recheck_results.py": "d5f0d157a79657fdb8dce4462f3fc9ae8b919c48c33c49e4df3b78ae94f20e8f",
+      "tools/robustness.py": "90644f5a7a07963331b4d88571890dc4121d695bae7693a4c5b49fa927476f57",
+      "tools/robustness_report.py": "efee86d0abae73658397e54a055b1a2c78f962ab42746e555fda4479a2568f5b",
+      "tools/sealed_inputs.py": "e182f835cd166381a230fab95ca048216e21012dd2cb66d3cfeb0333503bb84a",
+      "tools/sealed_lane_run.py": "e6403656e9bbcc3ba0be84e36fd7607dc5f11e263db83d2a0f91ad33dd657507",
+      "tools/sealed_state.py": "87b1fcca7b94deefcd1cd0a282188f0aa039955009d9dca135c832d24d0296bc"
+    }
+  },
+  "environment": {
+    "python": "3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]",
+    "platform": "Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39",
+    "packages": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.5",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "yaml": "6.0.3",
+      "requests": "2.34.2",
+      "streamlit": "1.66.1",
+      "plotly": "7.1.0"
+    },
+    "git_commit": "ef44136eb480a1294a766405ea0642ddb5e874a9"
+  },
+  "inputs": {
+    "safety_policy": {
+      "path": "/home/user/regional-opportunity-finder-kp26/safety/safety_policy.yaml",
+      "sha256": "6d16b891020441bbd6808223efc2825c162c968661a1f6e487a5315865f8a92d",
+      "bytes": 4715
+    },
+    "prepared_data": {
+      "rows": 362745,
+      "sha256": "364cd1f804edb9bb7cd6a3df987845e870f0848b204ab5542e98bdc4b736c1e2"
+    }
+  },
+  "outputs": {
+    "safety_policy_used": {
+      "path": "/home/user/regional-opportunity-finder-kp26/outputs/runs/20261222T043533Z_synthetic_1156001c/safety_policy_used.yaml",
+      "sha256": "6d16b891020441bbd6808223efc2825c162c968661a1f6e487a5315865f8a92d",
+      "bytes": 4715
+    },
+    "prepared_employment_country": {
+      "path": "/home/user/regional-opportunity-finder-kp26/outputs/runs/20261222T043533Z_synthetic_1156001c/data/prepared_employment_country.csv",
+      "sha256": "f6941b235a454f2f1a1a6e53bd3990e8992c1bfb9d22b2d9f66c4a3f10624935",
+      "bytes": 6590122
+    },
+    "predictions_primary_employment_country": {
+      "path": "/home/user/regional-opportunity-finder-kp26/outputs/runs/20261222T043533Z_synthetic_1156001c/backtest/predictions_primary_employment_country.csv",
+      "sha256": "74e5eb10915d68e2e011f8a5e4165a35c18544c6a8c644b831eaa1d1d5a63234",
+      "bytes": 280504
+    },
+    "prepared_employment_state": {
+      "path": "/home/user/regional-opportunity-finder-kp26/outputs/runs/20261222T043533Z_synthetic_1156001c/data/prepared_employment_state.csv",
+      "sha256": "d070251c80990fdcbb9309048ae07404ef55506da1642ada47af5a3186b7c57a",
+      "bytes": 3827766
+    },
+    "predictions_primary_employment_state": {
+      "path": "/home/user/regional-opportunity-finder-kp26/outputs/runs/20261222T043533Z_synthetic_1156001c/backtest/predictions_primary_employment_state.csv",
+      "sha256": "707434498a21394923e7112912291c42febe31d1bff8249947d731f378ab600e",
+      "bytes": 154911
+    },
+    "prepared_exports_country": {
+      "path": "/home/user/regional-opportunity-finder-kp26/outputs/runs/20261222T043533Z_synthetic_1156001c/data/prepared_exports_country.csv",
+      "sha256": "866ef8fc73c9a39290b3b20270f6cf6c0fa9a365487f40cc44f93aad3a8f467a",
+      "bytes": 12618435
+    },
+    "predictions_primary_exports_country": {
+      "path": "/home/user/regional-opportunity-finder-kp26/outputs/runs/20261222T043533Z_synthetic_1156001c/backtest/predictions_primary_exports_country.csv",
+      "sha256": "dbc71d0a54f82f4ca1e0bd2ec9575299fa8fa84d05c06c9295574d5d58a32831",
+      "bytes": 490424
+    },
+    "prepared_exports_state": {
+      "path": "/home/user/regional-opportunity-finder-kp26/outputs/runs/20261222T043533Z_synthetic_1156001c/data/prepared_exports_state.csv",
+      "sha256": "6a21fb42a42451d1f7df59c48501b9e90550e0598b0a798cbed9e2e41dde1064",
+      "bytes": 7295416
+    },
+    "predictions_primary_exports_state": {
+      "path": "/home/user/regional-opportunity-finder-kp26/outputs/runs/20261222T043533Z_synthetic_1156001c/backtest/predictions_primary_exports_state.csv",
+      "sha256": "1d9ec7aad9892396a540e25c6946f2cdabd89208984fd28b2e05ab053284607b",
+      "bytes": 306837
+    },
+    "known_answer_checks_md": {
+      "path": "/home/user/regional-opportunity-finder-kp26/outputs/runs/20261222T043533Z_synthetic_1156001c/checks/known_answer_checks.md",
+      "sha256": "1b5e3b53ad242d13f510ccd95eacdf9b7f9e9425d74d831d3891e98e60405547",
+      "bytes": 7197
+    },
+    "known_answer_checks": {
+      "path": "/home/user/regional-opportunity-finder-kp26/outputs/runs/20261222T043533Z_synthetic_1156001c/checks/known_answer_checks.csv",
+      "sha256": "9f58663c67284dcd9261b847e7e8205e684236f2eb9779c747f75b2fbd97527f",
+      "bytes": 8351
+    },
+    "results_per_place": {
+      "path": "/home/user/regional-opportunity-finder-kp26/outputs/runs/20261222T043533Z_synthetic_1156001c/backtest/results_per_place.csv",
+      "sha256": "40ad36b22a017ccc5bc7ec8649a49047b6c5f664a842deb8a646d3dce630656a",
+      "bytes": 1323218
+    },
+    "comparisons": {
+      "path": "/home/user/regional-opportunity-finder-kp26/outputs/runs/20261222T043533Z_synthetic_1156001c/backtest/comparisons.csv",
+      "sha256": "ceadd4b1c2ef9037700e8747e851ffea5bc8007bcf4ffe3852de6851975973f7",
+      "bytes": 4972
+    },
+    "opportunities": {
+      "path": "/home/user/regional-opportunity-finder-kp26/outputs/runs/20261222T043533Z_synthetic_1156001c/forecast/opportunities.csv",
+      "sha256": "076b20e1a01d1f4f3e9da8aa0a0aa2e6231e2960345a0f14e4e3455cae4c3db0",
+      "bytes": 782738
+    },
+    "strengths": {
+      "path": "/home/user/regional-opportunity-finder-kp26/outputs/runs/20261222T043533Z_synthetic_1156001c/forecast/strengths.csv",
+      "sha256": "1e00628c1627f25b5b7792ca780340768837a25e3c3a679ad7e91cee4510931e",
+      "bytes": 180376
+    },
+    "safety_exclusions_log": {
+      "path": "/home/user/regional-opportunity-finder-kp26/outputs/runs/20261222T043533Z_synthetic_1156001c/forecast/safety_exclusions_log.csv",
+      "sha256": "3f40c6fbfe66e20f0baaadf8bc4e1c625eacd368001f43113372c899a0a1e0ed",
+      "bytes": 10785
+    },
+    "safety_warnings_log": {
+      "path": "/home/user/regional-opportunity-finder-kp26/outputs/runs/20261222T043533Z_synthetic_1156001c/forecast/safety_warnings_log.csv",
+      "sha256": "a352bc7faab8ca15403af240210830df061ba5b20801868d81d15146d2fe0223",
+      "bytes": 6235
+    },
+    "leaderboard_by_year": {
+      "path": "/home/user/regional-opportunity-finder-kp26/outputs/runs/20261222T043533Z_synthetic_1156001c/backtest/leaderboard_by_year.csv",
+      "sha256": "c10829d1a879080da25a0e3bcd326ded4c3f73acfc712854af9d486cad0a8053",
+      "bytes": 33662
+    }
+  },
+  "stages": [
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:35:44.842907+00:00",
+      "group": "employment_country",
+      "cutoff": 2002,
+      "horizon": 5,
+      "candidates": 2135,
+      "ml_trained": false,
+      "ml_train_cutoffs": [],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "no training rows"
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:35:45.157782+00:00",
+      "group": "employment_country",
+      "cutoff": 2003,
+      "horizon": 5,
+      "candidates": 2155,
+      "ml_trained": false,
+      "ml_train_cutoffs": [],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "no training rows"
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:35:45.461372+00:00",
+      "group": "employment_country",
+      "cutoff": 2004,
+      "horizon": 5,
+      "candidates": 2138,
+      "ml_trained": false,
+      "ml_train_cutoffs": [],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "no training rows"
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:35:45.747282+00:00",
+      "group": "employment_country",
+      "cutoff": 2005,
+      "horizon": 5,
+      "candidates": 2148,
+      "ml_trained": false,
+      "ml_train_cutoffs": [],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "no training rows"
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:35:46.079942+00:00",
+      "group": "employment_country",
+      "cutoff": 2006,
+      "horizon": 5,
+      "candidates": 2127,
+      "ml_trained": false,
+      "ml_train_cutoffs": [],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "no training rows"
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:35:48.413448+00:00",
+      "group": "employment_country",
+      "cutoff": 2007,
+      "horizon": 5,
+      "candidates": 2123,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "fewer than 2 past cutoffs: default settings used",
+        "scores": []
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:35:56.230790+00:00",
+      "group": "employment_country",
+      "cutoff": 2008,
+      "horizon": 5,
+      "candidates": 2106,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.76247
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.75555
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.75281
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.767
+          }
+        ],
+        "validation_cutoff": 2003,
+        "best_params": {
+          "max_iter": 500,
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 63,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.767
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:36:05.057508+00:00",
+      "group": "employment_country",
+      "cutoff": 2009,
+      "horizon": 5,
+      "candidates": 2101,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.79568
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.78565
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.78661
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.79681
+          }
+        ],
+        "validation_cutoff": 2004,
+        "best_params": {
+          "max_iter": 500,
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 63,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.79681
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:36:13.620734+00:00",
+      "group": "employment_country",
+      "cutoff": 2010,
+      "horizon": 5,
+      "candidates": 2099,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.76287
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.77456
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.75443
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.76488
+          }
+        ],
+        "validation_cutoff": 2005,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.77456
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:36:21.999617+00:00",
+      "group": "employment_country",
+      "cutoff": 2011,
+      "horizon": 5,
+      "candidates": 2089,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.8123
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.8146
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.8085
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.80923
+          }
+        ],
+        "validation_cutoff": 2006,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.8146
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:36:27.260825+00:00",
+      "group": "employment_country",
+      "cutoff": 2012,
+      "horizon": 5,
+      "candidates": 2065,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.83096
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.82224
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.82906
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.8317
+          }
+        ],
+        "validation_cutoff": 2007,
+        "best_params": {
+          "max_iter": 500,
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 63,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.8317
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:36:33.825975+00:00",
+      "group": "employment_country",
+      "cutoff": 2013,
+      "horizon": 5,
+      "candidates": 2044,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.81274
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.81296
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.81557
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.80072
+          }
+        ],
+        "validation_cutoff": 2008,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.1,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.81557
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:36:40.493866+00:00",
+      "group": "employment_country",
+      "cutoff": 2014,
+      "horizon": 5,
+      "candidates": 2029,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.77428
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.78344
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.77606
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.77745
+          }
+        ],
+        "validation_cutoff": 2009,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.78344
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:36:47.582636+00:00",
+      "group": "employment_country",
+      "cutoff": 2015,
+      "horizon": 5,
+      "candidates": 2014,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.83415
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.83696
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.81633
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.82774
+          }
+        ],
+        "validation_cutoff": 2010,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.83696
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:36:54.524028+00:00",
+      "group": "employment_country",
+      "cutoff": 2016,
+      "horizon": 5,
+      "candidates": 1993,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.795
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.79526
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.79326
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.79184
+          }
+        ],
+        "validation_cutoff": 2011,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.79526
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:37:02.868993+00:00",
+      "group": "employment_country",
+      "cutoff": 2017,
+      "horizon": 5,
+      "candidates": 1979,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.79207
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.78807
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.79714
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.7947
+          }
+        ],
+        "validation_cutoff": 2012,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.1,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.79714
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:37:11.251202+00:00",
+      "group": "employment_country",
+      "cutoff": 2018,
+      "horizon": 5,
+      "candidates": 1935,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.75279
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.75456
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.74762
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.75443
+          }
+        ],
+        "validation_cutoff": 2013,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.75456
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:37:22.660273+00:00",
+      "group": "employment_country",
+      "cutoff": 2019,
+      "horizon": 5,
+      "candidates": 1900,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.79122
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.78782
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.79108
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.79081
+          }
+        ],
+        "validation_cutoff": 2014,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.79122
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:37:36.369271+00:00",
+      "group": "employment_country",
+      "cutoff": 2020,
+      "horizon": 4,
+      "candidates": 1888,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.8157
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.81214
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.8137
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.81779
+          }
+        ],
+        "validation_cutoff": 2016,
+        "best_params": {
+          "max_iter": 500,
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 63,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.81779
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:37:51.274269+00:00",
+      "group": "employment_country",
+      "cutoff": 2021,
+      "horizon": 3,
+      "candidates": 1849,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.79314
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.79871
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.79307
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.79878
+          }
+        ],
+        "validation_cutoff": 2018,
+        "best_params": {
+          "max_iter": 500,
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 63,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.79878
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:38:03.596134+00:00",
+      "group": "employment_country",
+      "cutoff": 2022,
+      "horizon": 2,
+      "candidates": 1801,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.83973
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.84414
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.83644
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.83686
+          }
+        ],
+        "validation_cutoff": 2020,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.84414
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:38:15.185404+00:00",
+      "group": "employment_country",
+      "cutoff": 2023,
+      "horizon": 1,
+      "candidates": 1756,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.86751
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.86854
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.8662
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.86978
+          }
+        ],
+        "validation_cutoff": 2022,
+        "best_params": {
+          "max_iter": 500,
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 63,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.86978
+      }
+    },
+    {
+      "stage": "forecast",
+      "time_utc": "2026-12-22T04:38:19.468812+00:00",
+      "group": "employment_country",
+      "cutoff": 2024,
+      "horizon": 5,
+      "ml_trained": true,
+      "candidates": 1733,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.75672
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.75656
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.75706
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.75847
+          }
+        ],
+        "validation_cutoff": 2019,
+        "best_params": {
+          "max_iter": 500,
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 63,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.75847
+      }
+    },
+    {
+      "stage": "safety_policy",
+      "time_utc": "2026-12-22T04:38:19.507828+00:00",
+      "group": "employment_country",
+      "policy_version": "0.3.0",
+      "held_back_level1": 35,
+      "held_back_in_top_n": 13,
+      "shown_with_warning": 4
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:38:23.198379+00:00",
+      "group": "employment_state",
+      "cutoff": 2002,
+      "horizon": 5,
+      "candidates": 1199,
+      "ml_trained": false,
+      "ml_train_cutoffs": [],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "no training rows"
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:38:23.354336+00:00",
+      "group": "employment_state",
+      "cutoff": 2003,
+      "horizon": 5,
+      "candidates": 1214,
+      "ml_trained": false,
+      "ml_train_cutoffs": [],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "no training rows"
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:38:23.604260+00:00",
+      "group": "employment_state",
+      "cutoff": 2004,
+      "horizon": 5,
+      "candidates": 1201,
+      "ml_trained": false,
+      "ml_train_cutoffs": [],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "no training rows"
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:38:23.848066+00:00",
+      "group": "employment_state",
+      "cutoff": 2005,
+      "horizon": 5,
+      "candidates": 1211,
+      "ml_trained": false,
+      "ml_train_cutoffs": [],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "no training rows"
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:38:24.057312+00:00",
+      "group": "employment_state",
+      "cutoff": 2006,
+      "horizon": 5,
+      "candidates": 1209,
+      "ml_trained": false,
+      "ml_train_cutoffs": [],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "no training rows"
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:38:26.195355+00:00",
+      "group": "employment_state",
+      "cutoff": 2007,
+      "horizon": 5,
+      "candidates": 1199,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "fewer than 2 past cutoffs: default settings used",
+        "scores": []
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:38:30.895915+00:00",
+      "group": "employment_state",
+      "cutoff": 2008,
+      "horizon": 5,
+      "candidates": 1193,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.76446
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.7702
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.7515
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.76192
+          }
+        ],
+        "validation_cutoff": 2003,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.7702
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:38:38.535701+00:00",
+      "group": "employment_state",
+      "cutoff": 2009,
+      "horizon": 5,
+      "candidates": 1190,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.7851
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.77045
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.77461
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.76374
+          }
+        ],
+        "validation_cutoff": 2004,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.7851
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:38:47.458945+00:00",
+      "group": "employment_state",
+      "cutoff": 2010,
+      "horizon": 5,
+      "candidates": 1188,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.82507
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.82003
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.81556
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.83103
+          }
+        ],
+        "validation_cutoff": 2005,
+        "best_params": {
+          "max_iter": 500,
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 63,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.83103
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:38:54.876216+00:00",
+      "group": "employment_state",
+      "cutoff": 2011,
+      "horizon": 5,
+      "candidates": 1182,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.82735
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.83092
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.82191
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.82704
+          }
+        ],
+        "validation_cutoff": 2006,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.83092
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:39:02.127420+00:00",
+      "group": "employment_state",
+      "cutoff": 2012,
+      "horizon": 5,
+      "candidates": 1180,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.79404
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.79728
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.78624
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.78484
+          }
+        ],
+        "validation_cutoff": 2007,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.79728
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:39:10.446781+00:00",
+      "group": "employment_state",
+      "cutoff": 2013,
+      "horizon": 5,
+      "candidates": 1148,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.82472
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.82847
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.82607
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.82724
+          }
+        ],
+        "validation_cutoff": 2008,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.82847
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:39:21.343698+00:00",
+      "group": "employment_state",
+      "cutoff": 2014,
+      "horizon": 5,
+      "candidates": 1121,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.80428
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.80375
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.80223
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.80255
+          }
+        ],
+        "validation_cutoff": 2009,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.80428
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:39:32.985894+00:00",
+      "group": "employment_state",
+      "cutoff": 2015,
+      "horizon": 5,
+      "candidates": 1098,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.79737
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.8037
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.77751
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.78839
+          }
+        ],
+        "validation_cutoff": 2010,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.8037
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:39:38.871003+00:00",
+      "group": "employment_state",
+      "cutoff": 2016,
+      "horizon": 5,
+      "candidates": 1092,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.78388
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.7873
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.78071
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.79253
+          }
+        ],
+        "validation_cutoff": 2011,
+        "best_params": {
+          "max_iter": 500,
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 63,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.79253
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:39:45.618659+00:00",
+      "group": "employment_state",
+      "cutoff": 2017,
+      "horizon": 5,
+      "candidates": 1074,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.75362
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.75601
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.75268
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.73915
+          }
+        ],
+        "validation_cutoff": 2012,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.75601
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:39:54.386204+00:00",
+      "group": "employment_state",
+      "cutoff": 2018,
+      "horizon": 5,
+      "candidates": 1080,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.78952
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.78516
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.78736
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.79338
+          }
+        ],
+        "validation_cutoff": 2013,
+        "best_params": {
+          "max_iter": 500,
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 63,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.79338
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:40:02.086673+00:00",
+      "group": "employment_state",
+      "cutoff": 2019,
+      "horizon": 5,
+      "candidates": 1081,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.77616
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.7796
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.77296
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.775
+          }
+        ],
+        "validation_cutoff": 2014,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.7796
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:40:10.504017+00:00",
+      "group": "employment_state",
+      "cutoff": 2020,
+      "horizon": 4,
+      "candidates": 1044,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.8066
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.79876
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.80879
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.79992
+          }
+        ],
+        "validation_cutoff": 2016,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.1,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.80879
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:40:20.226546+00:00",
+      "group": "employment_state",
+      "cutoff": 2021,
+      "horizon": 3,
+      "candidates": 1031,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.81543
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.81724
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.80777
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.81559
+          }
+        ],
+        "validation_cutoff": 2018,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.81724
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:40:31.452422+00:00",
+      "group": "employment_state",
+      "cutoff": 2022,
+      "horizon": 2,
+      "candidates": 1011,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.8112
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.82034
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.81776
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.81647
+          }
+        ],
+        "validation_cutoff": 2020,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.82034
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:40:41.746183+00:00",
+      "group": "employment_state",
+      "cutoff": 2023,
+      "horizon": 1,
+      "candidates": 999,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.79053
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.80667
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.78538
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.79365
+          }
+        ],
+        "validation_cutoff": 2022,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.80667
+      }
+    },
+    {
+      "stage": "forecast",
+      "time_utc": "2026-12-22T04:40:45.858015+00:00",
+      "group": "employment_state",
+      "cutoff": 2024,
+      "horizon": 5,
+      "ml_trained": true,
+      "candidates": 996,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.79888
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.79693
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.7912
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.80004
+          }
+        ],
+        "validation_cutoff": 2019,
+        "best_params": {
+          "max_iter": 500,
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 63,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.80004
+      }
+    },
+    {
+      "stage": "safety_policy",
+      "time_utc": "2026-12-22T04:40:45.900206+00:00",
+      "group": "employment_state",
+      "policy_version": "0.3.0",
+      "held_back_level1": 19,
+      "held_back_in_top_n": 6,
+      "shown_with_warning": 7
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:40:54.460477+00:00",
+      "group": "exports_country",
+      "cutoff": 2002,
+      "horizon": 5,
+      "candidates": 4134,
+      "ml_trained": false,
+      "ml_train_cutoffs": [],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "no training rows"
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:40:54.899273+00:00",
+      "group": "exports_country",
+      "cutoff": 2003,
+      "horizon": 5,
+      "candidates": 4117,
+      "ml_trained": false,
+      "ml_train_cutoffs": [],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "no training rows"
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:40:55.256210+00:00",
+      "group": "exports_country",
+      "cutoff": 2004,
+      "horizon": 5,
+      "candidates": 4110,
+      "ml_trained": false,
+      "ml_train_cutoffs": [],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "no training rows"
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:40:55.643440+00:00",
+      "group": "exports_country",
+      "cutoff": 2005,
+      "horizon": 5,
+      "candidates": 4098,
+      "ml_trained": false,
+      "ml_train_cutoffs": [],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "no training rows"
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:40:55.987750+00:00",
+      "group": "exports_country",
+      "cutoff": 2006,
+      "horizon": 5,
+      "candidates": 4073,
+      "ml_trained": false,
+      "ml_train_cutoffs": [],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "no training rows"
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:40:59.499866+00:00",
+      "group": "exports_country",
+      "cutoff": 2007,
+      "horizon": 5,
+      "candidates": 4088,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "fewer than 2 past cutoffs: default settings used",
+        "scores": []
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:41:10.879279+00:00",
+      "group": "exports_country",
+      "cutoff": 2008,
+      "horizon": 5,
+      "candidates": 4016,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.78416
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.78633
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.78539
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.78943
+          }
+        ],
+        "validation_cutoff": 2003,
+        "best_params": {
+          "max_iter": 500,
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 63,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.78943
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:41:19.529904+00:00",
+      "group": "exports_country",
+      "cutoff": 2009,
+      "horizon": 5,
+      "candidates": 3954,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.81759
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.81145
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.81558
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.82285
+          }
+        ],
+        "validation_cutoff": 2004,
+        "best_params": {
+          "max_iter": 500,
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 63,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.82285
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:41:25.992615+00:00",
+      "group": "exports_country",
+      "cutoff": 2010,
+      "horizon": 5,
+      "candidates": 3868,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.78348
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.77524
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.77403
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.77579
+          }
+        ],
+        "validation_cutoff": 2005,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.78348
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:41:33.508294+00:00",
+      "group": "exports_country",
+      "cutoff": 2011,
+      "horizon": 5,
+      "candidates": 3831,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.78994
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.78753
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.78498
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.79239
+          }
+        ],
+        "validation_cutoff": 2006,
+        "best_params": {
+          "max_iter": 500,
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 63,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.79239
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:41:43.140240+00:00",
+      "group": "exports_country",
+      "cutoff": 2012,
+      "horizon": 5,
+      "candidates": 3753,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.79189
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.79086
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.78752
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.79225
+          }
+        ],
+        "validation_cutoff": 2007,
+        "best_params": {
+          "max_iter": 500,
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 63,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.79225
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:41:53.732017+00:00",
+      "group": "exports_country",
+      "cutoff": 2013,
+      "horizon": 5,
+      "candidates": 3659,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.78661
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.78425
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.78396
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.79098
+          }
+        ],
+        "validation_cutoff": 2008,
+        "best_params": {
+          "max_iter": 500,
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 63,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.79098
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:42:06.388963+00:00",
+      "group": "exports_country",
+      "cutoff": 2014,
+      "horizon": 5,
+      "candidates": 3563,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.80949
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.80604
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.80847
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.81159
+          }
+        ],
+        "validation_cutoff": 2009,
+        "best_params": {
+          "max_iter": 500,
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 63,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.81159
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:42:19.184754+00:00",
+      "group": "exports_country",
+      "cutoff": 2015,
+      "horizon": 5,
+      "candidates": 3542,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.80832
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.80301
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.8101
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.81125
+          }
+        ],
+        "validation_cutoff": 2010,
+        "best_params": {
+          "max_iter": 500,
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 63,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.81125
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:42:32.645944+00:00",
+      "group": "exports_country",
+      "cutoff": 2016,
+      "horizon": 5,
+      "candidates": 3498,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.76499
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.76954
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.76317
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.76563
+          }
+        ],
+        "validation_cutoff": 2011,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.76954
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:42:47.951369+00:00",
+      "group": "exports_country",
+      "cutoff": 2017,
+      "horizon": 5,
+      "candidates": 3439,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.79789
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.79262
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.79705
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.79505
+          }
+        ],
+        "validation_cutoff": 2012,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.79789
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:43:05.724292+00:00",
+      "group": "exports_country",
+      "cutoff": 2018,
+      "horizon": 5,
+      "candidates": 3403,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.77346
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.77148
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.77394
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.77483
+          }
+        ],
+        "validation_cutoff": 2013,
+        "best_params": {
+          "max_iter": 500,
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 63,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.77483
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:43:22.120490+00:00",
+      "group": "exports_country",
+      "cutoff": 2019,
+      "horizon": 5,
+      "candidates": 3378,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.77675
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.77385
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.77051
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.77208
+          }
+        ],
+        "validation_cutoff": 2014,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.77675
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:43:41.854835+00:00",
+      "group": "exports_country",
+      "cutoff": 2020,
+      "horizon": 4,
+      "candidates": 3278,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.79899
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.80114
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.79185
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.80144
+          }
+        ],
+        "validation_cutoff": 2016,
+        "best_params": {
+          "max_iter": 500,
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 63,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.80144
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:44:00.210097+00:00",
+      "group": "exports_country",
+      "cutoff": 2021,
+      "horizon": 3,
+      "candidates": 3154,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.77897
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.77901
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.76951
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.7751
+          }
+        ],
+        "validation_cutoff": 2018,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.77901
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:44:20.449459+00:00",
+      "group": "exports_country",
+      "cutoff": 2022,
+      "horizon": 2,
+      "candidates": 3076,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.79871
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.80441
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.79175
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.80167
+          }
+        ],
+        "validation_cutoff": 2020,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.80441
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:44:42.091608+00:00",
+      "group": "exports_country",
+      "cutoff": 2023,
+      "horizon": 1,
+      "candidates": 2976,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.75534
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.75631
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.76505
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.76251
+          }
+        ],
+        "validation_cutoff": 2022,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.1,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.76505
+      }
+    },
+    {
+      "stage": "forecast",
+      "time_utc": "2026-12-22T04:44:52.422537+00:00",
+      "group": "exports_country",
+      "cutoff": 2024,
+      "horizon": 5,
+      "ml_trained": true,
+      "candidates": 2935,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.77628
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.77406
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.77537
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.78085
+          }
+        ],
+        "validation_cutoff": 2019,
+        "best_params": {
+          "max_iter": 500,
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 63,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.78085
+      }
+    },
+    {
+      "stage": "safety_policy",
+      "time_utc": "2026-12-22T04:44:52.516317+00:00",
+      "group": "exports_country",
+      "policy_version": "0.3.0",
+      "held_back_level1": 15,
+      "held_back_in_top_n": 4,
+      "shown_with_warning": 9
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:44:57.453985+00:00",
+      "group": "exports_state",
+      "cutoff": 2002,
+      "horizon": 5,
+      "candidates": 2460,
+      "ml_trained": false,
+      "ml_train_cutoffs": [],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "no training rows"
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:44:57.626234+00:00",
+      "group": "exports_state",
+      "cutoff": 2003,
+      "horizon": 5,
+      "candidates": 2455,
+      "ml_trained": false,
+      "ml_train_cutoffs": [],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "no training rows"
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:44:57.778220+00:00",
+      "group": "exports_state",
+      "cutoff": 2004,
+      "horizon": 5,
+      "candidates": 2464,
+      "ml_trained": false,
+      "ml_train_cutoffs": [],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "no training rows"
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:44:57.973016+00:00",
+      "group": "exports_state",
+      "cutoff": 2005,
+      "horizon": 5,
+      "candidates": 2439,
+      "ml_trained": false,
+      "ml_train_cutoffs": [],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "no training rows"
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:44:58.120250+00:00",
+      "group": "exports_state",
+      "cutoff": 2006,
+      "horizon": 5,
+      "candidates": 2420,
+      "ml_trained": false,
+      "ml_train_cutoffs": [],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "no training rows"
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:45:01.600822+00:00",
+      "group": "exports_state",
+      "cutoff": 2007,
+      "horizon": 5,
+      "candidates": 2429,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": false,
+        "reason": "fewer than 2 past cutoffs: default settings used",
+        "scores": []
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:45:09.680837+00:00",
+      "group": "exports_state",
+      "cutoff": 2008,
+      "horizon": 5,
+      "candidates": 2431,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.77721
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.77093
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.76692
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.77106
+          }
+        ],
+        "validation_cutoff": 2003,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.77721
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:45:17.845608+00:00",
+      "group": "exports_state",
+      "cutoff": 2009,
+      "horizon": 5,
+      "candidates": 2415,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.77928
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.78746
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.77998
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.78045
+          }
+        ],
+        "validation_cutoff": 2004,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.78746
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:45:25.878356+00:00",
+      "group": "exports_state",
+      "cutoff": 2010,
+      "horizon": 5,
+      "candidates": 2350,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.83111
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.83184
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.82767
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.82525
+          }
+        ],
+        "validation_cutoff": 2005,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.83184
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:45:35.021844+00:00",
+      "group": "exports_state",
+      "cutoff": 2011,
+      "horizon": 5,
+      "candidates": 2314,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.80568
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.81355
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.79753
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.80832
+          }
+        ],
+        "validation_cutoff": 2006,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.81355
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:45:41.892143+00:00",
+      "group": "exports_state",
+      "cutoff": 2012,
+      "horizon": 5,
+      "candidates": 2303,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.81184
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.80801
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.80512
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.80343
+          }
+        ],
+        "validation_cutoff": 2007,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.81184
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:45:50.539691+00:00",
+      "group": "exports_state",
+      "cutoff": 2013,
+      "horizon": 5,
+      "candidates": 2250,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.78672
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.78624
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.78868
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.79408
+          }
+        ],
+        "validation_cutoff": 2008,
+        "best_params": {
+          "max_iter": 500,
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 63,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.79408
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:46:00.662139+00:00",
+      "group": "exports_state",
+      "cutoff": 2014,
+      "horizon": 5,
+      "candidates": 2204,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.77488
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.76816
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.76816
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.7774
+          }
+        ],
+        "validation_cutoff": 2009,
+        "best_params": {
+          "max_iter": 500,
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 63,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.7774
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:46:11.036854+00:00",
+      "group": "exports_state",
+      "cutoff": 2015,
+      "horizon": 5,
+      "candidates": 2179,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.78127
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.78466
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.77948
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.78374
+          }
+        ],
+        "validation_cutoff": 2010,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.78466
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:46:21.784268+00:00",
+      "group": "exports_state",
+      "cutoff": 2016,
+      "horizon": 5,
+      "candidates": 2128,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.81978
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.82415
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.82166
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.82061
+          }
+        ],
+        "validation_cutoff": 2011,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.82415
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:46:36.494109+00:00",
+      "group": "exports_state",
+      "cutoff": 2017,
+      "horizon": 5,
+      "candidates": 2073,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.79616
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.79061
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.7841
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.79505
+          }
+        ],
+        "validation_cutoff": 2012,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.79616
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:46:51.619917+00:00",
+      "group": "exports_state",
+      "cutoff": 2018,
+      "horizon": 5,
+      "candidates": 2069,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.81276
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.81462
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.81668
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.81404
+          }
+        ],
+        "validation_cutoff": 2013,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.1,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.81668
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:47:06.046276+00:00",
+      "group": "exports_state",
+      "cutoff": 2019,
+      "horizon": 5,
+      "candidates": 2039,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.81475
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.80426
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.81019
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.81847
+          }
+        ],
+        "validation_cutoff": 2014,
+        "best_params": {
+          "max_iter": 500,
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 63,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.81847
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:47:21.331163+00:00",
+      "group": "exports_state",
+      "cutoff": 2020,
+      "horizon": 4,
+      "candidates": 1999,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.81201
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.81053
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.80957
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.80512
+          }
+        ],
+        "validation_cutoff": 2016,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.81201
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:47:35.623107+00:00",
+      "group": "exports_state",
+      "cutoff": 2021,
+      "horizon": 3,
+      "candidates": 1984,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.82733
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.82937
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.83375
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.82836
+          }
+        ],
+        "validation_cutoff": 2018,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.1,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.83375
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:47:49.538952+00:00",
+      "group": "exports_state",
+      "cutoff": 2022,
+      "horizon": 2,
+      "candidates": 1957,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.84334
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.84619
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.84426
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.83673
+          }
+        ],
+        "validation_cutoff": 2020,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.84619
+      }
+    },
+    {
+      "stage": "backtest_cutoff",
+      "time_utc": "2026-12-22T04:48:06.335601+00:00",
+      "group": "exports_state",
+      "cutoff": 2023,
+      "horizon": 1,
+      "candidates": 1906,
+      "ml_trained": true,
+      "ml_train_cutoffs": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022
+      ],
+      "llm": false,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.81187
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.80993
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.80433
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.79466
+          }
+        ],
+        "validation_cutoff": 2022,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.81187
+      }
+    },
+    {
+      "stage": "forecast",
+      "time_utc": "2026-12-22T04:48:12.687768+00:00",
+      "group": "exports_state",
+      "cutoff": 2024,
+      "horizon": 5,
+      "ml_trained": true,
+      "candidates": 1871,
+      "ml_tuning": {
+        "tuned": true,
+        "reason": "",
+        "scores": [
+          {
+            "setting": 0,
+            "params": {},
+            "validation_auc": 0.83366
+          },
+          {
+            "setting": 1,
+            "params": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15
+            },
+            "validation_auc": 0.82719
+          },
+          {
+            "setting": 2,
+            "params": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31
+            },
+            "validation_auc": 0.83437
+          },
+          {
+            "setting": 3,
+            "params": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 63,
+              "max_iter": 500
+            },
+            "validation_auc": 0.83138
+          }
+        ],
+        "validation_cutoff": 2019,
+        "best_params": {
+          "max_iter": 300,
+          "learning_rate": 0.1,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "best_validation_auc": 0.83437
+      }
+    },
+    {
+      "stage": "safety_policy",
+      "time_utc": "2026-12-22T04:48:12.727127+00:00",
+      "group": "exports_state",
+      "policy_version": "0.3.0",
+      "held_back_level1": 11,
+      "held_back_in_top_n": 5,
+      "shown_with_warning": 8
+    },
+    {
+      "stage": "known_answer_checks",
+      "time_utc": "2026-12-22T04:48:13.408515+00:00",
+      "run": true,
+      "checks": 43,
+      "failed": 0,
+      "status": {}
+    },
+    {
+      "stage": "reports_written",
+      "time_utc": "2026-12-22T04:48:47.548892+00:00"
+    }
+  ],
+  "warnings": [
+    "SYNTHETIC DEMO DATA: results are not about real places.",
+    "No LLM configured (llm.provider: none); method C and AI-written text are skipped."
+  ],
+  "software_version": "0.5.0",
+  "safety_policy": {
+    "version": "0.3.0",
+    "status": "CONFIRMED by the author on 14 December 2026 for the OSF registration (keep the lists, name every source honestly)",
+    "rules": [
+      {
+        "id": "L1-ARMS",
+        "level": 1,
+        "label": "Arms and ammunition",
+        "codes": [
+          "HS93"
+        ],
+        "source": "Harmonized System (WCO), chapter 93: arms and ammunition; parts and accessories thereof"
+      },
+      {
+        "id": "L1-MILITARY-VEHICLES",
+        "level": 1,
+        "label": "Tanks and other armoured fighting vehicles",
+        "codes": [
+          "HS8710"
+        ],
+        "source": "Harmonized System (WCO), heading 87.10"
+      },
+      {
+        "id": "L1-EXPLOSIVES",
+        "level": 1,
+        "label": "Explosives, propellant powders, detonators and fuses",
+        "codes": [
+          "HS3601",
+          "HS3602",
+          "HS3603"
+        ],
+        "source": "Harmonized System (WCO), headings 36.01 to 36.03"
+      },
+      {
+        "id": "DEMO-L1",
+        "level": 1,
+        "label": "Demo held-back activity (synthetic)",
+        "codes": [
+          "P007",
+          "I005"
+        ],
+        "source": "Demo only"
+      },
+      {
+        "id": "L2-NUCLEAR",
+        "level": 2,
+        "label": "Radioactive materials and isotopes",
+        "codes": [
+          "HS2844",
+          "HS2845"
+        ],
+        "source": "Harmonized System (WCO), headings 28.44 and 28.45; nuclear export controls (Nuclear Suppliers Group guidelines)"
+      },
+      {
+        "id": "L2-HAZARDOUS-CHEMICALS",
+        "level": 2,
+        "label": "Hazardous chemicals and pesticides",
+        "codes": [
+          "HS3808",
+          "HS2852",
+          "HS2805",
+          "HS2524"
+        ],
+        "source": "Harmonized System (WCO); Rotterdam Convention (hazardous pesticides, asbestos); Minamata Convention (mercury)"
+      },
+      {
+        "id": "L2-TOBACCO",
+        "level": 2,
+        "label": "Tobacco and tobacco products",
+        "codes": [
+          "HS24"
+        ],
+        "source": "Harmonized System (WCO), chapter 24; WHO Framework Convention on Tobacco Control"
+      },
+      {
+        "id": "L2-POLLUTION-HEAVY",
+        "level": 2,
+        "label": "Pollution-heavy and high-emission activities",
+        "codes": [
+          "HS2701",
+          "HS2702",
+          "HS2704",
+          "HS2709",
+          "HS2710",
+          "HS2523",
+          "NIC19",
+          "NIC23",
+          "NIC24",
+          "ISICC19",
+          "ISICC23",
+          "ISICC24"
+        ],
+        "source": "The author's own list (not a published classification): coal, coke, crude oil, refined petroleum and cement products (HS), and the same industries as industry divisions 19, 23 and 24 (coke and refined petroleum, non-metallic mineral products, basic metals) in NIC and ISIC Rev.4"
+      },
+      {
+        "id": "DEMO-L2",
+        "level": 2,
+        "label": "Demo warned activity (synthetic)",
+        "codes": [
+          "P010",
+          "P011",
+          "I008"
+        ],
+        "source": "Demo only"
+      }
+    ],
+    "file": "/home/user/regional-opportunity-finder-kp26/safety/safety_policy.yaml",
+    "note": "Applied only to recommendations shown to people. The history test and all preregistered statistics use every product and industry."
+  },
+  "llm_models_used": [],
+  "finished_utc": "2026-12-22T04:48:47.636002+00:00"
+}

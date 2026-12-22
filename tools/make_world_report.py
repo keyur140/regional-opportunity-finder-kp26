@@ -425,7 +425,7 @@ def _pdf(out: Path, lines: list, man: dict, practice: bool, name: str = "WORLD_R
         elif ln.startswith("> "):
             story.append(Table([[Paragraph(inline(ln[2:]), B)]], colWidths=[170 * mm], style=TableStyle([("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#fff4d6"))])))
         elif ln.strip():
-            story.append(Paragraph(inline(ln).replace("  ", "<br/>"), B))
+            story.append(Paragraph(inline(ln.rstrip()).replace("  ", "<br/>"), B))
         elif not (story and (getattr(story[-1], "style", None) in (H1, H2, H3) or getattr(story[-1], "keepWithNext", 0))):
             # no extra gap after a heading or a picture: they stay with the text under them
             story.append(Spacer(1, 4))

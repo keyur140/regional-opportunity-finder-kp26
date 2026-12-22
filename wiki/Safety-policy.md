@@ -1,6 +1,6 @@
 # Safety policy
 
-**Author:** KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab · ORCID https://orcid.org/0009-0008-5261-043X
+**Author:** KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab · ORCID https://orcid.org/0009-0008-5261-043X  
 *Conducted independently; not an official Brunel University London project.*
 
 **In easy words:** the tool never recommends weapons. Risky but legal things are shown at their true rank with a warning. Nothing is hidden from the science.

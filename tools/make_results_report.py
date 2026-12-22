@@ -56,9 +56,9 @@ HYP = {"H1": ("A_density", "B_ml", "Machine learning beats the classic formula")
        "H2": ("B_ml", "C_*", "The AI with checked numbers beats machine learning"),
        "H3": ("A_density", "C_*", "The AI with checked numbers beats the classic formula")}
 GREY = "#9aa3b2"        # numbers that give no answer (uninformative)
-AUTHOR = ("KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID https://orcid.org/0009-0008-5261-043X\n"
+AUTHOR = ("KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID https://orcid.org/0009-0008-5261-043X  \n"
           "Affiliations: 1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; "
-          "2) KP26 Research Lab, London, UK\n*Conducted independently; not an official Brunel University London project.*")
+          "2) KP26 Research Lab, London, UK  \n*Conducted independently; not an official Brunel University London project.*")
 
 
 def is_india(group: str) -> bool:

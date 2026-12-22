@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Guide for everyone
+    url: https://github.com/keyur140/regional-opportunity-finder-kp26/blob/main/docs/GUIDE.md
+    about: Explains the tool, the test and the results in easy words
+  - name: Report a vulnerability in private
+    url: https://github.com/keyur140/regional-opportunity-finder-kp26/security/policy
+    about: Please do not open a public issue for it

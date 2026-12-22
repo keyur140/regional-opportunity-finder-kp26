@@ -9,7 +9,11 @@
 - The live page and the world report say that the India lists look ahead to the next census (7 to 8 years later), not 5 years.
 - `REPRODUCE.md`: three ways to check or repeat the registered study, with the exact settings file and model weights.
 - Guide, impact page and PDF, project brief, model card, notice and licence pages brought up to date with the registered results.
-- `tools/make_screenshots.js` (before: `.py`) also takes the pictures of the live page; those pictures are new.
+- `tools/make_screenshots.js` (before: `.py`) also takes the pictures of the live page; the pictures of the live page and of the web app are new.
+- `outputs/runs/`: the demo run was made again with version 0.5.0 (before: 0.4.1).
+- `LICENSE` holds the official AGPL-3.0 text with the author's copyright lines; the terms for documents and data are in `LICENSE-DOCS.md`, as before. No licence changed.
+- New: `CODE_OF_CONDUCT.md`, templates for issues and pull requests.
+- Terms of the Indian state export data (DGCI&S) are named on every licence and data page.
 
 ## Results of the registered test (2026-12-21, study code unchanged)
 - `docs/RESULTS.md` and PDF, `results/registered/`, `results/registered_india_nc/`, `docs/BENCHMARK.md` section 8: the registered test of 19 December 2026. 25 comparisons: 4 supported, 13 not supported, 6 uninformative, 2 not testable.

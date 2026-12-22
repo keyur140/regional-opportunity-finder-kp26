@@ -2,8 +2,8 @@
 
 **Link:** <https://keyur140.github.io/regional-opportunity-finder-kp26/>
 
-**Author:** KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID https://orcid.org/0009-0008-5261-043X
-**Affiliations:** 1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; 2) KP26 Research Lab, London, UK
+**Author:** KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID https://orcid.org/0009-0008-5261-043X  
+**Affiliations:** 1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; 2) KP26 Research Lab, London, UK  
 *Conducted independently; not an official Brunel University London project.*
 
 > **In easy words:** every 3 months the project checks if the public data has changed. Only when it has, a new set of

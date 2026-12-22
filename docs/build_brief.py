@@ -100,10 +100,10 @@ s += [Spacer(1, 30 * mm), p("Regional Opportunity Finder", T),
 
 # ---------------- 1 summary ----------------
 s += [p("1. The project on one page", H1),
-      p("<b>The question.</b> Every country, state and village asks: <i>what new business or industry can we grow here?</i> "
+      p("<b>The question.</b> Every country, state and district asks: <i>what new business or industry can we grow here?</i> "
         "Today the answer comes from expensive consultants or from one classic economics formula called relatedness."),
       p("<b>The tool.</b> It reads free public data on what every place exports and employs, finds what each place is "
-        "already good at, ranks the new products and industries it is most likely to succeed in next, and writes a plan "
+        "already good at, ranks the new products and industries it is most likely to become strong in next, and writes a plan "
         "for each: why it fits, the market size and growth, first steps, and how reliable the suggestion has been in the past. "
         "A web app lets anyone pick a place, see maps and charts, read the report, and ask questions in their own words."),
       p("<b>The rule that makes it trustworthy.</b> The AI never invents numbers. Exact code computes every number; a "

@@ -1,8 +1,8 @@
 # The benchmark, stated exactly
 
-**Author:** KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID https://orcid.org/0009-0008-5261-043X
-**Affiliations:** 1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; 2) KP26 Research Lab, London, UK
-*Conducted independently; not an official Brunel University London project.*
+**Author:** KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID https://orcid.org/0009-0008-5261-043X  
+**Affiliations:** 1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; 2) KP26 Research Lab, London, UK  
+*Conducted independently; not an official Brunel University London project.*  
 Licence of this document: CC BY 4.0. The binding text is the preregistration (`prereg/OSF_preregistration.md`); this page restates it and adds nothing.
 
 > **In easy words:** pretend a past year is "today". Each method ranks the things a place does not yet do well. Five years later we check which ones the place really became strong in. A method is better when the real winners sit higher in its ranking.
@@ -221,7 +221,7 @@ Each model was tested on one machine, so this table does not say which model or 
 ### 9.3 The sealed run in numbers
 
 <!-- sealed-run-facts:start -->
-*The sealed run is finished. Numbers as of 2026-12-22 04:12 UTC, made by `tools/make_run_facts.py` from the bookkeeping in branch `sealed-run-state`. They describe the execution only; no result of the study is read.*
+*The sealed run is finished. Numbers as of 2026-12-22 04:36 UTC, made by `tools/make_run_facts.py` from the bookkeeping in branch `sealed-run-state`. They describe the execution only; no result of the study is read.*
 
 | Fact | Value |
 |---|---|

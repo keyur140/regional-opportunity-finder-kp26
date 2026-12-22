@@ -1,8 +1,8 @@
 # REPRODUCE: how to check or rebuild every result, with no need to contact the author
 
-**KP26 Research Lab** · Regional Opportunity Finder
-**Author:** KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID https://orcid.org/0009-0008-5261-043X
-Affiliations: 1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; 2) KP26 Research Lab, London, UK. *Conducted independently; not an official Brunel University London project.*
+**KP26 Research Lab** · Regional Opportunity Finder  
+**Author:** KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID https://orcid.org/0009-0008-5261-043X  
+Affiliations: 1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; 2) KP26 Research Lab, London, UK. *Conducted independently; not an official Brunel University London project.*  
 Licence of this document: CC BY 4.0.
 
 Everything you need is inside this package. Nothing is hidden, nothing is random without a fixed seed, and every file has a SHA-256 fingerprint.
@@ -17,7 +17,7 @@ Everything you need is inside this package. Nothing is hidden, nothing is random
 | LLM seed (`config.yaml` → `llm.seed`) | 20261028 |
 | LLM temperature | 0 |
 | Python hash seed | `PYTHONHASHSEED=0` |
-| Code fingerprint (SHA-256, same method as `manifest.json` → `code_sha256.combined`) | `232348f2e6561066947a002a1456f83b443912cf4e9a4834b58ba4b144643fda` |
+| Code fingerprint (SHA-256, same method as `manifest.json` → `code_sha256.combined`) | `6107840943577ed5d387df7e915452a841cf45efd6ec93d330e7bd5b756e9f3d` |
 | `config_confirmatory.yaml` SHA-256 (the registered settings) | `001b69259768fde478e027acd31610b9616ebb5699283f30023863d29dcec960` |
 | `config.yaml` SHA-256 (the demo settings) | `4559e782c5e3e4f579699a798597858658868f48ed8de9a63acea37c71037727` |
 | `requirements.txt` SHA-256 | `7f2c1857a07f8a055c2b140954fb3a17f5cdf373b815a33cdb9ed9026c3a3de7` |
@@ -55,14 +55,14 @@ python -m pytest -q tests                             # all tests must pass
 
 Or with Docker: `docker build -t rof . && docker run -p 8501:8501 rof`.
 
-## Step 3. Re-run the demo (about 5 minutes, no downloads)
+## Step 3. Re-run the demo (8 to 12 minutes on a computer with 4 cores, no downloads)
 
 ```bash
 python -m rof run                                     # synthetic demo data, fixed seeds
 python -m rof verify                                  # re-checks every SHA-256 in the new run
 ```
 
-The demo results must match the saved run in `outputs/runs/` byte for byte (same seeds, same data, same code). Compare `forecast/opportunities.csv` and `backtest/leaderboard_by_year.csv` with `cmp` or `fc /b`. The new run also writes `COMPARISON_WITH_PREVIOUS_RUN.md`, which lists any score that moved.
+The lists and scores must match the saved run in `outputs/runs/` byte for byte (same seeds, same data): compare `forecast/opportunities.csv`, `forecast/strengths.csv`, `backtest/leaderboard_by_year.csv` and `backtest/comparisons.csv` with `cmp` or `fc /b`. In `backtest/predictions_primary_*.csv` the raw scores of the random forest (B2) can differ after the 15th decimal, because its trees are added up in parallel; no rank or score changes. The new run also writes `COMPARISON_WITH_PREVIOUS_RUN.md`, which lists any score that moved.
 
 ## Step 4. Check or re-run the registered study
 
