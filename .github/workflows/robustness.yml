@@ -7,9 +7,11 @@
 #                  Then it starts round 1 of the answers.
 #   stage answers  the two AI models. Each round shares the open tasks between at most 15 jobs (GitHub allows 20 per
 #                  account; the author keeps 5 free), each with one of the two registered models run by Ollama on CPU,
-#                  same versions and settings as in the registered test. Every 20 minutes a job adds its answers to the
-#                  branch, so little is lost when GitHub loses a machine. When a round ends and tasks are open, it starts
-#                  the next round. A file STOP in the branch ends this.
+#                  same versions and settings as in the registered test. All jobs of a round cut their share from the
+#                  same list (the commit of the branch when the round began), so no task is asked twice, and they all stop
+#                  at the same time, also when a job had to wait for a free machine. Every 20 minutes a job adds its
+#                  answers to the branch, so little is lost when GitHub loses a machine. When a round ends and tasks are
+#                  open, it starts the next round. A file STOP in the branch ends this.
 #
 # The report (docs/ROBUSTNESS.md) is made from the branch with tools/robustness.py report.
 name: robustness
@@ -127,6 +129,8 @@ jobs:
     outputs:
       matrix: ${{ steps.p.outputs.matrix }}
       left: ${{ steps.p.outputs.left }}
+      commit: ${{ steps.p.outputs.commit }}
+      until: ${{ steps.p.outputs.until }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -153,6 +157,8 @@ jobs:
           print("left=" + ("0" if p["stopped"] else str(p["left"])))
           print("matrix=" + json.dumps(p["matrix"]))
           PY
+          echo "commit=$(git -C state rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "until=$(( $(date +%s) + 340 * 60 ))" >> "$GITHUB_OUTPUT"
 
   answer:
     needs: plan
@@ -172,16 +178,26 @@ jobs:
       SHARE: ${{ matrix.share }}
       JOB_NAME: r${{ inputs.round }}-${{ matrix.short }}-${{ matrix.i }}
     steps:
-      - name: Job start time (the AI step stops in time for the closing steps)
-        run: echo "JOB_START=$(date +%s)" >> "$GITHUB_ENV"
+      - name: When to stop asking (the job may run 355 minutes; 20 stay for the closing steps)
+        env:
+          ROUND_END: ${{ needs.plan.outputs.until }}
+        run: |
+          now=$(date +%s); end=$(( now + 335 * 60 ))
+          if [ "$ROUND_END" -lt "$end" ]; then end=$ROUND_END; fi
+          echo "STOP_AT=$end" >> "$GITHUB_ENV"
+          if [ $(( end - now )) -lt 1800 ]; then echo "less than 30 minutes left in this round: nothing to do"; echo "LATE=1" >> "$GITHUB_ENV"; fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: ${{ env.LATE != '1' }}
         with:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: ${{ env.LATE != '1' }}
         with:
           python-version: "3.12"
       - run: pip install -q -r requirements.txt
+        if: ${{ env.LATE != '1' }}
       - name: Ollama and the model (pinned version and model id)
+        if: ${{ env.LATE != '1' }}
         run: |
           set -o pipefail
           lscpu | grep -E "Model name|^CPU\(s\)"
@@ -199,9 +215,16 @@ jobs:
           want=$([ "$SHORT" = qwen ] && echo 845dbda0ea48 || echo 46e0c10c039e)
           ollama --version | grep -q "$OLLAMA_VERSION" || { echo "Ollama version differs from the pinned one"; exit 1; }
           ollama list | grep -q "$want" || { echo "model id differs from the pinned one ($want)"; exit 1; }
-      - name: Tasks and answers so far
-        run: git clone -q --depth 1 --branch "$STATE_BRANCH" "https://github.com/${GITHUB_REPOSITORY}.git" state
+      - name: Tasks and answers when this round began (the same list for every job)
+        if: ${{ env.LATE != '1' }}
+        env:
+          COMMIT: ${{ needs.plan.outputs.commit }}
+        run: |
+          git init -q state
+          git -C state fetch -q --depth 1 "https://github.com/${GITHUB_REPOSITORY}.git" "$COMMIT"
+          git -C state checkout -q FETCH_HEAD
       - name: Answer this job's share (time budget)
+        if: ${{ env.LATE != '1' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -212,12 +235,12 @@ jobs:
           saver=$!
           # lower priority for the AI server, so that it never starves GitHub's own runner program
           for p in $(pgrep -f ollama || true); do sudo renice -n 10 -p "$p" > /dev/null 2>&1; echo 500 | sudo tee "/proc/$p/oom_score_adj" > /dev/null 2>&1; done
-          left=$(( (JOB_START + 335 * 60 - $(date +%s)) / 60 ))      # the job may run 355 min; 20 stay for the closing steps
+          left=$(( (STOP_AT - $(date +%s)) / 60 ))
           nice -n 10 python tools/robustness.py answer --state state --model "$MODEL" --share "$SHARE" --new new.jsonl --minutes "$left" | tee result.txt
           kill "$saver" 2>/dev/null
           tail -1 result.txt >> "$GITHUB_STEP_SUMMARY"
       - name: Keep the answers
-        if: ${{ always() }}
+        if: ${{ always() && env.LATE != '1' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: python tools/robustness.py save --new new.jsonl --name "$JOB_NAME" --repo "$GITHUB_REPOSITORY"
