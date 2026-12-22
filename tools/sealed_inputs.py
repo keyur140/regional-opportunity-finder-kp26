@@ -46,20 +46,23 @@ def expected() -> dict[str, str]:
     return out
 
 
-def check(folder: Path) -> None:
+def check(folder: Path, new_dgcis: bool = False) -> None:
+    """Stops when a file differs. With new_dgcis, changed DGCI&S files are only named: they feed lists that no test uses."""
     bad = []
     for name, h in expected().items():
         p = folder / name
         got = sha(p) if p.exists() else "missing"
         print(("ok   " if got == h else "DIFF ") + f"{got}  {name}", flush=True)
-        if got != h:
+        if got != h and not (new_dgcis and got != "missing" and name.startswith("dgcis")):
             bad.append(name)
+        elif got != h:
+            print("     DGCI&S has changed this file since December 2026; the lists for Indian state exports will differ", flush=True)
     if bad:
         raise SystemExit(f"STOP: {len(bad)} input file(s) differ from the registered fingerprints: {bad}")
-    print(f"all {len(expected())} input files match live/SEALED_INPUTS_SHA256.txt", flush=True)
+    print(f"{'every tested input file matches' if new_dgcis else f'all {len(expected())} input files match'} live/SEALED_INPUTS_SHA256.txt", flush=True)
 
 
-def fetch(folder: Path) -> None:
+def fetch(folder: Path, new_dgcis: bool = False) -> None:
     sys.path.insert(0, str(ROOT / "tools"))
     from fetch_data import fetch_dgcis, fetch_ilostat, fetch_shrug
 
@@ -77,11 +80,11 @@ def fetch(folder: Path) -> None:
         if name != z.name:
             (folder / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(RAW / name, folder / name)
-    check(folder)
+    check(folder, new_dgcis)
 
 
-def install(folder: Path) -> None:
-    check(folder)
+def install(folder: Path, new_dgcis: bool = False) -> None:
+    check(folder, new_dgcis)
     (RAW / "baci").mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(folder / "BACI_HS92_V202601.zip") as zf:
         for n in zf.namelist():
@@ -101,5 +104,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("action", choices=["fetch", "install", "check"])
     ap.add_argument("--dir", required=True)
+    ap.add_argument("--new-dgcis", action="store_true", help="go on when only DGCI&S files changed since the registered run")
     a = ap.parse_args()
-    {"fetch": fetch, "install": install, "check": check}[a.action](Path(a.dir).resolve())
+    {"fetch": fetch, "install": install, "check": check}[a.action](Path(a.dir).resolve(), a.new_dgcis)

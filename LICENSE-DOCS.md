@@ -16,5 +16,8 @@ the Indian rows and pictures in `docs/RESULTS.md`, `docs/RESULTS.pdf`, `docs/ROB
 `docs/BENCHMARK.md`, and the India lists in `live/`. The files on the branches `sealed-run-result` and `robustness-state` follow
 the same rule.
 
+**Indian state exports:** the forward-looking lists and state reports of group `exports_state` (branch `sealed-run-result`) are made
+from data of DGCI&S, Government of India, which keeps the copyright. Use them for non-commercial purposes only, with credit to DGCI&S.
+
 Source data keep their own licences (CEPII BACI, SHRUG, ILOSTAT, DGCI&S); see `docs/DATA_SOURCES.md` and `NOTICE.md`.
 The code has its own licence: see `LICENSE` and `COMMERCIAL.md`.

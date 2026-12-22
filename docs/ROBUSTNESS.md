@@ -32,7 +32,7 @@ The 4 answers that were "yes" in the registered test, in the checks (difference 
 
 In the other comparisons a known-answer check failed or too few places have a score, so they cannot be put side by side: 3 have no answer in the registered test nor in the check; 1 has an answer in the check only. All of them are in the tables below.
 
-> The two AI models are still answering their tasks for 18 of the comparisons of method C. Those cells say "AI answers still running"; this page is updated when they are done.
+> The two AI models are still answering their tasks for 18 of the comparisons of method C. Those cells say "AI answers still running"; this page is updated when they are done. The answers given here are final: the waiting ones cannot change them.
 
 ![Difference in score with its 95% range: registered test and robustness checks.](img/robustness.png)
 

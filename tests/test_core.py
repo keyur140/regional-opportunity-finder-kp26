@@ -1084,6 +1084,12 @@ def test_robustness_checks_change_one_setting_and_match_the_study_code(tmp_path,
     c = pd.read_csv(tmp_path / "res/comparisons.csv")
     assert set(c["check"]) == {"year_2012", "candidate_0.25", "horizon_3"} and set(c["group"]) == {"employment_country"}
 
+    # while AI answers are missing, the report names every answer that they could still change through Holm's correction
+    family = pd.DataFrame({"metric": "auc", "group": "employment_state", "hypothesis": "H1", "p_value": [0.01, 0.04, 0.5, np.nan, np.nan],
+                           "answer": ["not supported (no clear difference)"] * 3 + [Rep.WAITING] * 2})
+    assert len(Rep.can_still_change({"candidate_0.25": {"comp": family}})) == 1                  # 3 x 0.01 < 0.05, but 2 x 0.04 is not
+    assert Rep.can_still_change({"candidate_0.25": {"comp": family[1:]}}) == []
+
     with open(state / "work/registered/employment_state/per_place.csv", "a") as f:
         f.write("x\n")
     with pytest.raises(SystemExit):

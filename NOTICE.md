@@ -15,13 +15,14 @@ Affiliations: 1) MSc Artificial Intelligence student, Department of Computer Sci
 | Code, versions 0.1.0 to 0.3.0 | MIT, forever |
 | Documents, reports, figures, data outputs | CC BY 4.0 |
 | Tables and reports built from SHRUG (India) data | CC BY-NC-SA 4.0 |
+| Forward-looking lists and reports for Indian state exports (group `exports_state`, only on branch `sealed-run-result`) | made from DGCI&S data: non-commercial use with credit to DGCI&S only |
 
 ## Third-party data and software (not included; downloaded by the user)
 
 - **CEPII BACI** world trade data (Gaulier & Zignago 2010). Own licence and terms: see CEPII.
 - **SHRUG v2** (Development Data Lab; Asher, Lunt, Matsuura & Novosad 2021), Economic Census of India. CC BY-NC-SA 4.0.
 - **ILOSTAT** (International Labour Organization), employment by economic activity, indicator EMP_TEMP_SEX_EC2_NB_A. CC BY 4.0.
-- **DGCI&S** (Directorate General of Commercial Intelligence and Statistics, Kolkata), exports by state of origin. Terms of the portal: see DGCI&S. Used for forward lists only; this repository holds no table made from it.
+- **DGCI&S** (Directorate General of Commercial Intelligence and Statistics, Kolkata), exports by state of origin. DGCI&S keeps the copyright. Its [data policy](https://ftddp.dgciskol.gov.in/dgcis/resources/pdfs/Data_dissemination_policy.pdf) allows others to show only small parts, with credit and for non-commercial purposes; more needs its written permission. So the data table is not published here: download it from DGCI&S yourself (`python -m rof.data.dgcis download`). Used for forward lists only, never in a test.
 - **Open-weight language models**, run locally through Ollama: Qwen2.5 7B Instruct (Alibaba Cloud, Qwen licence) and Llama 3.1 8B (Meta, Llama 3.1 Community Licence). Each keeps its own licence.
 - **Python packages** listed in `requirements.txt`, each under its own open-source licence.
 

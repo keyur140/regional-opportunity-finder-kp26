@@ -4,7 +4,7 @@
 
 Every 3 months a GitHub workflow checks the public data. Only when the data changed, it downloads the data, runs the code, seals a new issue, writes the world report and rebuilds the live page.
 
-- Status: the study was registered on 14 December 2026. The one issue so far (2026-Q4) is a **practice** issue made before registration; it is never scored. Issues made from now on use the registered configuration and are counted.
+- Status: the study was registered on 14 December 2026. Issue 2026-Q4 is a **practice** issue made before that day; it is never scored. Every later issue uses the registered configuration and is counted. The ledger on the live page lists them all.
 - Schedule: 5 January, April, July and October.
 - A country issue made from data year Y is scored once, when the data contain year Y + 5.
 - When the method failed a known-answer check in one data group, the lists of that group carry a label. When the scoring code itself fails a check, no issue is made.

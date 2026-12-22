@@ -17,6 +17,9 @@
 #   stage final   the real run: the registered pipeline with every answer read from the merged file, the checks
 #                 (python -m rof verify), the results report. Kept as an artifact for the author to review and publish.
 #
+# The run finished on 19 December 2026. The stages inputs and final are closed since 22 December 2026, because their
+# archives are public and held the DGCI&S data (ISSUES.md, row 22). This file stays as the record of how the run was made.
+#
 # Round 1 (15 Dec 2026) ran in an earlier "round mode" (20 shard jobs per round, all had to end before the next); its
 # answers are in llm_cache.jsonl of the state branch and count like every other answer.
 name: sealed-run
@@ -129,6 +132,10 @@ jobs:
       contents: write
       actions: write
     steps:
+      - name: Closed
+        run: |
+          echo "::error::This run finished on 19 December 2026. This stage would put the DGCI&S data into a public archive again (ISSUES.md, row 22)."
+          exit 1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -390,6 +397,10 @@ jobs:
       contents: read
       actions: read
     steps:
+      - name: Closed
+        run: |
+          echo "::error::This run finished on 19 December 2026. This stage would put the DGCI&S data into a public archive again (ISSUES.md, row 22)."
+          exit 1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false

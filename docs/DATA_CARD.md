@@ -22,7 +22,7 @@ Public statistics only; no personal data; no human participants. Every number is
 - Trade data record where goods are exported from, which can differ from where they are made (re-exports).
 - State-level data cover fewer years and may change definitions over time.
 - India's Economic Census (via SHRUG) is taken every 7 to 8 years (1990, 1998, 2005, 2013), counts jobs in establishments (not exports), and its 1990 round covers fewer districts. For India, "the next few years" means "by the next census".
-- **Licence of India outputs:** tables and reports built from SHRUG data carry CC BY-NC-SA 4.0 (non-commercial, share-alike), not CC BY.
+- **Licence of India outputs:** tables and reports built from SHRUG data carry CC BY-NC-SA 4.0 (non-commercial, share-alike), not CC BY. Lists for Indian state exports are made from DGCI&S data: non-commercial use with credit only, and the data table itself may not be published.
 - Results are chances based on past patterns; shocks (pandemics, wars, policy) can break them.
 - Synthetic demo outputs are tagged "(synthetic)" and say nothing about real places.
 

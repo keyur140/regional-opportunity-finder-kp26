@@ -296,7 +296,7 @@ def main() -> int:
                 w(_md_table(_top3_table(o, pd.read_csv(sf) if sf.exists() else None, "State")))
                 w("")
         w(f"For India the lists are about **industries by number of workers**, not exports. They use the Economic Census of India (year {iy}) through SHRUG. "
-          "They look ahead to the next census, 7 to 8 years later. Districts and talukas (sub-districts) are in the CSV files of this issue and on the live page. The source has no village-level table. "
+          "They look ahead to the next census, 7 to 8 years later, so some of what they list may have happened already. Districts and talukas (sub-districts) are in the CSV files of this issue and on the live page. The source has no village-level table. "
           "The paid commercial licence does not cover the India files.")
         w("")
     w("## Limits (facts)")

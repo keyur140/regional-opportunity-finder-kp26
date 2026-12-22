@@ -256,6 +256,24 @@ def fill_pages(lines: list[str]) -> None:
             p.write_text(s[:s.index(a) + len(a)] + "\n" + "\n".join(lines) + "\n" + s[s.index(b):], encoding="utf-8")
 
 
+def can_still_change(done: dict) -> list[str]:
+    """Answers that the waiting AI answers could still change, through Holm's correction over the whole family of a check.
+
+    The waiting comparisons are counted with p = 1, the strictest case, so a supported answer stays supported. A comparison
+    without a clear difference is final when its corrected p-value stays at 0.05 or more even if every waiting one came first."""
+    L = []
+    for c, d in done.items():
+        x = d["comp"][d["comp"]["metric"] == "auc"]
+        known = x[x["answer"] != WAITING]
+        if c == "registered" or len(known) == len(x):
+            continue
+        p = known["p_value"].fillna(1.0)
+        for i, r in known[known["answer"] == "not supported (no clear difference)"].iterrows():
+            if p[i] * (p >= p[i]).sum() < 0.05:
+                L.append(f"{HEAD[c]}, {R.GROUP[r['group']]}, {r['hypothesis']}")
+    return L
+
+
 def picture(reg: pd.DataFrame, done: dict, out: Path) -> None:
     """One row of small pictures per data group, one column per hypothesis: the difference with its 95% range in each setting."""
     checks = [c for c in ("year_2012", "candidate_0.25", "horizon_3") if c in done]
@@ -359,7 +377,8 @@ def write(work: Path, answers: Path | None, out: Path, docs: Path, pdf: bool = T
               "All of them are in the tables below."]
     if waiting:
         L += ["", f"> The two AI models are still answering their tasks for {len(waiting)} of the comparisons of method C. Those cells say \"{WAITING}\"; "
-              "this page is updated when they are done."]
+              "this page is updated when they are done. " + (f"The answers given here are final, except: {'; '.join(open_)}." if (open_ := can_still_change(done)) else
+                                                            "The answers given here are final: the waiting ones cannot change them.")]
     L += ["", "![Difference in score with its 95% range: registered test and robustness checks.](img/robustness.png)", "",
           "*Difference in score with its 95% range: registered test and robustness checks.*", "", "## Answers side by side", "",
           "Each cell: the answer by the registered rule, the difference in score (AUC) and its 95% range. A \"yes\" needs a p-value below 0.05 after Holm's "

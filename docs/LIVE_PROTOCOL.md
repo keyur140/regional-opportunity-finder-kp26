@@ -10,11 +10,11 @@
 > forward-looking lists (an "issue") is made, sealed with SHA-256, written up as a world report and shown on the live page.
 > The study was registered on OSF on 14 December 2026 (https://doi.org/10.17605/OSF.IO/CSDQ5). The issue made before that day is a **practice** issue and is never counted or scored; issues made from now on use the registered configuration and are counted.
 
-## Status today (facts)
+## Status on 22 December 2026 (facts)
 
 | Item | Value |
 |---|---|
-| Counted issues | 0 so far (registered 14 December 2026; the first counted issue is made when a data source next changes) |
+| Counted issues | 0 (registered 14 December 2026; the first counted issue is made when a data source next changes). The ledger on the live page always shows the current list |
 | Practice issues | 1: `live/practice/2026-Q4/` |
 | Practice issue made from | exploratory run `20261102T171906Z_real_7bd75ae9`, software 0.3.0, method B (gradient boosting) |
 | Places in the practice issue | 226 countries, 35 Indian states, 628 districts, 5,881 talukas |
@@ -22,9 +22,11 @@
 | Data year, India | 2005 (Economic Census through SHRUG; the 2013 census was removed in that run to keep the registered test sealed) |
 | Smallest Indian unit | taluka (sub-district). The source has no village-level industry table. |
 | Live page link | <https://keyur140.github.io/regional-opportunity-finder-kp26/> (GitHub Pages, branch `gh-pages`) |
-| 3-month routine (`live-quarterly`) | tested once in full on GitHub on 2026-12-14 (run 49266166431, test mode, not published): downloaded BACI V202601 and SHRUG, ran the exploratory configuration in about 30 minutes, 2,712 run files re-checked by SHA-256, 43 of 43 known-answer checks passed, test issue sealed and world report written. The whole job took about 46 minutes. |
-| Not yet tested | the scheduled start (first date: 5 January 2027), the "publish" step that commits a new issue, and a counted issue (needs registration) |
-| Page build workflow (`live-site`) | ran on GitHub on 2026-12-14 and built the page into the gh-pages branch |
+| 3-month routine (`live-quarterly`), test 1 | 14 December 2026 on GitHub, nothing published (run 49266166431): exploratory configuration, 43 of 43 known-answer checks passed, 2,712 run files re-checked by SHA-256, test issue sealed, world report written; about 46 minutes |
+| 3-month routine (`live-quarterly`), test 2 | 22 December 2026 on GitHub, nothing published (run 50933334051): registered configuration, all four sources downloaded, 50 of 52 known-answer checks passed, test issue sealed with a label on the Indian states (rule 9), world report written; 1 hour 36 minutes. No AI model runs on that machine, so method B made the lists |
+| Publishing a counted issue | rehearsed on 22 December 2026 on a copy of the repository: issue, world report, file list and live page were built without an error. Not yet done on GitHub |
+| Not yet tested | the scheduled start (first date: 5 January 2027) |
+| Page build workflow (`live-site`) | runs on GitHub after every change of an issue, a result or the page, and writes the page into the gh-pages branch |
 
 ## The calendar
 

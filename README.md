@@ -82,7 +82,7 @@ Every country, state and village asks the same question: *what new business or i
 | CEPII BACI (HS92) | Exports by product (HS 4-digit) | 226 countries | 2000 to 2024 | Etalab 2.0 (open) | Tested (main year 2015) |
 | ILOSTAT (ILO) | Jobs by industry (ISIC Rev.4, 2-digit, 89 industries) | 35 countries with every year | 2008 to 2020 | CC BY 4.0 | Tested (main year 2015) |
 | Economic Census of India via SHRUG | Jobs in 90 industries | 35 states, 628 districts, 5,881 talukas | 1990, 1998, 2005, 2013 | CC BY-NC-SA 4.0 | Tested (main year 2005, answer 2013) |
-| DGCI&S (Government of India) | Exports by state of origin (HS 4-digit) | 36 states and union territories | financial years 2017-18 to 2025-26 | Government of India data | Forward lists only, never tested |
+| DGCI&S (Government of India) | Exports by state of origin (HS 4-digit) | 36 states and union territories | financial years 2017-18 to 2025-26 | © DGCI&S: only small parts, with credit, non-commercial | Forward lists only, never tested; the table is not published here |
 
 ![What the registered test checks: data years, main 'today' year and outcome years for each source.](docs/img/registered_test.png)
 
@@ -295,7 +295,7 @@ Every 3 months a workflow checks the public data sources. Only when the data cha
 
 | Fact | Value |
 |---|---|
-| Status | registered 14 December 2026; the one issue so far is a **practice** issue (never scored); issues from now on are counted |
+| Status | registered 14 December 2026. Issue 2026-Q4 was made before that day: it is a **practice** issue and is never scored. Every later issue is counted. The ledger on the live page lists them all |
 | Practice issue | [`live/practice/2026-Q4/`](live/practice/2026-Q4/), from the exploratory run |
 | Places | 226 countries, 35 Indian states, 628 districts, 5,881 talukas (no village data exists in the source) |
 | Data year | countries 2024; India 2005 census |

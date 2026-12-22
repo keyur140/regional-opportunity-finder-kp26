@@ -215,7 +215,7 @@ Every 3 months a GitHub workflow checks the data sources. If one changed, it dow
 
 **Can I use it for my country today?** Yes, as a short list to study. Read section 1.6 first.
 
-**Can I use it in a business?** The code is AGPL-3.0-only, or a paid commercial licence (`COMMERCIAL.md`). The India tables are non-commercial only.
+**Can I use it in a business?** The code is AGPL-3.0-only, or a paid commercial licence (`COMMERCIAL.md`). The India tables and lists are non-commercial only.
 
 **Why is my village not there?** The public source has no industry table below the taluka.
 

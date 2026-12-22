@@ -20,6 +20,7 @@ ORCID: https://orcid.org/0009-0008-5261-043X
 ## What it cannot cover
 
 - **Tables and reports made from SHRUG (Indian Economic Census) data.** The source data is CC BY-NC-SA 4.0 (non-commercial). The author cannot give rights the data owner did not give. For commercial use of Indian data, get your own licence from the data owner.
+- **Lists and reports for Indian state exports made from DGCI&S data.** DGCI&S (Government of India) keeps the copyright and must give written permission for commercial use.
 - Versions 0.1.0 to 0.3.0. Those are MIT and free for everyone, forever.
 - Any guarantee that recommendations will succeed. The tool ranks options; people decide.
 

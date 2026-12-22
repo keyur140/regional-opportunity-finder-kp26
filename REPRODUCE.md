@@ -17,7 +17,7 @@ Everything you need is inside this package. Nothing is hidden, nothing is random
 | LLM seed (`config.yaml` → `llm.seed`) | 20261028 |
 | LLM temperature | 0 |
 | Python hash seed | `PYTHONHASHSEED=0` |
-| Code fingerprint (SHA-256, same method as `manifest.json` → `code_sha256.combined`) | `88bba5b0f4e01e0446f178eff3e4f385876ccd65cb00dcd91ad38d8295797731` |
+| Code fingerprint (SHA-256, same method as `manifest.json` → `code_sha256.combined`) | `232348f2e6561066947a002a1456f83b443912cf4e9a4834b58ba4b144643fda` |
 | `config_confirmatory.yaml` SHA-256 (the registered settings) | `001b69259768fde478e027acd31610b9616ebb5699283f30023863d29dcec960` |
 | `config.yaml` SHA-256 (the demo settings) | `4559e782c5e3e4f579699a798597858658868f48ed8de9a63acea37c71037727` |
 | `requirements.txt` SHA-256 | `7f2c1857a07f8a055c2b140954fb3a17f5cdf373b815a33cdb9ed9026c3a3de7` |
@@ -72,7 +72,7 @@ There are three ways, from quick to long.
 
 ```bash
 git clone --depth 1 --branch sealed-run-result https://github.com/keyur140/regional-opportunity-finder-kp26.git sealed
-(cd sealed && sha256sum -c --quiet SHA256SUMS.txt)                                    # every file is unchanged
+(cd sealed && sha256sum -c --quiet --ignore-missing SHA256SUMS.txt)                   # silent when every file is unchanged
 python tools/recheck_results.py --run sealed/20261219T060431Z_real_7d8cc83b           # a second calculation of all 25 comparisons
 ```
 
@@ -85,6 +85,8 @@ ollama pull qwen2.5:7b-instruct && ollama pull llama3.1:8b
 ROF_LLM_CACHE=sealed/llm_cache.jsonl python -m rof run --config config_confirmatory.yaml
 python -m rof verify
 ```
+
+The first command stops when a source has changed a file since the registered run. DGCI&S may revise its numbers (on 22 December 2026 they were unchanged). They only feed the lists for Indian state exports, which no test uses: add `--new-dgcis` to both `sealed_inputs.py` commands to go on with the new ones.
 
 Ollama must be running. A few written plans for the forward-looking lists may be asked again (13 in the registered run), because rounding can differ between machines. They are not part of any test.
 
