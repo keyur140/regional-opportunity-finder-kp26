@@ -1,0 +1,50 @@
+2026-12-19 06:04:32,376 INFO Run 20261219T060431Z_real_7d8cc83b started
+2026-12-19 06:08:33,949 INFO Group employment_country: 35 places, 89 activities, years 2008-2020
+2026-12-19 06:08:37,012 INFO employment_country cutoff 2010 horizon 5: 983 candidates, ML trained=False, LLM=False
+2026-12-19 06:08:37,122 INFO employment_country cutoff 2011 horizon 5: 976 candidates, ML trained=False, LLM=False
+2026-12-19 06:08:37,260 INFO employment_country cutoff 2012 horizon 5: 985 candidates, ML trained=False, LLM=False
+2026-12-19 06:08:37,300 INFO employment_country cutoff 2013 horizon 5: 936 candidates, ML trained=False, LLM=False
+2026-12-19 06:08:37,337 INFO employment_country cutoff 2014 horizon 5: 891 candidates, ML trained=False, LLM=False
+2026-12-19 06:08:38,533 INFO employment_country cutoff 2015 horizon 5: 891 candidates, ML trained=True, LLM=True
+2026-12-19 06:08:41,714 INFO employment_country cutoff 2016 horizon 4: 908 candidates, ML trained=True, LLM=False
+2026-12-19 06:08:45,600 INFO employment_country cutoff 2017 horizon 3: 930 candidates, ML trained=True, LLM=False
+2026-12-19 06:08:47,080 INFO employment_country cutoff 2018 horizon 2: 927 candidates, ML trained=True, LLM=False
+2026-12-19 06:08:50,955 INFO employment_country cutoff 2019 horizon 1: 905 candidates, ML trained=True, LLM=False
+2026-12-19 06:08:56,190 INFO Group employment_district: 631 places, 90 activities, years 1990-2013
+2026-12-19 06:09:39,770 INFO employment_district cutoff 1990 horizon 8: 28635 candidates, ML trained=False, LLM=False
+2026-12-19 06:09:52,157 INFO employment_district cutoff 1998 horizon 7: 33981 candidates, ML trained=True, LLM=False
+2026-12-19 06:10:20,367 INFO employment_district cutoff 2005 horizon 8: 31191 candidates, ML trained=True, LLM=True
+2026-12-19 06:10:33,272 INFO Group employment_state: 35 places, 90 activities, years 1990-2013
+2026-12-19 06:10:36,686 INFO employment_state cutoff 1990 horizon 8: 1255 candidates, ML trained=False, LLM=False
+2026-12-19 06:10:38,292 INFO employment_state cutoff 1998 horizon 7: 1427 candidates, ML trained=True, LLM=False
+2026-12-19 06:10:42,553 INFO employment_state cutoff 2005 horizon 8: 1236 candidates, ML trained=True, LLM=True
+2026-12-19 06:10:54,040 INFO Group employment_taluka: 5913 places, 90 activities, years 1990-2013
+2026-12-19 06:17:38,362 INFO employment_taluka cutoff 1990 horizon 8: 313861 candidates, ML trained=False, LLM=False
+2026-12-19 06:20:00,464 INFO employment_taluka cutoff 1998 horizon 7: 381500 candidates, ML trained=True, LLM=False
+2026-12-19 06:24:27,464 INFO employment_taluka cutoff 2005 horizon 8: 362668 candidates, ML trained=True, LLM=True
+2026-12-19 06:26:22,185 INFO Group exports_country: 230 places, 1241 activities, years 2000-2024
+2026-12-19 06:26:55,410 INFO exports_country cutoff 2002 horizon 5: 227394 candidates, ML trained=False, LLM=False
+2026-12-19 06:26:56,906 INFO exports_country cutoff 2003 horizon 5: 226181 candidates, ML trained=False, LLM=False
+2026-12-19 06:26:58,403 INFO exports_country cutoff 2004 horizon 5: 225893 candidates, ML trained=False, LLM=False
+2026-12-19 06:26:59,890 INFO exports_country cutoff 2005 horizon 5: 225631 candidates, ML trained=False, LLM=False
+2026-12-19 06:27:01,395 INFO exports_country cutoff 2006 horizon 5: 226623 candidates, ML trained=False, LLM=False
+2026-12-19 06:27:54,920 INFO exports_country cutoff 2007 horizon 5: 225885 candidates, ML trained=True, LLM=False
+2026-12-19 06:30:03,792 INFO exports_country cutoff 2008 horizon 5: 224736 candidates, ML trained=True, LLM=False
+2026-12-19 06:32:17,037 INFO exports_country cutoff 2009 horizon 5: 224012 candidates, ML trained=True, LLM=False
+2026-12-19 06:34:40,277 INFO exports_country cutoff 2010 horizon 5: 224042 candidates, ML trained=True, LLM=False
+2026-12-19 06:37:08,699 INFO exports_country cutoff 2011 horizon 5: 227202 candidates, ML trained=True, LLM=False
+2026-12-19 06:39:37,779 INFO exports_country cutoff 2012 horizon 5: 229304 candidates, ML trained=True, LLM=False
+2026-12-19 06:42:09,695 INFO exports_country cutoff 2013 horizon 5: 230878 candidates, ML trained=True, LLM=False
+2026-12-19 06:44:36,492 INFO exports_country cutoff 2014 horizon 5: 229885 candidates, ML trained=True, LLM=False
+2026-12-19 06:47:08,504 INFO exports_country cutoff 2015 horizon 5: 230338 candidates, ML trained=True, LLM=True
+2026-12-19 06:49:46,381 INFO exports_country cutoff 2016 horizon 5: 231090 candidates, ML trained=True, LLM=False
+2026-12-19 06:52:19,345 INFO exports_country cutoff 2017 horizon 5: 230561 candidates, ML trained=True, LLM=False
+2026-12-19 06:54:50,704 INFO exports_country cutoff 2018 horizon 5: 229781 candidates, ML trained=True, LLM=False
+2026-12-19 06:57:21,082 INFO exports_country cutoff 2019 horizon 5: 228546 candidates, ML trained=True, LLM=False
+2026-12-19 06:59:55,729 INFO exports_country cutoff 2020 horizon 4: 226195 candidates, ML trained=True, LLM=False
+2026-12-19 07:02:26,207 INFO exports_country cutoff 2021 horizon 3: 226514 candidates, ML trained=True, LLM=False
+2026-12-19 07:04:56,843 INFO exports_country cutoff 2022 horizon 2: 226573 candidates, ML trained=True, LLM=False
+2026-12-19 07:07:29,912 INFO exports_country cutoff 2023 horizon 1: 226460 candidates, ML trained=True, LLM=False
+2026-12-19 07:07:57,731 INFO Group exports_state: 36 places, 1236 activities, years 2017-2025
+2026-12-19 07:32:14,327 INFO Run 20261219T060431Z_real_7d8cc83b finished. Reports: /home/runner/work/regional-opportunity-finder-kp26/regional-opportunity-finder-kp26/outputs/runs/20261219T060431Z_real_7d8cc83b/reports/world.html
+2026-12-19 07:32:14,581 INFO Run history updated (2 things worth looking at). See COMPARISON_WITH_PREVIOUS_RUN.md

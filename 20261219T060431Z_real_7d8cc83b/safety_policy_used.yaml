@@ -1,0 +1,85 @@
+# Regional Opportunity Finder (Study 1) — KP26 Research Lab
+# Author: KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent)
+# ORCID: https://orcid.org/0009-0008-5261-043X
+# Affiliations: (1) MSc Artificial Intelligence student, Department of Computer Science,
+#               Brunel University London, UK; (2) KP26 Research Lab, London, UK
+# Note: Conducted independently; not an official Brunel University London project.
+# License: CC BY 4.0. See LICENSE.
+#
+# SAFETY POLICY: what the tool may recommend, and what must carry a warning.
+# Plain rule: hold back only what a public growth tool must never promote, show everything else at its
+# true rank with a warning when it carries risk, and never hide anything from the science.
+#
+#   Level 1 = not recommended. Never shown as an opportunity, but written to the exclusions log
+#             (code, place, score, rank it would have had), so the omission is visible.
+#   Level 2 = shown at its true rank with a warning label and its source.
+#   Level 3 = everything else, shown normally.
+#
+# The history test and every preregistered statistic use ALL products and industries, including
+# levels 1 and 2. This policy only changes what is shown to people as a recommendation.
+#
+# Codes match the START of activity_id (for example "HS93" matches HS9301 ... HS9307).
+# This file is fingerprinted (SHA-256) in every run manifest and copied into every run folder.
+# Fix it BEFORE the real-data run and the OSF registration; record any later change in the
+# deviations table.
+
+version: "0.3.0"
+status: "CONFIRMED by the author on 14 December 2026 for the OSF registration (keep the lists, name every source honestly)"
+
+level1:
+  - id: L1-ARMS
+    label: "Arms and ammunition"
+    codes: [HS93]
+    reason: "Weapons; a public growth tool must never promote them."
+    source: "Harmonized System (WCO), chapter 93: arms and ammunition; parts and accessories thereof"
+  - id: L1-MILITARY-VEHICLES
+    label: "Tanks and other armoured fighting vehicles"
+    codes: [HS8710]
+    reason: "Weapons systems."
+    source: "Harmonized System (WCO), heading 87.10"
+  - id: L1-EXPLOSIVES
+    label: "Explosives, propellant powders, detonators and fuses"
+    codes: [HS3601, HS3602, HS3603]
+    reason: "Explosive materials and initiating devices."
+    source: "Harmonized System (WCO), headings 36.01 to 36.03"
+
+level2:
+  - id: L2-NUCLEAR
+    label: "Radioactive materials and isotopes"
+    codes: [HS2844, HS2845]
+    warning: "Controlled nuclear or radioactive material. Strict safety rules and export licences apply."
+    source: "Harmonized System (WCO), headings 28.44 and 28.45; nuclear export controls (Nuclear Suppliers Group guidelines)"
+  - id: L2-HAZARDOUS-CHEMICALS
+    label: "Hazardous chemicals and pesticides"
+    codes: [HS3808, HS2852, HS2805, HS2524]
+    warning: "Hazardous to health and the environment. Some forms are banned or restricted by international conventions."
+    source: "Harmonized System (WCO); Rotterdam Convention (hazardous pesticides, asbestos); Minamata Convention (mercury)"
+  - id: L2-TOBACCO
+    label: "Tobacco and tobacco products"
+    codes: [HS24]
+    warning: "Serious harm to public health."
+    source: "Harmonized System (WCO), chapter 24; WHO Framework Convention on Tobacco Control"
+  - id: L2-POLLUTION-HEAVY
+    label: "Pollution-heavy and high-emission activities"
+    codes: [HS2701, HS2702, HS2704, HS2709, HS2710, HS2523, NIC19, NIC23, NIC24, ISICC19, ISICC23, ISICC24]
+    warning: "Pollution-heavy or high-emission activity. Check environmental impact and climate commitments before acting."
+    source: "The author's own list (not a published classification): coal, coke, crude oil, refined petroleum and cement products (HS), and the same industries as industry divisions 19, 23 and 24 (coke and refined petroleum, non-metallic mineral products, basic metals) in NIC and ISIC Rev.4"
+  # A row for goods with a known risk of child or forced labour was planned but had no codes and no published source;
+  # it was removed by the author on 14 December 2026 rather than kept empty.
+    # Rules can be limited to some places, for example:  places: [XXX, YYY]
+
+# Demo rules: used ONLY with synthetic demo data, so the tests and the demo exercise every path.
+# They are made-up codes and say nothing about real goods.
+demo_rules:
+  level1:
+    - id: DEMO-L1
+      label: "Demo held-back activity (synthetic)"
+      codes: [P007, I005]
+      reason: "Synthetic test of the level 1 path."
+      source: "Demo only"
+  level2:
+    - id: DEMO-L2
+      label: "Demo warned activity (synthetic)"
+      codes: [P010, P011, I008]
+      warning: "Demo warning label (synthetic test of the level 2 path)."
+      source: "Demo only"

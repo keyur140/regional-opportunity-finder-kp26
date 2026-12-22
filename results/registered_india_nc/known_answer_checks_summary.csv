@@ -1,0 +1,7 @@
+gate,checks,passed
+G1 metric code,4,4
+G2 number checker,3,3
+G6 AI known answer,16,16
+G3 planted signal,10,8
+G4 shuffled answers,10,10
+G5 flat scores,35,35

@@ -1,0 +1,17 @@
+ok   43259580059fa83e17fcdb6866e7b7f39aaf0dd50277cfe494a1ed05a4844faf  BACI_HS92_V202601.zip
+ok   b0da83edb62589a2cd427c09e33fb5631d435d5657991f9ded59852693af2595  india_shrug_employment.csv
+ok   06c533ed7eebe2bf59b9c54b668c65d11c8495cfc050063091caf8f9eaa2154b  ilostat/EMP_TEMP_SEX_EC2_NB_A.csv.gz
+ok   0450c1a31365ba906aac8b8ae46fbec85de58b7a3660890a2380ac411da92c63  ilostat/classif1_names.csv
+ok   cde917e10bc53aa5a1ed9dcf4f666f9d53797cac14a4857c7302fb31a3c92796  ilostat_country_employment.csv
+ok   1726e21fa4b760a8583782650bdb92eead9f88bf4c39a6e7fc69ffb955b6201e  dgcis/FY2017.json
+ok   a3adcb6b84f15ad7146fa9cb3bd84b41d9977df17d80bbf6330ebbf96a48a6ae  dgcis/FY2018.json
+ok   a2ee4d54df39414ec2bee36a131bad678954182301fe4abefb7ebd11208053ba  dgcis/FY2019.json
+ok   e68c541a3a110f8b75c2246871cf5bdfd9d96d5453b5871ee68c2c85250d0305  dgcis/FY2020.json
+ok   70b7d1375179efdd7d31e53cbb7c4afcf65478d02ff76c7e09c5ca750f5951bc  dgcis/FY2021.json
+ok   2370e9274ec9dbf0de1ea01e32d03d75e0bfecd420d00dcd3cc875e4b4beae21  dgcis/FY2022.json
+ok   806df267e56470828569ba5ac75268a75f8f7282051a22d209f611eae0d93260  dgcis/FY2023.json
+ok   a526a135525cd7e5a7f2fea3f51d83475fc3f5b32b46434b67c51d794cd2c7c9  dgcis/FY2024.json
+ok   1f6b559550e0a95fee3f176612e8772893b025954f8978bbb1934676d1075e8d  dgcis/FY2025.json
+ok   ec1194309da517be0bbf9a5729c43942d4095dca439bd2caf41a9d8208b9cb5e  dgcis_state_exports.csv
+all 15 input files match live/SEALED_INPUTS_SHA256.txt
+installed into /home/runner/work/regional-opportunity-finder-kp26/regional-opportunity-finder-kp26/data/raw

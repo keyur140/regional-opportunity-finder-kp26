@@ -1,0 +1,635 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Continent report: Europe</title><style>body{font-family:Georgia,'Times New Roman',serif;max-width:900px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#1d1d1d}
+h1,h2,h3{font-family:Helvetica,Arial,sans-serif;color:#1f3a5f}table{border-collapse:collapse;width:100%;font-size:.9rem;margin:.6rem 0}
+th,td{border:1px solid #c9d1dc;padding:4px 6px;text-align:left;vertical-align:top}th{background:#e8eef6}
+.demo{background:#fff3cd;border:1px solid #e0b100;padding:.6rem 1rem;font-weight:bold}img{max-width:100%}
+code{font-size:.8rem;word-break:break-all}</style></head><body><h1>Continent report: Europe</h1>
+<p><strong>KP26 Research Lab</strong> · Regional Opportunity Finder<br />
+<strong>Author:</strong> KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent)<br />
+<strong>ORCID:</strong> https://orcid.org/0009-0008-5261-043X<br />
+<strong>Affiliations:</strong> 1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; 2) KP26 Research Lab, London, UK<br />
+<em>Conducted independently; not an official Brunel University London project.</em><br />
+<em>KP26 Research Lab is the author's personal research name. It is not a registered company.</em><br />
+<em>Use of AI assistance: An AI assistant (Claude, by Anthropic) was used to help draft text, write and test code, and prepare documents. The research idea, the study design and every key decision were made by the author, who reviewed all outputs and takes full responsibility for the work.</em></p>
+<p>Run: <code>20261219T060431Z_real_7d8cc83b</code> · Software version 0.5.0 · Written 2026-12-19</p>
+<h2>The question this report answers</h2>
+<p>Which countries in Europe are most developed in what they make, and which new products and industries could each one grow next?</p>
+<h2>Industries (by jobs)</h2>
+<h3>Places ranked by economic complexity</h3>
+<table>
+<thead>
+<tr>
+<th>place</th>
+<th>eci</th>
+<th>diversity</th>
+<th>total</th>
+<th>top opportunity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Netherlands</td>
+<td>1.57</td>
+<td>24</td>
+<td>8,985,411 employees</td>
+<td>Manufacture of basic metals (⚠ warning)</td>
+</tr>
+<tr>
+<td>Denmark</td>
+<td>1.43</td>
+<td>35</td>
+<td>2,852,650 employees</td>
+<td>Activities auxiliary to financial service and insurance activities</td>
+</tr>
+<tr>
+<td>Luxembourg</td>
+<td>1.38</td>
+<td>26</td>
+<td>293,347 employees</td>
+<td>Manufacture of other non-metallic mineral products (⚠ warning)</td>
+</tr>
+<tr>
+<td>Belgium</td>
+<td>1.20</td>
+<td>38</td>
+<td>4,807,636 employees</td>
+<td>Gambling and betting activities</td>
+</tr>
+<tr>
+<td>Iceland</td>
+<td>1.12</td>
+<td>37</td>
+<td>194,061 employees</td>
+<td>Activities auxiliary to financial service and insurance activities</td>
+</tr>
+<tr>
+<td>Ireland</td>
+<td>1.08</td>
+<td>35</td>
+<td>2,299,971 employees</td>
+<td>Repair and installation of machinery and equipment</td>
+</tr>
+<tr>
+<td>France</td>
+<td>1.08</td>
+<td>37</td>
+<td>26,999,465 employees</td>
+<td>Manufacture of furniture</td>
+</tr>
+<tr>
+<td>Norway</td>
+<td>1.07</td>
+<td>34</td>
+<td>2,705,091 employees</td>
+<td>Printing and reproduction of recorded media</td>
+</tr>
+<tr>
+<td>Sweden</td>
+<td>1.04</td>
+<td>34</td>
+<td>5,064,565 employees</td>
+<td>Manufacture of beverages</td>
+</tr>
+<tr>
+<td>Malta</td>
+<td>0.86</td>
+<td>40</td>
+<td>262,658 employees</td>
+<td>Office administrative, office support and other business support activities</td>
+</tr>
+<tr>
+<td>Finland</td>
+<td>0.83</td>
+<td>36</td>
+<td>2,525,922 employees</td>
+<td>Manufacture of leather and related products</td>
+</tr>
+<tr>
+<td>Germany</td>
+<td>0.75</td>
+<td>40</td>
+<td>41,500,254 employees</td>
+<td>Employment activities</td>
+</tr>
+<tr>
+<td>Spain</td>
+<td>0.18</td>
+<td>34</td>
+<td>19,203,225 employees</td>
+<td>Other manufacturing</td>
+</tr>
+<tr>
+<td>Greece</td>
+<td>-0.06</td>
+<td>31</td>
+<td>3,578,316 employees</td>
+<td>Repair and installation of machinery and equipment</td>
+</tr>
+<tr>
+<td>Italy</td>
+<td>-0.10</td>
+<td>42</td>
+<td>22,617,412 employees</td>
+<td>Manufacture of tobacco products</td>
+</tr>
+<tr>
+<td>Slovenia</td>
+<td>-0.12</td>
+<td>42</td>
+<td>979,372 employees</td>
+<td>Construction of buildings</td>
+</tr>
+<tr>
+<td>Croatia</td>
+<td>-0.22</td>
+<td>43</td>
+<td>1,666,853 employees</td>
+<td>Motion picture, video and television programme production, sound recording and music publishing activities</td>
+</tr>
+<tr>
+<td>Hungary</td>
+<td>-0.29</td>
+<td>41</td>
+<td>4,477,420 employees</td>
+<td>Travel agency, tour operator, reservation service and related activities</td>
+</tr>
+<tr>
+<td>Czechia</td>
+<td>-0.31</td>
+<td>49</td>
+<td>5,236,010 employees</td>
+<td>Air transport</td>
+</tr>
+<tr>
+<td>Estonia</td>
+<td>-0.34</td>
+<td>46</td>
+<td>649,180 employees</td>
+<td>Insurance, reinsurance and pension funding, except compulsory social security</td>
+</tr>
+<tr>
+<td>Lithuania</td>
+<td>-0.42</td>
+<td>41</td>
+<td>1,363,889 employees</td>
+<td>Activities auxiliary to financial service and insurance activities</td>
+</tr>
+<tr>
+<td>Latvia</td>
+<td>-0.46</td>
+<td>37</td>
+<td>899,453 employees</td>
+<td>Manufacture of electrical equipment</td>
+</tr>
+<tr>
+<td>Portugal</td>
+<td>-0.77</td>
+<td>38</td>
+<td>4,795,477 employees</td>
+<td>Other manufacturing</td>
+</tr>
+<tr>
+<td>Poland</td>
+<td>-0.81</td>
+<td>44</td>
+<td>16,942,077 employees</td>
+<td>Rental and leasing activities</td>
+</tr>
+<tr>
+<td>Slovakia</td>
+<td>-1.09</td>
+<td>13</td>
+<td>4,395,480 employees</td>
+<td>Publishing activities</td>
+</tr>
+<tr>
+<td>Bulgaria</td>
+<td>-1.20</td>
+<td>36</td>
+<td>3,118,516 employees</td>
+<td>Activities of membership organizations</td>
+</tr>
+<tr>
+<td>Romania</td>
+<td>-1.24</td>
+<td>32</td>
+<td>8,524,470 employees</td>
+<td>Sports activities and amusement and recreation activities</td>
+</tr>
+</tbody>
+</table>
+<h3>Opportunities that appear for many places here</h3>
+<p>These could suit shared regional programmes (training, transport, trade deals):</p>
+<table>
+<thead>
+<tr>
+<th>activity</th>
+<th>number of places with it in their top 10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X - Not elsewhere classified</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Gambling and betting activities</td>
+<td>11</td>
+</tr>
+<tr>
+<td>Activities auxiliary to financial service and insurance activities</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Activities of extraterritorial organizations and bodies</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Air transport</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Other manufacturing</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Employment activities</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Office administrative, office support and other business support activities</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Manufacture of motor vehicles, trailers and semi-trailers</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Mining support service activities</td>
+<td>7</td>
+</tr>
+</tbody>
+</table>
+<h2>Export products</h2>
+<h3>Places ranked by economic complexity</h3>
+<table>
+<thead>
+<tr>
+<th>place</th>
+<th>eci</th>
+<th>diversity</th>
+<th>total</th>
+<th>top opportunity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Switzerland</td>
+<td>2.03</td>
+<td>191</td>
+<td>USD 399.27 billion</td>
+<td>Boilers</td>
+</tr>
+<tr>
+<td>Germany</td>
+<td>1.78</td>
+<td>551</td>
+<td>USD 1.51 trillion</td>
+<td>Base metals, silver or gold, clad with platinum</td>
+</tr>
+<tr>
+<td>Czechia</td>
+<td>1.63</td>
+<td>366</td>
+<td>USD 223.99 billion</td>
+<td>Iron or non-alloy steel</td>
+</tr>
+<tr>
+<td>Austria</td>
+<td>1.60</td>
+<td>416</td>
+<td>USD 193.74 billion</td>
+<td>Railway or tramway coaches</td>
+</tr>
+<tr>
+<td>Slovenia</td>
+<td>1.58</td>
+<td>276</td>
+<td>USD 66.26 billion</td>
+<td>Antimony</td>
+</tr>
+<tr>
+<td>Sweden</td>
+<td>1.53</td>
+<td>321</td>
+<td>USD 183.44 billion</td>
+<td>Tapestries</td>
+</tr>
+<tr>
+<td>United Kingdom</td>
+<td>1.48</td>
+<td>365</td>
+<td>USD 403.61 billion</td>
+<td>Photographic laboratory apparatus and equipment</td>
+</tr>
+<tr>
+<td>Hungary</td>
+<td>1.37</td>
+<td>279</td>
+<td>USD 151.83 billion</td>
+<td>Photo-copying apparatus</td>
+</tr>
+<tr>
+<td>San Marino</td>
+<td>1.33</td>
+<td>155</td>
+<td>USD 233.57 million</td>
+<td>Tools, hand</td>
+</tr>
+<tr>
+<td>France</td>
+<td>1.30</td>
+<td>472</td>
+<td>USD 628.52 billion</td>
+<td>Wood pulp</td>
+</tr>
+<tr>
+<td>Italy</td>
+<td>1.28</td>
+<td>544</td>
+<td>USD 632.56 billion</td>
+<td>Cereals</td>
+</tr>
+<tr>
+<td>Slovakia</td>
+<td>1.28</td>
+<td>246</td>
+<td>USD 107.86 billion</td>
+<td>Wood pulp</td>
+</tr>
+<tr>
+<td>Finland</td>
+<td>1.28</td>
+<td>254</td>
+<td>USD 79.24 billion</td>
+<td>Machinery and apparatus</td>
+</tr>
+<tr>
+<td>Luxembourg</td>
+<td>1.24</td>
+<td>250</td>
+<td>USD 16.83 billion</td>
+<td>Hand sieves and hand riddles</td>
+</tr>
+<tr>
+<td>Ireland</td>
+<td>1.17</td>
+<td>96</td>
+<td>USD 259.80 billion</td>
+<td>Globes</td>
+</tr>
+<tr>
+<td>Romania</td>
+<td>1.16</td>
+<td>296</td>
+<td>USD 102.10 billion</td>
+<td>Yarn</td>
+</tr>
+<tr>
+<td>Denmark</td>
+<td>1.09</td>
+<td>348</td>
+<td>USD 114.48 billion</td>
+<td>Hooks, eyes and eyelets</td>
+</tr>
+<tr>
+<td>Poland</td>
+<td>1.07</td>
+<td>450</td>
+<td>USD 336.87 billion</td>
+<td>Generators</td>
+</tr>
+<tr>
+<td>Belgium</td>
+<td>1.04</td>
+<td>381</td>
+<td>USD 387.45 billion</td>
+<td>Rafts</td>
+</tr>
+<tr>
+<td>Andorra</td>
+<td>1.02</td>
+<td>110</td>
+<td>USD 110.35 million</td>
+<td>Food preparations</td>
+</tr>
+<tr>
+<td>Netherlands</td>
+<td>1.00</td>
+<td>422</td>
+<td>USD 551.31 billion</td>
+<td>Nuclear reactors</td>
+</tr>
+<tr>
+<td>Estonia</td>
+<td>0.90</td>
+<td>334</td>
+<td>USD 19.66 billion</td>
+<td>Gliders and hang gliders</td>
+</tr>
+<tr>
+<td>Lithuania</td>
+<td>0.85</td>
+<td>335</td>
+<td>USD 37.20 billion</td>
+<td>Lead</td>
+</tr>
+<tr>
+<td>Croatia</td>
+<td>0.83</td>
+<td>347</td>
+<td>USD 22.63 billion</td>
+<td>Clocks</td>
+</tr>
+<tr>
+<td>Spain</td>
+<td>0.79</td>
+<td>534</td>
+<td>USD 394.73 billion</td>
+<td>Railway or tramway goods vans and wagons</td>
+</tr>
+<tr>
+<td>Belarus</td>
+<td>0.73</td>
+<td>208</td>
+<td>USD 6.42 billion</td>
+<td>Tubing</td>
+</tr>
+<tr>
+<td>Serbia</td>
+<td>0.71</td>
+<td>290</td>
+<td>USD 34.71 billion</td>
+<td>Chlorates</td>
+</tr>
+<tr>
+<td>Portugal</td>
+<td>0.70</td>
+<td>427</td>
+<td>USD 84.80 billion</td>
+<td>Textile wall coverings of fabrics impregnated, coated, covered or laminated</td>
+</tr>
+<tr>
+<td>Bulgaria</td>
+<td>0.67</td>
+<td>347</td>
+<td>USD 50.94 billion</td>
+<td>Chemical products</td>
+</tr>
+<tr>
+<td>Bosnia Herzegovina</td>
+<td>0.66</td>
+<td>246</td>
+<td>USD 9.35 billion</td>
+<td>Antimony ores and concentrates</td>
+</tr>
+<tr>
+<td>Malta</td>
+<td>0.66</td>
+<td>92</td>
+<td>USD 7.49 billion</td>
+<td>Fuels</td>
+</tr>
+<tr>
+<td>Latvia</td>
+<td>0.65</td>
+<td>309</td>
+<td>USD 18.37 billion</td>
+<td>Presses, crushers and similar machinery</td>
+</tr>
+<tr>
+<td>Iceland</td>
+<td>0.47</td>
+<td>82</td>
+<td>USD 7.50 billion</td>
+<td>Machinery and apparatus</td>
+</tr>
+<tr>
+<td>Gibraltar</td>
+<td>0.47</td>
+<td>39</td>
+<td>USD 158.34 million</td>
+<td>Railway or tramway goods vans and wagons</td>
+</tr>
+<tr>
+<td>North Macedonia</td>
+<td>0.39</td>
+<td>165</td>
+<td>USD 9.50 billion</td>
+<td>Ceramic building bricks</td>
+</tr>
+<tr>
+<td>Ukraine</td>
+<td>0.33</td>
+<td>213</td>
+<td>USD 46.39 billion</td>
+<td>Aircraft launching gear, deck-arrestor or similar gear and parts thereof</td>
+</tr>
+<tr>
+<td>Greece</td>
+<td>0.31</td>
+<td>270</td>
+<td>USD 51.36 billion</td>
+<td>Pearls</td>
+</tr>
+<tr>
+<td>Norway</td>
+<td>0.16</td>
+<td>98</td>
+<td>USD 171.46 billion</td>
+<td>Meat and edible meat offal</td>
+</tr>
+<tr>
+<td>Montenegro</td>
+<td>0.13</td>
+<td>90</td>
+<td>USD 1.18 billion</td>
+<td>Vegetable oils</td>
+</tr>
+<tr>
+<td>Rep. of Moldova</td>
+<td>0.00</td>
+<td>161</td>
+<td>USD 4.30 billion</td>
+<td>Cocoa</td>
+</tr>
+<tr>
+<td>Albania</td>
+<td>-0.07</td>
+<td>199</td>
+<td>USD 3.79 billion</td>
+<td>Flour and meal</td>
+</tr>
+<tr>
+<td>Russian Federation</td>
+<td>-0.41</td>
+<td>129</td>
+<td>USD 376.75 billion</td>
+<td>Handkerchiefs</td>
+</tr>
+</tbody>
+</table>
+<h3>Opportunities that appear for many places here</h3>
+<p>These could suit shared regional programmes (training, transport, trade deals):</p>
+<table>
+<thead>
+<tr>
+<th>activity</th>
+<th>number of places with it in their top 10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cocoa</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Yarn</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Clocks</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Aluminium</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Animal products</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Boilers</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Machinery and apparatus</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Fabrics, woven</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Vegetables</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Gliders and hang gliders</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<h2>How to cite</h2>
+<p>PATEL, KEYUR SHAILESHKUMAR (2026). <em>Regional Opportunity Finder: checked-number AI for finding new industries in countries and Indian states</em> (Version 0.5.0) [Software]. KP26 Research Lab. ORCID: https://orcid.org/0009-0008-5261-043X</p>
+<p>Licence: text and tables CC BY 4.0; code AGPL-3.0-only or commercial licence (COMMERCIAL.md). KP26 Research Lab. Tables and reports on Indian states, districts and talukas use SHRUG data (Development Data Lab, Economic Census of India), licence CC BY-NC-SA 4.0.</p></body></html>
