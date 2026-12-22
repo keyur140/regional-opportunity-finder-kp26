@@ -1,4 +1,14 @@
-# Sealed run on GitHub: progress
+# Every answer of the two AI models (registered run, Study 1)
+
+**Author:** KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID https://orcid.org/0009-0008-5261-043X  
+Affiliations: 1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; 2) KP26 Research Lab, London, UK  
+*Conducted independently; not an official Brunel University London project.*
+
+**The run is finished (19 December 2026).** The results are on branch `main`: [docs/RESULTS.md](https://github.com/keyur140/regional-opportunity-finder-kp26/blob/main/docs/RESULTS.md). The files of the run are on branch [`sealed-run-result`](https://github.com/keyur140/regional-opportunity-finder-kp26/tree/sealed-run-result). This branch keeps the bookkeeping: which machine job gave which answer, and when. How to use the saved answers: [REPRODUCE.md](https://github.com/keyur140/regional-opportunity-finder-kp26/blob/main/REPRODUCE.md), step 4.
+
+Licence: the answers mix countries with Indian states, districts and talukas (Economic Census through SHRUG), so they are CC BY-NC-SA 4.0. Answers about Indian state exports use data of DGCI&S, Kolkata, which keeps the copyright: non-commercial use with credit only.
+
+## The bookkeeping page as the workflow left it
 
 Plan: https://doi.org/10.17605/OSF.IO/CSDQ5 · workflow `.github/workflows/sealed-run.yml` · bookkeeping `tools/sealed_state.py`.
 Answers: `llm_cache.jsonl` (round 1) and `answers/` (one file per lane job; one answer per AI task, sorted by key). The final run reads all of them.
