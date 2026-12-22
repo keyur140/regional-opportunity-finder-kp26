@@ -41,7 +41,8 @@ Which configuration runs: the file `live/REGISTERED.json` (added on 14 December 
 
 A test without publishing: Actions, `live-quarterly`, "Run workflow", tick "force", leave "publish" off. The issue is then named `<quarter>-test-<number>`, is not committed, and can be downloaded from the run page for 90 days.
 
-How often the sources change: BACI is updated about once a year. The Economic Census has no round after 2013 in SHRUG.
+How often the sources change: BACI comes out about once a year, in January or February (versions 201901 to 202601). So the first counted issue is expected
+at the check of 5 April 2027, or on 15 January if a new version is out by then. The Economic Census has no round after 2013 in SHRUG.
 So about one new country issue per year is expected, and India lists stay the same until a new census table is published.
 
 ## Making an issue by hand (the same steps the workflow runs)
@@ -88,4 +89,4 @@ python tools/build_site.py --issue-dir live/issues/2027-Q1 --out site    # optio
 | Track record | Registration (DOI), the answers of the registered test (done on 19 December 2026), history test scores by year, and how many counted issues have been scored. Misses are shown like hits. |
 | Ledger | One row per sealed issue: practice or counted, data year, number of places, status, SHA-256 seal. |
 
-The words in Easy view are a fixed scale applied to the same numbers; they do not change any score or rank. The page is built by `tools/build_site.py`, which writes `data/ledger.json` and `data/track.json` from `live/`, `live/REGISTERED.json` and `results/`. Scores of counted issues are read from `live/scores/<issue>.json` when they exist (first one is due five years after the first counted issue).
+The words in Easy view are a fixed scale applied to the same numbers; they do not change any score or rank. The page is built by `tools/build_site.py`, which writes `data/ledger.json` and `data/track.json` from `live/`, `live/REGISTERED.json` and `results/`. Scores of counted issues are read from `live/scores/<issue>.json` when they exist (the first one is due about five years after the first counted issue).

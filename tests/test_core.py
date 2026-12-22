@@ -1303,6 +1303,8 @@ def test_osf_results_deposit(tmp_path):
     name = D.archive(run, out, "registered-run-files", D.LEFT_OUT)
     inside = {n.split("/", 1)[1] for n in zipfile.ZipFile(out / name).namelist() if not n.endswith("/")}
     assert inside == {"README.md", "llm_cache.jsonl", "2026_run/backtest/scores.csv", "2026_run/READ_ME_FIRST.md"}
+    tables = D.archive(run, tmp_path, "result-tables", only=["results"])
+    assert [n for n in zipfile.ZipFile(tmp_path / tables).namelist() if not n.endswith("/")] == [f"{tables[:-4]}/results/old.csv"]
     (run / "README.md").write_text("changed")
     with pytest.raises(SystemExit):
         D.archive(run, out, "registered-run-files", D.LEFT_OUT)
@@ -1313,6 +1315,8 @@ def test_osf_results_deposit(tmp_path):
     text = "\n".join(D.in_one_minute("**22 of the 23 answers that could be judged both times are the same as in the registered test.**"))
     assert "25 registered comparisons: 4 supported, 13 not supported, 6 uninformative, 2 not testable" in text
     assert "0.756 against 0.691" in text and "none of the 3 data groups" in text and "22 of the 23" in text
+    page = Path(D.__file__).read_text(encoding="utf-8").split("## What is in this record", 1)[1]
+    assert all(f"`{Path(f).name}`" in page for f in D.REPORTS)                       # READ_ME_FIRST names every report
 
 
 # ---------- what people see: names, counts, the app

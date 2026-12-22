@@ -5,19 +5,21 @@
 #               Brunel University London, UK; (2) KP26 Research Lab, London, UK
 # Note: Conducted independently; not an official Brunel University London project.
 # License: AGPL-3.0-only, or commercial licence (see COMMERCIAL.md). Docs and outputs: CC BY 4.0.
-"""Collects the files to deposit on OSF into one folder, with a SHA-256 list.
+"""Collects the files of a public record into one folder, with a SHA-256 list.
 
     python tools/make_osf_deposit.py --out _deposit
-    python tools/make_osf_deposit.py --results --run-files sealed --robustness-files robust --out _deposit_results
+    python tools/make_osf_deposit.py --results --run-files sealed --robustness-files robust --cite "<archive>. <address>" --out _deposit_results
 
-Without --results (the plan, deposited on 14 December 2026) the folder holds: the full package as one zip (the files
+Without --results (the plan, deposited on OSF on 14 December 2026) the folder holds: the full package as one zip (the files
 tracked by git at the current commit), the plan, the guide, impact and brief PDFs, the citation, licence and reproduce
 files, the fingerprint list of the package, and the newest live issue with its world report.
 
 With --results it holds: the result reports as PDF, the result tables, the full package, the files of the registered
 run (a clone of branch sealed-run-result) and of the robustness checks (a clone of branch robustness-state), and
-READ_ME_FIRST.md, whose numbers are read from the result tables. The forward-looking lists and place reports of the run
-are left out: they are not part of any test, and they hold small parts of DGCI&S data, which has no open licence.
+READ_ME_FIRST.md, whose numbers are read from the result tables. There are no folders inside, because not every archive
+keeps them. The forward-looking lists and place reports of the run are left out: they are not part of any test, and they
+hold small parts of DGCI&S data, which has no open licence. --cite gives the end of the citation: the name of the archive
+and the permanent address of the record.
 
 DEPOSIT_SHA256SUMS.txt lists the SHA-256 of every file in the folder.
 Nothing is sent anywhere by this tool; tools/osf_upload.py does the upload.
@@ -35,6 +37,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "docs")]
 from rof import __version__  # noqa: E402
+from rof.authorship import AI_ASSISTANCE, AUTHOR_AFFILIATIONS, AUTHOR_NOTE, AUTHOR_ORCID, AUTHOR_WITH_LAB  # noqa: E402
 
 FILES = ["prereg/OSF_preregistration.md", "docs/GUIDE.pdf", "docs/impact-easy-language.pdf", "docs/Project_Brief.pdf",
          "CITATION.cff", "LICENSE", "LICENSE-DOCS.md", "NOTICE.md", "REPRODUCE.md", "SHA256SUMS.txt", "README.md",
@@ -42,7 +45,9 @@ FILES = ["prereg/OSF_preregistration.md", "docs/GUIDE.pdf", "docs/impact-easy-la
 
 REPORTS = ["docs/RESULTS.pdf", "docs/ROBUSTNESS.pdf", "docs/DATA_BREAKS.pdf", "docs/GUIDE.pdf", "docs/Project_Brief.pdf",
            "docs/impact-easy-language.pdf", "docs/PRODUCT_NAMES.md", "OSF_REGISTRATION.md", "REPRODUCE.md", "CITATION.cff", "LICENSE", "LICENSE-DOCS.md", "NOTICE.md"]
-TABLES = ["registered", "robustness", "data_breaks"]                                    # each also with _india_nc
+TABLES = ["registered", "robustness", "data_breaks"]                                    # folders of results/, each also with _india_nc
+TITLE = ("Results of the registered test: Can a language model restricted to checked numbers predict regional diversification better than relatedness "
+         "and machine learning? (Study 1, Regional Opportunity Finder)")
 LEFT_OUT = ["*/forecast", "*/reports", "RESULTS.md", "RESULTS.pdf", "BENCHMARK.md", "results"]     # of branch sealed-run-result
 
 
@@ -50,12 +55,12 @@ def git(folder: Path, *args: str) -> str:
     return subprocess.run(["git", *args], cwd=folder, check=True, capture_output=True, text=True).stdout.strip()
 
 
-def archive(folder: Path, out: Path, name: str, left_out: list[str] = ()) -> str:
-    """Zips the files that git tracks in a clone, without the left-out paths. Returns the file name."""
+def archive(folder: Path, out: Path, name: str, left_out: list[str] = (), only: list[str] = (".",)) -> str:
+    """Zips the files that git tracks in a clone (all, or only some folders), without the left-out paths. Returns the file name."""
     if git(folder, "status", "--porcelain", "--untracked-files=no"):
         raise SystemExit(f"{folder} has changes that are not committed; the zip would not match its commit.")
     full = f"{name}-{git(folder, 'rev-parse', 'HEAD')[:7]}"
-    git(folder, "archive", "--format=zip", f"--prefix={full}/", "-o", str((out / f"{full}.zip").resolve()), "HEAD", "--", ".",
+    git(folder, "archive", "--format=zip", f"--prefix={full}/", "-o", str((out / f"{full}.zip").resolve()), "HEAD", "--", *only,
         *(f":(exclude,glob){p}/**" for p in left_out), *(f":(exclude,glob){p}" for p in left_out))
     return f"{full}.zip"
 
@@ -100,15 +105,14 @@ def in_one_minute(robustness: str) -> list[str]:
         "The score (AUC) says how well a method puts the activities that really grew above those that did not: 0.5 means guessing, 1.0 means perfect."]
 
 
-def results_deposit(out: Path, run_files: Path, robustness_files: Path) -> str:
+def results_deposit(out: Path, run_files: Path, robustness_files: Path, cite: str) -> str:
     text = (ROOT / "docs" / "ROBUSTNESS.md").read_text(encoding="utf-8")
     if "AI answers still running" in text:
         raise SystemExit("The robustness checks are not finished: docs/ROBUSTNESS.md still says 'AI answers still running'.")
     for f in REPORTS:
         shutil.copy2(ROOT / f, out / Path(f).name)
-    for t in TABLES:
-        for n in (t, f"{t}_india_nc"):
-            shutil.copytree(ROOT / "results" / n, out / "tables" / n)
+    tables = archive(ROOT, out, "result-tables", only=[f"results/{t}" for t in TABLES])
+    tables_nc = archive(ROOT, out, "result-tables-india-nc", only=[f"results/{t}_india_nc" for t in TABLES])
     package = archive(ROOT, out, f"regional-opportunity-finder-v{__version__}")
     run = archive(run_files, out, "registered-run-files", LEFT_OUT)
     rob = archive(robustness_files, out, "robustness-files")
@@ -116,39 +120,43 @@ def results_deposit(out: Path, run_files: Path, robustness_files: Path) -> str:
     nc, mixed = "CC BY-NC-SA 4.0", "CC BY 4.0; Indian numbers and pictures CC BY-NC-SA 4.0"
     (out / "READ_ME_FIRST.md").write_text("\n".join([
         "# Results of the registered test: Regional Opportunity Finder (Study 1)", "",
-        "**Author:** KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID https://orcid.org/0009-0008-5261-043X  ",
-        "Affiliations: 1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; 2) KP26 Research Lab, London, UK  ",
-        "*Conducted independently; not an official Brunel University London project.*", "",
-        "**Use of AI assistance:** An AI assistant (Claude, by Anthropic) helped write code and text. The research idea, the study design and every key decision were made by the author.", "",
+        f"**Author:** {AUTHOR_WITH_LAB} · ORCID {AUTHOR_ORCID}  ",
+        f"Affiliations: {'; '.join(f'{i}) {a}' for i, a in enumerate(AUTHOR_AFFILIATIONS, 1))}  ",
+        f"*{AUTHOR_NOTE}*", "",
+        "**AI that the study tests:** two free, open-weight language models, Qwen2.5 7B and Llama 3.1 8B. Their answers are data of this study. All of them are in this record, "
+        "and the log of the registered run holds each question next to its answer.  ",
+        f"**AI that helped with the work:** {AI_ASSISTANCE}", "",
         "**Registered plan:** https://doi.org/10.17605/OSF.IO/CSDQ5 (14 December 2026)  ",
         f"**This record:** the results of that plan, the files to check them, and the code. State of {day}, git commit `{commit}`.", "",
         "## In one minute", "", *in_one_minute(text), "",
         "## What is in this record", "",
-        "| File or folder | What it is | Licence |", "|---|---|---|",
+        "| File | What it is | Licence |", "|---|---|---|",
         f"| `RESULTS.pdf` | the results of the registered test, in plain words, with every comparison | {mixed} |",
         f"| `ROBUSTNESS.pdf` | the three robustness checks that the plan names (section 4.5) | {mixed} |",
         f"| `DATA_BREAKS.pdf` | the error in the ILOSTAT table, and the same look at all other data | {mixed} |",
         "| `GUIDE.pdf`, `Project_Brief.pdf`, `impact-easy-language.pdf` | a guide for everyone, the project brief, and what the study can be used for | CC BY 4.0 |",
-        "| `tables/` | the result tables (CSV) | CC BY 4.0; the folders that end in `_india_nc`: CC BY-NC-SA 4.0 |",
+        "| `PRODUCT_NAMES.md` | what each customs code of the export products stands for (official names from CEPII BACI) | Etalab Open Licence 2.0 |",
+        f"| `{tables}` | the result tables (CSV) without Indian data | CC BY 4.0 |",
+        f"| `{tables_nc}` | the result tables (CSV) with Indian data | {nc} |",
         f"| `{package}` | the whole code repository, with all documents | code: AGPL-3.0-only; documents: `LICENSE-DOCS.md` |",
-        f"| `{run}` | the registered run: prepared data, every prediction and score, all AI answers, settings, log | {nc} for everything with Indian data; country data CC BY 4.0 |",
+        f"| `{run}` | the registered run: prepared data, every prediction and score, all AI questions and answers, settings, log | {nc} for everything with Indian data; country data CC BY 4.0 |",
         f"| `{rob}` | the robustness checks: work files and AI answers | {nc} for everything with Indian data; country data CC BY 4.0 |",
         "| `OSF_REGISTRATION.md` | how the plan was registered, and every deviation from it | CC BY 4.0 |",
         "| `REPRODUCE.md` | how to check or repeat the study, step by step | CC BY 4.0 |",
         "| `CITATION.cff`, `LICENSE`, `LICENSE-DOCS.md`, `NOTICE.md` | citation, licences, and credit to the data sources | |",
         "| `DEPOSIT_SHA256SUMS.txt`, `DEPOSIT_INFO.txt` | the SHA-256 of every file, and the git commits they come from | |", "",
-        "OSF shows one licence for the whole record: CC BY-NC-SA 4.0, the strictest one here. Files with a freer licence keep it.", "",
+        "Where a page shows one licence for the whole record, it is CC BY-NC-SA 4.0, the strictest one here. Files with a freer licence keep it.", "",
         "## What is not in this record", "",
         "- **The forward-looking lists and place reports of the run.** They are not part of any test. Some hold small parts of data from DGCI&S (Government of India), which has no open licence. "
         "They are on GitHub: https://github.com/keyur140/regional-opportunity-finder-kp26/tree/sealed-run-result. "
-        "In this record, only the saved AI texts about exports of Indian states quote single numbers from DGCI&S; use those with credit to DGCI&S and for non-commercial purposes only.",
+        "In this record, single numbers from DGCI&S stand only in the saved questions to the AI, and its answers, about exports of Indian states; use those with credit to DGCI&S and for non-commercial purposes only.",
         "- **The first report of the run**, which was replaced. `RESULTS.pdf` says why, under \"How the run was executed\".",
         "- **The raw downloads** from CEPII (BACI), SHRUG and DGCI&S. `REPRODUCE.md` shows how to get them, and `live/SEALED_INPUTS_SHA256.txt` in the code repository lists their SHA-256.", "",
         "## Check the files", "",
         "```bash", "sha256sum -c DEPOSIT_SHA256SUMS.txt", "```", "",
         "The file `SHA256SUMS.txt` inside the archive of the registered run lists every file as the run left it; use `sha256sum -c --quiet --ignore-missing SHA256SUMS.txt` there.", "",
         "## How to cite", "",
-        "PATEL, KEYUR SHAILESHKUMAR (2026). *Results of the registered test: Regional Opportunity Finder (Study 1).* OSF Registries. The DOI stands on the OSF page of this record. "
+        f"PATEL, KEYUR SHAILESHKUMAR (2026). *{TITLE}*. {cite}", "",
         "To cite the software, see `CITATION.cff`.", "",
         "## Links", "",
         "- Code, documents and wiki: https://github.com/keyur140/regional-opportunity-finder-kp26",
@@ -182,14 +190,15 @@ def main() -> int:
     ap.add_argument("--results", action="store_true", help="the results record instead of the plan")
     ap.add_argument("--run-files", type=Path, help="with --results: a clone of branch sealed-run-result")
     ap.add_argument("--robustness-files", type=Path, help="with --results: a clone of branch robustness-state")
+    ap.add_argument("--cite", help="with --results: the end of the citation, for example 'Zenodo. https://doi.org/...'")
     a = ap.parse_args()
-    if a.results and not (a.run_files and a.robustness_files):
-        ap.error("--results needs --run-files and --robustness-files")
+    if a.results and not (a.run_files and a.robustness_files and a.cite):
+        ap.error("--results needs --run-files, --robustness-files and --cite")
     out = Path(a.out)
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
-    print(results_deposit(out, a.run_files, a.robustness_files) if a.results else plan_deposit(out))
+    print(results_deposit(out, a.run_files, a.robustness_files, a.cite) if a.results else plan_deposit(out))
     return 0
 
 

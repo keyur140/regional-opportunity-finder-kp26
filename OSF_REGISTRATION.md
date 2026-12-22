@@ -34,7 +34,7 @@ Before registration only early years were used (countries 2002 to 2009; India 19
 5. Done 14 December 2026: the file `live/REGISTERED.json` (`{"config": "<registered config file>", "osf": "<registration link>"}`). From then on the 3-month routine makes counted issues with the registered configuration.
 6. Done 14 December 2026: link, DOI, commit and fingerprints are in the table above and in `README.md`, `CITATION.cff` and `.zenodo.json`.
 7. Done 19 December 2026: the sealed test years were run with the registered configuration (deviations 2 and 3 below describe how). Results: `docs/RESULTS.md`, `results/registered/`, `results/registered_india_nc/`; all files of the run: branch `sealed-run-result`.
-8. Robustness checks of plan section 4.5 (deviations 4 and 6): done 22 December 2026 (`docs/ROBUSTNESS.md`), except method C for Indian talukas, which is running. Open: a results record on OSF (needs the author's approval).
+8. Robustness checks of plan section 4.5 (deviations 4 and 6): done 22 December 2026 (`docs/ROBUSTNESS.md`), except method C for Indian talukas, which is running. Open: a permanent public record of all result files (the author chooses the place). It cannot be a second OSF registration: OSF's form accepts research plans only (seen on 22 December 2026).
 
 Any change after registration is recorded in the deviations log below.
 

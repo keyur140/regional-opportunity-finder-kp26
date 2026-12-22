@@ -8,12 +8,13 @@
 - `tools/sealed_inputs.py` (step 4b of `REPRODUCE.md`): ILOSTAT adds rows to its table often, so the exact file of the registered run can no longer be downloaded there. It is now kept on branch `sealed-run-result` (`inputs/ilostat/`), and the tool takes it from there (one more test). `ISSUES.md` 26.
 - New: `tools/plan_units.py` (with a test) counts wrong units in the AI-written plans: the number checker compares digits, not units, so most plans about jobs put a money sign on a number of jobs. Written in `docs/RESULTS.md` and wherever the pages speak of checked numbers. No test uses these texts. `ISSUES.md` 27.
 - The live page and the web app no longer call a growth rate of India "world growth".
-- `tools/make_osf_deposit.py --results` collects the files for the results record on OSF (with a test).
+- `tools/make_osf_deposit.py --results` collects all result files for a permanent public record (with a test).
 - New: `tools/recheck_from_data.py` calculates the whole history test a second time, from the data tables up, without the study's code (tested inside the full-run test). Everything agrees with the registered run: 626,324 candidates, the scores per place of all 7 methods, and what the AI models saw and answered.
 - Wrong descriptions in the registered run's own files, found by that calculation, are written in `docs/RESULTS.md` and `docs/DATA_CARD.md`; no number changes. `ISSUES.md` 28.
 - The live page, the world report and the web app show the official product names and customs codes (HS) and count by code. Before, they showed a short name that several products share and that can cover only a part of a customs group (`tools/display_names.py`, one more test; names from CEPII in `live/names/`). A button on the live page opens the names of everything in a group. New table of all 1,241 groups: `docs/PRODUCT_NAMES.md`. The world report of practice issue 2026-Q4 was made again. `ISSUES.md` 29.
 - The web app opens every level of the registered run, also Indian districts and talukas (one more test). `ISSUES.md` 30.
 - The "most common" list of the live page follows the chosen level (countries, Indian states, districts, talukas).
+- `NOTICE.md`: the licence of the model Qwen2.5 7B Instruct is the Apache License 2.0 (before: "Qwen licence"). The notes on Indian trade data (DGCI&S) also name the saved AI questions and answers.
 - 47 tests in total.
 - The brief, the guide and the benchmark page give the exact number of places, products and tests; a test compares the number of tests on the pages with the real one.
 - `docs/RESULTS.md`: one table with every question and answer, one row per data group.

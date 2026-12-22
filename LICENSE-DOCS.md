@@ -16,8 +16,9 @@ because the source data does. In this repository these are: `results/registered_
 `docs/ROBUSTNESS.pdf`, `docs/DATA_BREAKS.md`, `docs/DATA_BREAKS.pdf` and `docs/BENCHMARK.md`, and the India lists in `live/`. The files on the branches `sealed-run-result` and `robustness-state` follow
 the same rule.
 
-**Indian state exports:** the forward-looking lists and state reports of group `exports_state` (branch `sealed-run-result`) are made
-from data of DGCI&S, Government of India, which keeps the copyright. Use them for non-commercial purposes only, with credit to DGCI&S.
+**Indian state exports:** the forward-looking lists, the state reports, and the saved AI questions and answers of group `exports_state`
+(branch `sealed-run-result`) hold numbers from data of DGCI&S, Government of India, which keeps the copyright. Use them for non-commercial
+purposes only, with credit to DGCI&S.
 
 **Product names:** the official names in `live/names/` and `docs/PRODUCT_NAMES.md` come from CEPII BACI, version 202601: Etalab Open Licence 2.0, credit to CEPII.
 

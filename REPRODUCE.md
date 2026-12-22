@@ -17,7 +17,7 @@ Everything you need is inside this package. Nothing is hidden, nothing is random
 | LLM seed (`config.yaml` → `llm.seed`) | 20261028 |
 | LLM temperature | 0 |
 | Python hash seed | `PYTHONHASHSEED=0` |
-| Code fingerprint (SHA-256, same method as `manifest.json` → `code_sha256.combined`) | `ebf7bb509eaa0e7137be8ad689d65778cd7b53632c8080f8c16363a92d70fdc7` |
+| Code fingerprint (SHA-256, same method as `manifest.json` → `code_sha256.combined`) | `447b479d709217462d5a6d2f37c4d3706282617326a17eec19c90b872e8e482a` |
 | `config_confirmatory.yaml` SHA-256 (the registered settings) | `001b69259768fde478e027acd31610b9616ebb5699283f30023863d29dcec960` |
 | `config.yaml` SHA-256 (the demo settings) | `4559e782c5e3e4f579699a798597858658868f48ed8de9a63acea37c71037727` |
 | `requirements.txt` SHA-256 | `7f2c1857a07f8a055c2b140954fb3a17f5cdf373b815a33cdb9ed9026c3a3de7` |
@@ -40,7 +40,7 @@ sha256sum -c SHA256SUMS.txt          # every line must say OK
 
 Windows (PowerShell): `Get-FileHash <file> -Algorithm SHA256` and compare with the line in `SHA256SUMS.txt`.
 
-The SHA-256 of the whole zip of a release is on its [release page](https://github.com/keyur140/regional-opportunity-finder-kp26/releases) and on OSF.
+The SHA-256 of the whole zip of a release is in the file `DEPOSIT_SHA256SUMS.txt` on its [release page](https://github.com/keyur140/regional-opportunity-finder-kp26/releases).
 
 ## Step 2. Same software
 
@@ -94,6 +94,8 @@ python -m rof verify
 ```
 
 The first command stops when a source has changed a file since the registered run. ILOSTAT adds rows to its table often (it did between 14 and 22 December 2026), so the file of the registered run is kept on branch `sealed-run-result` (`inputs/ilostat/`), and the command takes that one when the new download differs. DGCI&S may revise its numbers (on 22 December 2026 they were unchanged). They only feed the lists for Indian state exports, which no test uses: add `--new-dgcis` to both `sealed_inputs.py` commands to go on with the new ones.
+
+The trade data are version 202601 of BACI. CEPII keeps older versions under "Archives" on [its data page](https://www.cepii.fr/DATA_DOWNLOAD/baci/doc/baci_webpage.html). When a newer version has come out and the first command no longer finds `BACI_HS92_V202601.zip`, download the file there, put it into the folder `inputs` and start the command again.
 
 Ollama must be running. A few written plans for the forward-looking lists may be asked again (13 in the registered run), because rounding can differ between machines. They are not part of any test.
 

@@ -54,7 +54,7 @@ timeline
     14 Dec 2026 : OSF registration (doi 10.17605/OSF.IO/CSDQ5)
     15 to 19 Dec 2026 : Registered test run on GitHub : 4 of 25 comparisons supported
     22 Dec 2026 : Robustness checks (AI part for Indian talukas still running) : Source data checked for jumps
-    Next : Last AI answers for Indian talukas : Results on OSF
+    Next : Last AI answers for Indian talukas : Permanent public record of all result files
 ```
 
 ---
