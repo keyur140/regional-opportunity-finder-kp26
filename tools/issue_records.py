@@ -86,11 +86,13 @@ def facts(folder: Path) -> dict:
         raise SystemExit(f"{folder.name} is a practice issue. It is never scored, so there is no check to register.")
     c, g = man["groups"]["exports_country"], man["groups"]
     with open(folder / "run-record" / "known_answer_checks.csv", encoding="utf-8", newline="") as fh:
-        checks = [r["passed"].lower() == "true" for r in csv.DictReader(fh)]
+        checks = list(csv.DictReader(fh))
+    failed = [r for r in checks if r["passed"].lower() != "true"]
     return {"man": man, "issue": man["issue"], "root": (folder / "ISSUE_ROOT.txt").read_text(encoding="utf-8").split()[-1],
             "year": int(c["data_year"]), "last": int(c["data_year"]) + int(man["horizon_years"]), "countries": c["places"],
-            "pairs": c["all_candidates"], "passed": sum(checks), "checks": len(checks), "stamp": (folder / "ISSUE_ROOT.txt.ots").exists(),
-            "failed": [f"{x} in the group {k}" for k, v in g.items() for x in v.get("failed_checks", [])],
+            "pairs": c["all_candidates"], "passed": len(checks) - len(failed), "checks": len(checks), "stamp": (folder / "ISSUE_ROOT.txt.ots").exists(),
+            "failed": [f"{r['gate']} ({r['method']}) in the group {r['group']}" + ("" if r["group"] in g else ", which is not part of this forecast") for r in failed],
+            "labelled": [k for k, v in g.items() if v.get("failed_checks")],
             "india": [(n, g[k]["places"], g[k]["data_year"]) for k, n in
                       (("employment_state", "states"), ("employment_district", "districts"), ("employment_taluka", "talukas")) if k in g]}
 
@@ -123,7 +125,8 @@ def plan_text(f: dict) -> str:
         f"{len(parts)}. State of the study. The registered history test ended on 19 December 2026. Its results are public in the repository and are not part "
         "of this registration. No outcome of the predictions above has been seen, because it does not exist yet.",
         f"{len(parts) + 1}. Known-answer checks of the run (section 4.8 of the study plan): {f['passed']} of {f['checks']} passed."
-        + (f" Not passed: {'; '.join(f['failed'])}. The lists of such a group carry this label." if f["failed"] else ""),
+        + (f" Not passed: {'; '.join(f['failed'])}." if f["failed"] else "")
+        + (f" The lists of {' and '.join(f['labelled'])} carry this label." if f["labelled"] else ""),
         f"{len(parts) + 2}. Fingerprints (SHA-256). Seal of this forecast, which is the fingerprint of SHA256SUMS.txt, the list of all sealed files: {f['root']}. "
         f"Study code: {m['code_sha256']}. Settings: {m['config_sha256']}. Run {m['made_from_run']}: manifest {m['run_manifest_sha256']}, file list "
         f"{m['run_sha256sums_sha256']}.",

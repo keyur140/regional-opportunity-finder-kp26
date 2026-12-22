@@ -1472,7 +1472,8 @@ def test_issue_records_register_a_plan_once(tmp_path, monkeypatch, capsys):
             (folder / d).mkdir(parents=True, exist_ok=True)
         (folder / R.CANDIDATES).write_bytes(b"table")
         (folder / "report/WORLD_REPORT.pdf").write_bytes(b"text")
-        (folder / "run-record/known_answer_checks.csv").write_text("gate,passed\nG1,True\nG3,False\n")
+        (folder / "run-record/known_answer_checks.csv").write_text(
+            "gate,group,method,passed\nG1 metric code,all,all,True\nG3 planted signal,employment_country,B_ml,False\nG3 planted signal,employment_state,B_ml,False\n")
         (folder / "ISSUE_MANIFEST.json").write_text(json.dumps({
             "issue": name, "kind": kind, "horizon_years": 5, "code_sha256": "k" * 64, "config_sha256": "c" * 64, "made_from_run": "run1",
             "run_manifest_sha256": "m" * 64, "run_sha256sums_sha256": "s" * 64,
@@ -1520,7 +1521,8 @@ def test_issue_records_register_a_plan_once(tmp_path, monkeypatch, capsys):
     text = R.plan_text(R.facts(issue))
     root = (issue / "ISSUE_ROOT.txt").read_text().split()[-1]
     for words in ("This registration is the plan for one check", "226 countries", f"average over {year + 4} and {year + 5}", "226,469 pairs", root,
-                  "1 of 2 passed", "G3 planted signal (B_ml) in the group employment_state", "35 states"):
+                  "1 of 3 passed", "G3 planted signal (B_ml) in the group employment_country, which is not part of this forecast; G3 planted signal (B_ml) in the group "
+                  "employment_state. The lists of employment_state carry this label.", "35 states"):
         assert words in text, words
     assert root in R.notes(R.facts(issue))
 
