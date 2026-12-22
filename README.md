@@ -48,7 +48,7 @@ python tools/recheck_results.py --run sealed/20261219T060431Z_real_7d8cc83b     
 | Files | Licence |
 |---|---|
 | Everything with data of Indian states, districts or talukas from the Economic Census (groups `employment_state`, `employment_district`, `employment_taluka`), and every file that mixes them with other groups, such as `results_per_place.csv`, `opportunities.csv` and `llm_cache.jsonl` | CC BY-NC-SA 4.0, non-commercial. Source: Economic Census of India via SHRUG v2 (Asher, Lunt, Matsuura and Novosad 2021) |
-| Forward-looking lists and reports for Indian state exports (group `exports_state`) | made from data of DGCI&S, Kolkata, which keeps the copyright; non-commercial use with credit only |
+| Forward-looking lists, place reports, and saved AI questions and answers about exports of Indian states (group `exports_state`) | made from data of DGCI&S, Kolkata, which keeps the copyright; non-commercial use with credit only |
 | Files with country data only | CC BY 4.0. Sources: CEPII BACI (Etalab 2.0) and ILOSTAT (CC BY 4.0) |
 | `inputs/ilostat/` | unchanged data of the International Labour Organization (ILOSTAT, employment by economic activity), CC BY 4.0 |
 
