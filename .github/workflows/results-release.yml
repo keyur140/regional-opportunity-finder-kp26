@@ -1,0 +1,97 @@
+# Regional Opportunity Finder: the GitHub release with all result files of the registered test.
+# Author: KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent). ORCID 0009-0008-5261-043X.
+#
+# Started by hand, when the robustness checks are complete (tools/make_osf_deposit.py refuses before that). It
+#   1. takes the pages, tables and code from branch main, and the files of the runs from their three branches;
+#   2. checks every file against the SHA-256 lists of these branches, and calculates the 25 registered comparisons again;
+#   3. packs everything (tools/make_osf_deposit.py --results) and prints the SHA-256 of every packed file;
+#   4. makes the release. It stays a draft until all files are attached. When it is published, Zenodo, which is connected
+#      to the repository, saves the source code of the release and gives it a DOI.
+# With publish = false (the default) it stops after step 3, and nothing on GitHub changes. A published release is never changed.
+name: results-release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag"
+        required: true
+        default: results-2026-12
+        type: string
+      title:
+        description: "Release title"
+        required: true
+        default: "Results of the registered test (December 2026)"
+        type: string
+      publish:
+        description: "Make the release (off = only collect, check and pack)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash    # stops at the first error, also in a command whose output goes through "tee"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install (pinned versions)
+        run: pip install -r requirements.txt
+
+      - name: Get the files of the runs
+        run: |
+          for branch in sealed-run-result robustness-state exploratory-run; do
+            git clone -q --depth 1 --branch "$branch" "https://github.com/$GITHUB_REPOSITORY.git" "/tmp/$branch"
+          done
+
+      - name: Check every file and the 25 comparisons
+        run: |
+          sha256sum -c --quiet SHA256SUMS.txt
+          (cd /tmp/sealed-run-result && sha256sum -c --quiet --ignore-missing SHA256SUMS.txt)
+          (cd /tmp/robustness-state/work && sha256sum -c --quiet SHA256SUMS.txt)
+          (cd /tmp/exploratory-run && sha256sum -c --quiet SHA256SUMS.txt)
+          python tools/recheck_results.py --run /tmp/sealed-run-result/2026*_real_* | tail -5
+
+      - name: Pack
+        run: |
+          python tools/make_osf_deposit.py --results --run-files /tmp/sealed-run-result --robustness-files /tmp/robustness-state \
+            --practice-files /tmp/exploratory-run --out /tmp/results \
+            --cite "GitHub release $TAG. https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG"
+          cd /tmp/results
+          sha256sum -c --quiet DEPOSIT_SHA256SUMS.txt
+          ls -l
+          { cat READ_ME_FIRST.md; echo; echo '```'; cat DEPOSIT_SHA256SUMS.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice title=Packed files::$(sed -z 's/\n/%0A/g' DEPOSIT_SHA256SUMS.txt)"
+
+      - name: Make the release
+        if: inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ inputs.title }}
+        run: |
+          state="$(gh release view "$TAG" --json isDraft --jq .isDraft 2> /dev/null || echo none)"
+          if [ "$state" = false ]; then echo "::error::The release $TAG is public already. Nothing was changed."; exit 1; fi
+          if [ "$state" = none ]; then
+            gh release create "$TAG" --draft --target "$(git rev-parse HEAD)" --title "$TITLE" --notes-file /tmp/results/READ_ME_FIRST.md
+          fi
+          gh release upload "$TAG" /tmp/results/* --clobber
+          attached="$(gh release view "$TAG" --json assets --jq '.assets | length')"
+          files="$(find /tmp/results -type f | wc -l)"
+          if [ "$attached" != "$files" ]; then echo "::error::$attached of $files files are attached. The release stays a draft; start this workflow again."; exit 1; fi
+          gh release edit "$TAG" --draft=false --latest

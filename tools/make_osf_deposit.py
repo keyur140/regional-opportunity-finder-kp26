@@ -150,10 +150,10 @@ def results_deposit(out: Path, run_files: Path, robustness_files: Path, practice
         "| `REPRODUCE.md` | how to check or repeat the study, step by step | CC BY 4.0 |",
         "| `CITATION.cff`, `LICENSE`, `LICENSE-DOCS.md`, `NOTICE.md` | citation, licences, and credit to the data sources | |",
         "| `DEPOSIT_SHA256SUMS.txt`, `DEPOSIT_INFO.txt` | the SHA-256 of every file, and the git commits they come from | |", "",
-        "Where a page shows one licence for the whole record, it is CC BY-NC-SA 4.0, the strictest one here. Files with a freer licence keep it.", "",
+        "GitHub and Zenodo show one licence for the repository: AGPL-3.0-only. It holds for the code. Every other file has the licence named here and in `LICENSE-DOCS.md`.", "",
         "## What is not in this record", "",
         "- **The forward-looking lists and place reports of the registered run.** They are not part of any test. Some hold small parts of data from DGCI&S (Government of India), which has no open licence. "
-        "They are on GitHub: https://github.com/keyur140/regional-opportunity-finder-kp26/tree/sealed-run-result. "
+        "They are on branch `sealed-run-result` of the code repository: https://github.com/keyur140/regional-opportunity-finder-kp26/tree/sealed-run-result. "
         "In this record, single numbers from DGCI&S stand only in the saved questions to the AI, and its answers, about exports of Indian states; use those with credit to DGCI&S and for non-commercial purposes only.",
         "- **The first report of the run**, which was replaced. `RESULTS.pdf` says why, under \"How the run was executed\".",
         "- **The raw downloads** from CEPII (BACI), SHRUG and DGCI&S. `REPRODUCE.md` shows how to get them, and `live/SEALED_INPUTS_SHA256.txt` in the code repository lists their SHA-256.", "",
