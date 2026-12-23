@@ -63,7 +63,7 @@ details.grp{margin:2px 0 4px;font-size:.88rem}details.grp summary{display:inline
 .fact{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.fact b{display:block;font-size:1.15rem}
 body.easy .x{display:none}body.expert .e{display:none}
 footer{color:var(--muted);font-size:.85rem;padding:8px 16px 30px;max-width:1060px;margin:0 auto}a{color:var(--blue)}
-section{scroll-margin-top:110px}
+section,h4[id]{scroll-margin-top:110px}
 </style>
 </head>
 <body class="easy">
@@ -159,7 +159,7 @@ function answers(a){const n=k=>a.filter(r=>r[11].startsWith(k)).length,sg=v=>(v>
  <p class="muted">Score: 0.5 = guessing, 1.0 = perfect. The first score belongs to the method named first in the question. The AI model starts from the machine learning order and re-orders only the top 25. These are tests on past years, not a promise. India scores: CC BY-NC-SA 4.0, non-commercial.</p>`}
 function practiceFive(rec){const r=(rec.five||[])[0];return r?`<p>Of the 5 best opportunities of each method, ${r[5].toFixed(2)} were on both lists on average (${r[4]} pairs of lists, ${r[1].replace(/ .* /," to ")}), and ${pc(r[6][0],r[4])} of the pairs had none in common. ${r[7][1].toFixed(2)} of 5 came true for machine learning and ${r[7][0].toFixed(2)} for the classic formula.</p>`:""}
 function sameFive(rec){const all=(rec.five||[]).map(r=>({g:r[0],y:r[1],one:r[2],two:r[3],k:r[4],m:r[5],n:r[6],t:r[7],few:r[8]})),o=r=>GO.indexOf(r.g),ab=all.filter(r=>r.one==="A_density").sort((a,b)=>o(a)-o(b)),ai=all.filter(r=>r.one==="B_ml").sort((a,b)=>o(a)-o(b)).map(r=>({...r,ai:r.two.includes("llama")?"Llama 3.1 8B":"Qwen2.5 7B"}));if(!ab.length)return"";const c=ab[0];
- return `<h4 style="font-size:1rem;margin:16px 0 4px">Do the classic formula and machine learning give the same short list?</h4>
+ return `<h4 id="same-list" style="font-size:1rem;margin:16px 0 4px">Do the classic formula and machine learning give the same short list?</h4>
  <p>For each place we took the 5 best opportunities of each method. The table shows how many of them are on both lists, and how many of each list came true. Example: for ${c.n[0]} of ${c.k} countries, no opportunity is on both lists.</p>
  ${five(ab,["classic formula","machine learning"],rec.answers)}${split(ab)}
  ${ai.length?`<div class="x"><p style="margin:14px 0 4px"><b>Machine learning and the AI models</b> (the AI re-orders the first 25 of the machine learning list)</p>${five(ai,["machine learning","AI model"],rec.answers)}</div>`:""}
@@ -176,16 +176,19 @@ function track(){const T=TRACK,counted=LEDGER.filter(r=>r.counted),scored=counte
  $("#trackbody").className="";$("#trackbody").innerHTML=h}
 function ledger(){const G="https://github.com/keyur140/regional-opportunity-finder-kp26/tree/main/";$("#ledgerbody").className="";
  $("#ledgerbody").innerHTML=LEDGER.length?`<div class="tablewrap" tabindex="0" role="region" aria-label="Table, scroll sideways to see all columns"><table><thead><tr><th>Issue</th><th>Type</th><th>Status and permanent records</th><th>Data used</th><th>Places</th><th class="x">Seal (SHA-256)</th></tr></thead><tbody>${LEDGER.map(r=>`<tr><td style="white-space:nowrap"><a href="${G}${esc(r.folder)}"><b>${esc(r.issue)}</b></a></td><td><span class="badge ${r.counted?"c":"p"}">${r.counted?"Counted":"Practice"}</span></td><td>${esc(r.status)}${r.score&&r.score.summary?`<br>${esc(r.score.summary)}`:""}<br>${[["osf",r.counted?"OSF registration":"OSF (with the study plan)"],["release","GitHub release"]].filter(k=>r.records[k[0]]).map(k=>`<a href="${esc(r.records[k[0]])}">${k[1]}</a>`).join("<br>")||"Permanent records: being made"}</td><td>${r.country_year?`countries ${r.country_year}`:""}${r.india_year?`<br>India census ${r.india_year}`:""}</td><td class="num">${r.places.toLocaleString()}</td><td class="x"><code>${esc(r.root)}</code><br><span class="muted">run ${esc(r.run)} · software ${esc(r.software)}</span></td></tr>`).join("")}</tbody></table></div>`:"<p>No issue yet.</p>"}
+// Parts of the page arrive one after the other, so a link such as #same-list or #track goes to its part again when they are in, unless the reader has begun to use the page.
+let used=false;["wheel","touchstart","keydown","mousedown"].forEach(e=>addEventListener(e,()=>{used=true},{once:true,passive:true}));
+const goTo=()=>{const s=!used&&document.getElementById(location.hash.slice(1));if(s)s.scrollIntoView()};
 (async()=>{try{[META,INDEX]=await Promise.all([j("data/meta.json"),j("data/index.json")]);
  $("#bEasy").onclick=()=>view("easy");$("#bExp").onclick=()=>view("expert");try{const v=localStorage.getItem("rofView");if(v==="expert")view(v)}catch(e){}
- Promise.all([j("data/ledger.json"),j("data/track.json")]).then(([l,t])=>{LEDGER=l;TRACK=t;track();ledger()}).catch(()=>{$("#trackbody").textContent="The track record could not be loaded.";$("#ledgerbody").textContent="The ledger could not be loaded."});
+ Promise.all([j("data/ledger.json"),j("data/track.json")]).then(([l,t])=>{LEDGER=l;TRACK=t;track();ledger();goTo()}).catch(()=>{$("#trackbody").textContent="The track record could not be loaded.";$("#ledgerbody").textContent="The ledger could not be loaded."});
  if(META.practice){$("#banner").hidden=false;$("#banner").textContent="PRACTICE ISSUE "+META.issue+": a rehearsal made before the study was registered (14 December 2026). It is never counted or scored. Country lists use trade data up to "+(META.groups.exports_country?.data_year??"")+"; India lists use the "+(META.groups.employment_state?.data_year??"")+" census."}
  if(META.report)$("#rep").hidden=false;$("#hz").textContent=META.horizon;const g=META.groups,n=k=>g[k]?.places??0;
  $("#tiles").innerHTML=[[n("exports_country"),"countries","--blue"],[n("employment_state"),"Indian states","--orange"],[n("employment_district"),"Indian districts","--aqua"],[n("employment_taluka"),"Indian talukas","--yellow"]].filter(t=>t[0]).map(t=>`<div class="tile" style="border-left-color:var(${t[2]})"><b>${t[0].toLocaleString()}</b><span>${t[1]}</span></div>`).join("");
  common();
  $("#seal").innerHTML=`Issue ${esc(META.issue)} · ${esc(META.kind)} · made from run <code>${esc(META.run)}</code> (software ${esc(META.software)}) · seal <code>${esc(META.root)}</code>`;
  tabs();search();$("#q").oninput=search;
- const h=decodeURIComponent(location.hash.slice(1));if(h){const r=INDEX.find(r=>r[0]===h);if(r){level=r[2];tabs();search();common();show(r[0],r[3])}}
+ const h=decodeURIComponent(location.hash.slice(1));if(h){const r=INDEX.find(r=>r[0]===h);if(r){level=r[2];tabs();search();common();show(r[0],r[3])}else goTo()}
 }catch(e){$("#banner").hidden=false;$("#banner").textContent="The data could not be loaded. Please reload the page."}})();
 </script>
 </body>
