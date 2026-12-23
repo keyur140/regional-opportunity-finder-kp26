@@ -20,6 +20,7 @@ Check each source's own licence and terms before use, and record the download da
 - Where: Harvard Dataverse, doi:10.7910/DVN/DPESAK (https://www.devdatalab.org/shrug_download/). Free, no login.
 - Licence: **CC BY-NC-SA 4.0** (non-commercial, share-alike). Every table and report made from it carries that licence, not CC BY.
 - How: `python -m rof.data.shrug download` (about 2.2 GB into `data/raw/shrug/`), then `python -m rof.data.shrug` writes `data/raw/india_shrug_employment.csv` (states, districts and talukas, long format). Add it to `data.extra_csv`.
+- If Harvard Dataverse does not answer: `python tools/fetch_data.py` asks four times over about 8 minutes. Then it takes the census table of the registered run, which it puts together from that run's public files on branch `sealed-run-result`, and uses it only if its SHA-256 is the one in `live/SEALED_INPUTS_SHA256.txt` (`b0da83edb62589a2cd427c09e33fb5631d435d5657991f9ded59852693af2595`). The loader reads six fixed files of SHRUG, so this table is the same in every run.
 - Why this source: it is the only free official source that reaches district and taluka level and goes back to 1990. Official state-of-origin export data start only in 2017-18 (section 3).
 - Census rounds are 7 to 8 years apart, so the tool treats them as census data: each round is a 'today' year and the outcome is the next round (see `rof/features.py`).
 

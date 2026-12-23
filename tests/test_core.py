@@ -1453,15 +1453,20 @@ def test_sealed_issue_is_scored_later_like_the_history_test(tmp_path, monkeypatc
 
 
 def test_a_busy_data_server_is_asked_again(tmp_path, monkeypatch, capsys):
-    """The source check and the downloads try four times, with pauses. A page that stays closed is reported, never guessed."""
+    """The source check and the downloads try four times, with pauses. A page that stays closed is reported, never guessed.
+    When the census server stays closed, the census table of the registered run is taken, and only with its registered SHA-256."""
+    import gzip
+    import hashlib
     import io
     import json
+    import urllib.error
     from pathlib import Path
 
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "tools"))
     import check_sources as C
     import fetch_data as F
 
+    real_urlopen = F.urllib.request.urlopen
     pauses, calls = [], []
     monkeypatch.setattr(C.time, "sleep", pauses.append)
     monkeypatch.setattr(C, "STATE", tmp_path / "sources.json")
@@ -1489,6 +1494,22 @@ def test_a_busy_data_server_is_asked_again(tmp_path, monkeypatch, capsys):
     assert pauses == [30, 120, 300] and "could not check shrug_dataverse: closed" in out and "check_failed=true" in out
     assert [r.split(",")[1:] for r in C.LOG.read_text().splitlines()[1:]] == [["V202601", "5.0", "none", "none"], ["V202601", "", "none", "shrug_dataverse"]]
 
+    def trade_data_newer(url):                                                      # and the census page stays closed
+        if url == C.BACI_URL:
+            return "BACI_HS92_V202601.zip BACI_HS92_V202701.zip"
+        raise OSError("closed")
+
+    monkeypatch.setattr(C, "_get", trade_data_newer)
+    C.main(["--save", str(tmp_path / "seen.json")])
+    out = capsys.readouterr().out
+    assert "changed=true" in out and "check_failed=true" in out                    # one newer source is enough for an issue
+    seen = json.loads((tmp_path / "seen.json").read_text())
+    assert seen["versions"] == {"baci_hs92": "V202701", "shrug_dataverse": "5.0"} and seen["could_not_be_read"] == ["shrug_dataverse"]
+    assert json.loads(C.STATE.read_text())["versions"]["baci_hs92"] == "V202601"   # --save leaves live/sources.json as it is
+    page = io.BytesIO(b"<html><style>p{color:red}</style><h1>Access denied</h1>\n<p>Blocked by the firewall.</p></html>")
+    assert str(C.refusal(urllib.error.HTTPError("https://x", 403, "Forbidden", {}, page))) == \
+        "HTTP Error 403: Forbidden (the server says: Access denied Blocked by the firewall.)"
+
     answers = [OSError("busy"), io.BytesIO(b""), io.BytesIO(b"data")]               # refused, then an empty file, then the file
 
     def urlopen(request, timeout):
@@ -1499,7 +1520,39 @@ def test_a_busy_data_server_is_asked_again(tmp_path, monkeypatch, capsys):
 
     monkeypatch.setattr(F.urllib.request, "urlopen", urlopen)
     F._download("https://data/file.zip", tmp_path / "file.zip")
-    assert (tmp_path / "file.zip").read_bytes() == b"data" and not answers
+    assert (tmp_path / "file.zip").read_bytes() == b"data" and not answers and not (tmp_path / "file.zip.part").exists()
+
+    # The census server stays closed. The registered run wrote the rows of its census table into three files; under one
+    # header line they are the table again.
+    head, rows = b"outcome,place_level,place_id,value\n", [b"employment,district,D1,4.0\n", b"employment,state,S1,9.0\n", b"employment,taluka,T1,2.0\n"]
+    saved, names = tmp_path / "saved", ("run/data/district.csv", "run/data/state.csv", "big_files/taluka.csv.gz")
+    for name, part in zip(names, rows):
+        (saved / name).parent.mkdir(parents=True, exist_ok=True)
+        (saved / name).write_bytes(gzip.compress(head + part) if name.endswith(".gz") else head + part)
+    table = head + b"".join(rows)
+    (tmp_path / "pins.txt").write_text(f"# registered inputs\n{hashlib.sha256(table).hexdigest()}  india_shrug_employment.csv\n")
+
+    def census_server_closed(request, timeout):
+        if "dataverse" in request.full_url:
+            raise OSError("closed")
+        return real_urlopen(request, timeout=timeout)
+
+    def no_build(*args, **kwargs):
+        raise AssertionError("without the census files the table cannot be built")
+
+    monkeypatch.setattr(F.urllib.request, "urlopen", census_server_closed)
+    monkeypatch.setattr(F.subprocess, "run", no_build)
+    for name, value in (("RAW", tmp_path / "raw"), ("PINS", tmp_path / "pins.txt"), ("SAVED_RUN", saved.as_uri() + "/"), ("SAVED_CENSUS", names)):
+        monkeypatch.setattr(F, name, value)
+    pauses.clear()
+    rec = F.fetch_shrug()
+    assert pauses == [30, 120, 300] and (F.RAW / "india_shrug_employment.csv").read_bytes() == table
+    assert rec["same_table_as_registered_run"] and "registered run" in rec["taken_from"] and rec["files"] == {}
+    assert rec["india_shrug_employment.csv"] == hashlib.sha256(table).hexdigest() and not (F.RAW / "saved_census").exists()
+    (saved / names[1]).write_bytes(head + b"employment,state,S1,9.5\n")           # one changed number in a saved file
+    with pytest.raises(SystemExit, match="STOP: the saved census table"):
+        F.fetch_shrug()
+    assert not (F.RAW / "india_shrug_employment.csv").exists()
 
 
 def test_issue_records_register_a_plan_once(tmp_path, monkeypatch, capsys):

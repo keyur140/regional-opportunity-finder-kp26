@@ -9,13 +9,16 @@
 
     python tools/check_sources.py            # prints the result, exit code 0
     python tools/check_sources.py --update   # also writes the versions seen now into live/sources.json
+    python tools/check_sources.py --save F   # the same, into the file F (the 3-month workflow keeps it until the issue is sealed)
     python tools/check_sources.py --log      # also adds one row to the public log live/source_checks.csv
 
 Reads two public pages, sends no personal data:
     CEPII BACI page       -> newest "BACI_HS92_V<number>" file name
     Harvard Dataverse API -> newest version number of the SHRUG data set (doi:10.7910/DVN/DPESAK)
 Prints "changed=true" when a source is newer than live/sources.json. It does not download data and makes no forecast.
-A page that does not answer is asked up to four times, over about 8 minutes.
+A page that does not answer is asked up to four times, over about 8 minutes. A page that stays closed is named, with the
+first words of the server's answer; its version is never guessed: the saved file keeps the last version that was read
+and lists the source under "could_not_be_read".
 """
 from __future__ import annotations
 
@@ -26,6 +29,7 @@ import json
 import re
 import sys
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -51,10 +55,23 @@ def patiently(fn, *args):
             time.sleep(pause)
 
 
+def refusal(e: urllib.error.HTTPError) -> OSError:
+    """The error, with the first words of the page that the server sent with it: they tell who refused, and often why."""
+    try:
+        page = e.read(4000).decode("utf-8", "replace")
+    except Exception:
+        page = ""
+    words = " ".join(re.sub(r"[^\w .,:;()/'-]", " ", re.sub(r"(?s)<(script|style).*?</\1>|<[^>]+>", " ", page)).split())
+    return OSError(f"{e}" + (f" (the server says: {words[:160]})" if words else ""))
+
+
 def _get(url: str) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": "open-data version check"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return r.read().decode("utf-8", "replace")
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        raise refusal(e) from None
 
 
 def baci_version() -> str:
@@ -72,6 +89,7 @@ def shrug_version() -> str:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--update", action="store_true")
+    ap.add_argument("--save", metavar="FILE")
     ap.add_argument("--log", action="store_true")
     a = ap.parse_args(argv)
     old = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
@@ -88,9 +106,12 @@ def main(argv=None) -> int:
         print("could not check " + e)
     print("changed=" + ("true" if changed else "false"))
     print("check_failed=" + ("true" if errors else "false"))
-    if a.update and not errors:
-        STATE.write_text(json.dumps({"versions": now, "checked_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),
-                                     "note": "Data source versions used by the newest sealed issue."}, indent=2) + "\n", encoding="utf-8")
+    state = {"versions": {**old.get("versions", {}), **now}, "checked_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),
+             "note": "Data source versions used by the newest sealed issue."}
+    if errors:      # the version of such a source stays the last one that was read
+        state["could_not_be_read"] = [e.split(":")[0] for e in errors]
+    for target in ([STATE] if a.update else []) + ([Path(a.save)] if a.save else []):
+        target.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
     if a.log:
         first = not LOG.exists()
         with open(LOG, "a", encoding="utf-8", newline="") as fh:

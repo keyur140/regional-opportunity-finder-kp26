@@ -17,7 +17,7 @@ Everything you need is inside this package. Nothing is hidden, nothing is random
 | LLM seed (`config.yaml` → `llm.seed`) | 20261028 |
 | LLM temperature | 0 |
 | Python hash seed | `PYTHONHASHSEED=0` |
-| Code fingerprint (SHA-256, same method as `manifest.json` → `code_sha256.combined`) | `e9a5df419beaadcf04b5322c8adda3c7bedfaa16053a4e143027fba1eb288021` |
+| Code fingerprint (SHA-256, same method as `manifest.json` → `code_sha256.combined`) | `e40f924bb1fac856a9e59e66703271b7b173de2d264a310ade943e6008e06ff2` |
 | `config_confirmatory.yaml` SHA-256 (the registered settings) | `001b69259768fde478e027acd31610b9616ebb5699283f30023863d29dcec960` |
 | `config.yaml` SHA-256 (the demo settings) | `4559e782c5e3e4f579699a798597858658868f48ed8de9a63acea37c71037727` |
 | `requirements.txt` SHA-256 | `7f2c1857a07f8a055c2b140954fb3a17f5cdf373b815a33cdb9ed9026c3a3de7` |
@@ -93,7 +93,7 @@ ROF_LLM_CACHE=sealed/llm_cache.jsonl python -m rof run --config config_confirmat
 python -m rof verify
 ```
 
-The first command stops when a source has changed a file since the registered run. ILOSTAT adds rows to its table often (it did between 14 and 22 December 2026), so the file of the registered run is kept on branch `sealed-run-result` (`inputs/ilostat/`), and the command takes that one when the new download differs. DGCI&S may revise its numbers (on 22 December 2026 they were unchanged). They only feed the lists for Indian state exports, which no test uses: add `--new-dgcis` to both `sealed_inputs.py` commands to go on with the new ones.
+The first command stops when a source has changed a file since the registered run. ILOSTAT adds rows to its table often (it did between 14 and 22 December 2026), so the file of the registered run is kept on branch `sealed-run-result` (`inputs/ilostat/`), and the command takes that one when the new download differs. The census table has a second way too: when Harvard Dataverse does not give the six census files, the command puts the table of the registered run together from that run's own files on branch `sealed-run-result`, and uses it only if its SHA-256 is the registered one. DGCI&S may revise its numbers (on 22 December 2026 they were unchanged). They only feed the lists for Indian state exports, which no test uses: add `--new-dgcis` to both `sealed_inputs.py` commands to go on with the new ones.
 
 The trade data are version 202601 of BACI. CEPII keeps older versions under "Archives" on [its data page](https://www.cepii.fr/DATA_DOWNLOAD/baci/doc/baci_webpage.html). When a newer version has come out and the first command no longer finds `BACI_HS92_V202601.zip`, download the file there, put it into the folder `inputs` and start the command again.
 

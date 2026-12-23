@@ -14,26 +14,37 @@ Writes data/raw/baci/ (yearly CSV files from --from-year on, plus the two code f
 data/raw/india_shrug_employment.csv, and data/raw/FETCHED.json with the SHA-256 of every downloaded archive.
 The BACI zip (about 2.4 GB) is deleted after unpacking. No personal data is sent.
 A server that does not answer is asked up to four times, over about 8 minutes.
+The census table has a second way. The study reads six fixed files of SHRUG, so the table is the same in every run. When
+Harvard Dataverse does not give them, the table of the registered run is put together from that run's public files (branch
+sealed-run-result) and is used only if its SHA-256 is the one in live/SEALED_INPUTS_SHA256.txt.
 """
 from __future__ import annotations
 
 import argparse
 import datetime as dt
+import gzip
 import hashlib
 import json
 import re
+import shutil
 import subprocess
 import sys
+import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
 
-from check_sources import patiently
+from check_sources import patiently, refusal
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 BACI_PAGE = "https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37"
 UA = {"User-Agent": "open-data download"}
+PINS = ROOT / "live" / "SEALED_INPUTS_SHA256.txt"
+SAVED_RUN = "https://raw.githubusercontent.com/keyur140/regional-opportunity-finder-kp26/sealed-run-result/"
+SAVED_CENSUS = ("20261219T060431Z_real_7d8cc83b/data/prepared_employment_district.csv",      # the rows of the census table, in its order:
+                "20261219T060431Z_real_7d8cc83b/data/prepared_employment_state.csv",         # districts, states, talukas
+                "big_files/prepared_employment_taluka.csv.gz")                               # (data: SHRUG, CC BY-NC-SA 4.0)
 
 
 def _sha(path: Path) -> str:
@@ -45,14 +56,21 @@ def _sha(path: Path) -> str:
 
 
 def _save(url: str, dest: Path) -> None:
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r, open(dest, "wb") as f:
-        while True:
-            b = r.read(1 << 20)
-            if not b:
-                break
-            f.write(b)
-    if dest.stat().st_size == 0:
-        raise OSError("empty file")
+    part = dest.with_name(dest.name + ".part")          # a download that breaks off leaves no file under the final name
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r, open(part, "wb") as f:
+            while True:
+                b = r.read(1 << 20)
+                if not b:
+                    break
+                f.write(b)
+        if part.stat().st_size == 0:
+            raise OSError("empty file")
+        part.replace(dest)
+    except urllib.error.HTTPError as e:
+        raise refusal(e) from None
+    finally:
+        part.unlink(missing_ok=True)
 
 
 def _download(url: str, dest: Path) -> None:
@@ -90,19 +108,57 @@ def fetch_baci(from_year: int) -> dict:
     return info
 
 
+def registered_census_sha() -> str:
+    return next(line.split()[0] for line in PINS.read_text(encoding="utf-8").splitlines() if line.endswith("  india_shrug_employment.csv"))
+
+
+def saved_census_table() -> Path:
+    """The census table of the registered run, put together again from that run's own public files.
+
+    The run wrote the table's rows into three files: districts, states, talukas. In this order, under one header line, they
+    are the table, byte for byte. It is used only if its SHA-256 is the registered one."""
+    table, parts = RAW / "india_shrug_employment.csv", RAW / "saved_census"
+    parts.mkdir(parents=True, exist_ok=True)
+    with open(table, "wb") as out:
+        for i, name in enumerate(SAVED_CENSUS):
+            part = parts / name.rsplit("/", 1)[1]
+            print("downloading", SAVED_RUN + name, flush=True)
+            _download(SAVED_RUN + name, part)
+            with (gzip.open if part.suffix == ".gz" else open)(part, "rb") as f:
+                header = f.readline()
+                if i == 0:
+                    out.write(header)
+                shutil.copyfileobj(f, out, 1 << 22)
+    shutil.rmtree(parts)
+    got, want = _sha(table), registered_census_sha()
+    if got != want:
+        table.unlink()
+        raise SystemExit(f"STOP: the saved census table has SHA-256 {got}; the registered run used {want}")
+    return table
+
+
 def fetch_shrug() -> dict:
     sys.path.insert(0, str(ROOT))
     from rof.data.shrug import FILE_IDS
 
     (RAW / "shrug").mkdir(parents=True, exist_ok=True)
-    for name, fid in FILE_IDS.items():  # the Dataverse server refuses the default Python client name, so one is set here
-        if not (RAW / "shrug" / name).exists():
-            print("downloading", name)
-            _download(f"https://dataverse.harvard.edu/api/access/datafile/{fid}?format=original", RAW / "shrug" / name)
-    subprocess.run([sys.executable, "-m", "rof.data.shrug"], cwd=ROOT, check=True)
+    rec = {"source": "Harvard Dataverse doi:10.7910/DVN/DPESAK"}
+    try:
+        for name, fid in FILE_IDS.items():  # the Dataverse server refuses the default Python client name, so one is set here
+            if not (RAW / "shrug" / name).exists():
+                print("downloading", name, flush=True)
+                patiently(_save, f"https://dataverse.harvard.edu/api/access/datafile/{fid}?format=original", RAW / "shrug" / name)
+    except Exception as e:
+        print(f"Harvard Dataverse did not give the census files: {e}\nTaking the census table of the registered run.", flush=True)
+        saved_census_table()
+        rec["taken_from"] = f"the files of the registered run ({SAVED_RUN}), because Harvard Dataverse did not give the census files: {e}"
+    else:
+        subprocess.run([sys.executable, "-m", "rof.data.shrug"], cwd=ROOT, check=True)
     files = sorted(p for p in (RAW / "shrug").rglob("*") if p.is_file())
-    return {"source": "Harvard Dataverse doi:10.7910/DVN/DPESAK", "files": {p.name: _sha(p) for p in files},
-            "india_shrug_employment.csv": _sha(RAW / "india_shrug_employment.csv")}
+    got = _sha(RAW / "india_shrug_employment.csv")
+    same = got == registered_census_sha()
+    print(f"india_shrug_employment.csv: SHA-256 {got}, " + ("the same table as in the registered run" if same else "NOT the table of the registered run"), flush=True)
+    return {**rec, "files": {p.name: _sha(p) for p in files}, "india_shrug_employment.csv": got, "same_table_as_registered_run": same}
 
 
 def fetch_ilostat() -> dict:

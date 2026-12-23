@@ -12,6 +12,8 @@
 
 Stops with an error if any file differs from the registered fingerprint: the run must use the same data. ILOSTAT adds rows
 to its table often; when its files differ, fetch takes the ones of the registered run, kept on branch sealed-run-result.
+When Harvard Dataverse does not give the census files, the census table is put together from the files of the registered
+run on that branch (tools/fetch_data.py).
 """
 from __future__ import annotations
 

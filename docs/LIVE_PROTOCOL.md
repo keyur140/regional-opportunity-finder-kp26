@@ -10,7 +10,7 @@
 > forward-looking lists (an "issue") is made, sealed with SHA-256, written up as a world report and shown on the live page.
 > The study was registered on OSF on 14 December 2026 (https://doi.org/10.17605/OSF.IO/CSDQ5). The issue made before that day is a **practice** issue and is never counted or scored; issues made from now on use the registered configuration and are counted. Each counted issue also gets its own public registration on OSF and its own release on GitHub.
 
-## Status on 22 December 2026 (facts)
+## Status on 23 December 2026 (facts)
 
 | Item | Value |
 |---|---|
@@ -27,6 +27,7 @@
 | 3-month routine (`live-quarterly`), test 2 | 22 December 2026 on GitHub, nothing published (run 50933334051): registered configuration, all four sources downloaded, 50 of 52 known-answer checks passed, test issue sealed with a label on the Indian states (rule 9), world report written; 1 hour 36 minutes. No AI model runs on that machine, so method B made the lists |
 | Publishing a counted issue | rehearsed on 22 December 2026 on a copy of the repository: issue, world report, file list, text for OSF, text of the release and live page were built without an error. Not yet done on GitHub |
 | Scoring a counted issue | tested on the past on 22 December 2026: an issue made with the trade data up to 2019 and scored with the data of 2024 gives exactly the scores of the registered history test for 2019, for each of the 226 countries and all three methods |
+| Census data server | On 22 December 2026 Harvard Dataverse answered GitHub's machines in the test run of the morning, could not be read at 17:26 UTC, and at 21:25 UTC did not give the page in four tries over about 8 minutes (its last answer: "HTTP Error 403: Forbidden"). The reason is not known. Since 23 December 2026 the routine has a second way for the census table (see the calendar). It was tried that day on a machine that cannot reach Harvard Dataverse: all four sources were downloaded with the changed tools, and the trade data file and the three tables built from the other sources (census, jobs, Indian state exports) had the SHA-256 values of the registered run (`live/SEALED_INPUTS_SHA256.txt`) |
 | Not yet tested | the scheduled starts (first dates: 1 January 2027 for `live-watch`, 5 January 2027 for `live-quarterly`) |
 | Page build workflow (`live-site`) | runs on GitHub after every change of an issue, a result or the page, and writes the page into the gh-pages branch |
 
@@ -37,6 +38,8 @@
 | 5 January, April, July, October, 06:00 UTC (retry on the 15th) | `live-quarterly` workflow runs `tools/check_sources.py` | automatic |
 | Nothing changed | nothing is run and nothing is published | - |
 | A source has a newer version than `live/sources.json` | the same workflow downloads the data (`tools/fetch_data.py`), runs the code, checks every fingerprint of the run, scores the counted issues that are due (rule 4), stops if a known-answer check of the scoring code failed (rule 9), seals the issue, writes the world report, commits it, makes its permanent records (rule 10) and rebuilds the live page | automatic |
+| The page of a source cannot be read (it is asked four times over about 8 minutes) | its version is not guessed. If the other source is newer, the routine goes on to the download, and `live/sources.json` then names the source that could not be read. If no newer version was seen, nothing is made: the check of the 5th ends with a warning, because the check of the 15th asks again; that one ends with an error, and GitHub emails the author | automatic |
+| Harvard Dataverse does not give the census files | the census table of the registered run is put together from that run's public files (branch `sealed-run-result`) and used only if its SHA-256 is the registered one (`live/SEALED_INPUTS_SHA256.txt`). The study reads six fixed files of SHRUG, so this table is the same in every run. The record of the download (`run-record/FETCHED.json` in the issue) says which way was taken | automatic |
 | A step before the commit fails | nothing is published; GitHub emails the author; the files of the failed attempt are not committed | automatic |
 | The registration on OSF fails | the issue stays sealed and public on GitHub; GitHub emails the author; the next scheduled run, or `live-records` started by hand with "write", makes the missing record | automatic |
 | 1st of every month, 06:00 UTC | `live-watch` writes the version numbers of the two sources into `live/source_checks.csv` and completes the time stamps of the counted issues. It makes no forecast. GitHub switches off the schedules of a public repository in which nothing has happened for 60 days; this row keeps them on | automatic |
@@ -60,7 +63,7 @@ python tools/make_world_report.py --issue-dir live/issues/2027-Q1
 pip install opentimestamps-client==0.7.2 && ots stamp live/issues/2027-Q1/ISSUE_ROOT.txt   # independent time stamp of the seal
 mkdir live/issues/2027-Q1/run-record                                     # the run's own record goes next to the sealed files
 cp outputs/runs/<run id>/{manifest.json,SHA256SUMS.txt,config_used.yaml,checks/known_answer_checks.csv} data/raw/FETCHED.json live/issues/2027-Q1/run-record/
-python tools/check_sources.py --update                                   # records the source versions used
+python tools/check_sources.py --update                                   # records the source versions used (the workflow keeps the ones it saw before the download)
 python tools/issue_records.py text live/issues/2027-Q1                   # shows what goes to OSF; sends nothing
 python tools/build_site.py --issue-dir live/issues/2027-Q1 --out site    # optional local preview
 ```

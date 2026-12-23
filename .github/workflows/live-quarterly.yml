@@ -4,7 +4,8 @@
 # On the 5th of January, April, July and October (and again on the 15th as a retry) this:
 #   1. looks at the two public data sources (tools/check_sources.py);
 #   2. stops if no source has a newer version than the last sealed issue used, so nothing is published without new data;
-#   3. otherwise downloads the data (tools/fetch_data.py) and runs the study code on it;
+#   3. otherwise downloads the data (tools/fetch_data.py) and runs the study code on it. When Harvard Dataverse does not
+#      give the census files, the census table of the registered run is taken, checked by its registered SHA-256;
 #   4. scores every counted issue whose outcome year is now in the data, once (tools/score_issue.py);
 #   5. stops if a known-answer check of the scoring code fails (G1, G2: they affect every method);
 #   6. seals the new issue (tools/make_issue.py) and writes its world report (tools/make_world_report.py). When the
@@ -65,16 +66,28 @@ jobs:
       - name: Install (pinned versions)
         run: pip install -r requirements.txt
 
+      # A source page that stays closed is never guessed. When another source is newer, the issue is made all the same:
+      # the plan asks for one newer source (section 4.9). When no newer version was seen, nothing is made; the check of
+      # the 5th then ends with a warning, because the check of the 15th asks again, and that one ends with an error.
       - name: Check the data sources
         id: check
+        env:
+          FORCE: ${{ inputs.force }}
+          EVENT: ${{ github.event_name }}
         run: |
-          python tools/check_sources.py | tee /tmp/check.txt
+          python tools/check_sources.py --save /tmp/sources_seen.json | tee /tmp/check.txt
           grep -E '^(changed|check_failed)=' /tmp/check.txt >> "$GITHUB_OUTPUT"
           { echo '### Data sources'; echo '```'; cat /tmp/check.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           sed -n 's/^could not check/::warning::Could not check/p' /tmp/check.txt
           if grep -q '^check_failed=true' /tmp/check.txt; then
-            echo "::error::A data source page could not be read. The retry on the 15th, or a manual run, will try again."
-            exit 1
+            if grep -q '^changed=true' /tmp/check.txt || [ "$FORCE" = "true" ]; then
+              echo "A source page could not be read. The run goes on, and the saved versions name that source." >> "$GITHUB_STEP_SUMMARY"
+            elif [ "$EVENT" = "schedule" ] && [ "$(date -u +%-d)" -lt 15 ]; then
+              echo "::warning::A data source page could not be read, and no newer version was seen. Nothing is run. The check of the 15th asks again."
+            else
+              echo "::error::A data source page could not be read, and no newer version was seen. The next check, or a manual run, will try again."
+              exit 1
+            fi
           fi
 
       - name: Plan
@@ -99,7 +112,7 @@ jobs:
           {
             echo "go=$go"; echo "issue=$issue"; echo "kind=$kind"; echo "flag=$flag"; echo "config=$config"; echo "publish=$PUBLISH"
           } | tee -a "$GITHUB_OUTPUT"
-          [ "$go" = "true" ] || echo "No new data. Nothing was run and nothing was published." >> "$GITHUB_STEP_SUMMARY"
+          [ "$go" = "true" ] || echo "No newer data was seen. Nothing was run and nothing was published." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Download the public data
         if: steps.plan.outputs.go == 'true'
@@ -159,7 +172,7 @@ jobs:
         id: commit
         if: steps.plan.outputs.go == 'true' && steps.plan.outputs.publish == 'true'
         run: |
-          python tools/check_sources.py --update
+          cp /tmp/sources_seen.json live/sources.json    # the versions seen at the first step, before the download
           python tools/make_release.py
           sha256sum -c --quiet SHA256SUMS.txt
           git config user.name "github-actions[bot]"
