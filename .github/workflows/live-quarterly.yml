@@ -18,6 +18,8 @@
 # Before OSF registration (no file live/REGISTERED.json) the run uses config_exploratory.yaml, which keeps the
 # registered test years sealed, and the issue is a PRACTICE issue. After registration, live/REGISTERED.json names
 # the registered configuration and issues are counted. A sealed issue is never made again or changed.
+# Every run writes its main facts as notices on its own page: the plan, where the census table came from, the
+# known-answer checks and the seal. So a test run can be read without its files.
 name: live-quarterly
 
 on:
@@ -112,13 +114,26 @@ jobs:
           {
             echo "go=$go"; echo "issue=$issue"; echo "kind=$kind"; echo "flag=$flag"; echo "config=$config"; echo "publish=$PUBLISH"
           } | tee -a "$GITHUB_OUTPUT"
-          [ "$go" = "true" ] || echo "No newer data was seen. Nothing was run and nothing was published." >> "$GITHUB_STEP_SUMMARY"
+          if [ "$go" = "true" ]; then
+            echo "::notice title=Plan::The issue live/$kind/$issue is made with $config (published: $PUBLISH)."
+          else
+            echo "No newer data was seen. Nothing was run and nothing was published." >> "$GITHUB_STEP_SUMMARY"
+            echo "::notice title=Plan::Nothing is made: no newer data was seen, or the issue is sealed already."
+          fi
 
       - name: Download the public data
         if: steps.plan.outputs.go == 'true'
         run: |
           python tools/fetch_data.py
           df -h . | tail -1
+          python - <<'PY' || true    # one notice on the run's page; it can never stop the run
+          import json
+          f = json.load(open("data/raw/FETCHED.json"))
+          s, b = f.get("shrug") or {}, f.get("baci") or {}
+          same = {True: "the same table as in the registered run", False: "NOT the table of the registered run"}.get(s.get("same_table_as_registered_run"), "not compared")
+          text = f"Census table: taken from {s.get('taken_from') or 'Harvard Dataverse (the six files of the source)'}; it is {same}. Trade data: {b.get('url', 'not downloaded')}"
+          print("::notice title=Downloaded data::" + " ".join(text.split()).replace("%", "%25"))
+          PY
 
       - name: Run the study code on the data
         if: steps.plan.outputs.go == 'true'
@@ -132,7 +147,7 @@ jobs:
       - name: Known-answer checks (make_issue.py stops when the scoring code itself failed one)
         if: steps.plan.outputs.go == 'true'
         run: |
-          python - "${{ steps.study.outputs.run_dir }}" <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          python - "${{ steps.study.outputs.run_dir }}" <<'PY' | tee -a "$GITHUB_STEP_SUMMARY" /tmp/known.txt
           import sys, pandas as pd
           k = pd.read_csv(sys.argv[1] + "/checks/known_answer_checks.csv")
           bad = k[~k.passed.astype(str).str.lower().eq("true")]
@@ -140,6 +155,7 @@ jobs:
           for r in bad.itertuples():
               print(f"- failed: {r.gate}, {r.group}, {r.method}: measured {r.measured}, needed {r.expected}")
           PY
+          echo "::notice title=Known-answer checks::$(sed -z 's/%/%25/g; s/\r/%0D/g; s/\n/%0A/g' /tmp/known.txt)"
 
       - name: Score the counted issues that are due (the first one about 5 years after it was sealed)
         if: steps.plan.outputs.go == 'true'
@@ -159,6 +175,8 @@ jobs:
           pip install -q opentimestamps-client==0.7.2 && ots stamp "$d/ISSUE_ROOT.txt" && ots info "$d/ISSUE_ROOT.txt.ots" | head -3 ||
             echo "::warning::The seal got no time stamp. live-watch tries again on the 1st of the month."
           { echo "### Issue ${{ steps.plan.outputs.issue }}"; echo '```'; cat "$d/ISSUE_ROOT.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ -f "$d/ISSUE_ROOT.txt.ots" ]; then stamp="A time stamp file was made (OpenTimestamps)."; else stamp="No time stamp yet."; fi
+          echo "::notice title=Sealed issue::$(sed -z 's/%/%25/g; s/\r/%0D/g; s/\n/%0A/g' "$d/ISSUE_ROOT.txt")$stamp"
 
       - name: Keep the files as a download
         if: steps.plan.outputs.go == 'true'
