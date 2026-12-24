@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regional Opportunity Finder: live page</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f1f1f;--muted:#5f6670;--line:#e2e5ea;--blue:#257de0;--orange:#f47230;--aqua:#00b894;--yellow:#f2a600;--warnbg:#fff6da;--warnink:#6b4e00;--chip:#eef3fb;--n0:#a9b0ba;--n1:#84b9f3;--n2:#519ced;--n3:#2370cd;--n4:#1757ac;--n5:#0e3d7e;--on0:#1f1f1f;--on1:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141516;--card:#1d1f21;--ink:#efefef;--muted:#a3a9b2;--line:#2f3337;--blue:#338ced;--orange:#e76624;--aqua:#00a888;--yellow:#d28e05;--warnbg:#3a2f0a;--warnink:#f5dc8a;--chip:#22303f;--n0:#5a616b;--n1:#1757ac;--n2:#2370cd;--n3:#338ced;--n4:#6aabf1;--n5:#b6d5f8;--on0:#fff;--on1:#1f1f1f}}
+:root[data-theme=dark]{--bg:#141516;--card:#1d1f21;--ink:#efefef;--muted:#a3a9b2;--line:#2f3337;--blue:#338ced;--orange:#e76624;--aqua:#00a888;--yellow:#d28e05;--warnbg:#3a2f0a;--warnink:#f5dc8a;--chip:#22303f;--n0:#5a616b;--n1:#1757ac;--n2:#2370cd;--n3:#338ced;--n4:#6aabf1;--n5:#b6d5f8;--on0:#fff;--on1:#1f1f1f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(100deg,#257de0,#00b894 55%,#f2a600);color:#fff;padding:28px 16px 22px}
+header h1{margin:0 0 4px;font-size:1.7rem}header p{margin:0;opacity:.95}
+main{max-width:1060px;margin:0 auto;padding:16px}
+.banner{background:var(--warnbg);color:var(--warnink);border-radius:10px;padding:12px 14px;margin:0 0 14px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+input[type=search]{width:100%;padding:12px 14px;font:inherit;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+#hits{list-style:none;margin:8px 0 0;padding:0;max-height:300px;overflow:auto}
+#hits li button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);font:inherit;padding:8px 10px;border-radius:8px;cursor:pointer}
+#hits li button:hover,#hits li button:focus{background:var(--chip)}
+.lvl{font-size:.75rem;color:var(--muted);margin-left:6px}
+h2{font-size:1.25rem;margin:0 0 6px}.muted{color:var(--muted);font-size:.9rem}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px}
+@media (max-width:640px){.ans td.num{white-space:normal}table{min-width:0}th:nth-child(n+5),td:nth-child(n+5){display:none}}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.93rem}
+th{color:var(--muted);font-weight:600;font-size:.8rem}th.num,td.num{text-align:right}td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:8px;border-radius:4px;background:var(--line);min-width:70px}.bar i{display:block;height:8px;border-radius:4px;background:var(--orange)}
+.warn{display:inline-block;background:var(--warnbg);color:var(--warnink);border-radius:6px;padding:1px 7px;font-size:.8rem;font-weight:600}
+.chips span{display:inline-block;background:var(--chip);border-radius:999px;padding:3px 10px;margin:3px 4px 0 0;font-size:.85rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:10px;padding:10px 12px}
+.tile b{display:block;font-size:1.5rem}.tile span{color:var(--muted);font-size:.85rem}
+details{margin-top:8px}summary{cursor:pointer;color:var(--muted)}code{font-size:.78rem;word-break:break-all}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#000;padding:10px 14px;z-index:9}.skip:focus{left:8px;top:8px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+nav.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav.top div{max-width:1060px;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+nav.top a{color:var(--ink);text-decoration:none;padding:8px 4px;font-weight:600;font-size:.93rem}nav.top a:hover{text-decoration:underline}
+.seg{margin-left:auto;display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:var(--card);color:var(--ink);font:inherit;font-weight:600;padding:8px 16px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+ol.easy{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+ol.easy>li{border:1px solid var(--line);border-left:6px solid var(--muted);border-radius:10px;padding:10px 12px}
+ol.easy>li.w3{border-left-color:var(--aqua)}ol.easy>li.w2{border-left-color:var(--blue)}ol.easy>li.w1{border-left-color:var(--yellow)}
+ol.easy b.t{font-size:1.02rem}.word{display:inline-block;border-radius:999px;background:var(--chip);padding:2px 10px;font-size:.85rem;font-weight:600;margin-right:6px}
+.hs{color:var(--muted);font-size:.85em;font-weight:400;white-space:nowrap}
+details.grp{margin:2px 0 4px;font-size:.88rem}details.grp summary{display:inline-block;padding:3px 0;color:var(--blue)}details.grp summary::before{content:"\25B8\00A0"}details.grp[open] summary::before{content:"\25BE\00A0"}details.grp ul{margin:2px 0 4px;padding-left:18px}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700;background:var(--chip)}
+.badge.p{background:var(--warnbg);color:var(--warnink)}.badge.c{background:#d9f3e4;color:#0b5a2a}
+.yr{display:grid;grid-template-columns:52px 1fr;gap:4px 10px;align-items:center;margin:8px 0}
+.yr .b{display:flex;align-items:center;gap:8px;font-size:.85rem;font-variant-numeric:tabular-nums}
+.yr .b i{display:block;height:12px;border-radius:0 4px 4px 0;min-width:2px}
+.key span{display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-size:.88rem}.key i{width:14px;height:12px;border-radius:3px;display:inline-block}
+.split{display:grid;grid-template-columns:minmax(110px,190px) 1fr;gap:6px 10px;align-items:center;margin:6px 0;font-size:.9rem}
+.split .s{display:flex;gap:2px;height:26px}.split .s i{font-style:normal;font-size:.78rem;font-weight:600;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center;overflow:hidden;min-width:2px}
+.split .s i:first-child{border-radius:4px 0 0 4px}.split .s i:last-child{border-radius:0 4px 4px 0}
+@media (max-width:640px){.split{grid-template-columns:1fr;gap:2px;margin:8px 0}.key span{margin-right:9px}}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.fact{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.fact b{display:block;font-size:1.15rem}
+body.easy .x{display:none}body.expert .e{display:none}
+footer{color:var(--muted);font-size:.85rem;padding:8px 16px 30px;max-width:1060px;margin:0 auto}a{color:var(--blue)}
+section,h4[id]{scroll-margin-top:110px}
+</style>
+</head>
+<body class="easy">
+<a class="skip" href="#find">Skip to the search</a>
+<header><h1>Regional Opportunity Finder</h1><p>What could your place grow next? Search a country, Indian state, district or taluka.</p></header>
+<nav class="top" aria-label="Sections"><div>
+  <a href="#find">Find a place</a><a href="#track">Track record</a><a href="#ledger">Ledger</a><a href="#read">How to read</a>
+  <span class="seg" role="group" aria-label="View"><button type="button" id="bEasy" aria-pressed="true">Easy</button><button type="button" id="bExp" aria-pressed="false">Expert</button></span>
+</div></nav>
+<main id="main">
+<div id="banner" class="banner" hidden></div>
+<p id="rep" hidden style="margin:0 0 12px"><a href="report/WORLD_REPORT.pdf">World report for this issue (PDF)</a> · <a href="report/WORLD_REPORT.md">text version</a></p>
+<section class="tiles" id="tiles"></section>
+<section class="card" style="margin-top:14px" id="find">
+  <h2>Find a place</h2>
+  <div class="tabs" id="tabs" role="group" aria-label="Level"></div>
+  <label for="q" class="muted">Type a place name</label>
+  <input id="q" type="search" placeholder="For example: Kenya, Gujarat, Pune" autocomplete="off">
+  <ul id="hits" aria-live="polite"></ul>
+</section>
+<section class="card" id="place" hidden tabindex="-1" aria-live="polite"></section>
+<section class="card" id="common"></section>
+<section class="card" id="track"><h2>Track record</h2><div id="trackbody" class="muted">Loading…</div></section>
+<section class="card" id="ledger"><h2>Ledger: every sealed issue</h2>
+  <p class="muted">Each issue is a set of lists that was locked with a SHA-256 seal before any outcome existed. Issues are never edited. Practice issues are never scored. Counted issues are scored once, five years later, and the score is shown here whether it is good or bad. Each counted issue is also kept in two public places outside this page: its own registration on OSF and its own release on GitHub.</p>
+  <div id="ledgerbody" class="muted">Loading…</div></section>
+<section class="card" id="read">
+  <h2>How to read this page</h2>
+  <ul>
+    <li><b>Easy view</b> uses four fixed words: <i>more likely than not</i> (50 in 100 or more), <i>possible</i> (20 to 49 in 100), <i>less likely</i> (5 to 19 in 100), <i>unlikely</i> (under 5 in 100). <b>Expert view</b> shows every number.</li>
+    <li><b>Chance</b> is the model's estimate that the place becomes strong in this activity within <span id="hz">5</span> years (India: by the next census, 7 to 8 years later). It is an estimate, not a promise.</li>
+    <li><b>HS numbers</b> are the official customs codes of product groups, the same in every country. A group holds one product or several: open "What is in this group" to read their official names. All groups are in the <a href="https://github.com/keyur140/regional-opportunity-finder-kp26/blob/main/docs/PRODUCT_NAMES.md">table of product names</a>. Under "builds on" only short names are known: the first words of the first product in a group.</li>
+    <li><b>Names of activities</b> are copied from the data source as they are, also with its spelling mistakes ("Pipline transport").</li>
+    <li><b>Relatedness</b> shows how close the activity is to what the place already does well (0 to 1). A <b>link</b> (Expert view, "builds on") shows how often two activities are strong in the same places (0 to 1).</li>
+    <li>New strengths are rare. In the registered test, about 16 in 100 top-10 export suggestions of machine learning for countries came true within five years, against about 1 in 100 for random picks. Treat the list as a first screen.</li>
+    <li>Weapons, ammunition and explosives are never listed as opportunities. A place that already exports them can show them under "strong" and "builds on". Risky legal goods are shown at their true rank with a warning.</li>
+    <li>There is no village data. The smallest area is the taluka (sub-district). India lists use the census year shown on each place.</li>
+  </ul>
+</section>
+</main>
+<footer>
+<p id="seal"></p>
+<p>KP26 Research Lab · KEYUR SHAILESHKUMAR PATEL · ORCID <a href="https://orcid.org/0009-0008-5261-043X">0009-0008-5261-043X</a>. Conducted independently; not an official Brunel University London project. KP26 Research Lab is the author's personal research name, not a registered company.</p>
+<p>Country lists: CC BY 4.0 (source: CEPII BACI; its product names: Etalab 2.0). India lists and scores: CC BY-NC-SA 4.0, non-commercial (source: Economic Census of India via SHRUG v2). Code: <a href="https://github.com/keyur140/regional-opportunity-finder-kp26">GitHub</a>, AGPL-3.0-only.</p>
+</footer>
+<script>
+const $=s=>document.querySelector(s),esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nm=(t,c)=>esc(t)+(c?` <span class="hs">${esc(c)}</span>`:"");
+const LV={c:"Countries",s:"Indian states",d:"Indian districts",t:"Indian talukas"},LN={c:"country",s:"state",d:"district",t:"taluka"};
+let INDEX=[],META={},level="c",cache={},cur=null,LEDGER=[],TRACK={},HOLDS=null;
+const grp=(c,n)=>n?`<details class="grp" data-c="${esc(c)}"><summary>${n>1?`What is in this group (${n} products)`:"Full official name"}</summary></details>`:"";
+async function holds(d){if(!d.open||d.dataset.done)return;d.dataset.done=1;HOLDS??=await j("data/products.json");const l=c=>(HOLDS[c]||[]).map(([a,b])=>`<li><b>${esc(a)}</b>${b.length?": "+b.map(esc).join("; "):""}</li>`).join(""),C=d.dataset.c.split(",");
+ d.insertAdjacentHTML("beforeend",C.length>1?C.map(c=>`<p><b>${esc(c)}</b></p><ul>${l(c)}</ul>`).join(""):`<ul>${l(C[0])}</ul>`)}
+const WORD=p=>{if(p==null)return["not estimated",0];const n=Math.round(p*100);return n>=50?["more likely than not",3]:n>=20?["possible",2]:n>=5?["less likely",1]:["unlikely",0]};
+const MN={R_random:"Random order",A_density:"A: classic formula",B_ml:"B: machine learning"},MC={A_density:"var(--blue)",B_ml:"var(--orange)"};
+const mname=m=>MN[m]||m.replace(/^C_/,"C: AI model "),mcol=(m,i)=>MC[m]||["var(--aqua)","var(--yellow)"][i%2];
+const LG={c:"exports_country",s:"employment_state",d:"employment_district",t:"employment_taluka"};
+const GN={exports_country:"Countries (exports)",employment_country:"Countries (jobs)",employment_state:"Indian states",employment_district:"Indian districts",employment_taluka:"Indian talukas"};
+function view(v){document.body.className=v;$("#bEasy").setAttribute("aria-pressed",v==="easy");$("#bExp").setAttribute("aria-pressed",v==="expert");try{localStorage.setItem("rofView",v)}catch(e){}}
+async function j(u){const r=await fetch(u);if(!r.ok)throw new Error(u);return r.json()}
+function tabs(){const have=[...new Set(INDEX.map(r=>r[2]))];$("#tabs").innerHTML=Object.keys(LV).filter(k=>have.includes(k)).map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===level}">${LV[k]} (${INDEX.filter(r=>r[2]===k).length})</button>`).join("");
+ $("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{level=b.dataset.k;tabs();search();common()})}
+function common(){const c=META.common[LN[level]]||[],mx=Math.max(...c.map(x=>x[1]),1),of=level==="c"?"countries":LV[level],hue={c:"--blue",s:"--orange",d:"--aqua",t:"--yellow"}[level];
+ $("#common").innerHTML=`<h2>Most common top-3 opportunities across ${of}</h2><p class="muted">Number of ${of} where the ${level==="c"?"product":"industry"} is ranked 1 to 3 in this issue${level==="c"?", counted by its official code (HS)":""}.</p><div class="tablewrap" tabindex="0" role="region" aria-label="Table, scroll sideways to see all columns"><table style="min-width:0"><tbody>${c.map(x=>`<tr><td>${nm(x[0],x[2])}</td><td style="width:45%"><div class="bar"><i style="width:${Math.round(100*x[1]/mx)}%;background:var(${hue})"></i></div></td><td class="num">${x[1]}</td></tr>`).join("")}</tbody></table></div>`}
+function search(){const q=$("#q").value.trim().toLowerCase();const rows=INDEX.filter(r=>r[2]===level&&(!q||r[1].toLowerCase().includes(q)));if(q){const k=r=>{const n=r[1].toLowerCase();return n===q?0:n.startsWith(q)?1:2};rows.sort((a,b)=>k(a)-k(b))}rows.length=Math.min(rows.length,q?60:25);
+ $("#hits").innerHTML=rows.map(r=>`<li><button type="button" data-id="${esc(r[0])}" data-f="${esc(r[3])}">${esc(r[1])}<span class="lvl">${LN[r[2]]}</span></button></li>`).join("")||`<li class="muted">No place found.</li>`;
+ $("#hits").querySelectorAll("button").forEach(b=>b.onclick=()=>show(b.dataset.id,b.dataset.f))}
+async function show(id,f){cache[f]??=await j(`data/${f}.json`);const p=cache[f][id],el=$("#place");const max=Math.max(...p.o.map(o=>o[2]||0),.0001);
+ el.hidden=false;el.innerHTML=`<h2>${esc(p.n)}</h2><p class="muted">Data year ${p.y} · <span class="x">method ${esc(mname(p.m))} · </span>looking ${level==="c"?`${META.horizon} years ahead`:"ahead to the next census, 7 to 8 years later · India data: non-commercial licence"}</p>
+ ${(META.groups[LG[level]]?.failed_checks||[]).length?`<p><span class="warn">Less certain</span> The method behind this list did not pass every known-answer check for ${LV[level]} (${esc(META.groups[LG[level]].failed_checks.map(f=>f.replace(/ \((.+)\)$/,(m,a)=>", "+mname(a))).join("; "))}). Read it with extra care.</p>`:""}
+ ${level==="c"?"":`<p>This list starts from the ${p.y} census, so some of it may have happened already.</p>`}${p.m.startsWith("C_")?"<p>An AI model set the order of the first places, so the chances are not in falling order.</p>":""}
+ <div class="e"><p>These are the new activities this place is most likely to become strong in, best first. An estimate, not a promise.</p>
+ <ol class="easy">${p.o.map(o=>{const w=WORD(o[2]);const b=(o[9]||"").split(";").slice(0,2).map(t=>t.trim().replace(/ \(link [\d.]+\)$/,"")).filter(Boolean).join(" and ");return `<li class="w${w[1]}"><b class="t">${o[0]}. ${nm(o[1],o[11])}</b><br>${grp(o[11],o[12])}<span class="word">${w[0]}</span>${o[2]==null?"":`about ${Math.round(o[2]*100)} in 100`}${b?`<br><span class="muted">Builds on what the place already does well: ${esc(b)}</span>`:""}${o[6]===2?`<br><span class="warn">Warning</span> <span class="muted">${esc(o[7])}</span>`:""}</li>`}).join("")}</ol></div>
+ <div class="tablewrap x"><table><thead><tr><th>#</th><th>Opportunity</th><th>Chance</th><th></th><th>Relatedness</th><th>${level==="c"?"World growth per year":"Growth per year in all of India"}</th><th>Builds on</th></tr></thead><tbody>${p.o.map(o=>`<tr><td class="num">${o[0]}</td><td>${nm(o[1],o[11])}${grp(o[11],o[12])}${o[6]===2?`<br><span class="warn" title="${esc(o[8])}">Warning</span> <span class="muted">${esc(o[7])}</span>`:""}</td><td class="num">${o[2]==null?"":(o[2]*100).toFixed(1)+"%"}</td><td><div class="bar" aria-hidden="true"><i style="width:${Math.round(100*(o[2]||0)/max)}%"></i></div></td><td class="num">${o[3]==null?"":o[3].toFixed(2)}</td><td class="num">${o[4]==null?"":(o[4]>0?"+":"")+o[4].toFixed(1)+"%"}</td><td class="muted">${esc((o[9]||"").split(";").slice(0,2).join(";"))}</td></tr>`).join("")}</tbody></table></div>
+ <h3 style="margin:14px 0 2px;font-size:1rem">Strong ${level==="c"?`in ${p.y-2} to ${p.y}, on average`:`in ${p.y}`} (largest first)</h3><div class="chips">${p.s.map(s=>`<span>${nm(s[0],s[2])}</span>`).join("")||'<span class="muted">none listed</span>'}</div>${p.s.some(s=>s[2])?`<details class="grp" data-c="${esc(p.s.map(s=>s[2]).filter(Boolean).join(","))}"><summary>What is in these groups</summary></details>`:""}
+ <details class="x"><summary>Fingerprints of these rows (SHA-256)</summary>${p.o.map(o=>`<div><code>${o[0]}. ${esc(o[10])}</code></div>`).join("")}</details>`;
+ el.querySelectorAll("details.grp").forEach(d=>d.ontoggle=()=>holds(d));el.scrollIntoView({block:"start"});el.focus({preventScroll:true});history.replaceState(null,"","#"+encodeURIComponent(id))}
+function bars(rec){const groups=[...new Set(rec.by_year.map(r=>r[0]))];return groups.map(g=>{const rows=rec.by_year.filter(r=>r[0]===g&&r[3]!=null),years=[...new Set(rows.map(r=>r[1]))].sort(),ms=[...new Set(rows.map(r=>r[2]))].filter(m=>m!=="R_random");
+ return `<h3 style="font-size:1rem;margin:14px 0 4px">${esc(GN[g]||g)}</h3><p class="key">${ms.map((m,i)=>`<span><i style="background:${mcol(m,i)}"></i>${esc(mname(m))}</span>`).join("")}<span class="muted">score 0.5 = guessing, 1.0 = perfect</span></p><p class="muted" style="margin:0 0 6px">A year with no bar for a method means the method had too few earlier years to learn from.</p>
+ ${years.map(y=>`<div class="yr"><b>${y}</b><div>${ms.map((m,i)=>{const r=rows.find(r=>r[1]===y&&r[2]===m);return r?`<div class="b"><i style="background:${mcol(m,i)};width:${Math.max(0,Math.round((r[3]-.5)*200))}%"></i>${r[3].toFixed(3)}</div>`:""}).join("")}</div></div>`).join("")}`}).join("")}
+function tests(rec,which){const t=rec.tests.filter(r=>r[0]===which);if(!t.length)return"";return `<div class="tablewrap" tabindex="0" role="region" aria-label="Table, scroll sideways to see all columns"><table><thead><tr><th>Group</th><th>Compared</th><th class="num">Places</th><th class="num">Scores</th><th class="num">Difference (95% range)</th><th class="num x">Holm p</th><th class="x">Checks</th></tr></thead><tbody>${t.map(r=>`<tr><td>${esc(GN[r[1]]||r[1])}</td><td>${esc(mname(r[3]))} against ${esc(mname(r[2]))}</td><td class="num">${r[4]}</td><td class="num">${r[6]} against ${r[5]}</td><td class="num">${r[7]>0?"+":""}${r[7]} (${r[8]} to ${r[9]})</td><td class="num x">${r[10]}</td><td class="x">${esc(r[11]||"")}</td></tr>`).join("")}</tbody></table></div>`}
+const pc=(a,b)=>{const x=100*a/b;return a&&x<1?"under 1%":Math.round(x)+"%"};
+function five(rows,heads,ans){const bad=g=>(ans||[]).some(r=>r[0]==="H1"&&r[1]===g&&r[11].startsWith("uninformative")),f=v=>v.toFixed(2),who=r=>`${esc(GN[r.g]||r.g)}${r.y.includes(" ")?`, ${esc(r.y.replace(/ .* /," to "))}`:""}`;
+ return `<div class="tablewrap ans" tabindex="0" role="region" aria-label="Table, scroll sideways to see all columns"><table><thead><tr><th>Where</th><th class="num">On both lists, of 5</th><th class="num">Came true, of 5: ${heads[0]}</th><th class="num">Came true, of 5: ${heads[1]}</th><th class="num">No opportunity on both lists</th><th class="num">4 or 5 on both lists</th><th class="num">Places</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${who(r)}${r.ai?`<br><span class="muted">${esc(r.ai)}</span>`:""}${bad(r.g)?" *":""}</td><td class="num"><b>${f(r.m)}</b></td>${r.t.map(v=>`<td class="num">${r.few?'<span class="muted">too few</span>':f(v)}</td>`).join("")}<td class="num">${pc(r.n[0],r.k)}</td><td class="num">${pc(r.n[4]+r.n[5],r.k)}</td><td class="num">${r.k.toLocaleString("en-GB")}</td></tr>`).join("")}</tbody></table></div>${rows.some(r=>bad(r.g))?`<p class="muted" style="margin:6px 0 0">* Machine learning failed one check of the method in this group, so read this line with care.${rows.some(r=>r.few)?" Too few = almost nothing came true for any method.":""}</p>`:""}`}
+function split(rows){return `<p class="key" style="margin:14px 0 4px">How many of the 5 are on both lists:<br>${[0,1,2,3,4,5].map(i=>`<span><i style="background:var(--n${i})"></i>${i}</span>`).join("")}</p>${rows.map(r=>`<div class="split"><span>${esc(GN[r.g]||r.g)}</span><div class="s" role="img" aria-label="${r.n.map((n,i)=>`${i} on both lists: ${pc(n,r.k)}`).join(", ")}">${r.n.map((n,i)=>n?`<i title="${i} on both lists: ${n.toLocaleString("en-GB")} of ${r.k.toLocaleString("en-GB")}" style="flex:${n};background:var(--n${i});color:var(--on${i<3?0:1})">${n/r.k>=.09?pc(n,r.k):""}</i>`:"").join("")}</div></div>`).join("")}`}
+const HQ={H1:"Does machine learning beat the classic formula?",H2:"Does the AI model beat machine learning?",H3:"Does the AI model beat the classic formula?"};
+const AW=v=>v==="supported"?"<b>Yes</b>":v.includes("other way")?"No, clearly lower":v.startsWith("not supported")?"No clear difference":v.startsWith("uninformative")?"No answer: a check of the method failed":v.startsWith("not tested")?"No answer: too few places":esc(v);
+const GO=["exports_country","employment_taluka","employment_district","employment_state","employment_country"];
+function answers(a){const n=k=>a.filter(r=>r[11].startsWith(k)).length,sg=v=>(v>0?"+":"")+(v===0?"0.000":v.toFixed(3)),AI=m=>({"C_llama3.1-8b":"Llama 3.1 8B","C_qwen2.5-7b-instruct":"Qwen2.5 7B"}[m]||m.replace(/^C_/,""));
+ return `<p>${a.length} comparisons were fixed in public before the test. <b>${n("supported")} are supported</b>, ${n("not supported")} are not, ${n("uninformative")} are uninformative because a check of the method failed, and ${n("not tested")} could not be tested because too few places have a score. <a href="https://github.com/keyur140/regional-opportunity-finder-kp26/blob/main/docs/RESULTS.md">Full report</a></p>
+ ${Object.keys(HQ).map(h=>{const t=a.filter(r=>r[0]===h).sort((x,y)=>GO.indexOf(x[1])-GO.indexOf(y[1]));return t.length?`<h4 style="font-size:1rem;margin:14px 0 4px">${HQ[h]}</h4><div class="tablewrap ans" tabindex="0" role="region" aria-label="Table, scroll sideways to see all columns"><table><thead><tr><th>Where</th>${h==="H1"?"":"<th>AI model</th>"}<th>Answer</th><th class="num">Scores</th><th class="num x">Places</th><th class="num x">Difference (95% range)</th><th class="num x">Holm p</th><th class="x">Registered label</th></tr></thead><tbody>${t.map(r=>`<tr><td>${esc(GN[r[1]]||r[1])}</td>${h==="H1"?"":`<td>${esc(AI(r[3]))}</td>`}<td>${AW(r[11])}</td><td class="num">${r[6]==null?"no number":`${r[6].toFixed(3)} against ${r[5].toFixed(3)}`}</td><td class="num x">${r[4]==null?"":r[4].toLocaleString("en-GB")}</td><td class="num x">${r[7]==null?"":`${sg(r[7])} (${sg(r[8])} to ${sg(r[9])})`}</td><td class="num x">${r[6]==null?"":r[10]===0?"below 0.0001":r[10]}</td><td class="x">${esc(r[11])}</td></tr>`).join("")}</tbody></table></div>`:""}).join("")}
+ <p>Would the answers be the same if one choice of the study had been different? See the <a href="https://github.com/keyur140/regional-opportunity-finder-kp26/blob/main/docs/ROBUSTNESS.md">robustness checks</a>.</p>
+ <p class="muted">Score: 0.5 = guessing, 1.0 = perfect. The first score belongs to the method named first in the question. The AI model starts from the machine learning order and re-orders only the top 25. These are tests on past years, not a promise. India scores: CC BY-NC-SA 4.0, non-commercial.</p>`}
+function practiceFive(rec){const r=(rec.five||[])[0];return r?`<p>Of the 5 best opportunities of each method, ${r[5].toFixed(2)} were on both lists on average (${r[4]} pairs of lists, ${r[1].replace(/ .* /," to ")}), and ${pc(r[6][0],r[4])} of the pairs had none in common. ${r[7][1].toFixed(2)} of 5 came true for machine learning and ${r[7][0].toFixed(2)} for the classic formula.</p>`:""}
+function sameFive(rec){const all=(rec.five||[]).map(r=>({g:r[0],y:r[1],one:r[2],two:r[3],k:r[4],m:r[5],n:r[6],t:r[7],few:r[8]})),o=r=>GO.indexOf(r.g),ab=all.filter(r=>r.one==="A_density").sort((a,b)=>o(a)-o(b)),ai=all.filter(r=>r.one==="B_ml").sort((a,b)=>o(a)-o(b)).map(r=>({...r,ai:r.two.includes("llama")?"Llama 3.1 8B":"Qwen2.5 7B"}));if(!ab.length)return"";const c=ab[0];
+ return `<h4 id="same-list" style="font-size:1rem;margin:16px 0 4px">Do the classic formula and machine learning give the same short list?</h4>
+ <p>For each place we took the 5 best opportunities of each method. The table shows how many of them are on both lists, and how many of each list came true. Example: for ${c.n[0]} of ${c.k} countries, no opportunity is on both lists.</p>
+ ${five(ab,["classic formula","machine learning"],rec.answers)}${split(ab)}
+ ${ai.length?`<div class="x"><p style="margin:14px 0 4px"><b>Machine learning and the AI models</b> (the AI re-orders the first 25 of the machine learning list)</p>${five(ai,["machine learning","AI model"],rec.answers)}</div>`:""}
+ <p class="muted">"Came true": the place was strong in it at the end of the test. This count was made on 22 December 2026, after the results were known. It describes the lists and is not one of the registered comparisons. One line for each place: <a href="https://github.com/keyur140/regional-opportunity-finder-kp26/blob/main/results/top5_overlap/places.csv">countries</a>, <a href="https://github.com/keyur140/regional-opportunity-finder-kp26/blob/main/results/top5_overlap_india_nc/places.csv">India</a>.</p>`}
+function track(){const T=TRACK,counted=LEDGER.filter(r=>r.counted),scored=counted.filter(r=>r.score);let h=`<div class="grid2">
+ <div class="fact"><b>${T.registration?"Registered":"Not registered"}</b>${T.registration?`Plan fixed in public before the test: <a href="${esc(T.registration.osf)}">${esc(T.registration.osf.replace("https://doi.org/","doi:"))}</a>`:"The study plan is not registered yet."}</div>
+ <div class="fact"><b>${T.registered?"Done":"Not run yet"}</b>Registered test on the sealed years${T.registered?"":" (run once; results appear here, good or bad)"}</div>
+ <div class="fact"><b>${scored.length} of ${counted.length}</b>counted live issues scored so far${counted.length?"":" (the first counted issue is made when the data next change)"}</div></div>`;
+ if(T.registered){h+=`<h3 style="font-size:1.05rem;margin:16px 0 4px">Registered test</h3>${T.registered.answers.length?answers(T.registered.answers):tests(T.registered,"primary")}${sameFive(T.registered)}<details><summary>Scores for every test year</summary>${bars(T.registered)}${T.registered.few.length?`<p class="muted">Not drawn: ${T.registered.few.map(g=>esc(GN[g]||g)).join(", ")} in years where fewer than 5 places have a score.</p>`:""}</details>`}
+ if(T.exploratory){const p=T.exploratory.tests.find(r=>r[0]==="pooled_all_cutoffs"&&r[2]==="A_density"&&r[3]==="B_ml");
+  h+=`<h3 style="font-size:1.05rem;margin:16px 0 4px">Practice test on early years <span class="badge p">exploratory, not the registered result</span></h3>
+  ${p?`<p>For ${p[4]} countries, machine learning scored ${p[6]} and the classic formula scored ${p[5]} (0.5 is guessing, 1.0 is perfect). Difference ${p[7]>0?"+":""}${p[7]}, 95% range ${p[8]} to ${p[9]}.</p>`:""}
+  ${practiceFive(T.exploratory)}<div class="x">${tests(T.exploratory,"pooled_all_cutoffs")}</div>${bars(T.exploratory)}`}
+ $("#trackbody").className="";$("#trackbody").innerHTML=h}
+function ledger(){const G="https://github.com/keyur140/regional-opportunity-finder-kp26/tree/main/";$("#ledgerbody").className="";
+ $("#ledgerbody").innerHTML=LEDGER.length?`<div class="tablewrap" tabindex="0" role="region" aria-label="Table, scroll sideways to see all columns"><table><thead><tr><th>Issue</th><th>Type</th><th>Status and permanent records</th><th>Data used</th><th>Places</th><th class="x">Seal (SHA-256)</th></tr></thead><tbody>${LEDGER.map(r=>`<tr><td style="white-space:nowrap"><a href="${G}${esc(r.folder)}"><b>${esc(r.issue)}</b></a></td><td><span class="badge ${r.counted?"c":"p"}">${r.counted?"Counted":"Practice"}</span></td><td>${esc(r.status)}${r.score&&r.score.summary?`<br>${esc(r.score.summary)}`:""}<br>${[["osf",r.counted?"OSF registration":"OSF (with the study plan)"],["release","GitHub release"]].filter(k=>r.records[k[0]]).map(k=>`<a href="${esc(r.records[k[0]])}">${k[1]}</a>`).join("<br>")||"Permanent records: being made"}</td><td>${r.country_year?`countries ${r.country_year}`:""}${r.india_year?`<br>India census ${r.india_year}`:""}</td><td class="num">${r.places.toLocaleString()}</td><td class="x"><code>${esc(r.root)}</code><br><span class="muted">run ${esc(r.run)} · software ${esc(r.software)}</span></td></tr>`).join("")}</tbody></table></div>`:"<p>No issue yet.</p>"}
+// Parts of the page arrive one after the other, so a link such as #same-list or #track goes to its part again when they are in, unless the reader has begun to use the page.
+let used=false;["wheel","touchstart","keydown","mousedown"].forEach(e=>addEventListener(e,()=>{used=true},{once:true,passive:true}));
+const goTo=()=>{const s=!used&&document.getElementById(location.hash.slice(1));if(s)s.scrollIntoView()};
+(async()=>{try{[META,INDEX]=await Promise.all([j("data/meta.json"),j("data/index.json")]);
+ $("#bEasy").onclick=()=>view("easy");$("#bExp").onclick=()=>view("expert");try{const v=localStorage.getItem("rofView");if(v==="expert")view(v)}catch(e){}
+ Promise.all([j("data/ledger.json"),j("data/track.json")]).then(([l,t])=>{LEDGER=l;TRACK=t;track();ledger();goTo()}).catch(()=>{$("#trackbody").textContent="The track record could not be loaded.";$("#ledgerbody").textContent="The ledger could not be loaded."});
+ if(META.practice){$("#banner").hidden=false;$("#banner").textContent="PRACTICE ISSUE "+META.issue+": a rehearsal made before the study was registered (14 December 2026). It is never counted or scored. Country lists use trade data up to "+(META.groups.exports_country?.data_year??"")+"; India lists use the "+(META.groups.employment_state?.data_year??"")+" census."}
+ if(META.report)$("#rep").hidden=false;$("#hz").textContent=META.horizon;const g=META.groups,n=k=>g[k]?.places??0;
+ $("#tiles").innerHTML=[[n("exports_country"),"countries","--blue"],[n("employment_state"),"Indian states","--orange"],[n("employment_district"),"Indian districts","--aqua"],[n("employment_taluka"),"Indian talukas","--yellow"]].filter(t=>t[0]).map(t=>`<div class="tile" style="border-left-color:var(${t[2]})"><b>${t[0].toLocaleString()}</b><span>${t[1]}</span></div>`).join("");
+ common();
+ $("#seal").innerHTML=`Issue ${esc(META.issue)} · ${esc(META.kind)} · made from run <code>${esc(META.run)}</code> (software ${esc(META.software)}) · seal <code>${esc(META.root)}</code>`;
+ tabs();search();$("#q").oninput=search;
+ const h=decodeURIComponent(location.hash.slice(1));if(h){const r=INDEX.find(r=>r[0]===h);if(r){level=r[2];tabs();search();common();show(r[0],r[3])}else goTo()}
+}catch(e){$("#banner").hidden=false;$("#banner").textContent="The data could not be loaded. Please reload the page."}})();
+</script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+{
+ "issue": "2026-Q4",
+ "kind": "PRACTICE (never counted or scored)",
+ "practice": true,
+ "root": "ddde2ef79689124ee7bbedd96f21351566619fc617b8a8e0b505e0b859b9b27c",
+ "run": "20261102T171906Z_real_7bd75ae9",
+ "software": "0.3.0",
+ "method": [
+  "B_ml"
+ ],
+ "groups": {
+  "employment_district": {
+   "data_year": 2005,
+   "licence": "CC BY-NC-SA 4.0",
+   "places": 628,
+   "source": "Economic Census of India via SHRUG v2"
+  },
+  "employment_state": {
+   "data_year": 2005,
+   "licence": "CC BY-NC-SA 4.0",
+   "places": 35,
+   "source": "Economic Census of India via SHRUG v2"
+  },
+  "employment_taluka": {
+   "data_year": 2005,
+   "licence": "CC BY-NC-SA 4.0",
+   "places": 5881,
+   "source": "Economic Census of India via SHRUG v2"
+  },
+  "exports_country": {
+   "data_year": 2024,
+   "licence": "CC BY 4.0",
+   "places": 226,
+   "source": "CEPII BACI"
+  }
+ },
+ "common": {
+  "country": [
+   [
+    "Collections and collectors' pieces: of zoological, botanical, mineralogical, anatomical…",
+    21,
+    "HS 9705"
+   ],
+   [
+    "Glass: cullet and other waste and scrap of glass, glass in the mass",
+    18,
+    "HS 7001"
+   ],
+   [
+    "Copper: waste and scrap",
+    17,
+    "HS 7404"
+   ],
+   [
+    "Ethylene polymers; Styrene polymers; Vinyl chloride polymers; …: waste, parings and scrap",
+    13,
+    "HS 3915"
+   ],
+   [
+    "Aluminium: waste and scrap",
+    13,
+    "HS 7602"
+   ],
+   [
+    "Tapestries: hand-woven, (gobelins, flanders, aubusson, beauvais and the like) and needle-worked…",
+    11,
+    "HS 5805"
+   ],
+   [
+    "Ferrous waste and scrap; Ferrous products",
+    10,
+    "HS 7204"
+   ],
+   [
+    "Antimony ores and concentrates; Ores and concentrates n.e.s. in chapter 26: other than antimony",
+    9,
+    "HS 2617"
+   ]
+  ],
+  "state": [
+   [
+    "Auxiliary insurance and pension services",
+    10,
+    ""
+   ],
+   [
+    "Processing of meat",
+    5,
+    ""
+   ],
+   [
+    "Electric power generation and distribution",
+    5,
+    ""
+   ],
+   [
+    "Coastal and sea water transport",
+    5,
+    ""
+   ],
+   [
+    "Travel agency and tours",
+    5,
+    ""
+   ],
+   [
+    "Gas manufacture and distribution, steam and A/C supply",
+    4,
+    ""
+   ],
+   [
+    "Construction installation and rentals",
+    4,
+    ""
+   ],
+   [
+    "Pipline transport",
+    4,
+    ""
+   ]
+  ],
+  "district": [
+   [
+    "Auxiliary insurance and pension services",
+    181,
+    ""
+   ],
+   [
+    "Processing of meat",
+    133,
+    ""
+   ],
+   [
+    "Social work, residential care, and welfare",
+    92,
+    ""
+   ],
+   [
+    "Manufacture of furniture",
+    91,
+    ""
+   ],
+   [
+    "Veterinary activities",
+    83,
+    ""
+   ],
+   [
+    "Retail in non-specialized stores",
+    75,
+    ""
+   ],
+   [
+    "Saw milling",
+    63,
+    ""
+   ],
+   [
+    "Rental of personal and household goods",
+    63,
+    ""
+   ]
+  ],
+  "taluka": [
+   [
+    "Retail of food, beverages, and tobacco",
+    1311,
+    ""
+   ],
+   [
+    "Retail in non-specialized stores",
+    1144,
+    ""
+   ],
+   [
+    "Unions, community services and professional organizations",
+    1115,
+    ""
+   ],
+   [
+    "Postal activities",
+    961,
+    ""
+   ],
+   [
+    "Veterinary activities",
+    842,
+    ""
+   ],
+   [
+    "Manufacture of furniture",
+    821,
+    ""
+   ],
+   [
+    "Stone and cement (non-metallic minerals)",
+    768,
+    ""
+   ],
+   [
+    "Hotels and accomodations",
+    688,
+    ""
+   ]
+  ]
+ },
+ "horizon": 5,
+ "report": true
+}
