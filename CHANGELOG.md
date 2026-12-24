@@ -2,6 +2,12 @@
 
 **Author:** KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID 0009-0008-5261-043X
 
+## Permanent record of the results (2026-12-24, study code unchanged)
+- GitHub release `results-2026-12` (https://github.com/keyur140/regional-opportunity-finder-kp26/releases/tag/results-2026-12): the reports, all result tables, the code and the files of the registered run, the robustness checks and the practice run, each with its SHA-256. Zenodo saved the release: https://doi.org/10.5281/zenodo.25602810.
+- The DOI stands in `README.md`, `CITATION.cff`, `OSF_REGISTRATION.md`, `docs/GUIDE.md`, `docs/IMPACT.md`, the project brief, the impact PDF and the wiki.
+- Checked: the file that Zenodo holds has the same MD5 as GitHub's source zip of the tag, and each of its 632 files equals commit `0e85311`.
+- Zenodo also holds version 0.5.0 since 15 December 2026 (https://doi.org/10.5281/zenodo.25218164). This DOI and the one for all versions (https://doi.org/10.5281/zenodo.25218163) now stand in `CITATION.cff` and under "How to cite".
+
 ## Robustness checks and pages updated (2026-12-22 to 2026-12-24, study code unchanged)
 - `docs/ROBUSTNESS.md` and PDF, `results/robustness/`, `results/robustness_india_nc/`: the robustness checks of plan section 4.5 for methods A, B and C. The last AI answers, for Indian talukas, came on 23 December 2026: both AI models are clearly lower than machine learning (-0.028 to -0.023) and clearly lower than the classic formula (-0.024 to -0.019).
 - New: `docs/DATA_BREAKS.md` and PDF, `results/data_breaks/`, `results/data_breaks_india_nc/`, `tools/data_breaks.py` (with a test): an error in the ILOSTAT job data, what it changes, and the same look at all other data. No registered answer changes; one robustness check is marked "not usable". `ISSUES.md` 25, `OSF_REGISTRATION.md` deviation 6.

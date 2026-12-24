@@ -22,6 +22,7 @@ This document is not part of the preregistration. The preregistration describes 
 | AI method (C) on real data | done in the registered test: it did not beat machine learning in any data group that could be judged | `docs/RESULTS.md` |
 | Registered test | done, 19 December 2026: 25 comparisons, 4 supported, 13 not supported, 6 uninformative, 2 not testable | `docs/RESULTS.md` |
 | Preregistration | **registered on OSF, 14 December 2026**: https://doi.org/10.17605/OSF.IO/CSDQ5 | `prereg/`, `OSF_REGISTRATION.md` |
+| Permanent record of the results | Zenodo, 24 December 2026: https://doi.org/10.5281/zenodo.25602810; GitHub release `results-2026-12` with all files of the runs | `OSF_REGISTRATION.md` |
 
 ## 2. What these numbers mean, and do not mean
 

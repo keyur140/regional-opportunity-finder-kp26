@@ -51,6 +51,7 @@ Places grow into things that are close to what they already do well. A place tha
 |---|---|---|
 | Study registered on OSF | yes, 14 December 2026: https://doi.org/10.17605/OSF.IO/CSDQ5 | `OSF_REGISTRATION.md` |
 | Registered test | done, 19 December 2026: 25 comparisons, 4 supported, 13 not supported, 6 uninformative, 2 not testable | `docs/RESULTS.md` |
+| Permanent record of the results | https://doi.org/10.5281/zenodo.25602810 (Zenodo, 24 December 2026) | `OSF_REGISTRATION.md` |
 | Machine learning (B) against the classic formula (A), country exports, registered test, AUC | 0.756 against 0.691; difference +0.065, 95% range 0.053 to 0.077 | `results/registered/comparisons.csv` |
 | The AI (C) against machine learning (B) | not better in any data group that could be judged; lower for Indian districts and talukas | `docs/RESULTS.md` |
 | Robustness checks (another main year, stricter candidates, 3 years instead of 5) | country exports: machine learning and both AI models beat the classic formula in all 3 checks (+0.053 to +0.092); the AI models beat machine learning in none. Indian talukas: with stricter candidates the small gain of machine learning (+0.004) no longer passes the rule; both AI models are clearly lower than machine learning (-0.028 to -0.023) and clearly lower than the classic formula (-0.024 to -0.019) | `docs/ROBUSTNESS.md` |

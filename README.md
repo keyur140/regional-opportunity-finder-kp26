@@ -29,6 +29,8 @@ Licence: code AGPL-3.0-only, or a paid commercial licence (see `COMMERCIAL.md`);
 ![Earlier versions](https://img.shields.io/badge/v0.1%20to%20v0.3-MIT-0ca30c)
 ![Docs licence](https://img.shields.io/badge/docs-CC%20BY%204.0-0ca30c)
 [![Preregistration](https://img.shields.io/badge/OSF%20preregistration-10.17605%2FOSF.IO%2FCSDQ5-2a9d8f)](https://doi.org/10.17605/OSF.IO/CSDQ5)
+[![Results record](https://img.shields.io/badge/results%20record-10.5281%2Fzenodo.25602810-2a9d8f)](https://doi.org/10.5281/zenodo.25602810)
+[![Zenodo DOI](https://zenodo.org/badge/1495845444.svg)](https://zenodo.org/badge/latestdoi/1495845444)
 [![Registered test](https://img.shields.io/badge/registered%20test-done%2C%20December%202026-0ca30c)](docs/RESULTS.md)
 [![Tests](https://github.com/keyur140/regional-opportunity-finder-kp26/actions/workflows/tests.yml/badge.svg)](https://github.com/keyur140/regional-opportunity-finder-kp26/actions/workflows/tests.yml)
 ![Known-answer checks](https://img.shields.io/badge/known--answer%20checks-76%20of%2078%20in%20the%20registered%20run-2a78d6)
@@ -54,7 +56,7 @@ timeline
     14 Dec 2026 : OSF registration (doi 10.17605/OSF.IO/CSDQ5)
     15 to 19 Dec 2026 : Registered test run on GitHub : 4 of 25 comparisons supported
     22 to 24 Dec 2026 : Robustness checks of the plan : Source data checked for jumps
-    Next : Permanent public record of all result files (GitHub release, Zenodo DOI)
+    24 Dec 2026 : Permanent public record of all result files (doi 10.5281/zenodo.25602810)
 ```
 
 ---
@@ -98,6 +100,7 @@ An error in one source was found after the registered test: in the ILOSTAT table
 | AI models (method C) | Qwen2.5 7B Instruct and Llama 3.1 8B, open weights, run locally with Ollama, temperature 0, seed 20261028 |
 | Checks before any result is read | 6 known-answer gates (G1 to G6); a failed gate marks the test "uninformative", nothing is swapped |
 | Status | done, 19 December 2026, with `config_confirmatory.yaml` |
+| Permanent record of the results | https://doi.org/10.5281/zenodo.25602810 (Zenodo, 24 December 2026); all files of the runs: GitHub release [`results-2026-12`](https://github.com/keyur140/regional-opportunity-finder-kp26/releases/tag/results-2026-12) |
 | Changes after registration | listed in the deviations log in `OSF_REGISTRATION.md` (8 so far: a code fix so each group uses its registered main year; the run on GitHub's free machines in parallel jobs; the final step ran twice; the robustness checks are computed after the results were known; the 3-month routine labels a group whose method failed a check instead of stopping; one robustness check is not used because of an error in the source data; a sealed live forecast also holds the scores of every candidate, and each one gets its own OSF registration; the files of the practice run became public on 22 December 2026, not with the registration) |
 
 ## Results of the registered test (19 December 2026)
@@ -407,6 +410,10 @@ Affiliations: (1) MSc Artificial Intelligence student, Department of Computer Sc
 Conducted independently; not an official Brunel University London project.
 
 Preregistration: PATEL, KEYUR SHAILESHKUMAR (2026). *Can a language model restricted to checked numbers predict regional diversification better than relatedness and machine learning? A rolling history test on countries and Indian states, 2000–2026.* OSF Registries. https://doi.org/10.17605/OSF.IO/CSDQ5
+
+Results of the registered test, with the robustness checks, all result tables and the code: PATEL, KEYUR SHAILESHKUMAR (2026). *Regional Opportunity Finder: checked-number AI for finding new industries in countries and Indian states* (Version results-2026-12) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25602810. The files of the runs are attached to the GitHub release: https://github.com/keyur140/regional-opportunity-finder-kp26/releases/tag/results-2026-12
+
+Zenodo keeps every release of this repository. Version 0.5.0 (15 December 2026): https://doi.org/10.5281/zenodo.25218164. All versions (this DOI always leads to the newest one): https://doi.org/10.5281/zenodo.25218163
 
 Machine-readable citation: `CITATION.cff`.
 

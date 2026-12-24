@@ -3,6 +3,7 @@ message: "If you use this software or data, please cite it as below."
 title: "Regional Opportunity Finder: checked-number AI for finding new industries in countries and Indian states"
 version: 0.5.0
 date-released: 2026-12-14
+doi: 10.5281/zenodo.25218164
 authors:
   - given-names: "KEYUR SHAILESHKUMAR"
     family-names: "PATEL"
@@ -17,6 +18,15 @@ identifiers:
   - type: doi
     value: 10.17605/OSF.IO/CSDQ5
     description: "OSF preregistration of Study 1 (registered 14 December 2026)"
+  - type: doi
+    value: 10.5281/zenodo.25602810
+    description: "Results of the registered test, robustness checks, result tables and code (GitHub release results-2026-12, 24 December 2026)"
+  - type: doi
+    value: 10.5281/zenodo.25218164
+    description: "Version 0.5.0 on Zenodo (GitHub release v0.5.0, 15 December 2026)"
+  - type: doi
+    value: 10.5281/zenodo.25218163
+    description: "All versions on Zenodo (always leads to the newest release)"
 keywords:
   - economic complexity
   - relatedness

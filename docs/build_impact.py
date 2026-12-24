@@ -59,7 +59,7 @@ s = [p("Finding Business Opportunities for Countries and States", T),
      p(f"<b>{LAB_NAME}</b>", S), p(f"<b>Author:</b> {AUTHOR_WITH_LAB} | <b>ORCID:</b> {AUTHOR_ORCID}", S),
      p("<b>Affiliations:</b> " + "; ".join(f"{i + 1}) {a}" for i, a in enumerate(AUTHOR_AFFILIATIONS)), S),
      p(f"<i>{AUTHOR_NOTE}</i>", S), p(f"<i>{LAB_NOTE}</i>", S), p(f"<b>Use of AI assistance:</b> {AI_ASSISTANCE}", S),
-     p("Version 6, 22 December 2026 (with the results of the registered test)", S),
+     p("Version 7, 24 December 2026 (with the results of the registered test)", S),
 
      p("1. The idea in one paragraph", H1),
      p("Every country, state and district asks the same question: what new business or industry can we grow here? Today "
@@ -101,7 +101,7 @@ s = [p("Finding Business Opportunities for Countries and States", T),
      *bl(["Sole author: " + AUTHOR_NAME + ". Every file carries the author's name and ORCID.",
           "The author designed the study and made every key decision: places, outcomes, years, methods, models, licence and safety policy.",
           "An AI assistant helped write code and drafts; the author reviewed everything and takes full responsibility.",
-          "Public record: plan registered on OSF (14 December 2026), registered run (19 December 2026), report of every result, good or bad (21 December 2026)."]),
+          "Public record: plan registered on OSF (14 December 2026), registered run (19 December 2026), report of every result, good or bad (21 December 2026), all result files kept for good (24 December 2026, doi.org/10.5281/zenodo.25602810)."]),
 
      p("5. How the study is built", H1),
      *bl(["Checked numbers: the AI may only state numbers that exact code computed, each with a SHA-256 fingerprint.",
