@@ -1509,6 +1509,9 @@ def test_a_busy_data_server_is_asked_again(tmp_path, monkeypatch, capsys):
     page = io.BytesIO(b"<html><style>p{color:red}</style><h1>Access denied</h1>\n<p>Blocked by the firewall.</p></html>")
     assert str(C.refusal(urllib.error.HTTPError("https://x", 403, "Forbidden", {}, page))) == \
         "HTTP Error 403: Forbidden (the server says: Access denied Blocked by the firewall.)"
+    page = io.BytesIO(b"<h1>Access Denied</h1>You don't have permission to access &quot;http&#58;&#47;&#47;status&#46;example&#46;org&#47;now&quot; on this server.<p>Reference&#32;&#35;3&#46;ab1")
+    assert str(C.refusal(urllib.error.HTTPError("https://x", 403, "Forbidden", {}, page))) == \
+        "HTTP Error 403: Forbidden (the server says: Access Denied You don't have permission to access http://status.example.org/now on this server. Reference 3.ab1)"
 
     answers = [OSError("busy"), io.BytesIO(b""), io.BytesIO(b"data")]               # refused, then an empty file, then the file
 

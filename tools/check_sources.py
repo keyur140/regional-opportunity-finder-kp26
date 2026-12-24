@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as dt
+import html
 import json
 import re
 import sys
@@ -61,7 +62,8 @@ def refusal(e: urllib.error.HTTPError) -> OSError:
         page = e.read(4000).decode("utf-8", "replace")
     except Exception:
         page = ""
-    words = " ".join(re.sub(r"[^\w .,:;()/'-]", " ", re.sub(r"(?s)<(script|style).*?</\1>|<[^>]+>", " ", page)).split())
+    text = html.unescape(re.sub(r"(?s)<(script|style).*?</\1>|<[^>]+>", " ", page))      # some pages write a character as its code, like &#46;
+    words = " ".join(re.sub(r"[^\w .,:;()/'-]", " ", text).split())
     return OSError(f"{e}" + (f" (the server says: {words[:160]})" if words else ""))
 
 
