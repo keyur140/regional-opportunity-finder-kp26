@@ -7,6 +7,8 @@
 - The DOI stands in `README.md`, `CITATION.cff`, `OSF_REGISTRATION.md`, `docs/GUIDE.md`, `docs/IMPACT.md`, the project brief, the impact PDF and the wiki.
 - Checked: the file that Zenodo holds has the same MD5 as GitHub's source zip of the tag, and each of its 632 files equals commit `0e85311`.
 - Zenodo also holds version 0.5.0 since 15 December 2026 (https://doi.org/10.5281/zenodo.25218164). This DOI and the one for all versions (https://doi.org/10.5281/zenodo.25218163) now stand in `CITATION.cff` and under "How to cite".
+- New: `OSF_RESOURCES.json`, `tools/osf_resource.py` (with a test) and the workflow `osf-resource`. OSF never changes a public registration, but its author can add links from the page of the registration to outputs with a DOI ("Resources"). The file lists the links that belong on the page of the registered plan; the first one is the record of the results. The tool shows what the page links, checks it against the list and adds what is missing. It links nothing twice, and it sends nothing without `--write` and the author's token.
+- 53 tests in total.
 
 ## Robustness checks and pages updated (2026-12-22 to 2026-12-24, study code unchanged)
 - `docs/ROBUSTNESS.md` and PDF, `results/robustness/`, `results/robustness_india_nc/`: the robustness checks of plan section 4.5 for methods A, B and C. The last AI answers, for Indian talukas, came on 23 December 2026: both AI models are clearly lower than machine learning (-0.028 to -0.023) and clearly lower than the classic formula (-0.024 to -0.019).

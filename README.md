@@ -168,7 +168,7 @@ Every scorer must first pass tests where the right answer is already known. All 
 
 | Fact | Value |
 |---|---|
-| Working software | 6 methods, rolling history test, reports, web app; 52 automatic tests pass |
+| Working software | 6 methods, rolling history test, reports, web app; 53 automatic tests pass |
 | Known-answer checks on real data | 43 of 43 passed (early years); 76 of 78 passed (registered test) |
 | Machine learning against the classic formula (country exports, registered test, 'today' = 2015) | mean AUC 0.756 against 0.691; difference +0.065 (95% range 0.053 to 0.077); 225 countries |
 | Top-10 suggestions that came true within 5 years (country exports, registered test) | about 16 in 100 (B), 14 in 100 (C, both AI models), 9 in 100 (A), 1 in 100 (random) |
@@ -211,7 +211,7 @@ Or by hand:
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python -m pytest -q tests                              # 52 tests (maths, leakage, AI paths, safety, self-tuning, known-answer checks, authorship, release files, reports, web app, full run)
+python -m pytest -q tests                              # 53 tests (maths, leakage, AI paths, safety, self-tuning, known-answer checks, authorship, release files, reports, web app, full run)
 python -m rof run                                      # full study on DEMO data
 python -m rof verify                                   # re-check every SHA-256
 streamlit run app/streamlit_app.py                     # opens the web app in your browser
@@ -374,14 +374,15 @@ tools/          make_release.py (refreshes the files above); fetch_data.py, chec
                 recheck_exploratory.py (the practice run against the plan and the registered run);
                 robustness.py, robustness_report.py (plan section 4.5); data_breaks.py (jumps in the source data);
                 top5_overlap.py (do two methods give the same short list?); plan_units.py (wrong units in the AI-written plans); make_osf_deposit.py, osf_upload.py (OSF);
+                osf_resource.py (the links from the plan's OSF page to its outputs; the list is OSF_RESOURCES.json);
                 make_screenshots.js (the pictures of the app and the live page)
 live/           sealed issues: practice/ (never scored), issues/ (counted, after registration), sources.json,
                 source_checks.csv (monthly look at the data sources), scores/ (scores of counted issues);
                 names/ (official product names, from CEPII BACI)
 results/        result tables: registered test, robustness checks, jumps in the source data and the same short lists
                 (Indian groups in their own non-commercial folders), and the exploratory run; the figures are drawn from these
-AUTHORS.yaml, CHANGELOG.md, ISSUES.md, RESPONSIBLE_USE.md, OSF_REGISTRATION.md, CONTRIBUTING.md,
-CODE_OF_CONDUCT.md, SECURITY.md, wiki/ (pages for the GitHub wiki)
+AUTHORS.yaml, CHANGELOG.md, ISSUES.md, RESPONSIBLE_USE.md, OSF_REGISTRATION.md, OSF_RESOURCES.json,
+CONTRIBUTING.md, CODE_OF_CONDUCT.md, SECURITY.md, wiki/ (pages for the GitHub wiki)
 COMMERCIAL.md   the paid licence option
 ```
 

@@ -1666,6 +1666,85 @@ def test_issue_records_register_a_plan_once(tmp_path, monkeypatch, capsys):
     refused("not the sealed file", str(issue), "--submit")
 
 
+def test_osf_resources_are_linked_once(monkeypatch, capsys):
+    """The links from the registered plan on OSF to its outputs, against a stand-in for OSF: nothing goes out without --write
+    or without a token, an unfinished link is finished and not made again, a link on the page is left alone, and a link
+    typed by hand counts as the same link."""
+    import json
+    from pathlib import Path
+
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "tools"))
+    import osf_resource as R
+
+    class OSF:
+        """Keeps what a client sends, as the real service does. A reader without the author's token sees finished links only."""
+        def __init__(self):
+            self.rows, self.sent, self.refuse_last_step = [], [], False
+
+        def __call__(self, method, path, body=None, token=""):
+            body = json.loads(json.dumps(body))                            # the service gets a copy, not the tool's own object
+            if method == "GET":
+                assert path.startswith("/registrations/csdq5/resources/")
+                return {"data": [{"id": r["id"], "attributes": dict(r)} for r in self.rows if r["finalized"] or token], "links": {"next": None}}
+            assert token == "the-token"
+            self.sent.append(method)
+            if method == "POST":
+                assert path == "/resources/" and body["data"]["relationships"]["registration"]["data"] == {"type": "registrations", "id": "csdq5"}
+                self.rows.append({"id": f"r{len(self.rows) + 1}", "pid": "", "resource_type": "undefined", "description": "", "finalized": False,
+                                  "date_created": "2026-12-24T15:00:00"})
+                return {"data": {"id": self.rows[-1]["id"]}}
+            row = next(r for r in self.rows if path == f"/resources/{r['id']}/" and body["data"]["id"] == r["id"])
+            if body["data"]["attributes"].get("finalized") and self.refuse_last_step:
+                raise SystemExit("OSF PATCH failed (409)")
+            row.update(body["data"]["attributes"])
+            return {"data": {"id": row["id"], "attributes": dict(row)}}
+
+    osf = OSF()
+    monkeypatch.setattr(R, "call", osf)
+    monkeypatch.setattr(R, "WAIT", 0)
+    monkeypatch.delenv("OSF_TOKEN", raising=False)
+    node, want = R.wanted()
+    first = want[0]
+    assert node == "csdq5" and ("10.5281/zenodo.25602810", "supplements") in {(w["doi"], w["type"]) for w in want}
+
+    def run(*command):
+        capsys.readouterr()
+        code = R.main(list(command))
+        return code, capsys.readouterr().out
+
+    assert run("check", "--tries", "2")[0] == 1                            # nothing is linked yet
+    code, text = run("add")
+    assert code == 0 and text.count("would be sent") == len(want) and not osf.sent
+    with pytest.raises(SystemExit, match="OSF_TOKEN is not set"):
+        R.main(["add", "--write"])
+    assert not osf.sent
+    monkeypatch.setenv("OSF_TOKEN", "the-token")
+    osf.refuse_last_step = True
+    with pytest.raises(SystemExit, match="409"):
+        R.main(["add", "--write"])
+    assert len(osf.rows) == 1 and "links 0 resource(s)" in run("show")[1]  # readers do not see an unfinished link
+    osf.refuse_last_step = False
+    code, text = run("add", "--write")                                     # the unfinished one is finished; no second one is made for it
+    assert code == 0 and osf.sent.count("POST") == len(want) == len(osf.rows) and all(r["finalized"] for r in osf.rows)
+    assert {(r["pid"], r["resource_type"], r["description"]) for r in osf.rows} == {(w["doi"], w["type"], w["description"]) for w in want}
+    sent = len(osf.sent)
+    code, text = run("add", "--write")
+    assert code == 0 and text.count("left alone") == len(want) and len(osf.sent) == sent       # nothing is linked twice
+    monkeypatch.delenv("OSF_TOKEN")
+    code, text = run("check")
+    assert code == 0 and text.count("text as listed") == len(want)
+    # typed by hand on OSF's page: the resolver's address in front, capital letters, other spacing
+    mine = next(r for r in osf.rows if (r["pid"], r["resource_type"]) == (first["doi"], first["type"]))
+    mine.update(pid="https://doi.org/" + first["doi"].upper(), description="  " + first["description"].replace(". ", ".\n") + " ")
+    code, text = run("check")
+    assert code == 0 and text.count("text as listed") == len(want)
+    mine["description"] = "other words"
+    code, text = run("check")
+    assert code == 0 and "not the text of the list" in text
+    mine["resource_type"] = "papers" if first["type"] != "papers" else "data"                # the same DOI under another kind is another link
+    assert run("check")[0] == 1
+
+
 def test_plan_units_finds_wrong_units():
     """The number checker compares digits only; tools/plan_units.py counts the wrong units that it lets through."""
     import sys

@@ -1,0 +1,14 @@
+{
+ "about": "The links that belong on the OSF page of the registered plan, under \"Resources\". OSF never changes the text or the files of a public registration. Its author can add links from the page of the registration to outputs that have a DOI. tools/osf_resource.py shows the page, checks it against this list and adds what is missing (workflow osf-resource).",
+ "author": "KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent). ORCID https://orcid.org/0009-0008-5261-043X",
+ "registration": "csdq5",
+ "registration_url": "https://osf.io/csdq5/",
+ "kinds": "OSF knows five kinds of resource: data, analytic_code, materials, papers, supplements",
+ "resources": [
+  {
+   "doi": "10.5281/zenodo.25602810",
+   "type": "supplements",
+   "description": "Results of the registered test (19 December 2026), the robustness checks, every deviation from the plan, all result tables and the code. The files of the runs, also of the practice run of 2 November 2026 that the plan names in section 2.2, are attached to the GitHub release https://github.com/keyur140/regional-opportunity-finder-kp26/releases/tag/results-2026-12"
+  }
+ ]
+}

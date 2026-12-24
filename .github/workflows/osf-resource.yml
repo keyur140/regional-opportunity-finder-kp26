@@ -1,0 +1,88 @@
+# Regional Opportunity Finder: the links from the registered plan on OSF to its outputs ("Resources" on the plan's page).
+# Author: KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent). ORCID 0009-0008-5261-043X.
+#
+# OSF never changes the text or the files of a public registration. What its author can add later is a list of links
+# on the page of the registration to outputs that have a DOI: data, analytic code, materials, papers, supplements.
+# OSF_RESOURCES.json holds the links that belong on the page of the registered plan (https://osf.io/csdq5/).
+#
+# Started by hand. It shows what the page links now and checks it against the list (tools/osf_resource.py). Only when
+# "write" is ticked it adds the missing links; nothing is linked twice. Showing and checking need no secret: they read
+# the page as every reader sees it. Adding needs the repository secret OSF_TOKEN (osf.io, Settings, Personal access
+# tokens, scope osf.full_write) of the author of the registration.
+name: osf-resource
+
+on:
+  workflow_dispatch:
+    inputs:
+      write:
+        description: "Add the links of OSF_RESOURCES.json that are missing on the plan's OSF page (off = only show and check)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: osf-resource    # one run at a time, so that two runs can never add the same link
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash    # stops at the first error, also in a command whose output goes through "tee"
+
+jobs:
+  resources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      AS_ONE_LINE: 's/%/%25/g; s/\r/%0D/g; s/\n/%0A/g'    # the form in which GitHub takes a text of several lines as one notice
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: What the plan's page links now
+        run: |
+          python tools/osf_resource.py show | tee /tmp/show.txt
+          echo "::notice title=On the plan's OSF page now::$(sed -z "$AS_ONE_LINE" /tmp/show.txt)"
+
+      - name: What is missing (nothing is sent)
+        if: ${{ !inputs.write }}
+        run: |
+          python tools/osf_resource.py add | tee /tmp/add.txt
+          if [ -s /tmp/add.txt ]; then echo "::notice title=Nothing was sent::$(sed -z "$AS_ONE_LINE" /tmp/add.txt)"; fi
+
+      - name: Add the missing links
+        if: inputs.write
+        env:
+          OSF_TOKEN: ${{ secrets.OSF_TOKEN }}
+        run: |
+          python tools/osf_resource.py add --write > /tmp/add.txt 2>&1 && ok=yes || ok=no
+          cat /tmp/add.txt
+          if [ "$ok" = yes ]; then
+            echo "::notice title=Sent to OSF::$(sed -z "$AS_ONE_LINE" /tmp/add.txt)"
+          else
+            echo "::error title=Not every link could be added::$(sed -z "$AS_ONE_LINE" /tmp/add.txt)"
+            exit 1
+          fi
+
+      - name: Check the page against the list
+        env:
+          WRITE: ${{ inputs.write }}
+        run: |
+          tries=1
+          if [ "$WRITE" = true ]; then tries=4; fi    # a new link can take a moment to show for every reader
+          python tools/osf_resource.py check --tries "$tries" > /tmp/check.txt 2>&1 && ok=yes || ok=no
+          cat /tmp/check.txt
+          { echo "### Links from the registered plan on OSF"; echo '```'; cat /tmp/show.txt /tmp/check.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$ok" = yes ]; then
+            echo "::notice title=Every link of the list is on the plan's OSF page::$(sed -z "$AS_ONE_LINE" /tmp/check.txt)"
+          elif [ "$WRITE" = true ]; then
+            echo "::error title=A link of the list is not on the plan's OSF page::$(sed -z "$AS_ONE_LINE" /tmp/check.txt)"
+            exit 1
+          else
+            echo "::warning title=A link of the list is not on the plan's OSF page yet::$(sed -z "$AS_ONE_LINE" /tmp/check.txt)"
+          fi
