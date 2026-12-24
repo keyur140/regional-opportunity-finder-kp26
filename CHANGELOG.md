@@ -2,8 +2,8 @@
 
 **Author:** KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID 0009-0008-5261-043X
 
-## Robustness checks and pages updated (2026-12-22, study code unchanged)
-- `docs/ROBUSTNESS.md` and PDF, `results/robustness/`, `results/robustness_india_nc/`: the robustness checks of plan section 4.5 for methods A, B and C. Only the two AI models for Indian talukas are still running.
+## Robustness checks and pages updated (2026-12-22 to 2026-12-24, study code unchanged)
+- `docs/ROBUSTNESS.md` and PDF, `results/robustness/`, `results/robustness_india_nc/`: the robustness checks of plan section 4.5 for methods A, B and C. The last AI answers, for Indian talukas, came on 23 December 2026: both AI models are clearly lower than machine learning (-0.028 to -0.023) and clearly lower than the classic formula (-0.024 to -0.019).
 - New: `docs/DATA_BREAKS.md` and PDF, `results/data_breaks/`, `results/data_breaks_india_nc/`, `tools/data_breaks.py` (with a test): an error in the ILOSTAT job data, what it changes, and the same look at all other data. No registered answer changes; one robustness check is marked "not usable". `ISSUES.md` 25, `OSF_REGISTRATION.md` deviation 6.
 - `tools/sealed_inputs.py` (step 4b of `REPRODUCE.md`): ILOSTAT adds rows to its table often, so the exact file of the registered run can no longer be downloaded there. It is now kept on branch `sealed-run-result` (`inputs/ilostat/`), and the tool takes it from there (one more test). `ISSUES.md` 26.
 - New: `tools/plan_units.py` (with a test) counts wrong units in the AI-written plans: the number checker compares digits, not units, so most plans about jobs put a money sign on a number of jobs. Written in `docs/RESULTS.md` and wherever the pages speak of checked numbers. No test uses these texts. `ISSUES.md` 27.
@@ -24,6 +24,7 @@
 - Small statements on the pages corrected after every page was read against its source. `ISSUES.md` 34.
 - New on the live page (track record) and in the README: do the classic formula and machine learning give the same short list? `tools/top5_overlap.py` (with a test) counts what the five best opportunities of two methods have in common and how many came true. Tables: `results/top5_overlap/`, `results/top5_overlap_india_nc/`. Counted after the results were known; not part of the plan. A link to a part of the live page, such as `#same-list` or `#track`, now opens at that part.
 - 52 tests in total.
+- The PDF of the project brief names 52 tests (for two days it still said 51). `ISSUES.md` 38.
 - The brief, the guide and the benchmark page give the exact number of places, products and tests; a test compares the number of tests on the pages with the real one.
 - `docs/RESULTS.md`: one table with every question and answer, one row per data group.
 - The 3-month routine labels a data group whose method failed a known-answer check instead of stopping (`tools/make_issue.py`, one more test). `OSF_REGISTRATION.md` deviation 5.

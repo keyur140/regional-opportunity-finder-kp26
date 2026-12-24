@@ -19,9 +19,9 @@ A robustness check asks: would the answer be the same if one choice of the study
 | Candidates below 0.25 | only activities with a strength (RCA) below 0.25 count as candidates, not below 0.5 | all |
 | After 3 years | what grew is checked after 3 years, not 5 | yearly data (a census is followed by the next census) |
 
-**22 of the 23 answers that could be judged both times are the same as in the registered test.** Changed:
+**26 of the 27 answers that could be judged both times are the same as in the registered test.** Changed:
 
-- Candidates below 0.25, Indian talukas: new industries by jobs (census), H1 (B machine learning against A classic): no clear difference, +0.004 (+0.001 to +0.007), Holm p = 0.63. Registered test: yes, +0.008.
+- Candidates below 0.25, Indian talukas: new industries by jobs (census), H1 (B machine learning against A classic): no clear difference, +0.004 (+0.001 to +0.007), Holm p = 0.49. Registered test: yes, +0.008.
 
 The 4 answers that were "yes" in the registered test, in the checks (difference in score):
 
@@ -31,8 +31,6 @@ The 4 answers that were "yes" in the registered test, in the checks (difference 
 - **H1, Indian talukas: new industries by jobs (census)**, B machine learning against A classic: yes in 0 of 1 check (candidates below 0.25: +0.004; registered: +0.008).
 
 The other comparisons cannot be put side by side, mostly because a known-answer check failed or too few places have a score: 13 have no answer in the registered test nor in the check; 3 have an answer in the check only (3 times no clear difference); 2 have an answer in the check that cannot be used, because of an error in the source data (explained below). All of them are in the tables below.
-
-> The two AI models are still answering their tasks for 4 of the comparisons of method C. Those cells say "AI answers still running"; this page is updated when they are done. The answers given here are final: the waiting ones cannot change them.
 
 ![Difference in score with its 95% range: registered test and robustness checks.](img/robustness.png)
 
@@ -58,8 +56,8 @@ Each cell: the answer by the registered rule, the difference in score (AUC) and 
 |---|---|---|---|---|---|
 | Countries: new export products | Llama 3.1 8B | no clear difference, -0.0001 (-0.0003 to 0.0000) | no clear difference, -0.0002 (-0.0003 to 0.0000) | no clear difference, -0.0001 (-0.0004 to +0.0001) | no clear difference, -0.0002 (-0.0005 to +0.0001) |
 | Countries: new export products | Qwen2.5 7B | no clear difference, -0.0002 (-0.0003 to 0.0000) | no clear difference, -0.0002 (-0.0004 to -0.0001) | no clear difference, -0.0001 (-0.0003 to +0.0001) | no clear difference, -0.0001 (-0.0004 to +0.0001) |
-| Indian talukas: new industries by jobs (census) | Llama 3.1 8B | no, clearly lower, -0.016 (-0.017 to -0.014) | no such check (census) | AI answers still running | no such check (census) |
-| Indian talukas: new industries by jobs (census) | Qwen2.5 7B | no, clearly lower, -0.018 (-0.020 to -0.017) | no such check (census) | AI answers still running | no such check (census) |
+| Indian talukas: new industries by jobs (census) | Llama 3.1 8B | no, clearly lower, -0.016 (-0.017 to -0.014) | no such check (census) | no, clearly lower, -0.023 (-0.025 to -0.021) | no such check (census) |
+| Indian talukas: new industries by jobs (census) | Qwen2.5 7B | no, clearly lower, -0.018 (-0.020 to -0.017) | no such check (census) | no, clearly lower, -0.028 (-0.030 to -0.026) | no such check (census) |
 | Indian districts: new industries by jobs (census) | Llama 3.1 8B | no, clearly lower, -0.022 (-0.029 to -0.015) | no such check (census) | no, clearly lower, -0.041 (-0.052 to -0.029) | no such check (census) |
 | Indian districts: new industries by jobs (census) | Qwen2.5 7B | no, clearly lower, -0.025 (-0.032 to -0.018) | no such check (census) | no, clearly lower, -0.049 (-0.061 to -0.036) | no such check (census) |
 | Indian states: new industries by jobs (census) | Llama 3.1 8B | uninformative, -0.022 (-0.079 to +0.032) | no such check (census) | no clear difference, -0.028 (-0.153 to +0.094) | no such check (census) |
@@ -73,8 +71,8 @@ Each cell: the answer by the registered rule, the difference in score (AUC) and 
 |---|---|---|---|---|---|
 | Countries: new export products | Llama 3.1 8B | **yes**, +0.065 (+0.053 to +0.077) | **yes**, +0.064 (+0.052 to +0.076) | **yes**, +0.053 (+0.037 to +0.069) | **yes**, +0.092 (+0.077 to +0.107) |
 | Countries: new export products | Qwen2.5 7B | **yes**, +0.065 (+0.053 to +0.077) | **yes**, +0.064 (+0.052 to +0.076) | **yes**, +0.053 (+0.037 to +0.069) | **yes**, +0.092 (+0.077 to +0.107) |
-| Indian talukas: new industries by jobs (census) | Llama 3.1 8B | no, clearly lower, -0.008 (-0.010 to -0.005) | no such check (census) | AI answers still running | no such check (census) |
-| Indian talukas: new industries by jobs (census) | Qwen2.5 7B | no, clearly lower, -0.010 (-0.013 to -0.007) | no such check (census) | AI answers still running | no such check (census) |
+| Indian talukas: new industries by jobs (census) | Llama 3.1 8B | no, clearly lower, -0.008 (-0.010 to -0.005) | no such check (census) | no, clearly lower, -0.019 (-0.022 to -0.016) | no such check (census) |
+| Indian talukas: new industries by jobs (census) | Qwen2.5 7B | no, clearly lower, -0.010 (-0.013 to -0.007) | no such check (census) | no, clearly lower, -0.024 (-0.028 to -0.021) | no such check (census) |
 | Indian districts: new industries by jobs (census) | Llama 3.1 8B | no, clearly lower, -0.028 (-0.039 to -0.016) | no such check (census) | no, clearly lower, -0.045 (-0.061 to -0.029) | no such check (census) |
 | Indian districts: new industries by jobs (census) | Qwen2.5 7B | no, clearly lower, -0.030 (-0.042 to -0.018) | no such check (census) | no, clearly lower, -0.053 (-0.071 to -0.035) | no such check (census) |
 | Indian states: new industries by jobs (census) | Llama 3.1 8B | no clear difference, +0.069 (-0.025 to +0.163) | no such check (census) | no clear difference, +0.030 (-0.064 to +0.132) | no such check (census) |
@@ -111,7 +109,7 @@ By the registered rule the answers would have been: H3, C Qwen2.5 7B against A c
 
 ## Known-answer checks
 
-The checks of plan section 4.8 ran again for every robustness check: 87 of 92 passed. Failed:
+The checks of plan section 4.8 ran again for every robustness check: 91 of 96 passed. Failed:
 
 - Candidates below 0.25, Countries: new industries by jobs (ILOSTAT), G3 planted signal, B machine learning: mean AUC after training on invented past outcomes (year 2015; best possible 0.856): measured 0.697, needed >= 0.785.
 - Candidates below 0.25, Countries: new industries by jobs (ILOSTAT), G4 shuffled answers, A classic: mean AUC with the real outcomes shuffled within each place (1 places): measured 0.000, needed 0.5 ± 0.030.
@@ -125,19 +123,19 @@ The checks of plan section 4.8 ran again for every robustness check: 87 of 92 pa
 - **Same code:** `tools/robustness.py` calls the study's own functions (features, training, scoring, statistics) and the registered settings file. The training years are rebuilt with the changed setting too. Holm's correction is made within each check over all its comparisons.
 - **Same data:** the prepared data of the registered run, each file checked against the run's own SHA-256 list.
 - **Test of the tool:** with nothing changed it gives the registered scores: 5 data groups, methods A and B, three scores each; no difference in any of them.
-- **AI answers:** 2,892 used, 2,892 valid; the two registered models, same versions, settings and prompt text.
+- **AI answers:** 14,654 used, 14,654 valid; the two registered models, same versions, settings and prompt text.
 
 ## Files and fingerprints
 
 | File | SHA-256 |
 |---|---|
-| `results/robustness/comparisons.csv` | `e834fbb5b3de3598b62be40028ec6606cf9f7f664bc85fd9d2f9c101639ed93a` |
+| `results/robustness/comparisons.csv` | `59788e541c5d3c6754696b2d2a8fded4a7f9224cec46db07f4a56a3717346cd1` |
 | `results/robustness/scores.csv` | `48fb33936101d590c847e97ed7674d2b4e65c58b13d0f4e53172965fd5f23be7` |
 | `results/robustness/places.csv` | `633abaa952658daddaf58c8af57a9ac4be5b53f76a14643c01b0842152e5f48f` |
 | `results/robustness/known_answer_checks.csv` | `a6bd0978038af9d0a7fe7684bb3ba481e56fa3ee62836b5944a9aa84298c4442` |
-| `results/robustness_india_nc/comparisons.csv` | `d251bd1c5854b13ae859495ad20483c48aceab86c5a7d3d2f3bf6c2393dbe663` |
-| `results/robustness_india_nc/scores.csv` | `eac9123c16509580f2d67583094440c9f19604c74d6e96163e99b650c973a730` |
+| `results/robustness_india_nc/comparisons.csv` | `063e94ea85ec6f1582bf69ba77b436870915dfba3977e8bf07b4636a329f0ca0` |
+| `results/robustness_india_nc/scores.csv` | `8132505d3d092c6577e32641507918e3d80a11c2629956fb86694f3ef25f68c9` |
 | `results/robustness_india_nc/places.csv` | `7161eb7269117e066f8f31615d9b8c91b05f27f8bf7c7d32801da144edee1ba4` |
-| `results/robustness_india_nc/known_answer_checks.csv` | `7c2336199bc889cfd1bc613417a5c189161502c9d6fbecffc674cf2a8fe2bdde` |
+| `results/robustness_india_nc/known_answer_checks.csv` | `8cb25fcfdb52418c0b581a8254122c2d2a023bf4e43832f3ce778f9381278ecf` |
 
 Licence of this report: CC BY 4.0; numbers and pictures of the Indian groups: CC BY-NC-SA 4.0 (source: SHRUG v2).

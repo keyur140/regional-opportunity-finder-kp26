@@ -53,8 +53,8 @@ timeline
     Dec 2026 : KP26 Research Lab, AGPL (v0.4) : GitHub
     14 Dec 2026 : OSF registration (doi 10.17605/OSF.IO/CSDQ5)
     15 to 19 Dec 2026 : Registered test run on GitHub : 4 of 25 comparisons supported
-    22 Dec 2026 : Robustness checks (AI part for Indian talukas still running) : Source data checked for jumps
-    Next : Last AI answers for Indian talukas : Permanent public record of all result files
+    22 to 24 Dec 2026 : Robustness checks of the plan : Source data checked for jumps
+    Next : Permanent public record of all result files (GitHub release, Zenodo DOI)
 ```
 
 ---
@@ -125,21 +125,20 @@ An error in one source was found after the registered test: in the ILOSTAT table
 Would the answers be the same if one choice of the study had been different? The plan named three such choices before any result was known (section 4.5): main year 2012 instead of 2015, only candidates with a strength below 0.25 instead of 0.5, and an outcome after 3 years instead of 5. These checks do not change the registered answers. Full report: [`docs/ROBUSTNESS.md`](docs/ROBUSTNESS.md) ([PDF](docs/ROBUSTNESS.pdf)). The numbers are differences in score (AUC).
 
 <!-- robustness:start (written by tools/robustness.py report; do not edit by hand) -->
-**22 of the 23 answers that could be judged both times are the same as in the registered test.** Changed:
+**26 of the 27 answers that could be judged both times are the same as in the registered test.** Changed:
 
-- Candidates below 0.25, Indian talukas: new industries by jobs (census), H1 (B machine learning against A classic): no clear difference, +0.004 (+0.001 to +0.007), Holm p = 0.63. Registered test: yes, +0.008.
+- Candidates below 0.25, Indian talukas: new industries by jobs (census), H1 (B machine learning against A classic): no clear difference, +0.004 (+0.001 to +0.007), Holm p = 0.49. Registered test: yes, +0.008.
 
 | Data group | H1: does machine learning beat the classic formula? | H2: does the AI beat machine learning? | H3: does the AI beat the classic formula? |
 |---|---|---|---|
 | Countries: new export products | Registered test: **Yes** (+0.065)<br/>Checks: **Yes** in all 3 (+0.053 to +0.092) | Registered test: No clear difference (0.000)<br/>Checks: No clear difference in all 6 (0.000) | Registered test: **Yes** (+0.065)<br/>Checks: **Yes** in all 6 (+0.053 to +0.092) |
-| Indian talukas: new industries by jobs (census) | Registered test: **Yes** (+0.008)<br/>Check: No clear difference (+0.004) | Registered test: No, clearly lower (-0.018 to -0.016)<br/>Check: AI answers still running | Registered test: No, clearly lower (-0.010 to -0.008)<br/>Check: AI answers still running |
+| Indian talukas: new industries by jobs (census) | Registered test: **Yes** (+0.008)<br/>Check: No clear difference (+0.004) | Registered test: No, clearly lower (-0.018 to -0.016)<br/>Check: No, clearly lower in both (-0.028 to -0.023) | Registered test: No, clearly lower (-0.010 to -0.008)<br/>Check: No, clearly lower in both (-0.024 to -0.019) |
 | Indian districts: new industries by jobs (census) | Registered test: No clear difference (-0.005)<br/>Check: No clear difference (-0.004) | Registered test: No, clearly lower (-0.025 to -0.022)<br/>Check: No, clearly lower in both (-0.049 to -0.041) | Registered test: No, clearly lower (-0.030 to -0.028)<br/>Check: No, clearly lower in both (-0.053 to -0.045) |
 | Indian states: new industries by jobs (census) | Registered test: Uninformative<br/>Check: No clear difference (+0.057) | Registered test: Uninformative<br/>Check: No clear difference in both (-0.028 to -0.005) | Registered test: No clear difference (+0.069 to +0.087)<br/>Check: No clear difference in both (+0.030 to +0.052) |
 | Countries: new industries by jobs (ILOSTAT) | Registered test: Uninformative<br/>Checks: Not testable in 1 of 3; Uninformative in 2 of 3 | Registered test: Uninformative<br/>Checks: Not testable in 2 of 6; Uninformative in 4 of 6 | Registered test: Not testable<br/>Checks: Not usable (error in the source data) in 2 of 6; Uninformative in 4 of 6 |
 
 - In brackets: the difference in mean AUC, and the smallest and the largest one where there are several. Country groups have three checks; census data has only the check with stricter candidates, because there is no 2012 census and no answer after 3 years. For H2 and H3 each AI model counts as its own comparison.
 - "Not usable (error in the source data)": explained in [DATA_BREAKS.md](https://github.com/keyur140/regional-opportunity-finder-kp26/blob/main/docs/DATA_BREAKS.md). It touches no registered answer.
-- "AI answers still running": Qwen and Llama are still working on these checks; this table is updated when they are done.
 <!-- robustness:end -->
 
 ![Difference in score with its 95% range: registered test and robustness checks.](docs/img/robustness.png)
