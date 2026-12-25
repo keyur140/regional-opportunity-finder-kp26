@@ -57,6 +57,7 @@ timeline
     15 to 19 Dec 2026 : Registered test run on GitHub : 4 of 25 comparisons supported
     22 to 24 Dec 2026 : Robustness checks of the plan : Source data checked for jumps
     24 Dec 2026 : Permanent public record of all result files (doi 10.5281/zenodo.25602810)
+    25 Dec 2026 : The plan's page on OSF links the record of the results
 ```
 
 ---
@@ -100,7 +101,7 @@ An error in one source was found after the registered test: in the ILOSTAT table
 | AI models (method C) | Qwen2.5 7B Instruct and Llama 3.1 8B, open weights, run locally with Ollama, temperature 0, seed 20261028 |
 | Checks before any result is read | 6 known-answer gates (G1 to G6); a failed gate marks the test "uninformative", nothing is swapped |
 | Status | done, 19 December 2026, with `config_confirmatory.yaml` |
-| Permanent record of the results | https://doi.org/10.5281/zenodo.25602810 (Zenodo, 24 December 2026); all files of the runs: GitHub release [`results-2026-12`](https://github.com/keyur140/regional-opportunity-finder-kp26/releases/tag/results-2026-12) |
+| Permanent record of the results | https://doi.org/10.5281/zenodo.25602810 (Zenodo, 24 December 2026); all files of the runs: GitHub release [`results-2026-12`](https://github.com/keyur140/regional-opportunity-finder-kp26/releases/tag/results-2026-12); linked on the OSF page of the plan since 25 December 2026 ([osf.io/csdq5](https://osf.io/csdq5/), "Resources") |
 | Changes after registration | listed in the deviations log in `OSF_REGISTRATION.md` (8 so far: a code fix so each group uses its registered main year; the run on GitHub's free machines in parallel jobs; the final step ran twice; the robustness checks are computed after the results were known; the 3-month routine labels a group whose method failed a check instead of stopping; one robustness check is not used because of an error in the source data; a sealed live forecast also holds the scores of every candidate, and each one gets its own OSF registration; the files of the practice run became public on 22 December 2026, not with the registration) |
 
 ## Results of the registered test (19 December 2026)

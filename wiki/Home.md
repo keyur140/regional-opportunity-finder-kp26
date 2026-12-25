@@ -38,7 +38,7 @@ flowchart LR
 | Registered test | done: run on 15 to 19 December 2026 ([results](https://github.com/keyur140/regional-opportunity-finder-kp26/blob/main/docs/RESULTS.md)) |
 | Answers of the registered test | 25 comparisons: 4 supported, 13 not supported, 6 uninformative, 2 not testable. See [[Results so far]] |
 | Robustness checks of the plan | done, 24 December 2026: 26 of the 27 answers that could be judged both times are the same ([report](https://github.com/keyur140/regional-opportunity-finder-kp26/blob/main/docs/ROBUSTNESS.md)) |
-| Permanent record of the results | https://doi.org/10.5281/zenodo.25602810 (Zenodo, 24 December 2026); all files of the runs: GitHub release [`results-2026-12`](https://github.com/keyur140/regional-opportunity-finder-kp26/releases/tag/results-2026-12) |
+| Permanent record of the results | https://doi.org/10.5281/zenodo.25602810 (Zenodo, 24 December 2026); all files of the runs: GitHub release [`results-2026-12`](https://github.com/keyur140/regional-opportunity-finder-kp26/releases/tag/results-2026-12); linked on the OSF page of the plan since 25 December 2026 ([osf.io/csdq5](https://osf.io/csdq5/), "Resources") |
 | AI method (C) on real data | done in the registered test; it did not beat machine learning in any data group that could be judged |
 
 ## Pages

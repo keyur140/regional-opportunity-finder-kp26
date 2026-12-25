@@ -2,12 +2,14 @@
 
 **Author:** KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID 0009-0008-5261-043X
 
-## Permanent record of the results (2026-12-24, study code unchanged)
+## Permanent record of the results (2026-12-24 and 2026-12-25, study code unchanged)
 - GitHub release `results-2026-12` (https://github.com/keyur140/regional-opportunity-finder-kp26/releases/tag/results-2026-12): the reports, all result tables, the code and the files of the registered run, the robustness checks and the practice run, each with its SHA-256. Zenodo saved the release: https://doi.org/10.5281/zenodo.25602810.
 - The DOI stands in `README.md`, `CITATION.cff`, `OSF_REGISTRATION.md`, `docs/GUIDE.md`, `docs/IMPACT.md`, the project brief, the impact PDF and the wiki.
 - Checked: the file that Zenodo holds has the same MD5 as GitHub's source zip of the tag, and each of its 632 files equals commit `0e85311`.
 - Zenodo also holds version 0.5.0 since 15 December 2026 (https://doi.org/10.5281/zenodo.25218164). This DOI and the one for all versions (https://doi.org/10.5281/zenodo.25218163) now stand in `CITATION.cff` and under "How to cite".
 - New: `OSF_RESOURCES.json`, `tools/osf_resource.py` (with a test) and the workflow `osf-resource`. OSF never changes a public registration, but its author can add links from the page of the registration to outputs with a DOI ("Resources"). The file lists the links that belong on the page of the registered plan; the first one is the record of the results. The tool shows what the page links, checks it against the list and adds what is missing. It links nothing twice, and it sends nothing without `--write` and the author's token.
+- 25 December 2026: the OSF page of the registered plan links the record of the results (https://osf.io/csdq5/, "Resources", type "Supplements"). The workflow `osf-resource` made the link with the author's token (run 51695101852) and then read the page without a token, as every reader sees it. Written in `OSF_REGISTRATION.md` (step 8), the README and the wiki.
+- The repository secret `OSF_TOKEN` is set since 25 December 2026, and OSF accepts it (`live-records` with "write" off, run 51694943821). The permanent records of the counted forecasts need it too (`docs/LIVE_PROTOCOL.md`).
 - 53 tests in total.
 - The 3-month routine was tested twice more in full on GitHub (runs 51592517063 and 51641251062, nothing published). Both ended without an error although Harvard Dataverse refused GitHub's machines. In the second run the census table came from the files of the registered run, with the registered SHA-256. `docs/LIVE_PROTOCOL.md` has the facts.
 - `live-quarterly` now writes its main facts as notices on the page of each run: the plan, where the census table came from, the known-answer checks and the seal. A test run publishes no files, so its facts could only be read by downloading them.
