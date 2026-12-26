@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:257DE0,50:00B894,100:F2A600&height=150&section=header&text=Regional%20Opportunity%20Finder&fontColor=ffffff&fontSize=40&desc=Checked-number%20AI%20for%20finding%20what%20a%20place%20can%20grow%20next&descSize=15&descAlignY=72" alt="Regional Opportunity Finder" width="100%"/>
+  <img src="https://raw.githubusercontent.com/keyur140/keyur140/main/assets/kp26-banner.png" alt="KP26 Research Lab — Keyur Patel" width="720"></p> <p align="center"><img src="https://capsule-render.vercel.app/api?type=waving&color=0:257DE0,50:00B894,100:F2A600&height=150&section=header&text=Regional%20Opportunity%20Finder&fontColor=ffffff&fontSize=40&desc=Checked-number%20AI%20for%20finding%20what%20a%20place%20can%20grow%20next&descSize=15&descAlignY=72" alt="Regional Opportunity Finder" width="100%"/>
 </p>
 
 # Regional Opportunity Finder
